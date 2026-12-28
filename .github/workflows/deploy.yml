@@ -1,6 +1,8 @@
 name: deploy-pages
 
 # v2.7: 푸시(main) 때마다 테스트 → 개인정보·공개 저장소 점검 → 빌드 → **빌드 산출물(out/) 재점검** → 계약 검증 → 배포.
+# v2.7 보완(2026-12-28): 빌드(next build)가 GenRank.com API v2 를 실제로 호출한다 — 저장소 루트 genrank-api.mjs →
+#   src/lib/genrank-build.ts → src/app/page.tsx. secrets.GENRANK_KEY 는 빌드 러너에만 주입하고 브라우저 번들에는 넣지 않는다.
 # - 개인정보 토큰 목록은 코드에 없다(Actions Secret PRIVATE_TOKENS 또는 환경변수). 없으면 검사가 안전하게 실패한다.
 # - NEXT_PUBLIC_SITE_URL: 순수 origin(예: https://<owner>.github.io) 권장. 경로까지 넣어도 BASE_PATH 와 같으면 다 한 번만 쓴다.
 # - NEXT_PUBLIC_BASE_PATH: GitHub Pages 프로젝트 주소면 /<repo>. (variables 로 설정)
@@ -33,6 +35,8 @@ jobs:
         env:
           PRIVATE_TOKENS: ${{ secrets.PRIVATE_TOKENS }}
           PRIVATE_ENV_REF_TOKENS: ${{ secrets.PRIVATE_ENV_REF_TOKENS }}
+          # 빌드 시 GenRank.com API v2 확인(GET /runs · GET /questions/{slug}/results) — 서버(빌드 러너)에서만 쓰고 브라우저로 보내지 않는다.
+          GENRANK_KEY: ${{ secrets.GENRANK_KEY }}
           DEPLOY_SITE_URL: ${{ vars.SITE_URL || 'https://chokwangyeon.github.io' }}
           DEPLOY_BASE_PATH: ${{ vars.BASE_PATH || '/numtrail' }}
         run: |

@@ -77,6 +77,7 @@ jobs:
         env:
           PRIVATE_TOKENS: ${{ secrets.PRIVATE_TOKENS }}
           PRIVATE_ENV_REF_TOKENS: ${{ secrets.PRIVATE_ENV_REF_TOKENS }}
+          GENRANK_KEY: ${{ secrets.GENRANK_KEY }}
           DEPLOY_SITE_URL: ${{ vars.SITE_URL || 'https://chokwangyeon.github.io' }}
           DEPLOY_BASE_PATH: ${{ vars.BASE_PATH || '/numtrail' }}
         run: |
