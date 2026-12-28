@@ -5,14 +5,15 @@
 
  RUN  v3.2.7 /workspace/downloads/genrank_2027/numtrail_app
 
- ✓ tests/matcher.test.ts (127 tests) 137ms
- ✓ tests/schema.test.ts (21 tests) 153ms
- ✓ tests/tracking.test.ts (19 tests) 222ms
- ✓ tests/editor.test.ts (31 tests) 65ms
- ✓ tests/observe.test.ts (43 tests) 55ms
+ ✓ tests/editor.test.ts (31 tests) 160ms
+ ✓ tests/schema.test.ts (21 tests) 150ms
+ ✓ tests/tracking.test.ts (19 tests) 213ms
+ ✓ tests/genrank-api.test.ts (10 tests) 93ms
+ ✓ tests/matcher.test.ts (127 tests) 126ms
+ ✓ tests/observe.test.ts (43 tests) 53ms
 
- Test Files  5 passed (5)
-      Tests  241 passed (241)
-   Start at  16:32:24
-   Duration  1.06s (transform 633ms, setup 0ms, collect 1.07s, tests 632ms, environment 1ms, prepare 434ms)
+ Test Files  6 passed (6)
+      Tests  251 passed (251)
+   Start at  18:45:29
+   Duration  1.17s (transform 647ms, setup 0ms, collect 1.02s, tests 795ms, environment 1ms, prepare 436ms)
 

@@ -11,9 +11,10 @@
  */
 import fs from "node:fs";
 import path from "node:path";
+// GenRank.com API v2 호출: GET {GENRANK_API_BASE}/runs?language=ko&scope=national&weeks=4 (저장소 루트 genrank-api.mjs)
+import { createGenrankClient, genrankRunsPath } from "../genrank-api.mjs";
 
 const ROOT = path.resolve(path.dirname(new URL(import.meta.url).pathname), "..");
-const BASE = process.env.GENRANK_API_BASE || "https://www.genrank.com/api/v2";
 
 function arg(name, def) {
   const i = process.argv.indexOf(`--${name}`);
@@ -34,14 +35,9 @@ try {
       console.error("GENRANK_KEY 환경변수가 없습니다.");
       process.exit(2);
     }
-    const res = await fetch(`${BASE}/runs?language=ko&scope=national&weeks=4`, {
-      headers: { Authorization: `Bearer ${KEY}`, Accept: "application/json" },
-    });
-    if (!res.ok) {
-      console.error(`/runs HTTP ${res.status}`);
-      process.exit(1);
-    }
-    runs = await res.json();
+    const client = createGenrankClient({ key: KEY, minGapMs: 0, tries: 2 });
+    const res = await client.request(genrankRunsPath({ weeks: 4 }));
+    runs = res.json;
   }
 } catch (e) {
   console.error(`/runs 확인 실패: ${e.message}`);

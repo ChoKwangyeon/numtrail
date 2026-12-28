@@ -51,13 +51,14 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
             </Link>
             <nav className="top-nav" aria-label="주요 메뉴">
               <Link href="/">교열기</Link>
+              <Link href="/#genrank-api">GenRank API</Link>
               <Link href="/method/">방법론</Link>
               <Link href="/my/">내 숫자 꼬리표</Link>
             </nav>
             <div className="credit-line">
               <span>출처: GenRank.com</span>
               <span>측정 주 {index.generated_for_week} · 방법론 {index.methodology_version}</span>
-              <span>저장된 측정 결과(정적 스냅샷) · 추가 API 호출 0회</span>
+              <span>GenRank.com API v2 주 1회 수집 스냅샷 · 방문 시 API 호출 0회</span>
               <span>숫자 {index.claims.length}개 · 6개 품목</span>
             </div>
           </div>

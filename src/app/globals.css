@@ -1019,3 +1019,93 @@ details.evidence summary {
     transition: none !important;
   }
 }
+
+/* v2.7 보완(2026-12-28): 첫 화면 예시 결과 배너 · GenRank.com API 근거 블록 · 데이터 사실 카드 */
+.demo-banner {
+  border: 1px solid var(--ink);
+  background: var(--wash, #f4f6f8);
+  padding: 8px 12px;
+  margin-bottom: 12px;
+  font-size: 13px;
+  line-height: 1.5;
+}
+
+.home-evidence {
+  margin-top: 44px;
+  max-width: 1000px;
+}
+
+.api-provenance {
+  word-break: break-word;
+}
+
+.api-call-line {
+  margin: 4px 0 2px;
+  font-size: 12px;
+}
+
+.api-call-line code {
+  font-size: 12px;
+  overflow-wrap: anywhere;
+}
+
+.api-verb {
+  display: inline-block;
+  border: 1px solid var(--ink);
+  border-radius: 3px;
+  padding: 0 5px;
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 0.04em;
+}
+
+.api-result {
+  margin: 2px 0 8px 10px;
+}
+
+.hash-list {
+  list-style: none;
+  padding: 0;
+  margin: 4px 0 0 10px;
+  font-size: 12px;
+  color: var(--muted);
+}
+
+.hash-list li {
+  overflow-wrap: anywhere;
+  margin: 1px 0;
+}
+
+.finding-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+  margin: 12px 0 8px;
+}
+
+.finding-card {
+  border: 1px solid var(--line-strong, var(--line));
+  background: var(--paper);
+  padding: 12px 14px;
+}
+
+.finding-figure {
+  font-size: 22px;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  line-height: 1.2;
+}
+
+.finding-text {
+  font-size: 13px;
+  color: #1e2227;
+  margin-top: 4px;
+  line-height: 1.5;
+  word-break: keep-all;
+}
+
+@media (max-width: 640px) {
+  .finding-grid {
+    grid-template-columns: 1fr;
+  }
+}

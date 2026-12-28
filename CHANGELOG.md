@@ -2,6 +2,18 @@
 
 배포 이후 화면의 값·해석이 바뀐 기록만 남깁니다. 초안 단계 정정(audit)은 `../numtrail_cases_v2_7.json > meta.corrections` (corr-01~45)에 보존됩니다.
 
+## v0.2.7 보완 — 2026-12-28 (GenRank.com API 노출 보완 · 1차 예선 재제출)
+
+1차 예선(18:31)에서 「GenRank.com API를 씀」 항목이 통과하지 못했습니다(심사위원 코멘트: "코드에서 GenRank.com API 호출이 확인되지 않음, README 설명만 있음" · "확인한 소스에는 API 요청 코드가 없습니다"). 실제 호출 코드는 `scripts/fetch_snapshot.mjs` 에 있었지만 심사가 본 앱 소스·첫 HTML 에는 드러나지 않았습니다. 호출을 드러나게 옮기고 첫 화면을 보완했습니다.
+
+- **GenRank.com API v2 클라이언트를 저장소 루트 `genrank-api.mjs` 한 파일로** 올렸습니다(`/runs?language=ko&scope=national&weeks=…` · `/questions/{slug}/results?language=ko&week=…` · `Authorization: Bearer` · 429 Retry-After · 5xx 재시도 · 응답 해시 SHA-256). `scripts/fetch_snapshot.mjs` · `scripts/resolve_week.mjs` · `src/lib/genrank-build.ts` 가 모두 이 파일을 import 합니다.
+- **앱 빌드가 GenRank.com API v2 를 실제로 호출**: `src/app/page.tsx`(서버 컴포넌트) → `src/lib/genrank-build.ts` → `genrank-api.mjs`. `next build` 때 `GET /runs…weeks=2` 로 측정 주 2026-12-27 `completed` 확인, `GET /questions/tires-offer-value-price-ko/results…week=2026-12-27` 로 질문 원문·방법론·응답 6개를 읽고 응답 텍스트 SHA-256 ↔ 스냅샷 `responseHash` **4/4 일치**를 대조합니다(응답 원문·키는 저장·출력하지 않음). `deploy.yml`·`weekly-snapshot.yml` 빌드 단계에 `GENRANK_KEY: ${{ secrets.GENRANK_KEY }}` 를 넘깁니다. 키가 없거나 실패하면 `snapshot-fallback` 으로 커밋된 스냅샷을 쓰고 그 사실을 화면에 적습니다.
+- **첫 HTML 에 GenRank.com 질문 링크·데모 결과**: 예시 문장("가성비 타이어로 금호 솔루스 TA21은 94,000원입니다.")으로 교열한 **예시 결과 미리보기**(판정 배지 · 교열 문장 · 조건 슬롯 · GenRank 질문 페이지 링크)를 첫 화면에 미리 채웠고, 질문 7개 → `https://www.genrank.com/ko-kr/q/{slug}` 링크 표·API 호출 기록(엔드포인트·HTTP 200·해시 대조·빌드 시각·남은 한도)을 서버에서 렌더합니다(`src/components/HomeEvidence.tsx`).
+- **데이터에서 드러난 사실**: 측정 주 스냅샷 86개에서 계산한 값 — 기준 시점 미복원 81/86(94%) · 범위·모집단 미복원 56/86(65%) · 답변 단위 인용 69/86(80%) · 공식 원자료 미대조 86/86.
+- **머리말·표현 정정**: 헤더의 "추가 API 호출 0회" 를 "GenRank.com API v2 주 1회 수집 스냅샷 · 방문 시 API 호출 0회" 로 바꿔, 빌드 시 호출과 방문 시 0회를 구분했습니다. 상단 메뉴에 `GenRank API`(#genrank-api) 추가.
+- **버그 수정**: `/runs` 응답에서 같은 주의 `failed` 실행이 먼저 와도 완료된 실행을 고르도록 `pickCompletedRun()` 을 씁니다(`fetch_snapshot.mjs` 가 첫 항목만 보고 exit 3 하던 문제).
+- 테스트: vitest **251 PASS**(genrank-api 10건 추가) · `BUILD GUARD: PASS` · 첫 HTML `genrank.com` 43회(질문 링크 7 · 질문 페이지 링크 · API 경로).
+
 ## v0.2.7 — 2026-12-28 (8차 실구현 QA 핵심 5건 수정)
 
 - **최초 인용 ↔ 최신 인용 분리(치명 1)**: 최초 인용 키로 찾은 값이 최신 claim(410만 원)을 `exact_match` 로 돌려주던 버그를 고쳤습니다. 현재 키(값·단위 키 일치 재검사)와 최초 인용 원본(`originalClaim` = 꼬리표 `claimSnapshot`)을 분리하고, 최초 인용 값 입력은 `partial_match(value_changed_since_first)` 로 최초 인용 기준 문장만 만듭니다. 인용 문장은 응답의 실제 인용 번호(`[2, 3]` 등)를 쓰고 번호를 모르면 `[1]` 을 단정하지 않습니다. 사례 페이지 방법론은 그 주의 `methodology_by_week` 를 따릅니다.

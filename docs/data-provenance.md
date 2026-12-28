@@ -4,6 +4,15 @@
 
 GenRank.com API v2의 2026-12-27 주 저장 스냅샷(질문 43 · 답변 258 · 수치 토큰 1,256)에서 **공개 허용 MVP 6품목의 숫자 주장 86개**만 사람이 확인해 큐레이션하고, 정적 JSON 으로 빌드했습니다. 추가 GenRank API 호출은 이 작업에서 0회입니다.
 
+## 빌드 시 GenRank.com API v2 확인 (2026-12-28 보완)
+
+- `genrank-api.mjs`(저장소 루트)가 앱 빌드와 주간 수집이 함께 쓰는 유일한 GenRank.com API v2 클라이언트입니다.
+- `next build` 때 `src/app/page.tsx` → `src/lib/genrank-build.ts` → `collectBuildProvenance()` 가
+  `GET /runs?language=ko&scope=national&weeks=2` 와 `GET /questions/{slug}/results?language=ko&week=2026-12-27` 를 호출해
+  측정 주 `completed` 상태·질문 원문·방법론·응답 6개를 확인하고, 응답 텍스트 SHA-256 을 스냅샷 claim 의 `responseHash` 와 대조합니다(4/4 일치).
+- 응답 원문과 API 키는 저장·출력하지 않으며, 브라우저 번들에 들어가지 않습니다. 호출 기록(엔드포인트·HTTP 상태·해시 대조·빌드 시각)은 첫 HTML 에 그대로 적힙니다.
+- 키가 없거나 호출이 실패하면 `snapshot-fallback`(커밋된 스냅샷 사용)으로 표시하고 빌드는 계속합니다.
+
 ## 자동 생성 vs 사람이 쓴 것 (분리)
 
 | 구분 | 파일 | 내용 |

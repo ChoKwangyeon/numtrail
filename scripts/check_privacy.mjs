@@ -17,7 +17,7 @@ import { loadPrivacyTokens, privacyTokensGuidance } from "./lib/privacy_tokens.m
 
 const ROOT = path.resolve(path.dirname(new URL(import.meta.url).pathname), "..");
 const TARGETS = ["src", "public", "out", "data", "scripts", ".github", "contract", "docs", "tests"];
-const ROOT_FILES = ["README.md", "CHANGELOG.md", "LICENSE", "package.json", "next.config.mjs", "vitest.config.ts", "tsconfig.json", ".gitignore"];
+const ROOT_FILES = ["README.md", "CHANGELOG.md", "LICENSE", "package.json", "next.config.mjs", "vitest.config.ts", "tsconfig.json", ".gitignore", "genrank-api.mjs"];
 const EXT = new Set([".ts", ".tsx", ".js", ".mjs", ".json", ".html", ".txt", ".xml", ".css", ".md", ".yml", ".yaml", ".py", ".csv", ".svg"]);
 
 const HIDDEN_TOKENS = ["47.3", "travel-airlines", "health-mental", "wedding-venues", "case-01", "case-02", "case-04", "case-06", "case-11", "case-12"];

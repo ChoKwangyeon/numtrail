@@ -133,9 +133,9 @@
 [PASS] '사용자가 확인한 조건' 표현: 편집 예시·복사문·MVP 카드 0건 (schema 금지 규칙에만 존재)
 [PASS] out/ index.html 102개 이상(정적 페이지 107) · out/t/*.json 86개 · index.html=103
 [PASS] sitemap.xml 102 URL · 꼬리표 86 · 숨긴 사례 0 · noindex 없음
-[PASS] 테스트 출력: Tests 241 passed (전원 통과 · 241건 ≥ 213) · Test Files 5 passed (≥5) · tracking·observe 테스트 포함
+[PASS] 테스트 출력: Tests 251 passed (전원 통과 · 251건 ≥ 213) · Test Files 6 passed (≥5) · tracking·observe 테스트 포함
 [PASS] 빌드 출력: Generating static pages (107/107) · Exporting (2/2) · BUILD GUARD: PASS · 에러 없음
-[PASS] UI 검증 출력: 39/39 checks PASS (≥36) · 스크린샷 19장 · 콘솔 오류 0
+[PASS] UI 검증 출력: 43/43 checks PASS (≥36) · 스크린샷 19장 · 콘솔 오류 0
 [PASS] 개인정보 grep 출력: PRIVACY CHECK: PASS
 [PASS] README·LICENSE·workflow·fetch 스크립트 필수 내용(cron 0 18 * * 0 · workflow_dispatch · Secret · 429/Retry-After · MIT+데이터 고지 · v2.6 · basePath)
 [PASS] deploy.yml(푸시 트리거 배포 워크플로) 존재: push main · vars.SITE_URL·BASE_PATH · check_public_repo · deploy-pages
@@ -185,7 +185,7 @@
 [PASS] v2.6 치명3: 기준 주 색인 original_value_unit_keys == value_unit_keys · claim.first* 필드 없음(기준 주) · methodology_by_week {2026-12-27: 7.3}
 [PASS] v2.7 높음: README API 경로 표(/runs · /questions/{slug}/results) · docs/data-provenance v2.7(verify_v2_7·241) · 구버전 verify_v2_4 참조 0
 [PASS] v2.7 높음: check_public_repo .svg 포함 · git toplevel 기준 스테이징 blob · blob 읽기 실패 오류 · 환경변수 이름 참조 분리 · out/ 검사 · privacy_tokens 공백 구분 · env-ref 허용 목록에 resolve_week.mjs
-[PASS] v2.7 높음: 전 페이지 푸터 v0.2.7·스냅샷 v2.7 · 스크린샷 검사 39/39 · 콘솔 오류 0 · 방법론 corr-34~44
+[PASS] v2.7 높음: 전 페이지 푸터 v0.2.7·스냅샷 v2.7 · 스크린샷 검사 39/39 이상(2026-12-28 보완 4건 추가) · 콘솔 오류 0 · 방법론 corr-34~44
 [PASS] v2.7 치명1: lookupClaims 가 현재 키에서 값·단위 키 일치를 재검사하고, 최초 인용 키는 origin:'original' + claim.originalClaim(claimSnapshot) 로 돌려준다 · 최초 인용 입력은 value_changed_since_first partial
 [PASS] v2.7 치명1: citationSentenceFor(status, citationNumbers) — 실제 인용 번호 [n] 사용, 번호 없으면 중립 문구 · [1] 하드코딩 제거 · evidence.citationNumbers 기록
 [PASS] v2.7 치명1: 사례 페이지가 methodology_by_week[그 주] · 최초 인용 원본(originalClaim) · public_excerpt(120자 계약)를 렌더
@@ -195,7 +195,7 @@
 [PASS] v2.7 치명3: 전각 숫자 정규화(normalize·observe 공통) · '수준' 어림 인정(APPROX_WORDS)
 [PASS] v2.7 높음: schema match_reasons·labels 에 value_changed_since_first 포함 · schema observation_contract 에 condition_labels·cross_clause_conflict · index_update_contract original_vs_latest
 [PASS] v2.7 높음: docs/official-source-checks.md 에 구 schema_v2_3.json 참조 0 · privacy_output 파일 수 == data-provenance 파일 수 · /method 1단계 회귀 문구 정리
-[PASS] v2.7 높음: verify_v2_7.py 라벨 schema_version = 2.7 · package.json 0.2.7 · footer v0.2.7 · 스냅샷 v2.7 · test 241건 · tests=241
+[PASS] v2.7 높음: verify_v2_7.py 라벨 schema_version = 2.7 · package.json 0.2.7 · footer v0.2.7 · 스냅샷 v2.7 · test 241건 · tests=251
 
 ==== SUMMARY ====
 checks: 198/198 PASS
@@ -205,6 +205,6 @@ citation_status(MVP57): {"unresolved": 14, "answer_level": 42, "none": 1} · cla
 comparison: {"metric_mismatch": 3, "aggregate_not_comparison": 1, "condition_missing": 8} · evidence_class: {"confirmed_mismatch": 3, "not_comparison": 1, "insufficient_evidence": 8}
 fragment_kind(112): {"number_claim": 93, "supporting_evidence": 19} · MVP57: {"number_claim": 51, "supporting_evidence": 6}
 anchors: 242 · relations {"same_paragraph": 12, "same_sentence": 176, "same_row": 29, "table_header": 8, "same_response": 17} · roles {"target": 68, "metric": 45, "unit_denominator": 94, "population": 30, "as_of": 5}
-app: static index.html 103 · sitemap 102 · tests 241 · UI 39/39 · screenshots 19 · e2e=PASS
+app: static index.html 103 · sitemap 102 · tests 251 · UI 43/43 · screenshots 19 · e2e=PASS
 forbidden: plan 0 · cases editorial 0 · cases full 0
 RESULT: ALL PASS

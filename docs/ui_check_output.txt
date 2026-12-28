@@ -1,4 +1,7 @@
-[PASS] desktop 첫 화면: 빈 입력칸 + 예시 칩 4개
+[PASS] desktop 첫 화면: 예시 칩 4개
+[PASS] desktop 첫 화면: 예시 결과 미리보기 배너 + 교열 결과(근거 찾음)가 미리 채워져 있음
+[PASS] 첫 HTML(서버 렌더): GenRank.com 질문 페이지 링크 7개 이상 + 데모 결과 문장 포함 (JS 실행 전) · q-links=35
+[PASS] GenRank.com API v2 근거 블록: 엔드포인트·HTTP 200·응답 해시 대조·정적 HTML
 [PASS] desktop 푸터 버전: NumTrail v0.2.7 · 스냅샷 v2.7 (구버전 문자열 0) · 숫자꼬리 / NumTrail v0.2.7 · 스냅샷 v2.7 측정 주 2026-12-27 · 방법론 7.3 출처: GenRank.com — 답변 발췌의 출처는 GenRank.com이며 MIT 라이선스 대상이 아닙니다. 코드 MIT 꼬리표는 측정 시점 고정 기록입니다 — 측정 주 1개(2026-12-27)만 기록되어 있습니다.
 [PASS] desktop 첫 화면 본문에 구버전 문자열(v0.2.4/5/6 · 스냅샷 v2.4/5/6) 0
 [PASS] 타이어 칩 → '근거 찾음' 교열문 (영문 enum 미노출)
@@ -24,6 +27,7 @@
 [PASS] /my: 복사한 꼬리표 목록(localStorage)
 [PASS] /my: 항목마다 복사 버튼(ClaimCopyBlock)이 있고 문장 전문은 저장하지 않는다
 [PASS] mobile 390 타이어 결과: 가로 넘침 0 · overflow=0
+[PASS] mobile 390: GenRank API 근거 블록·질문 링크 표 렌더 · overflow=0
 [PASS] 조건 라벨 단어 중간 줄바꿈 금지(word-break: keep-all)
 [PASS] mobile 390 조건 입력칸 placeholder 잘림 없음(짧은 문구·전체 폭) · {"w":226,"ph":"직접 입력 (선택)"}
 [PASS] mobile 390 토스트 인라인(고정 아님)
@@ -38,4 +42,4 @@
 [PASS] mobile 390 방법론 페이지: 가로 넘침 0 · overflow=0
 [PASS] 브라우저 콘솔 오류 0 · []
 
-39/39 checks PASS · screenshots 19
+43/43 checks PASS · screenshots 19

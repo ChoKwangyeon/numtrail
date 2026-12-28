@@ -1,5 +1,5 @@
 {
-  "base": "http://127.0.0.1:33099",
+  "base": "http://127.0.0.1:36763",
   "screenshots": [
     "docs/screenshots/01_home_desktop_empty.png",
     "docs/screenshots/02_home_desktop_tire_exact.png",
@@ -23,7 +23,22 @@
   ],
   "checks": [
     {
-      "name": "desktop 첫 화면: 빈 입력칸 + 예시 칩 4개",
+      "name": "desktop 첫 화면: 예시 칩 4개",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "desktop 첫 화면: 예시 결과 미리보기 배너 + 교열 결과(근거 찾음)가 미리 채워져 있음",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "첫 HTML(서버 렌더): GenRank.com 질문 페이지 링크 7개 이상 + 데모 결과 문장 포함 (JS 실행 전)",
+      "pass": true,
+      "detail": "q-links=35"
+    },
+    {
+      "name": "GenRank.com API v2 근거 블록: 엔드포인트·HTTP 200·응답 해시 대조·정적 HTML",
       "pass": true,
       "detail": ""
     },
@@ -149,6 +164,11 @@
     },
     {
       "name": "mobile 390 타이어 결과: 가로 넘침 0",
+      "pass": true,
+      "detail": "overflow=0"
+    },
+    {
+      "name": "mobile 390: GenRank API 근거 블록·질문 링크 표 렌더",
       "pass": true,
       "detail": "overflow=0"
     },

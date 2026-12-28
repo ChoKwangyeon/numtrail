@@ -22,10 +22,20 @@
  */
 import fs from "node:fs";
 import path from "node:path";
-import crypto from "node:crypto";
 import { observeResponse } from "./lib/observe.mjs";
+// GenRank.com API v2 호출은 저장소 루트 genrank-api.mjs 한 곳에만 있다(앱 빌드와 같은 클라이언트).
+//   GET {GENRANK_API_BASE}/runs?language=ko&scope=national&weeks=2
+//   GET {GENRANK_API_BASE}/questions/{slug}/results?language=ko&week={YYYY-MM-DD}
+// 429 는 Retry-After 헤더(초)만큼 기다렸다 재시도, 5xx 는 대기 후 재시도(genrank-api.mjs createGenrankClient).
+import {
+  GENRANK_API_BASE_DEFAULT,
+  createGenrankClient,
+  genrankApiBase,
+  pickCompletedRun,
+  sha256Hex as sha256,
+} from "../genrank-api.mjs";
 
-const BASE = process.env.GENRANK_API_BASE || "https://www.genrank.com/api/v2";
+const BASE = genrankApiBase(process.env);
 const KEY = process.env.GENRANK_KEY;
 const ROOT = path.resolve(path.dirname(new URL(import.meta.url).pathname), "..");
 
@@ -46,13 +56,15 @@ if (!fixturePath && !KEY) {
   process.exit(2);
 }
 
-const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
-let callCount = 0;
 const fixture = fixturePath ? JSON.parse(fs.readFileSync(path.resolve(ROOT, fixturePath), "utf-8")) : null;
+// 실호출은 genrank-api.mjs 의 GenRank.com API v2 클라이언트가 한다(Bearer KEY · 429 Retry-After · 5xx 재시도 · 연속 호출 1.2초 간격).
+const client = fixture ? null : createGenrankClient({ key: KEY, base: BASE, minGapMs: 1200, tries: 3 });
+let fixtureCalls = 0;
+const callCount = () => (client ? client.callCount : fixtureCalls);
 
-async function getJson(urlPath, tries = 3) {
+async function getJson(urlPath) {
   if (fixture) {
-    callCount++;
+    fixtureCalls++;
     const m = urlPath.match(/^\/questions\/([^/]+)\/results/);
     if (m) {
       const slug = decodeURIComponent(m[1]);
@@ -63,45 +75,8 @@ async function getJson(urlPath, tries = 3) {
     if (urlPath.startsWith("/runs")) return { json: fixture.runs, bytes: null, quota: {}, headers: {} };
     throw new Error(`fixture 모드에서 지원하지 않는 경로: ${urlPath}`);
   }
-  let lastErr;
-  for (let attempt = 1; attempt <= tries; attempt++) {
-    await sleep(callCount === 0 ? 0 : 1200);
-    callCount++;
-    const res = await fetch(BASE + urlPath, {
-      headers: { Authorization: `Bearer ${KEY}`, Accept: "application/json" },
-    });
-    if (res.status === 429) {
-      // 429 는 Retry-After 헤더(초)만큼 기다렸다 재시도한다(최대 60초 · 최대 3회, 실패 시 부분 커밋 없음)
-      const ra = Number(res.headers.get("retry-after") || 10);
-      if (attempt < tries) {
-        await sleep(Math.min(Math.max(ra, 1), 60) * 1000);
-        continue;
-      }
-    }
-    if (res.status >= 500) {
-      lastErr = new Error(`HTTP ${res.status} ${urlPath}`);
-      if (attempt < tries) {
-        await sleep(2000 * attempt);
-        continue;
-      }
-      throw lastErr;
-    }
-    if (!res.ok) throw new Error(`HTTP ${res.status} ${urlPath}`);
-    const quota = {
-      remaining_day: res.headers.get("x-quota-remaining"),
-      limit_day: res.headers.get("x-quota-limit"),
-      remaining_month: res.headers.get("x-quota-month-remaining"),
-      ratelimit_remaining: res.headers.get("x-ratelimit-remaining"),
-      ratelimit_limit: res.headers.get("x-ratelimit-limit"),
-    };
-    const stale = res.headers.get("x-genrank-stale");
-    return { json: await res.json(), bytes: null, quota, headers: { "x-genrank-stale": stale } };
-  }
-  throw lastErr || new Error("request failed");
-}
-
-function sha256(text) {
-  return crypto.createHash("sha256").update(text, "utf-8").digest("hex");
+  const r = await client.request(urlPath);
+  return { json: r.json, bytes: null, quota: r.quota, headers: { "x-genrank-stale": r.stale } };
 }
 
 const slugs = JSON.parse(fs.readFileSync(path.join(ROOT, slugsFile), "utf-8"));
@@ -115,10 +90,10 @@ const tags = fs
 
 // 1) /runs 로 새 주 완료 확인 (1콜)
 const runs = await getJson(`/runs?language=ko&scope=national&weeks=2`);
-const runList = runs.json.runs || runs.json.data || [];
-const weekRun = runList.find((r) => (r.week_start || r.week) === week);
-if (!weekRun || !["completed", "done", "succeeded"].includes(String(weekRun.status || "completed").toLowerCase())) {
-  console.error(`/runs 에서 주 ${week} 의 완료된 실행을 찾지 못했습니다(status=${weekRun ? weekRun.status : "없음"}). 직전 주 스냅샷을 유지합니다.`);
+// 같은 주에 failed 실행이 먼저 있어도 "완료된" 실행을 고른다(pickCompletedRun).
+const weekRun = pickCompletedRun(runs.json, week);
+if (!weekRun) {
+  console.error(`/runs 에서 주 ${week} 의 완료된 실행을 찾지 못했습니다. 직전 주 스냅샷을 유지합니다.`);
   process.exit(3);
 }
 
@@ -126,7 +101,7 @@ const manifest = {
   week,
   fetched_at_kst: new Date().toLocaleString("sv-SE", { timeZone: "Asia/Seoul" }),
   source: "GenRank.com API v2",
-  api_base: fixture ? "(fixture)" : BASE,
+  api_base: fixture ? "(fixture)" : BASE || GENRANK_API_BASE_DEFAULT,
   runs_check: { week, found: true, status: weekRun.status ?? "completed" },
   quota_first: runs.quota,
   call_count: 0,
@@ -241,7 +216,7 @@ for (const slug of slugs) {
   excerpts.questions[slug] = qExcerpt;
 }
 
-manifest.call_count = callCount;
+manifest.call_count = callCount();
 const outDir = path.join(ROOT, "data", "snapshots", week);
 fs.mkdirSync(outDir, { recursive: true });
 fs.writeFileSync(path.join(outDir, "manifest.json"), JSON.stringify(manifest, null, 2) + "\n");
@@ -250,5 +225,5 @@ fs.writeFileSync(
   path.join(outDir, "observed_claims.json"),
   JSON.stringify({ week, extractor: "observe.mjs/v2.6-clause-cell", claims: observations }, null, 2) + "\n",
 );
-console.log(`WROTE data/snapshots/${week}/manifest.json · observed_claims(${observations.length}) · public_excerpts · questions=${manifest.questions.length} · calls=${callCount}`);
+console.log(`WROTE data/snapshots/${week}/manifest.json · observed_claims(${observations.length}) · public_excerpts · questions=${manifest.questions.length} · calls=${callCount()}`);
 console.log(`다음 단계: node scripts/update_weekly_tracking.mjs --week ${week} → python3 contract/build_numtrail_v2_7.py → node scripts/update_weekly_tracking.mjs → npm test && npm run build → python3 contract/verify_v2_7.py`);

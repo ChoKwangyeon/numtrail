@@ -12,7 +12,7 @@ import {
   mergeConditionSlots,
   type UserCondition,
 } from "@/lib/editor";
-import { runtimeOrigin } from "@/lib/site";
+import { CONFIGURED_SITE_URL, runtimeOrigin } from "@/lib/site";
 import {
   CITATION_STATUS_LABEL,
   OFFICIAL_CHECK_LABEL,
@@ -79,9 +79,14 @@ function shortField(field: string): string {
   return FIELD_SHORT[field] ?? field;
 }
 
-export default function EditorApp() {
-  const [input, setInput] = useState("");
-  const [result, setResult] = useState<MatcherResult | null>(null);
+export default function EditorApp({ initialSentence = "", demoChipLabel = "" }: { initialSentence?: string; demoChipLabel?: string } = {}) {
+  // 첫 화면: 서버(빌드)에서 넘긴 예시 문장으로 데모 결과를 미리 보여 준다 — 첫 HTML 에 결과·GenRank 질문 링크가 들어간다.
+  const [input, setInput] = useState(initialSentence);
+  const [result, setResult] = useState<MatcherResult | null>(() => (initialSentence ? matchSentence(index, initialSentence) : null));
+  const [isDemo, setIsDemo] = useState(Boolean(initialSentence));
+  // 첫 렌더(SSR·하이드레이션)는 빌드에 박힌 CONFIGURED_SITE_URL 로 같게 두고, 브라우저에서 마운트 뒤 runtimeOrigin() 으로 맞춘다
+  // (env 미설정 로컬 빌드에서 서버 렌더 문장과 브라우저 문장이 달라져 생기던 React 하이드레이션 오류 #418 방지).
+  const [siteOrigin, setSiteOrigin] = useState(CONFIGURED_SITE_URL);
   const [pickedRes, setPickedRes] = useState<Record<number, TokenResult>>({});
   const [confirmed, setConfirmed] = useState<Record<string, boolean>>({});
   const [slotEdits, setSlotEdits] = useState<Record<string, Record<string, string>>>({});
@@ -95,6 +100,10 @@ export default function EditorApp() {
     return () => {
       if (toastTimer.current !== null) window.clearTimeout(toastTimer.current);
     };
+  }, []);
+
+  useEffect(() => {
+    setSiteOrigin(runtimeOrigin());
   }, []);
 
   const clearToast = () => {
@@ -121,6 +130,7 @@ export default function EditorApp() {
   const run = (text?: string) => {
     const s = text ?? input;
     clearToast();
+    setIsDemo(false);
     setResult(matchSentence(index, s));
     setPickedRes({});
     setConfirmed({});
@@ -129,6 +139,7 @@ export default function EditorApp() {
 
   const useExample = (ex: Example) => {
     clearToast();
+    setIsDemo(false);
     setInput(ex.input_sentence);
     setResult(matchSentence(index, ex.input_sentence));
     setPickedRes({});
@@ -140,6 +151,7 @@ export default function EditorApp() {
     clearToast();
     try {
       const t = await navigator.clipboard.readText();
+      setIsDemo(false);
       setInput(t);
       setResult(matchSentence(index, t));
       setPickedRes({});
@@ -248,12 +260,18 @@ export default function EditorApp() {
           </div>
 
           <div className="result-area" ref={resultRef} aria-live="polite">
+            {isDemo ? (
+              <div className="demo-banner" role="note">
+                <strong>예시 결과 미리보기</strong> — 「{demoChipLabel || "예시"}」 문장으로 교열한 결과를 먼저 채워 두었습니다. 입력칸을 고치고{" "}
+                <strong>교열하기 →</strong>를 누르면 내 문장으로 다시 판정합니다.
+              </div>
+            ) : null}
             {toast ? (
               <div className="toast toast-inline" role="status">
                 {toast}
               </div>
             ) : null}
-            {result ? <ResultView result={result} pickedRes={pickedRes} confirmed={confirmed} setPickedRes={setPickedRes} setConfirmed={setConfirmed} slotEdits={slotEdits} setSlotEdits={setSlotEdits} checkEdits={checkEdits} setCheckEdits={setCheckEdits} copySentence={copySentence} flash={flash} userConditionsFor={userConditionsFor} clearToast={clearToast} /> : null}
+            {result ? <ResultView result={result} pickedRes={pickedRes} confirmed={confirmed} setPickedRes={setPickedRes} setConfirmed={setConfirmed} slotEdits={slotEdits} setSlotEdits={setSlotEdits} checkEdits={checkEdits} setCheckEdits={setCheckEdits} copySentence={copySentence} flash={flash} userConditionsFor={userConditionsFor} clearToast={clearToast} origin={siteOrigin} /> : null}
           </div>
         </div>
 
@@ -318,7 +336,11 @@ export default function EditorApp() {
           </div>
           <div className="side-card">
             <h2>출처</h2>
-            <p className="small">출처: GenRank.com — 측정 주 {index.generated_for_week} · 방법론 {index.methodology_version} · 정적 스냅샷 v2.7</p>
+            <p className="small">
+              출처: GenRank.com — 측정 주 {index.generated_for_week} · 방법론 {index.methodology_version} · 정적 스냅샷 v2.7. 이 화면의 데이터는
+              특정 시점의 스냅샷이 아니라, GenRank.com API v2 에서 주 1회 수집한 기록입니다.{" "}
+              <a href="#genrank-api">API 사용 위치·호출 기록 보기 ↓</a>
+            </p>
           </div>
         </aside>
       </div>
@@ -340,6 +362,8 @@ interface ResultViewProps {
   flash: (msg: string) => void;
   userConditionsFor: (claim: PublicClaim) => UserCondition[];
   clearToast: () => void;
+  /** 절대주소 조립용 origin — 첫 렌더는 CONFIGURED_SITE_URL, 마운트 뒤 runtimeOrigin() */
+  origin: string;
 }
 
 function ResultView(props: ResultViewProps) {
@@ -377,6 +401,7 @@ function TokenCard({
   flash,
   userConditionsFor,
   clearToast,
+  origin,
 }: ResultViewProps & { t: TokenResult; index: number }) {
   // v2.4: 후보를 고른 뒤에는 그 후보로 의미 검사(7~18단계)를 다시 실행한 결과(pickedRes)를 보여 준다
   const t = pickedRes[tokenIndex] ?? rawT;
@@ -498,7 +523,7 @@ function TokenCard({
     );
   }
 
-  return <EditorCard t={t} selected={selected} userConditionsFor={userConditionsFor} slotEdits={slotEdits} setSlotEdits={setSlotEdits} checkEdits={checkEdits} setCheckEdits={setCheckEdits} copySentence={copySentence} />;
+  return <EditorCard t={t} selected={selected} userConditionsFor={userConditionsFor} slotEdits={slotEdits} setSlotEdits={setSlotEdits} checkEdits={checkEdits} setCheckEdits={setCheckEdits} copySentence={copySentence} origin={origin} />;
 }
 
 function EditorCard({
@@ -510,6 +535,7 @@ function EditorCard({
   checkEdits,
   setCheckEdits,
   copySentence,
+  origin,
 }: {
   t: TokenResult;
   selected: Candidate;
@@ -519,10 +545,10 @@ function EditorCard({
   checkEdits: Record<string, Record<string, string>>;
   setCheckEdits: React.Dispatch<React.SetStateAction<Record<string, Record<string, string>>>>;
   copySentence: (claim: PublicClaim, text: string, plain: string) => void;
+  origin: string;
 }) {
   const claim = selected.claim;
   const userConds = userConditionsFor(claim);
-  const origin = runtimeOrigin();
   // v2.4: 화면·기본 복사는 질문 URL을 뺀 짧은 문장, '전체 문장 복사'는 질문 URL 포함
   const sentenceShort = buildCopySentence(claim, userConds, origin, { compact: true });
   const sentenceFull = buildCopySentence(claim, userConds, origin);

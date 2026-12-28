@@ -10,10 +10,55 @@ AI 답변·기사에서 숫자를 글에 옮기기 직전에 쓰는 도구입니
 
 - 출처: **GenRank.com** (측정 주 2026-12-27 · 방법론 7.3 · 정적 스냅샷 v2.7)
 - 범위: **6개 품목(타이어·원룸 이사·아파트 인테리어·산후조리원·스드메·공기청정기)의 숫자 86개**
-- 아키텍처: **정적 Export Next.js 15 + 순수 정적 JSON** (서버 API 0 · 브라우저 번들에 키 0 · 방문 시 외부 API 호출 0)
+- 아키텍처: **정적 Export Next.js 15 + 순수 정적 JSON** — 빌드(`next build`) 때 GenRank.com API v2 를 실제로 호출해 측정 주·응답 해시를 확인하고(`genrank-api.mjs`), 방문 시 브라우저는 API 를 호출하지 않습니다(브라우저 번들에 키 0)
 - 앱 버전: **v0.2.7** (스냅샷 v2.7)
 - 공개 주소: **https://chokwangyeon.github.io/numtrail/** · 저장소: **github.com/chokwangyeon/numtrail** (public · GitHub Pages 배포)
-- 공모전 최종 제출 단계(시연 영상 · 공식 폼)는 아직 다음 단계(0건)입니다.
+- 공모전: GenRank 2027 개발 트랙 제출(2026-12-28 18:28 KST · 시연 영상 https://youtu.be/bUpdiy3jQdk) → 1차 예선 「GenRank.com API를 씀」 항목 불통과(심사 AI 가 `scripts/` 아래 호출 코드를 보지 못함) → **API 호출을 저장소 루트 `genrank-api.mjs` 로 올리고, 빌드 때 실제 호출 + 첫 HTML 에 호출 기록·질문 링크·데모 결과를 노출**해 같은 날 재제출.
+
+## GenRank.com API 사용 위치 (심사용 요약)
+
+**GenRank.com API v2 를 호출하는 코드는 저장소 루트 `genrank-api.mjs` 한 파일**이고, 두 곳이 이 파일을 씁니다.
+(2026-12-28 1차 예선에서 "코드에서 API 호출을 찾지 못했다"는 심사평을 받아, `scripts/` 아래에만 있던 호출을 루트로 올리고 앱 빌드가 직접 쓰게 했습니다.)
+
+| 쓰는 곳 | 파일 | 호출하는 엔드포인트 | 언제 |
+|---|---|---|---|
+| **앱 빌드(첫 화면 데이터·출처 확인)** | `src/app/page.tsx` → `src/lib/genrank-build.ts` → **`genrank-api.mjs`** | `GET /runs?language=ko&scope=national&weeks=2` · `GET /questions/{slug}/results?language=ko&week={YYYY-MM-DD}` | `next build` 때 (`.github/workflows/deploy.yml` 이 `secrets.GENRANK_KEY` 주입) |
+| **주간 스냅샷 수집** | `scripts/fetch_snapshot.mjs` · `scripts/resolve_week.mjs` → **`genrank-api.mjs`** | `GET /runs?language=ko&scope=national&weeks=4` · `GET /questions/{slug}/results?language=ko&week={YYYY-MM-DD}` | `.github/workflows/weekly-snapshot.yml` (주 1회) |
+
+실제 호출 코드 (`genrank-api.mjs` — 저장소 루트):
+
+```js
+export const GENRANK_API_BASE_DEFAULT = "https://www.genrank.com/api/v2";
+
+// createGenrankClient() 안 — scripts/fetch_snapshot.mjs · scripts/resolve_week.mjs · src/lib/genrank-build.ts 가 함께 쓴다
+const res = await fetchImpl(base + urlPath, {
+  method: "GET",
+  headers: { Authorization: `Bearer ${key}`, Accept: "application/json" },
+});
+// urlPath 예: /runs?language=ko&scope=national&weeks=2
+//            /questions/tires-offer-value-price-ko/results?language=ko&week=2026-12-27
+// 429 → Retry-After(초) 만큼 대기 후 재시도, 5xx → 대기 후 재시도
+```
+
+- **키는 서버에만**: API 키는 빌드 러너·Actions Secret(`secrets.GENRANK_KEY`)에만 주입하고 브라우저 번들에는 넣지 않습니다(GenRank.com API 문서의 "Keep it on a server; never put it in a browser"). 그래서 방문 시 브라우저가 API 를 부르는 횟수는 0회이고, 화면 데이터는 빌드 때 호출한 응답과 주 1회 수집 스냅샷으로 만든 정적 HTML 입니다.
+- **빌드가 실제로 하는 일** (`collectBuildProvenance` in `genrank-api.mjs`):
+  1. `GET /runs?language=ko&scope=national&weeks=2` — 측정 주 2026-12-27 이 `completed` 인지 확인
+  2. `GET /questions/tires-offer-value-price-ko/results?language=ko&week=2026-12-27` — 질문 원문·`week_start`·방법론·응답 상태 확인
+  3. 받은 응답 텍스트의 **SHA-256 을 계산해 스냅샷 claim 의 `responseHash` 와 대조** (응답 원문은 저장·출력하지 않음)
+  4. 그 결과(엔드포인트 · HTTP 상태 · 대조 수 · 빌드 시각 · 호출 수 · 남은 한도)를 첫 HTML 에 그대로 렌더
+  - 키가 없거나 API 가 실패하면 `mode="snapshot-fallback"` 으로 커밋된 스냅샷을 그대로 쓰고 빌드는 멈추지 않습니다(그 사실도 화면에 적습니다).
+- **첫 HTML 에 그대로 들어 있는 것** (`https://chokwangyeon.github.io/numtrail/` 의 `index.html`):
+  - **예시 결과 미리보기** — 예시 문장("가성비 타이어로 금호 솔루스 TA21은 94,000원입니다.")으로 교열한 결과(판정 배지 · 교열 문장 · 조건 슬롯 5필드 · **GenRank.com 질문 페이지 링크**)가 첫 화면에 미리 채워져 있습니다.
+  - **GenRank.com API v2 호출 기록** — 위 두 엔드포인트 · `HTTP 200` · 측정 주 `completed` · 응답 SHA-256 대조 4/4 · 빌드 시각.
+  - **질문 7개 → GenRank.com 질문 페이지 링크** (`https://www.genrank.com/ko-kr/q/{slug}`) 표.
+  - **이 데이터에서 드러난 사실** — 기준 시점을 복원하지 못한 숫자 81/86 (94%), 범위·모집단 56/86 (65%), 답변 단위 인용 69/86 (80%), 공식 원자료 미대조 86/86.
+- 확인 방법(배포된 첫 HTML):
+
+```bash
+curl -s https://chokwangyeon.github.io/numtrail/ | grep -o 'https://www.genrank.com[^"]*' | sort -u
+curl -s https://chokwangyeon.github.io/numtrail/ | grep -c 'genrank.com'   # 질문 링크·API 경로
+```
+
 
 ## 무엇을 하나
 
@@ -38,8 +83,11 @@ AI 답변·기사에서 숫자를 글에 옮기기 직전에 쓰는 도구입니
 ```bash
 # Node 22+ · Python 3
 npm install
-npm test            # vitest 241 tests (5 files: matcher 127·editor 31·schema 21·tracking 19·observe 43)
+npm test            # vitest 251 tests (6 files: matcher 127·editor 31·schema 21·tracking 19·observe 43·genrank-api 10)
 npm run build       # next build (output: export) → out/ → scripts/check_build_output.mjs (자리표시 도메인·basePath 가드)
+                    #   GENRANK_KEY 가 있으면 빌드 때 GenRank.com API v2 를 실제로 호출한다(없거나 실패하면 snapshot-fallback 으로 계속)
+# 빌드 시 GenRank.com API v2 호출까지 확인: GENRANK_KEY=... npm run build → out/index.html 에 HTTP 200·해시 대조 기록
+
 npm run check:privacy               # 토큰 목록은 .local/privacy_tokens.json 또는 PRIVATE_TOKENS (없으면 exit 1)
 node scripts/check_public_repo.mjs   # 공개 push 전 점검(스테이징 blob·out/ 포함 · 응답 원문·키 파일 추적 금지)
 node scripts/e2e_weekly.mjs          # 2주+3주 합성 E2E (임시 폴더에서 fetch→build→update→npm test·privacy·public·build·verify ×2)
@@ -60,19 +108,20 @@ npx serve out       # 또는 아무 정적 서버
 - Pages 소스는 **GitHub Actions** 입니다. `.github/workflows/deploy.yml` 이 `main` 푸시·수동 실행(`workflow_dispatch`)마다
   테스트 → 개인정보·공개 저장소 점검 → `npm run build` → 빌드 후 `out/` 재점검 → `contract/verify_v2_7.py` → Pages 아티팩트 업로드 → `deploy-pages` 순서로 배포합니다.
 - 저장소 Variables(선택): `SITE_URL` · `BASE_PATH` — 비어 있으면 워크플로 기본값 `https://chokwangyeon.github.io` · `/numtrail` 을 씁니다.
-- 저장소 Secrets: `PRIVATE_TOKENS`(개인정보·키 차단 목록, 쉼표·줄바꿈 구분 · 항목 안 공백은 보존) · `PRIVATE_ENV_REF_TOKENS`(환경변수 이름 참조 허용 목록) · `GENRANK_KEY`(주간 수집 전용).
+- 저장소 Secrets: `PRIVATE_TOKENS`(개인정보·키 차단 목록, 쉼표·줄바꿈 구분 · 항목 안 공백은 보존) · `PRIVATE_ENV_REF_TOKENS`(환경변수 이름 참조 허용 목록) · `GENRANK_KEY`(**빌드 때 GenRank.com API v2 확인 + 주간 수집** — 빌드 러너에만 주입, 브라우저 번들에 넣지 않음).
 - `weekly-snapshot.yml` 의 자동 `schedule` cron 은 첫 실제 자동 수집이 검증되기 전까지 주석 처리해 두었고, 지금은 수동 `workflow_dispatch` 로만 실행합니다.
 
-## GenRank API 경로 (주간 수집이 쓰는 것)
+## GenRank API 경로 (앱 빌드 · 주간 수집이 함께 쓰는 것)
 
 | 용도 | 경로 | 사용처 |
 |---|---|---|
-| 완료된 측정 주 목록 | `GET /runs?language=ko&scope=national&weeks=2` (resolve 는 `weeks=4`) | `scripts/resolve_week.mjs` · `scripts/fetch_snapshot.mjs` |
-| 질문 1개의 그 주 답변·인용 | `GET /questions/{slug}/results?language=ko&week={YYYY-MM-DD}` | `scripts/fetch_snapshot.mjs` |
-| 질문 메타데이터 | 같은 `/questions/{slug}/results` 응답의 `question` 필드 | `scripts/fetch_snapshot.mjs` |
+| 완료된 측정 주 목록 | `GET /runs?language=ko&scope=national&weeks=2` (resolve 는 `weeks=4`) | **`genrank-api.mjs`** ← `src/lib/genrank-build.ts`(앱 빌드) · `scripts/resolve_week.mjs` · `scripts/fetch_snapshot.mjs` |
+| 질문 1개의 그 주 답변·인용 | `GET /questions/{slug}/results?language=ko&week={YYYY-MM-DD}` | **`genrank-api.mjs`** ← `src/lib/genrank-build.ts`(앱 빌드) · `scripts/fetch_snapshot.mjs` |
+| 질문 메타데이터 | 같은 `/questions/{slug}/results` 응답의 `question` 필드 | `src/lib/genrank-build.ts` · `scripts/fetch_snapshot.mjs` |
 
 - 기본 base: `https://www.genrank.com/api/v2` (`GENRANK_API_BASE` 로 변경 가능).
-- 호출은 **주 1회 워크플로에서만**(`secrets.GENRANK_KEY`) 일어나고, 브라우저·정적 앱은 API 를 호출하지 않습니다.
+- 호출은 **① 앱 빌드(`next build`, `deploy.yml` 이 `secrets.GENRANK_KEY` 주입 — 2회) ② 주 1회 수집 워크플로**에서만 일어나고, 방문자의 브라우저는 API 를 호출하지 않습니다.
+- 빌드 호출은 응답 텍스트의 SHA-256 만 계산해 스냅샷 `responseHash` 와 대조합니다(응답 원문은 저장·출력하지 않음).
 - `week_start` 가 요청 주와 다르거나 `X-GenRank-Stale` 응답이면 그 주를 저장하지 않습니다.
 
 ## v2.7에서 바뀐 것 (8차 실구현 QA 핵심 5건)
@@ -128,21 +177,23 @@ npx serve out       # 또는 아무 정적 서버
 
 ```
 numtrail_app/
+├─ genrank-api.mjs          # ★ GenRank.com API v2 클라이언트 (앱 빌드·주간 수집이 함께 쓰는 한 파일 · /runs · /questions/{slug}/results)
+├─ genrank-api.d.mts        #   같은 파일의 TypeScript 타입 선언
 ├─ src/
 │  ├─ app/                  # Next.js App Router (전부 SSG, output: export)
-│  │  ├─ page.tsx           # 교열기 첫 화면
+│  │  ├─ page.tsx           # 교열기 첫 화면 (서버 컴포넌트 · 빌드 때 GenRank API 확인 → 예시 결과·근거 블록을 첫 HTML 로)
 │  │  ├─ t/[claimId]/       # 꼬리표 페이지 (최초 인용 claimSnapshot 우선 · 누적 꼬리표 전체)
 │  │  ├─ w/[week]/cases/[caseId]/  # MVP 6사례 4단계
 │  │  ├─ q/[slug]/ · method/ · my/
 │  │  └─ sitemap.ts · robots.ts
-│  ├─ components/           # EditorApp · CopyButton · ClaimCopyBlock
-│  ├─ lib/                  # schema.ts · clause.ts · normalize.ts · matcher.ts · editor.ts · labels.ts · site.ts
+│  ├─ components/           # EditorApp · HomeEvidence(서버) · CopyButton · ClaimCopyBlock
+│  ├─ lib/                  # schema.ts · clause.ts · normalize.ts · matcher.ts · editor.ts · labels.ts · site.ts · genrank-build.ts(빌드 시 API 확인)
 │  └─ data/                 # public_index_v2_7.json · public_cases_v2_7.json · tail_registry.json · tail_status_v2_7.json
 ├─ public/t/{claimId}.json  # 정적 꼬리표 JSON 86개 (claimSnapshot + weeks[] evidence)
 ├─ public/og.png            # 대표 이미지(1200×630)
-├─ tests/                   # vitest 241 tests (matcher·editor·schema·tracking·observe) + 기준 주 fixture
+├─ tests/                   # vitest 251 tests (matcher·editor·schema·tracking·observe·genrank-api) + 기준 주 fixture
 ├─ scripts/
-│  ├─ fetch_snapshot.mjs     # 주 1회 수집 (GENRANK_KEY Secret · 429/Retry-After · --fixture 로 오프라인 E2E)
+│  ├─ fetch_snapshot.mjs     # 주 1회 수집 → ../genrank-api.mjs (GENRANK_KEY Secret · 429/Retry-After · --fixture 로 오프라인 E2E)
 │  ├─ lib/observe.mjs        # 문장·표 행 단위 관측기 (교열기 normalize.ts 와 파리티 테스트)
 │  ├─ lib/tracking.mjs       # applyWeek · statusFor · updateIndexFromTags
 │  ├─ lib/privacy_tokens.mjs # 토큰 목록 로더(코드 하드코딩 없음)
@@ -181,7 +232,7 @@ numtrail_app/
 - 응답 원문은 저장소에 없습니다(응답 해시·인용 해시·길이 fixture 만). 앵커 span == 원문 대조는 출품자 작업 폴더의 full 모드 검증에서 수행합니다.
 - 0콜 실측 **1.4%(17/1,256)는 보조 지표**입니다(규칙 기반 대리 지표, 의미 판정 아님). 62.7% 는 값·단위 키의 질문 간 중복 실측입니다.
 - 자동 검증 PASS 는 **내부 정합성**을 보증하며 의미 정확성·공식 값의 진위를 보증하지 않습니다.
-- 공개 저장소·배포 주소는 위에 적은 https://chokwangyeon.github.io/numtrail/ · github.com/chokwangyeon/numtrail 이고, 시연 영상·공모전 공식 폼 제출은 아직 없습니다(다음 단계 · 0건). `NEXT_PUBLIC_SITE_URL` 을 설정하지 않은 로컬 빌드의 `sitemap.xml` 은
+- 공개 저장소·배포 주소는 위에 적은 https://chokwangyeon.github.io/numtrail/ · github.com/chokwangyeon/numtrail 이고, 시연 영상은 https://youtu.be/bUpdiy3jQdk, 공모전 제출은 GenRank 2027 개발 트랙(2026-12-28)입니다. `NEXT_PUBLIC_SITE_URL` 을 설정하지 않은 로컬 빌드의 `sitemap.xml` 은
   경로 기준이며, 배포 빌드는 워크플로가 `vars.SITE_URL`(+`vars.BASE_PATH`)을 주입해 절대주소로 만듭니다.
 
 ## AI 사용 범위

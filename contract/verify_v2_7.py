@@ -1032,8 +1032,8 @@ def main():
           "/questions/{slug}/results" in readme and "/runs?language=ko" in readme and "verify_v2_7.py" in open(os.path.join(APP, "docs", "data-provenance.md"), encoding="utf-8").read() and "241" in open(os.path.join(APP, "docs", "data-provenance.md"), encoding="utf-8").read() and "verify_v2_4" not in readme)
     check("v2.7 높음: check_public_repo .svg 포함 · git toplevel 기준 스테이징 blob · blob 읽기 실패 오류 · 환경변수 이름 참조 분리 · out/ 검사 · privacy_tokens 공백 구분 · env-ref 허용 목록에 resolve_week.mjs",
           "git" in cpub and '\"show\"' in cpub and "out" in cpub and "staged" in cpub and '".svg"' in cpub and "rev-parse" in cpub and "--show-toplevel" in cpub and "repoPathOf" in cpub and "isEnvNameRef" in cpub and "isEnvNameRef" in cpr and "스테이징 blob을 읽지 못했습니다" in cpub and "[\\s,]+" in ptok and "scripts/resolve_week.mjs" in ptok)
-    check("v2.7 높음: 전 페이지 푸터 v0.2.7·스냅샷 v2.7 · 스크린샷 검사 39/39 · 콘솔 오류 0 · 방법론 corr-34~44",
-          "NumTrail v0.2.7 · 스냅샷 v2.7" in open(os.path.join(APP, "src", "app", "layout.tsx"), encoding="utf-8").read() and n_ui == 39 and all(c["pass"] for c in rep["checks"]) and "corr-39" in open(os.path.join(APP, "src", "app", "method", "page.tsx"), encoding="utf-8").read() and "corr-40" in open(os.path.join(APP, "src", "app", "method", "page.tsx"), encoding="utf-8").read() and "corr-44" in open(os.path.join(APP, "src", "app", "method", "page.tsx"), encoding="utf-8").read())
+    check("v2.7 높음: 전 페이지 푸터 v0.2.7·스냅샷 v2.7 · 스크린샷 검사 39/39 이상(2026-12-28 보완 4건 추가) · 콘솔 오류 0 · 방법론 corr-34~44",
+          "NumTrail v0.2.7 · 스냅샷 v2.7" in open(os.path.join(APP, "src", "app", "layout.tsx"), encoding="utf-8").read() and n_ui >= 39 and all(c["pass"] for c in rep["checks"]) and "corr-39" in open(os.path.join(APP, "src", "app", "method", "page.tsx"), encoding="utf-8").read() and "corr-40" in open(os.path.join(APP, "src", "app", "method", "page.tsx"), encoding="utf-8").read() and "corr-44" in open(os.path.join(APP, "src", "app", "method", "page.tsx"), encoding="utf-8").read())
 
     # ── v2.7 8차 QA 핵심 5건 전용 검사 ─────────────────────────────────────
     import subprocess as _sp

@@ -104,7 +104,32 @@ const stale = (txt) => /v0\.2\.[456]|스냅샷 v2\.[456]|verify_v2_[456]/.test(t
   const page = await ctx.newPage();
   await page.goto(BASE + "/", { waitUntil: "networkidle" });
   await page.screenshot({ path: shotPath("01_home_desktop_empty.png"), fullPage: true });
-  check("desktop 첫 화면: 빈 입력칸 + 예시 칩 4개", (await page.locator(".chip").count()) === 4);
+  check("desktop 첫 화면: 예시 칩 4개", (await page.locator(".chip").count()) === 4);
+  check(
+    "desktop 첫 화면: 예시 결과 미리보기 배너 + 교열 결과(근거 찾음)가 미리 채워져 있음",
+    (await page.locator(".demo-banner").count()) === 1 &&
+      (await page.locator(".demo-banner").innerText()).includes("예시 결과 미리보기") &&
+      (await page.locator(".result-block .state-badge").count()) === 1 &&
+      (await page.locator(".result-block").first().innerText()).includes("근거 찾음 · 저장 답변과 일치"),
+  );
+  const firstHtml = await (await fetch(BASE + "/")).text();
+  check(
+    "첫 HTML(서버 렌더): GenRank.com 질문 페이지 링크 7개 이상 + 데모 결과 문장 포함 (JS 실행 전)",
+    (firstHtml.match(/https:\/\/www\.genrank\.com\/ko-kr\/q\//g) || []).length >= 7 &&
+      firstHtml.includes("가성비 타이어로 금호 솔루스 TA21은 94,000원입니다.") &&
+      firstHtml.includes("예시 결과 미리보기"),
+    `q-links=${(firstHtml.match(/https:\/\/www\.genrank\.com\/ko-kr\/q\//g) || []).length}`,
+  );
+  const evText = await page.locator("#genrank-api").innerText();
+  check(
+    "GenRank.com API v2 근거 블록: 엔드포인트·HTTP 200·응답 해시 대조·정적 HTML",
+    evText.includes("GenRank.com API v2 — 이 화면의 데이터는 이렇게 읽었습니다") &&
+      evText.includes("/runs?language=ko&scope=national&weeks=2") &&
+      evText.includes("/questions/tires-offer-value-price-ko/results?language=ko&week=2026-12-27") &&
+      (evText.includes("HTTP 200") || evText.includes("HTTP\n200")) &&
+      evText.includes("응답 해시 대조") &&
+      (await page.locator(".finding-card").count()) === 4,
+  );
   const homeFooter = await page.locator("footer").innerText();
   check("desktop 푸터 버전: NumTrail v0.2.7 · 스냅샷 v2.7 (구버전 문자열 0)", homeFooter.includes("NumTrail v0.2.7") && homeFooter.includes("스냅샷 v2.7") && !/v0\.2\.[456]|스냅샷 v2\.[456]/.test(homeFooter), homeFooter.replace(/\n/g, " ").trim());
   check("desktop 첫 화면 본문에 구버전 문자열(v0.2.4/5/6 · 스냅샷 v2.4/5/6) 0", !stale(await page.locator("body").innerText()));
@@ -209,6 +234,9 @@ const stale = (txt) => /v0\.2\.[456]|스냅샷 v2\.[456]|verify_v2_[456]/.test(t
   await page.screenshot({ path: shotPath("21_home_mobile_tire_result.png"), fullPage: true });
   const overflow1 = await page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth);
   check("mobile 390 타이어 결과: 가로 넘침 0", overflow1 <= 0, `overflow=${overflow1}`);
+  const overflowEv = await page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth);
+  const evMobile = await page.locator("#genrank-api").innerText();
+  check("mobile 390: GenRank API 근거 블록·질문 링크 표 렌더", evMobile.includes("GenRank.com API v2") && evMobile.includes("genrank.com/ko-kr/q/"), `overflow=${overflowEv}`);
   const mLabel = await page.locator(".dropped-item > span").first().evaluate((el) => getComputedStyle(el).wordBreak);
   check("조건 라벨 단어 중간 줄바꿈 금지(word-break: keep-all)", mLabel === "keep-all");
   const ph = await page.locator('.slot input').first().evaluate((el) => ({ w: el.clientWidth, ph: el.getAttribute("placeholder") }));
