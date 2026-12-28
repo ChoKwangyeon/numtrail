@@ -1,6 +1,7 @@
 @font-face {
   font-family: "Pretendard NumTrail";
-  src: url("/fonts/PretendardVariable.woff2") format("woff2-variations");
+  /* basePath(/numtrail) 배포에서도 맞도록 상대 경로 — Next 가 /_next/static/media 로 해시 발행 */
+  src: url("../../public/fonts/PretendardVariable.woff2") format("woff2-variations");
   font-weight: 45 920;
   font-style: normal;
   font-display: swap;

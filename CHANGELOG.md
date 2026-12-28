@@ -12,6 +12,7 @@
 - **데이터에서 드러난 사실**: 측정 주 스냅샷 86개에서 계산한 값 — 기준 시점 미복원 81/86(94%) · 범위·모집단 미복원 56/86(65%) · 답변 단위 인용 69/86(80%) · 공식 원자료 미대조 86/86.
 - **머리말·표현 정정**: 헤더의 "추가 API 호출 0회" 를 "GenRank.com API v2 주 1회 수집 스냅샷 · 방문 시 API 호출 0회" 로 바꿔, 빌드 시 호출과 방문 시 0회를 구분했습니다. 상단 메뉴에 `GenRank API`(#genrank-api) 추가.
 - **버그 수정**: `/runs` 응답에서 같은 주의 `failed` 실행이 먼저 와도 완료된 실행을 고르도록 `pickCompletedRun()` 을 씁니다(`fetch_snapshot.mjs` 가 첫 항목만 보고 exit 3 하던 문제).
+- **배포 폰트 404 수정**: `globals.css` 의 `@font-face` 경로가 절대경로(`/fonts/…`)라 GitHub Pages 하위 경로(`/numtrail/`) 배포에서 PretendardVariable.woff2 가 404 였습니다 → 상대 경로로 바꿔 Next 가 `/numtrail/_next/static/media/PretendardVariable.<hash>.woff2` 로 발행합니다(배포 첫 화면 콘솔 오류 0).
 - 테스트: vitest **251 PASS**(genrank-api 10건 추가) · `BUILD GUARD: PASS` · 첫 HTML `genrank.com` 43회(질문 링크 7 · 질문 페이지 링크 · API 경로).
 
 ## v0.2.7 — 2026-12-28 (8차 실구현 QA 핵심 5건 수정)
