@@ -77,18 +77,20 @@ jobs:
         env:
           PRIVATE_TOKENS: ${{ secrets.PRIVATE_TOKENS }}
           PRIVATE_ENV_REF_TOKENS: ${{ secrets.PRIVATE_ENV_REF_TOKENS }}
-          NEXT_PUBLIC_SITE_URL: ${{ vars.SITE_URL || 'https://chokwangyeon.github.io' }}
-          NEXT_PUBLIC_BASE_PATH: ${{ vars.BASE_PATH || '/numtrail' }}
+          DEPLOY_SITE_URL: ${{ vars.SITE_URL || 'https://chokwangyeon.github.io' }}
+          DEPLOY_BASE_PATH: ${{ vars.BASE_PATH || '/numtrail' }}
         run: |
-          if [ -z "$NEXT_PUBLIC_SITE_URL" ]; then echo "vars.SITE_URL 이 비어 있습니다 — 배포 빌드는 실제 사이트 주소가 필요합니다."; exit 1; fi
+          if [ -z "$DEPLOY_SITE_URL" ]; then echo "vars.SITE_URL 이 비어 있습니다 — 배포 빌드는 실제 사이트 주소가 필요합니다."; exit 1; fi
+          # v2.7 배포: 단위 테스트·점검은 배포 주소 env 없이(로컬 빌드 모드) 돌린다 — src/lib/site.ts 가 모듈 로드 시 env 를 읽기 때문.
+          # NEXT_PUBLIC_SITE_URL·NEXT_PUBLIC_BASE_PATH 는 빌드와 계약 검증 명령에만 인라인으로 넘긴다.
           npm test
           npm run check:privacy
           node scripts/check_public_repo.mjs
-          npm run build
+          NEXT_PUBLIC_SITE_URL="$DEPLOY_SITE_URL" NEXT_PUBLIC_BASE_PATH="$DEPLOY_BASE_PATH" npm run build
           # v2.7: 빌드로 만들어진 out/ 까지 개인정보·공개 저장소 재검사
           npm run check:privacy
           node scripts/check_public_repo.mjs
-          python3 contract/verify_v2_7.py
+          NEXT_PUBLIC_SITE_URL="$DEPLOY_SITE_URL" NEXT_PUBLIC_BASE_PATH="$DEPLOY_BASE_PATH" python3 contract/verify_v2_7.py
 
       - name: Stage snapshot · re-check public repo on the index · commit (실패 시 커밋하지 않음)
         if: steps.week.outputs.week != ''
