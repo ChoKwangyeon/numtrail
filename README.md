@@ -96,21 +96,39 @@ NEXT_PUBLIC_SITE_URL=https://chokwangyeon.github.io NEXT_PUBLIC_BASE_PATH=/numtr
 - **재시도는 실제로 다시 요청합니다**: 「다시 시도/다시 확인」을 누르면 브라우저가 빌드가 남긴 정적 상태 파일 `/snapshot_status.json` 을 `AbortController` **4초 타임아웃**으로 fetch 합니다(GenRank API 키는 브라우저로 가지 않으므로 상태 파일만 확인). 실패하면 「저장된 주간 스냅샷으로 계속 표시 중」을 붙이고 다시 시도 버튼을 남깁니다.
 - **검증**: `tests/stability.test.ts` 22건(모든 상태의 role·문구·다시 시도·매니페스트 검증) + `node scripts/stability_check.mjs` **20/20 PASS** — Playwright 로 503 · 지연(1.2초) · 타임아웃(4초) · 네트워크 실패 · 빈 입력 · 숫자 0개 · no_match · 로딩을 실제로 재현하고 화면을 캡처합니다(`docs/screenshots/stability_*.png` · `docs/stability_ui_output.txt`).
 
-## 실제 배포 화면 (2026-12-28 · https://chokwangyeon.github.io/numtrail/)
+## 실제 배포 화면 (2026-12-29 · https://chokwangyeon.github.io/numtrail/)
 
-> 배포된 사이트를 헤드리스 Chrome 으로 직접 접속해 캡처했습니다 — 데스크톱 **1280×900**, 모바일 **390×844 @2x** · 가로 넘침 0 · 콘솔 오류 0 · 빌드 시 GenRank.com API `/runs`·`/questions/{slug}/results` HTTP 200 · 응답 해시 4/4 일치.
+> 배포된 사이트를 헤드리스 Chrome 으로 직접 접속해 캡처했습니다 — 데스크톱 **1280×900**, 모바일 **390×844 @2x** · 라이브 검증 **14/14 PASS**(가로 넘침 0 · 콘솔 오류 0 · 4xx/5xx 리소스 0) · 빌드 시 GenRank.com API `/runs`·`/questions/{slug}/results` **HTTP 200** · 응답 **SHA-256 4/4 일치** · 상태 배너 `role="status"` 「GenRank.com API v2 확인 완료 — 지연·오류 없음」. 검증 로그: `docs/live_verify_v29_output.txt`.
 
-| 데스크톱 1280px — 첫 화면 (잘린 꼬리 X-ray) | 모바일 390px — 첫 화면 |
+| 데스크톱 1280px — 첫 화면 (상단 상태 배너 + 잘린 꼬리 X-ray) | 모바일 390px — 첫 화면 |
 |---|---|
 | ![desktop first screen](docs/screenshots/deploy_desktop_home.png) | ![mobile first screen](docs/screenshots/deploy_mobile_home.png) |
 | **잘린 꼬리 X-ray — 꼬리까지 복사(안전) 상태**: 꼬리 5칩 중 채워짐 3 + 원문에 없어 교열문에 명시/남김 2 | **모바일 — 잘린 꼬리 X-ray (일반 복사·위험 상태)** |
 | ![xray safe](docs/screenshots/deploy_xray_safe.png) | ![mobile xray](docs/screenshots/deploy_mobile_xray.png) |
-| **이번 주 공개 숫자 86건 분석 — 질문별 대표 사례 7개** (막대 81/86·56/86·69/86·86/86) | **공유용 진단 카드 — Canvas 1200×675 미리보기** |
+| **이번 주 공개 숫자 86건 분석 — 질문별 대표 사례 7개 · 막대마다 GenRank.com ↗ 링크** (81/86·56/86·69/86·86/86) | **공유용 진단 카드 — Canvas 1200×675 미리보기** |
 | ![analysis](docs/screenshots/deploy_analysis.png) | ![share card](docs/screenshots/deploy_sharecard.png) |
-| **내 꼬리표 보관함 · 주간 갱신 .ics** (예시 1건은 ‘저장 안 됨’ 구분) | **모바일 보관함 · 주간 갱신** |
-| ![vault weekly](docs/screenshots/deploy_vault_weekly.png) | ![mobile vault weekly](docs/screenshots/deploy_mobile_vault_weekly.png) |
+| **사이드바 86건 분석 카드 — 수치·막대 바로 옆 GenRank.com ↗** · 교열 결과 카드 머리·인용 상태 줄 링크 | **질문별 대표 사례 — 숫자·질문마다 GenRank.com 원문 ↗** |
+| ![sidebar analysis links](docs/screenshots/deploy_sidebar_analysis_links.png) | ![rep links](docs/screenshots/deploy_genrank_links_rep.png) |
+| **내 꼬리표 보관함 · 주간 갱신 .ics** (예시 1건은 ‘저장 안 됨’ 구분) | **주간 갱신 카드 — 자동 갱신 일정(cron 0 18 * * 0 = 일 18:00 UTC / 월 03:00 KST) · 확인 절차** |
+| ![vault weekly](docs/screenshots/deploy_vault_weekly.png) | ![weekly procedure](docs/screenshots/deploy_weekly_procedure.png) |
 
-전체 길이 캡처: [데스크톱 전체](docs/screenshots/deploy_desktop_home_full.png) · [모바일 전체](docs/screenshots/deploy_mobile_home_full.png) · [X-ray 일반 복사 상태](docs/screenshots/deploy_xray_plain.png) · [모바일 X-ray 안전 상태](docs/screenshots/deploy_mobile_xray_safe.png) · [모바일 86건 분석](docs/screenshots/deploy_mobile_analysis.png)
+### 안정성 알림 UI 화면 (배포본에서 실제로 재현 · Playwright)
+
+| 정상(라이브) 상태 배너 `role="status"` | 「최신 스냅샷 다시 확인」 → `check-ok` `role="status"` |
+|---|---|
+| ![live status](docs/screenshots/deploy_status_live.png) | ![recheck ok](docs/screenshots/deploy_status_recheck_ok.png) |
+| **응답 지연 — `role="status"` 「응답이 지연되고 있습니다 (경과 1.2초)」** | **응답 시간 초과(4초) — `role="alert"` + [다시 시도]** |
+| ![slow](docs/screenshots/deploy_status_slow.png) | ![timeout](docs/screenshots/deploy_status_timeout.png) |
+| **HTTP 503 오류 — `role="alert"` 「스냅샷 상태 확인 실패 (HTTP 503)」** | **네트워크 오류 — `role="alert"` 「네트워크 오류 — 최신 스냅샷을 확인하지 못했습니다」** |
+| ![http 503](docs/screenshots/deploy_status_http503.png) | ![network error](docs/screenshots/deploy_status_network_error.png) |
+| **빈 입력 — `role="alert"` 「교열할 문장이 비어 있습니다」** | **숫자 0개(빈 결과) — `role="alert"` 「숫자를 찾지 못했습니다 — 숫자 0개 (빈 결과)」** |
+| ![empty input](docs/screenshots/stability_07_empty_input.png) | ![no numbers](docs/screenshots/stability_08_no_numbers.png) |
+| **스냅샷 폴백 빌드(키 없음/API 실패) — `role="alert"` 「저장된 주간 스냅샷으로 표시 중」** | **모바일 390 — 상태 배너** |
+| ![fallback](docs/screenshots/stability_01_fallback_ssr.png) | ![mobile status](docs/screenshots/stability_12_mobile_status.png) |
+
+전체 길이 캡처: [데스크톱 전체](docs/screenshots/deploy_desktop_home_full.png) · [모바일 전체](docs/screenshots/deploy_mobile_home_full.png) · [X-ray 일반 복사 상태](docs/screenshots/deploy_xray_plain.png) · [모바일 X-ray 안전 상태](docs/screenshots/deploy_mobile_xray_safe.png) · [모바일 86건 분석](docs/screenshots/deploy_mobile_analysis.png) · [모바일 주간 갱신 절차](docs/screenshots/deploy_mobile_weekly_procedure.png) · [결과 카드 GenRank.com 링크](docs/screenshots/deploy_result_genrank_link.png)
+
+> 안정성 알림 13장(`docs/screenshots/stability_*.png`)은 로컬 정적 빌드에서 `node scripts/stability_check.mjs` 로 503 · 지연(1.2초) · 타임아웃(4초) · 네트워크 실패 · 빈 입력 · 빈 결과 · 로딩 상태를 일부러 만들어 재현한 화면입니다(위 표의 배포본 캡처 `deploy_status_*.png` 는 라이브 사이트에서 같은 요청 차단으로 재현했습니다).
 
 
 AI 답변·기사에서 숫자를 글에 옮기기 직전에 쓰는 도구입니다. 문장을 붙여 넣으면 조건이 빠진 숫자를 찾아,

@@ -1,0 +1,18 @@
+[PASS] 라이브 HTTP 200 · status=200
+[PASS] 라이브 첫 HTML 상태 배너: role=status · 「GenRank.com API v2 확인 완료 — 지연·오류 없음」 · HTTP 200 · SHA-256 4/4 일치
+status-html role=status: true
+[PASS] 라이브 상태 배너: role=status · HTTP 200 · 응답 SHA-256 4/4 일치 · 측정 주 2026-12-27 · 방법론 7.3 · GenRank.com ↗ · GenRank.com API v2 확인 완료 — 지연·오류 없음 빌드 때 GET /runs · GET /questions/…/results 호출 HTTP 200 · 응답 SHA-2
+[PASS] 라이브 「최신 스냅샷 다시 확인」 → role=status 「최신 확인 완료」 · 빌드 시 GenRank.com API v2 확인 완료(응답 SHA-256 4/4 일치) · 최신 확인 완료 — 배포된 스냅샷은 그대로입니다 측정 주 2026-12-27 · 방법론 7.3 · 빌드 2026-12-29 02:07:56 KST · 빌드 시 GenRank.com API v2 확인
+[PASS] 라이브 HTTP 503(차단 재현) → role=alert 「스냅샷 상태 확인 실패 (HTTP 503)」 + [다시 시도]
+[PASS] 라이브 응답 지연 → slow(role=status) → 4초 타임아웃 role=alert 「응답 시간 초과」 + [다시 시도]
+[PASS] 라이브 네트워크 오류(차단 재현) → role=alert 「네트워크 오류 — 최신 스냅샷을 확인하지 못했습니다」 + [다시 시도]
+[PASS] 라이브 [다시 시도] → 다시 요청해 ok 복구
+(일부러 만든 실패 응답: console 2건 · HTTP 503 — 자체 오류 집계에서 제외)
+[PASS] 라이브 데이터 옆 GenRank.com ↗ 링크: 막대 4 · 집계 2+ · 대표 사례 7 · 발견 카드 4 · 결과 카드 머리/인용 줄 · X-ray · 보관함 예시 · 상태 배너 · {"bar":4,"stats":2,"rep":7,"finding":4,"resultHead":1,"resultMeta":1,"xray":1,"vaultExample":1,"status":1,"weeklyProc":true,"weeklyProcActions":1}
+[PASS] 라이브 desktop 1280 가로 넘침 0 · overflow=0
+[PASS] 라이브 mobile 390 가로 넘침 0 · overflow=0
+[PASS] 라이브 mobile 390 상태 배너 role=status 표시
+[PASS] 라이브 브라우저 콘솔 오류 0 · []
+[PASS] 라이브 4xx/5xx 리소스 0 · []
+
+14/14 live checks PASS
