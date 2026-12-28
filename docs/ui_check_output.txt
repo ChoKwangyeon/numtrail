@@ -1,6 +1,6 @@
 [PASS] desktop 첫 화면: 예시 칩 4개
 [PASS] desktop 첫 화면: 예시 결과 미리보기 배너 + 교열 결과(근거 찾음)가 미리 채워져 있음
-[PASS] 첫 HTML(서버 렌더): GenRank.com 질문 페이지 링크 7개 이상 + 데모 결과 문장 포함 (JS 실행 전) · q-links=171
+[PASS] 첫 HTML(서버 렌더): GenRank.com 질문 페이지 링크 7개 이상 + 데모 결과 문장 포함 (JS 실행 전) · q-links=174
 [PASS] GenRank.com API v2 근거 블록: 엔드포인트·HTTP 200·응답 해시 대조·정적 HTML
 [PASS] 잘린 꼬리 X-ray: 일반 복사(위험) 기본 상태 — 5개 꼬리 경고 칩 + '이게 빠지면' 1줄
 [PASS] 잘린 꼬리 X-ray: 꼬리까지 복사 탭 → 5개 칩이 모두 채워짐/확인 필요로 바뀌고 문장이 교체됨

@@ -133,7 +133,7 @@
 [PASS] '사용자가 확인한 조건' 표현: 편집 예시·복사문·MVP 카드 0건 (schema 금지 규칙에만 존재)
 [PASS] out/ index.html 102개 이상(정적 페이지 107) · out/t/*.json 86개 · index.html=103
 [PASS] sitemap.xml 102 URL · 꼬리표 86 · 숨긴 사례 0 · noindex 없음
-[PASS] 테스트 출력: Tests 282 passed (전원 통과 · 282건 ≥ 213) · Test Files 8 passed (≥5) · tracking·observe 테스트 포함
+[PASS] 테스트 출력: Tests 295 passed (전원 통과 · 295건 ≥ 213) · Test Files 9 passed (≥5) · tracking·observe 테스트 포함
 [PASS] 빌드 출력: Generating static pages (107/107) · Exporting (2/2) · BUILD GUARD: PASS · 에러 없음
 [PASS] UI 검증 출력: 57/57 checks PASS (≥36) · 스크린샷 19장 · 콘솔 오류 0
 [PASS] 개인정보 grep 출력: PRIVACY CHECK: PASS
@@ -195,7 +195,7 @@
 [PASS] v2.7 치명3: 전각 숫자 정규화(normalize·observe 공통) · '수준' 어림 인정(APPROX_WORDS)
 [PASS] v2.7 높음: schema match_reasons·labels 에 value_changed_since_first 포함 · schema observation_contract 에 condition_labels·cross_clause_conflict · index_update_contract original_vs_latest
 [PASS] v2.7 높음: docs/official-source-checks.md 에 구 schema_v2_3.json 참조 0 · privacy_output 파일 수 == data-provenance 파일 수 · /method 1단계 회귀 문구 정리
-[PASS] v2.7 높음: verify_v2_7.py 라벨 schema_version = 2.7 · package.json 0.2.7 · footer v0.2.7 · 스냅샷 v2.7 · test 241건 · tests=282
+[PASS] v2.7 높음: verify_v2_7.py 라벨 schema_version = 2.7 · package.json 0.2.7 · footer v0.2.7 · 스냅샷 v2.7 · test 241건 · tests=295
 
 ==== SUMMARY ====
 checks: 198/198 PASS
@@ -205,6 +205,6 @@ citation_status(MVP57): {"unresolved": 14, "answer_level": 42, "none": 1} · cla
 comparison: {"metric_mismatch": 3, "aggregate_not_comparison": 1, "condition_missing": 8} · evidence_class: {"confirmed_mismatch": 3, "not_comparison": 1, "insufficient_evidence": 8}
 fragment_kind(112): {"number_claim": 93, "supporting_evidence": 19} · MVP57: {"number_claim": 51, "supporting_evidence": 6}
 anchors: 242 · relations {"same_paragraph": 12, "same_sentence": 176, "same_row": 29, "table_header": 8, "same_response": 17} · roles {"target": 68, "metric": 45, "unit_denominator": 94, "population": 30, "as_of": 5}
-app: static index.html 103 · sitemap 102 · tests 282 · UI 57/57 · screenshots 19 · e2e=PASS
+app: static index.html 103 · sitemap 102 · tests 295 · UI 57/57 · screenshots 19 · e2e=PASS
 forbidden: plan 0 · cases editorial 0 · cases full 0
 RESULT: ALL PASS

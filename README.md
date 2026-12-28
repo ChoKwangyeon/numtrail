@@ -1,11 +1,12 @@
-# 숫자꼬리 NumTrail — 「꼬리까지 복사」 인용 교열기
+# 숫자꼬리 NumTrail — 「숫자 비교 자격표 · 견적 줄자」 & 「꼬리까지 복사」
 
 [![deploy-pages](https://github.com/chokwangyeon/numtrail/actions/workflows/deploy.yml/badge.svg)](https://github.com/chokwangyeon/numtrail/actions/workflows/deploy.yml)
 
-> 숫자를 옮길 때, 의미도 함께 옮기세요 — 꼬리까지.
+> 같은 원(₩)이라고, 같은 기준일까요? — 숫자 두 개를 빼기 전에 비교 조건을 대조합니다.
 
 ## 핵심 가치 — 일반 인용 교열기와 다른 점
 
+0. **「숫자 비교 자격표 · 견적 줄자」(2026-12-29 고도화 1순위)** — 첫 화면 맨 앞에서 **숫자와 숫자 사이의 관계**를 검사합니다. ① 인테리어 견적을 받고 답장 쓰기 직전: 평수·총액 → 평당가 → AI 표의 어느 등급 구간인지 대입(기본값 **24평 · 3,000만 원 → 평당 125만 원 = Claude 표 '고급형(120~180만 원)' vs Gemini 표 '기본형/가성비(120~150만 원)'** — 같은 금액인데 등급 이름이 다릅니다). ② 86개 중 두 숫자를 골라 **5개 조건(대상·지표 / 단위·분모 / 기준 시점 / 범위·모집단 / 추가 조건)** 을 대조해 판정(같은 기준 / 비교 기준 다름 / 비교 보류)하고 **[확인해야 할 조건 복사]**. ③ 첫 줄 발견: 공개 숫자 86개 중 **56개(65.1%)는 기준 시점과 범위·모집단을 둘 다 복원하지 못했고, 둘 다 복원된 숫자는 5개뿐**입니다(claim 필드에서 직접 계산 — 지어낸 수 없음).
 1. **복사할 때 출처 꼬리가 자동으로 결합됩니다** — 「짧게 복사」·「전체 문장 복사」·「꼬리까지 복사」로 복사한 문장에는 측정 주 · 방법론 · 꼬리표(`/t/{claimId}/`) · 출처: GenRank.com 이 함께 붙습니다. 숫자만 옮기면 잘리는 5가지 꼬리(기준 시점 · 모집단 · 분모/단위 · 조건/제외 · 방법론)를 문장에 남깁니다.
 2. **잘린 꼬리 X-ray (Before/After 비교)** — 같은 예시 숫자(94,000원)를 「① 일반 복사 — 위험 (꼬리 0/5)」와 「② 꼬리까지 복사 — 안전 (채움 3 + 교열문 명시 2)」로 토글 비교합니다. 빠진 꼬리마다 경고 칩(`✕ 빠짐`)과 *이게 빠지면 —* 1줄이 붙습니다.
 3. **1200×675 공유용 진단 카드 PNG** — 교열 결과를 문장 + 꼬리 5종 + 출처: GenRank.com + 측정 주 + 응답 해시 배지가 담긴 카드로 브라우저 안 Canvas 에서 그려 PNG 로 저장·텍스트로 복사합니다(외부 API 0).
@@ -22,6 +23,33 @@ AI 답변·기사에서 숫자를 글에 옮기기 직전에 쓰는 도구입니
 - 공개 주소: **https://chokwangyeon.github.io/numtrail/** · 저장소: **github.com/chokwangyeon/numtrail** (public · GitHub Pages 배포)
 - 공모전: GenRank 2027 개발 트랙 제출(2026-12-28 18:28 KST · 시연 영상 https://youtu.be/bUpdiy3jQdk) → 1차 예선 「GenRank.com API를 씀」 항목 불통과(심사 AI 가 `scripts/` 아래 호출 코드를 보지 못함) → **API 호출을 저장소 루트 `genrank-api.mjs` 로 올리고, 빌드 때 실제 호출 + 첫 HTML 에 호출 기록·질문 링크·데모 결과를 노출**해 같은 날 재제출 → **예선 통과 · 공개됨 (AI 1차 점수 50.0 / 80)** → 심사평의 감점 5항목을 보완한 **보완 2(잘린 꼬리 X-ray · 공유용 진단 카드 · 86건 분석 카드 · 내 꼬리표 보관함 · 주간 갱신 .ics · 페이지별 OG 이미지)** → 2026-12-29 00:00 재심사 47.4/80 의 감점(안정성 4.5 · GenRank.com 연결 8.0)을 보완한 **보완 3(오류·빈 결과·지연 알림 UI · 데이터 옆 GenRank.com ↗ 링크 · 주간 갱신 절차 · README 실행 방법)**.
 - 첫 화면 구성: **상단 상태 배너(GenRank.com API 확인 상태 · 스냅샷 폴백 · 재확인)** → 히어로 → **「잘린 꼬리 X-ray」**(일반 복사 vs 꼬리까지 복사 실시간 비교) → 교열기(예시 결과 미리 채움) + 사이드바(**86건 분석 카드 · 내 꼬리표 보관함 · 주간 갱신 일정/절차 .ics**) → **질문별 대표 사례 7개** → GenRank API 근거·질문 링크 표 → 데이터에서 드러난 사실.
+
+## 2026-12-29 고도화 1순위 — 숫자 비교 자격표 · 견적 줄자 (AI 3사 회의 합의)
+
+2026-12-29 00:00 재심사 **47.4 / 80** (독창성 3.3 · 데이터의 새 쓰임 3.5 · 사용자와 문제 3.8)의 감점 원인은 기능 부족이 아니라 **「인용 교열기」 프레임**이었습니다. ChatGPT · Claude · Grok 세 모델에게 같은 심사 데이터와 공개 경쟁작(0030·0784·0070) 사실을 주고 냉정한 고도화 회의를 한 결과, 세 모델이 **만장일치로 「인테리어 견적을 받고 답장 쓰기 직전」의 숫자 비교 도구**를 1순위로 꼽았습니다(회의 기록: `downloads/genrank_2027/submit_package/ai3_upgrade_meeting_2026-12-29.md` · 원문은 저장소 밖). 구현은 첫 화면 맨 앞 `src/components/CompareBoard.tsx` + `src/lib/compare.ts`:
+
+| 요소 | 구현 (실제 claim 필드에서 계산) |
+|---|---|
+| **첫 줄 발견** | `auditNumbers()` — 86개 중 기준 시점 미복원 **81 (94.2%)** · 범위·모집단 미복원 **56 (65.1%)** · **둘 다 미복원 56 (65.1%)** · **둘 다 복원 5** |
+| **① 견적 줄자** | 평수·총액 입력 → `evaluateRuler()` 평당가 계산 → 아파트 인테리어 평당 단가 claim 13개(원/평) 중 어느 등급 구간에 드는지 강조. 기본 24평·3,000만 원 → **평당 125만 원 → Claude '고급형(120~180만)' + Gemini '기본형/가성비(120~150만)'** 두 구간. 32평 → 93.75만 원 → Claude '중급형' + Google '부분/실속형', Gemini 는 '기본형/가성비보다 낮음'. 열린 구간(「이상」) 처리 · 0평/빈칸은 `role="alert"` 안내 |
+| **② 두 숫자 자격 대조** | `comparePair(a, b)` — 86개 중 A·B 선택 → 대상·지표 / 단위·분모 / 기준 시점 / 범위·모집단 / 추가 조건 5행 대조표(일치·다름·원문에 없음) → 판정 `data-verdict` = `different_basis`(비교 기준 다름) · `hold`(비교 보류) · `same_basis`(표시된 조건 일치) + **[확인해야 할 조건 복사]**(질문 4~6개 → 클립보드) |
+| **GenRank.com 연결** | 감사 문장 · 숫자 A · 숫자 B 옆에 `GenRank.com 원문 ↗` (`https://www.genrank.com/ko-kr/q/…`) · 구간 칩 13개 모두 `/t/{claimId}/` 꼬리표 링크 |
+| **정직한 한계** | 이 표는 86개 공개 숫자의 **조건 필드**만 대조합니다. 숫자의 사실 여부(공식 원자료 일치)를 판정하지 않으며 **공식 원자료 대조는 86/86 미대조**. GenRank.com 측정 주가 같다는 말은 AI 답변을 **수집**한 시점이 같다는 뜻이지 인용된 숫자의 기준 시점이 같다는 뜻이 아닙니다. 브라우저는 GenRank.com API 를 호출하지 않습니다(빌드 스냅샷 · 0콜) |
+
+- **검증**: `tests/compare.test.ts` 13건(전수 집계 81/56/56/5 · 24평/32평/250만 원 열린 구간/0평 · 기본 쌍 판정 · 같은 숫자 보류 · 기준 시점 다름 · 조건 일치) + `node scripts/compare_check.mjs` **16/16 PASS** — Playwright 로 첫 HTML(서버 렌더) · 32평 전환 · 0평 alert · 비교 보류 판정 · 질문 복사 클립보드 · GenRank 링크 · 모바일 390 넘침을 실제 화면에서 확인(`docs/compare_ui_output.txt` · `docs/screenshots/compare_*.png`).
+- **같이 고친 디자인**: 상단 상태 알림의 왼쪽 4px 색 띠 카드 제거(전체 1px 테두리 + 점 표시) · 자동 갱신 일정·해시 절차는 접힌 `details` 로 접어 모바일 첫 화면에서 제목이 먼저 보이게 함.
+
+### 숫자 비교 자격표 · 견적 줄자 화면 (로컬 정적 빌드 · Playwright `scripts/compare_check.mjs`)
+
+| 데스크톱 첫 화면 — 「같은 원(₩)이라고, 같은 기준일까요?」 · 86개 중 56개(65.1%) · 견적 줄자 24평·3,000만 → 125만 원 | 32평 전환 — 평당 93.75만 원 → Claude 중급형 + Google 부분/실속형 |
+|---|---|
+| ![compare board desktop](docs/screenshots/compare_01_board_desktop.png) | ![compare ruler 32 pyeong](docs/screenshots/compare_03_ruler_32pyeong.png) |
+| **0평 입력 — `role="alert"` 안내** | **같은 숫자 두 번 → 판정 「비교 보류」(`data-verdict="hold"` · `role="status"`)** |
+| ![compare ruler alert](docs/screenshots/compare_04_ruler_alert.png) | ![compare pair hold](docs/screenshots/compare_05_pair_hold.png) |
+| **모바일 390 — 첫 화면** | **모바일 390 — 자격표** |
+| ![compare mobile top](docs/screenshots/compare_06_mobile_top.png) | ![compare mobile board](docs/screenshots/compare_07_mobile_board.png) |
+
+전체 길이: [자격표 전체 캡처](docs/screenshots/compare_02_board_full.png)
 
 ## 로컬 실행 방법 (Quick Start)
 
@@ -41,7 +69,7 @@ npm run dev
 # 4) 정적 빌드 — out/ 생성 + BUILD GUARD(scripts/check_build_output.mjs)
 npm run build
 
-# 5) 단위 테스트 (vitest · 8개 파일 282 tests)
+# 5) 단위 테스트 (vitest · 9개 파일 295 tests)
 npm test
 
 # 6) (선택) 한 번에: 테스트 → 빌드 → 개인정보 점검
@@ -54,7 +82,7 @@ NEXT_PUBLIC_SITE_URL=https://chokwangyeon.github.io NEXT_PUBLIC_BASE_PATH=/numtr
 - **`GENRANK_KEY` 는 선택입니다.** 있으면 `npm run build`(정적 생성 중 서버)이 GenRank.com API v2 를 실제로 호출(`GET /runs?language=ko&scope=national&weeks=2` · `GET /questions/{slug}/results?language=ko&week=2026-12-27`)해 측정 주 완료 상태 · 응답 텍스트 **SHA-256 ↔ 스냅샷 `responseHash`** 를 대조하고, 그 기록(HTTP 상태 · 해시 대조 N/N · 빌드 시각)을 첫 HTML 과 `/snapshot_status.json` 에 적습니다. 없어도 그대로 동작합니다(아래 자동 폴백).
 - **키 비노출 원칙**: `GENRANK_KEY` 는 셸 환경변수 또는 gitignore 된 `.env.local` 로만 주고 **코드·브라우저 번들·공개 저장소에 절대 넣지 않습니다**. 배포(GitHub Actions)는 `secrets.GENRANK_KEY` 로 빌드 러너에만 주입합니다(브라우저 번들 키 0 · 방문 시 API 호출 0회). `npm run check:privacy` · `node scripts/check_public_repo.mjs` 가 키·개인정보·응답 원문 유출을 검사합니다(토큰 목록은 `PRIVATE_TOKENS` 또는 gitignore 된 `.local/privacy_tokens.json`; 없으면 안전하게 exit 1).
 - **장애 시 자동 폴백**: 빌드 때 GenRank.com API 가 지연(타임아웃 8초 · 429 Retry-After/5xx 재시도 후에도 실패)하거나 키가 없으면 빌드는 멈추지 않고 `snapshot-fallback` 으로 전환해 커밋된 주간 스냅샷(측정 주 2026-12-27)으로 화면을 만듭니다. 그 사실을 첫 화면 상단 **`role="alert"` 배너**(「저장된 주간 스냅샷으로 표시 중 — GenRank.com 실시간 확인 지연·실패」)로 그대로 표시합니다.
-- 로컬 UI 검증(선택 · Playwright 브라우저 필요): `node scripts/screenshots.mjs`(57 checks) · `node scripts/stability_check.mjs`(20 checks · 안정성 알림 UI) · `node scripts/e2e_weekly.mjs`(2주+3주 합성 E2E).
+- 로컬 UI 검증(선택 · Playwright 브라우저 필요): `node scripts/screenshots.mjs`(57 checks) · `node scripts/stability_check.mjs`(20 checks · 안정성 알림 UI) · `node scripts/compare_check.mjs`(16 checks · 숫자 비교 자격표) · `node scripts/e2e_weekly.mjs`(2주+3주 합성 E2E).
 
 ## 주간 스냅샷 자동 갱신 일정 · 확인 절차
 
@@ -238,12 +266,13 @@ curl -s https://chokwangyeon.github.io/numtrail/ | grep -c 'genrank.com'   # 질
 ```bash
 # Node 22+ · Python 3
 npm install
-npm test            # vitest 282 tests (8 files: matcher 127·editor 31·schema 21·tracking 19·observe 43·genrank-api 13·home-insights 6·stability 22)
+npm test            # vitest 295 tests (9 files: matcher 127·editor 31·schema 21·tracking 19·observe 43·genrank-api 13·home-insights 6·stability 22·compare 13)
 npm run build       # next build (output: export) → out/ → scripts/check_build_output.mjs (자리표시 도메인·basePath·상태 파일 가드)
                     #   GENRANK_KEY 가 있으면 빌드 때 GenRank.com API v2 를 실제로 호출한다(없거나 실패하면 snapshot-fallback 으로 계속)
                     #   빌드가 public/snapshot_status.json 을 만들고 BUILD GUARD 가 out/ 로 복사한다(「다시 확인」 버튼이 읽는 파일)
 # 빌드 시 GenRank.com API v2 호출까지 확인: GENRANK_KEY=... npm run build → out/index.html 에 HTTP 200·해시 대조 기록
 # 안정성 알림 UI 검증(Playwright): node scripts/stability_check.mjs → 20/20 checks · docs/stability_ui_output.txt · docs/screenshots/stability_*.png
+# 숫자 비교 자격표 UI 검증(Playwright): node scripts/compare_check.mjs → 16/16 checks · docs/compare_ui_output.txt · docs/screenshots/compare_*.png
 python3 scripts/og_pages.py  # 페이지별 고유 OG 이미지 99장 재생성 (1200×630 PNG → public/og/{question,claim,case}/) — 커밋된 PNG 는 CI 빌드 단계에서 돌지 않음
 
 npm run check:privacy               # 토큰 목록은 .local/privacy_tokens.json 또는 PRIVATE_TOKENS (없으면 exit 1)
@@ -368,16 +397,16 @@ numtrail_app/
 │  │  ├─ w/[week]/cases/[caseId]/  # MVP 6사례 4단계 (고유 OG 이미지)
 │  │  ├─ q/[slug]/ · method/ · my/
 │  │  └─ sitemap.ts · robots.ts
-│  ├─ components/           # SnapshotStatus(상단 상태·오류·폴백 배너) · EditorApp · TailCompare(잘린 꼬리 X-ray) · ShareCard(공유용 진단 카드) · TagVault(보관함) ·
+│  ├─ components/           # CompareBoard(첫 화면 「숫자 비교 자격표 · 견적 줄자」) · SnapshotStatus(상단 상태·오류·폴백 배너) · EditorApp · TailCompare(잘린 꼬리 X-ray) · ShareCard(공유용 진단 카드) · TagVault(보관함) ·
 │  │                        #   WeeklyNotice(주간 갱신·일정/확인 절차·.ics) · HomeAnalysis(86건 분석 카드·질문별 대표 사례) · HomeEvidence(서버) · CopyButton · ClaimCopyBlock
-│  ├─ lib/                  # schema.ts · clause.ts · normalize.ts · matcher.ts · editor.ts · labels.ts · site.ts · genrank-build.ts(빌드 시 API 확인 · 분석/주간 요약 계산) ·
+│  ├─ lib/                  # schema.ts · clause.ts · normalize.ts · matcher.ts · editor.ts · labels.ts · site.ts · compare.ts(숫자 비교 자격 · 견적 줄자 계산) · genrank-build.ts(빌드 시 API 확인 · 분석/주간 요약 계산) ·
 │  │                        #   stability.ts(안정성 알림 문구 · 상태 매니페스트) · status-manifest.ts(빌드 전용 상태 파일 쓰기)
 │  └─ data/                 # public_index_v2_7.json · public_cases_v2_7.json · tail_registry.json · tail_status_v2_7.json
 ├─ public/t/{claimId}.json  # 정적 꼬리표 JSON 86개 (claimSnapshot + weeks[] evidence)
 ├─ public/og/{question,claim,case}/…png   # 페이지별 고유 OG 이미지 99장 (1200×630 · scripts/og_pages.py)
 ├─ public/og.png            # 대표 이미지(1200×630)
 ├─ public/numtrail-weekly.ics  # 주간 갱신 알림 iCalendar (매주 월요일 09:00 KST 반복 · RRULE:FREQ=WEEKLY;BYDAY=MO)
-├─ tests/                   # vitest 282 tests (matcher·editor·schema·tracking·observe·genrank-api·home-insights·stability) + 기준 주 fixture
+├─ tests/                   # vitest 295 tests (matcher·editor·schema·tracking·observe·genrank-api·home-insights·stability·compare) + 기준 주 fixture
 ├─ scripts/
 │  ├─ og_pages.py            # 페이지별 고유 OG 이미지 생성 (1200×630 PNG · 외부 API 0)
 │  ├─ fetch_snapshot.mjs     # 주 1회 수집 → ../genrank-api.mjs (GENRANK_KEY Secret · 429/Retry-After · --fixture 로 오프라인 E2E)
@@ -391,6 +420,7 @@ numtrail_app/
 │  ├─ check_public_repo.mjs  # 공개 push 전 추적 파일·스테이징 blob·out/ 점검 (response_text·api_scan/results·키 파일·토큰)
 │  ├─ screenshots.mjs        # 로컬 실화면 19장 + UI 검증 57 checks
 │  ├─ stability_check.mjs    # 안정성 알림 UI 검증 20 checks (503 · 지연 · 타임아웃 · 네트워크 실패 · 빈 입력 · 숫자 0개 · 로딩) + stability_*.png
+│  ├─ compare_check.mjs      # 숫자 비교 자격표 UI 검증 16 checks (첫 HTML · 24평/32평/0평 · 비교 보류 · 질문 복사 · GenRank 링크 · 모바일) + compare_*.png
 │  └─ check_privacy.mjs
 ├─ contract/                 # 제출 커밋 안의 계약·빌더·검증·해시 fixture (schema_v2_7.json · build_numtrail_v2_7.py · verify_v2_7.py · numtrail_plan_v2_7.md · public_evidence_fixtures.json …)
 ├─ data/support-slugs.json  # 주간 수집 대상 질문 8개

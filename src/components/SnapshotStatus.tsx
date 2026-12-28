@@ -175,7 +175,9 @@ export default function SnapshotStatus({ initial }: { initial: SnapshotStatusIni
           </a>
         </div>
       </div>
-      <p className="status-meta small">
+      <details className="status-meta-wrap">
+        <summary className="small">주간 스냅샷 자동 갱신 일정 · 확인 절차 보기</summary>
+        <p className="status-meta small">
         주간 스냅샷 자동 갱신: <code>weekly-snapshot.yml</code> · <code>cron {ctx.schedule.cron}</code> = {ctx.schedule.utc} ·{" "}
         {ctx.schedule.kst} (첫 자동 수집 검증 전까지 수동 <code>{ctx.schedule.manual}</code>) ·{" "}
         {initial.hashCompared > 0 ? (
@@ -186,7 +188,8 @@ export default function SnapshotStatus({ initial }: { initial: SnapshotStatusIni
           <>빌드 검증: 이 빌드는 GenRank.com API 확인 없이 스냅샷으로 빌드됨 ·{" "}</>
         )}
         최근 측정 주 <strong>{initial.week}</strong> · 방법론 {initial.methodologyVersion} · 확인 절차는 <a href="#weekly">「주간 갱신」 카드 ↓</a>
-      </p>
+        </p>
+      </details>
     </section>
   );
 }

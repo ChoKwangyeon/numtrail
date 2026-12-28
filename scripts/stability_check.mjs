@@ -157,7 +157,7 @@ const goodManifest = {
       statusHtml.includes("2026-12-27"),
   );
   const strip = page.locator("#status");
-  const stripMeta = await page.locator("#status .status-meta").innerText();
+  const stripMeta = await page.locator("#status .status-meta").textContent();
   check(
     "상태 배너 메타: 주간 갱신 일정(cron 0 18 * * 0 · 일 18:00 UTC · 월 03:00 KST · 수동 workflow_dispatch) · 최근 측정 주 표기",
     stripMeta.includes("weekly-snapshot.yml") &&

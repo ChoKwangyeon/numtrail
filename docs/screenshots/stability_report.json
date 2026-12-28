@@ -1,5 +1,5 @@
 {
-  "base": "http://127.0.0.1:41853",
+  "base": "http://127.0.0.1:35605",
   "checks": [
     {
       "name": "첫 HTML(서버 렌더) 상태 배너: role=alert 「저장된 주간 스냅샷으로 표시 중 — GenRank.com 실시간 확인 지연·실패」 · [다시 확인] · GenRank.com ↗",
@@ -122,17 +122,17 @@
   "mockedFailures": {
     "console": [
       {
-        "url": "http://127.0.0.1:41853/",
+        "url": "http://127.0.0.1:35605/",
         "text": "Failed to load resource: the server responded with a status of 503 (Service Unavailable)"
       },
       {
-        "url": "http://127.0.0.1:41853/",
+        "url": "http://127.0.0.1:35605/",
         "text": "Failed to load resource: net::ERR_FAILED"
       }
     ],
     "responses": [
       {
-        "url": "http://127.0.0.1:41853/snapshot_status.json",
+        "url": "http://127.0.0.1:35605/snapshot_status.json",
         "status": 503
       }
     ]

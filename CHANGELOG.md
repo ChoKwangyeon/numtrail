@@ -2,6 +2,18 @@
 
 배포 이후 화면의 값·해석이 바뀐 기록만 남깁니다. 초안 단계 정정(audit)은 `../numtrail_cases_v2_7.json > meta.corrections` (corr-01~45)에 보존됩니다.
 
+## v0.2.7 고도화 1순위 — 2026-12-29 (AI 3사 회의 합의 · 「숫자 비교 자격표 · 견적 줄자」 첫 화면 추가)
+
+2026-12-29 00:00 재심사 47.4/80의 감점 원인이 기능이 아니라 「인용 교열기」 프레임이라는 진단에 따라, ChatGPT · Claude · Grok 세 모델의 냉정한 고도화 회의에서 만장일치 1순위로 나온 **숫자 비교 자격표**를 첫 화면 맨 앞에 구현했습니다. 스냅샷 수치·데이터는 바꾸지 않고, 실제 86개 claim 필드에서만 계산합니다.
+
+- **첫 줄 발견**: 공개 숫자 86개 중 **기준 시점·범위·모집단을 둘 다 복원하지 못한 숫자 56개(65.1%)** · **둘 다 복원된 숫자는 5개뿐** (`src/lib/compare.ts` `auditNumbers()` — 81+56−86=51 경계가 아니라 86개에서 직접 센 교집합 56).
+- **① 견적 줄자**: 평수·총액 → 평당가 → 아파트 인테리어 평당 단가 claim 13개(원/평) 중 어느 AI 표의 어느 등급 구간에 드는지 강조. 기본값 **24평 · 3,000만 원 → 평당 125만 원 → Claude '고급형(120~180만 원)' vs Gemini '기본형/가성비(120~150만 원)'** — 같은 금액인데 등급 이름이 다릅니다. 32평 → 93.75만 원 → Claude '중급형' + Google '부분/실속형', Gemini 는 '보다 낮음'. 열린 구간(「이상」) 처리 · 0평/빈칸은 `role="alert"` 안내.
+- **② 두 숫자 자격 대조**: 86개 중 A·B 선택 → 대상·지표 / 단위·분모 / 기준 시점 / 범위·모집단 / 추가 조건 **5행 대조표** → 판정(`different_basis` 비교 기준 다름 · `hold` 비교 보류 · `same_basis` 표시된 조건 일치, `role="status"` · `data-verdict`) + **[확인해야 할 조건 복사]** (질문 4~6개 클립보드 · `role="status"` 확인 문구).
+- **데이터 옆 GenRank.com ↗**: 감사 문장 · 숫자 A · 숫자 B 옆 원문 질문 링크 · 구간 칩 13개 모두 `/t/{claimId}/` 꼬리표 링크.
+- **디자인 수정**: 상단 상태 알림의 왼쪽 4px 색 띠 카드 제거(전체 1px 테두리 + 점 표시) · 자동 갱신 일정·해시 절차는 접힌 `details` 로 접어 모바일 첫 화면의 높이를 줄임.
+- **검증**: `tests/compare.test.ts` 13건 · vitest **295 PASS**(9파일) · Playwright `scripts/compare_check.mjs` **16/16 PASS** — 첫 HTML(서버 렌더) · 32평 전환 · 0평 alert · 비교 보류 판정 · 질문 복사 클립보드 · GenRank 링크 · 모바일 390 넘침 0 (`docs/compare_ui_output.txt` · `docs/screenshots/compare_*.png`) · 스크린샷 UI 57/57 · 안정성 UI 20/20 · `verify_v2_7.py` ALL PASS.
+- **바뀐 파일**: `src/components/CompareBoard.tsx`(새) · `src/lib/compare.ts`(새) · `src/app/page.tsx`(첫 화면 순서 · 메타 title/description) · `src/components/SnapshotStatus.tsx`(메타 접기) · `src/app/globals.css` · `tests/compare.test.ts`(새) · `scripts/compare_check.mjs`(새) · README · CHANGELOG.
+
 ## v0.2.7 보완 3 — 2026-12-29 (재심사 47.4/80 감점 직격 · 안정성 알림 UI · 데이터 옆 GenRank.com ↗ 링크 · 주간 갱신 절차 · README 실행 방법)
 
 2026-12-29 00:00 재심사(`e5fbee5`, 47.4/80)에서 크게 떨어진 **안정성 4.5**(빈 결과·느린 응답·API 오류 화면 알림 0/3, README 실행 방법 0.5/3)와 **GenRank.com 연결 8.0**(데이터 옆 링크 3.3/5, 주간 갱신 절차 1.7/2)을 보완했습니다. 점수·수치는 바꾸지 않고 실제 동작·문구·링크·검증만 추가했습니다.

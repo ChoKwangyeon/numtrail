@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import CompareBoard from "@/components/CompareBoard";
 import EditorApp from "@/components/EditorApp";
 import HomeEvidence from "@/components/HomeEvidence";
 import { AnalysisCard, AnalysisSection } from "@/components/HomeAnalysis";
@@ -27,13 +28,13 @@ const idx = publicIndex as unknown as PublicIndex;
 const statuses = (tailStatus as unknown as { statuses: Record<string, { latestStatus: TailStatus; weekCount: number }> }).statuses;
 
 export const metadata: Metadata = {
-  title: "숫자꼬리 NumTrail — 숫자를 붙여넣으면 빠진 조건을 찾아 꼬리까지 복사합니다",
-  description: `붙여 넣은 문장에서 조건이 빠진 숫자를 찾아, 원문에서 복원되는 꼬리와 원문에서도 확인되지 않는 꼬리를 나눠 보여 주고 완성된 인용 문장을 원클릭으로 복사합니다. GenRank.com API v2 스냅샷 · 출처: GenRank.com · 측정 주 ${idx.generated_for_week} · 방법론 ${idx.methodology_version}.`,
+  title: "숫자꼬리 NumTrail — 같은 원(₩)이라고 같은 기준일까요? 숫자 비교 자격표 · 꼬리까지 복사",
+  description: `AI가 알려 준 숫자 두 개를 비교하기 전에 기준 시점·범위·모집단·단위가 같은지 86개 공개 숫자로 대조하고, 내 견적이 AI 표의 어느 등급 구간에 드는지 보여 줍니다(인테리어 견적을 받고 답장 쓰기 직전의 「견적 줄자」). 문장을 붙여 넣으면 조건이 빠진 숫자를 찾아 꼬리까지 복사합니다. 출처: GenRank.com · 측정 주 ${idx.generated_for_week} · 방법론 ${idx.methodology_version}.`,
   alternates: { canonical: "/" },
   openGraph: {
-    title: "숫자꼬리 NumTrail — 잘린 꼬리 X-ray · 꼬리까지 복사",
+    title: "숫자꼬리 NumTrail — 숫자 비교 자격표 · 잘린 꼬리 X-ray · 꼬리까지 복사",
     description:
-      "숫자만 복사하면 잘리는 5가지 꼬리(기준 시점·모집단·분모/단위·조건/제외·방법론)를 비교하고, 꼬리까지 붙은 인용 문장과 진단 카드를 뽑습니다. 출처: GenRank.com",
+      "숫자 두 개를 빼기 전에 기준 시점·범위·모집단·단위가 같은지 대조하고, 내 견적이 AI 표의 어느 등급인지 보여 줍니다. 숫자만 복사하면 잘리는 5가지 꼬리 비교와 진단 카드. 출처: GenRank.com",
     images: ["/og.png"],
   },
 };
@@ -120,6 +121,7 @@ export default async function HomePage() {
   return (
     <>
       <SnapshotStatus initial={statusInitial} />
+      <CompareBoard week={meta.week} methodologyVersion={meta.methodologyVersion} />
       <EditorApp initialSentence={DEMO_SENTENCE} demoChipLabel={provenance.demo.chipLabel} asideTop={asideTop} />
       <AnalysisSection analysis={analysis} live={live} examples={examples} />
       <HomeEvidence provenance={provenance} questions={questions} findings={findings} meta={meta} />
