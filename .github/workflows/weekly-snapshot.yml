@@ -1,0 +1,125 @@
+name: weekly-snapshot
+
+# 새 주 스냅샷 수집·검증·커밋 (v2.7)
+# 순서: /runs 로 완료된 최신 주 판별 → 절·셀 단위 수집 → 기준 주 색인 재빌드 → 관측 스냅샷 주 순서 재적용
+#       → npm test → 개인정보·공개 저장소 점검 → npm run build → contract 검증 단계 (CI 순서: 테스트 → 빌드 → verify)
+#       → git add 후 공개 저장소 재점검 → 커밋·푸시. 새 완료 주가 없으면 아무것도 커밋하지 않는다.
+#
+# 배포 직후 안전장치(2026-12-28): 첫 실제 자동 수집이 아직 검증되지 않았기 때문에 자동 cron 은 꺼 둔다.
+# 예기치 않은 자동 공개를 막기 위해 당분간 수동 workflow_dispatch 로만 실행한다.
+# 자동 수집을 켤 때는 아래 schedule 주석을 해제한다:
+#   schedule:
+#     - cron: "0 18 * * 0"   # 월요일 03:00 KST (= 일요일 18:00 UTC)
+on:
+  # schedule:
+  #   - cron: "0 18 * * 0"
+  workflow_dispatch:
+    inputs:
+      week:
+        description: "주 시작일 (비우면 /runs 로 완료된 최신 주 자동 판별)"
+        required: false
+        default: ""
+
+permissions:
+  contents: write
+  pages: write
+  id-token: write
+
+concurrency:
+  group: weekly-snapshot
+  cancel-in-progress: false
+
+jobs:
+  snapshot:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    outputs:
+      week: ${{ steps.week.outputs.week }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: package-lock.json
+
+      - name: Resolve latest completed week from /runs
+        id: week
+        env:
+          GENRANK_KEY: ${{ secrets.GENRANK_KEY }}
+        run: |
+          if [ -n "${{ inputs.week }}" ]; then
+            echo "week=${{ inputs.week }}" >> "$GITHUB_OUTPUT"
+          else
+            node scripts/resolve_week.mjs
+          fi
+
+      - run: npm ci
+        if: steps.week.outputs.week != ''
+
+      - name: Fetch weekly snapshot (GenRank.com API v2 · Secret key only · 절·셀 단위 관측)
+        if: steps.week.outputs.week != ''
+        env:
+          GENRANK_KEY: ${{ secrets.GENRANK_KEY }}
+          WEEK: ${{ steps.week.outputs.week }}
+        run: node scripts/fetch_snapshot.mjs --week "$WEEK" --slugs-file data/support-slugs.json
+
+      - name: Rebuild base index inside repo (contract/) and re-apply weekly observations
+        if: steps.week.outputs.week != ''
+        env:
+          WEEK: ${{ steps.week.outputs.week }}
+        run: |
+          python3 contract/build_numtrail_v2_7.py
+          node scripts/update_weekly_tracking.mjs --week "$WEEK"
+
+      - name: "Tests · privacy · public repo · build · contract verify (CI 순서: 테스트 → 빌드 → verify)"
+        if: steps.week.outputs.week != ''
+        env:
+          PRIVATE_TOKENS: ${{ secrets.PRIVATE_TOKENS }}
+          PRIVATE_ENV_REF_TOKENS: ${{ secrets.PRIVATE_ENV_REF_TOKENS }}
+          NEXT_PUBLIC_SITE_URL: ${{ vars.SITE_URL || 'https://chokwangyeon.github.io' }}
+          NEXT_PUBLIC_BASE_PATH: ${{ vars.BASE_PATH || '/numtrail' }}
+        run: |
+          if [ -z "$NEXT_PUBLIC_SITE_URL" ]; then echo "vars.SITE_URL 이 비어 있습니다 — 배포 빌드는 실제 사이트 주소가 필요합니다."; exit 1; fi
+          npm test
+          npm run check:privacy
+          node scripts/check_public_repo.mjs
+          npm run build
+          # v2.7: 빌드로 만들어진 out/ 까지 개인정보·공개 저장소 재검사
+          npm run check:privacy
+          node scripts/check_public_repo.mjs
+          python3 contract/verify_v2_7.py
+
+      - name: Stage snapshot · re-check public repo on the index · commit (실패 시 커밋하지 않음)
+        if: steps.week.outputs.week != ''
+        env:
+          PRIVATE_TOKENS: ${{ secrets.PRIVATE_TOKENS }}
+          PRIVATE_ENV_REF_TOKENS: ${{ secrets.PRIVATE_ENV_REF_TOKENS }}
+        run: |
+          git config user.name "numtrail-bot"
+          git config user.email "numtrail-bot@users.noreply.github.com"
+          git add data/snapshots public/t src/data
+          node scripts/check_public_repo.mjs
+          if git diff --cached --quiet; then
+            echo "변경 없음 — 커밋 생략"
+          else
+            git commit -m "chore(snapshot): weekly GenRank.com snapshot ${{ steps.week.outputs.week }}"
+            git push
+          fi
+
+      - name: Upload static export
+        if: steps.week.outputs.week != ''
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: out
+
+  deploy:
+    needs: snapshot
+    if: needs.snapshot.outputs.week != ''
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4

@@ -1,0 +1,60 @@
+name: deploy-pages
+
+# v2.7: 푸시(main) 때마다 테스트 → 개인정보·공개 저장소 점검 → 빌드 → **빌드 산출물(out/) 재점검** → 계약 검증 → 배포.
+# - 개인정보 토큰 목록은 코드에 없다(Actions Secret PRIVATE_TOKENS 또는 환경변수). 없으면 검사가 안전하게 실패한다.
+# - NEXT_PUBLIC_SITE_URL: 순수 origin(예: https://<owner>.github.io) 권장. 경로까지 넣어도 BASE_PATH 와 같으면 다 한 번만 쓴다.
+# - NEXT_PUBLIC_BASE_PATH: GitHub Pages 프로젝트 주소면 /<repo>. (variables 로 설정)
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: deploy-pages
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: package-lock.json
+      - run: npm ci
+      - name: "Tests · privacy · public repo · build · contract verify (CI 순서: 테스트 → 빌드 → verify)"
+        env:
+          PRIVATE_TOKENS: ${{ secrets.PRIVATE_TOKENS }}
+          PRIVATE_ENV_REF_TOKENS: ${{ secrets.PRIVATE_ENV_REF_TOKENS }}
+          NEXT_PUBLIC_SITE_URL: ${{ vars.SITE_URL || 'https://chokwangyeon.github.io' }}
+          NEXT_PUBLIC_BASE_PATH: ${{ vars.BASE_PATH || '/numtrail' }}
+        run: |
+          if [ -z "$NEXT_PUBLIC_SITE_URL" ]; then echo "vars.SITE_URL 이 비어 있습니다 — 배포 빌드는 실제 사이트 주소가 필요합니다."; exit 1; fi
+          npm test
+          npm run check:privacy
+          node scripts/check_public_repo.mjs
+          npm run build
+          # v2.7: 빌드 전 검사만으로는 gitignore 된 out/ 이 빠져나간다 — 빌드 뒤 out/ 을 다시 검사한다
+          npm run check:privacy
+          node scripts/check_public_repo.mjs
+          python3 contract/verify_v2_7.py
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: out
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4
