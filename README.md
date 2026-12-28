@@ -4,6 +4,23 @@
 
 > 숫자를 옮길 때, 의미도 함께 옮기세요 — 꼬리까지.
 
+## 실제 배포 화면 (2026-12-28 · https://chokwangyeon.github.io/numtrail/)
+
+> 배포된 사이트를 헤드리스 Chrome 으로 직접 접속해 캡처했습니다 — 데스크톱 **1280×900**, 모바일 **390×844 @2x** · 가로 넘침 0 · 콘솔 오류 0 · 빌드 시 GenRank.com API `/runs`·`/questions/{slug}/results` HTTP 200 · 응답 해시 4/4 일치.
+
+| 데스크톱 1280px — 첫 화면 (잘린 꼬리 X-ray) | 모바일 390px — 첫 화면 |
+|---|---|
+| ![desktop first screen](docs/screenshots/deploy_desktop_home.png) | ![mobile first screen](docs/screenshots/deploy_mobile_home.png) |
+| **잘린 꼬리 X-ray — 꼬리까지 복사(안전) 상태**: 꼬리 5칩 중 채워짐 3 + 원문에 없어 교열문에 명시/남김 2 | **모바일 — 잘린 꼬리 X-ray (일반 복사·위험 상태)** |
+| ![xray safe](docs/screenshots/deploy_xray_safe.png) | ![mobile xray](docs/screenshots/deploy_mobile_xray.png) |
+| **이번 주 공개 숫자 86건 분석 — 질문별 대표 사례 7개** (막대 81/86·56/86·69/86·86/86) | **공유용 진단 카드 — Canvas 1200×675 미리보기** |
+| ![analysis](docs/screenshots/deploy_analysis.png) | ![share card](docs/screenshots/deploy_sharecard.png) |
+| **내 꼬리표 보관함 · 주간 갱신 .ics** (예시 1건은 ‘저장 안 됨’ 구분) | **모바일 보관함 · 주간 갱신** |
+| ![vault weekly](docs/screenshots/deploy_vault_weekly.png) | ![mobile vault weekly](docs/screenshots/deploy_mobile_vault_weekly.png) |
+
+전체 길이 캡처: [데스크톱 전체](docs/screenshots/deploy_desktop_home_full.png) · [모바일 전체](docs/screenshots/deploy_mobile_home_full.png) · [X-ray 일반 복사 상태](docs/screenshots/deploy_xray_plain.png) · [모바일 X-ray 안전 상태](docs/screenshots/deploy_mobile_xray_safe.png) · [모바일 86건 분석](docs/screenshots/deploy_mobile_analysis.png)
+
+
 AI 답변·기사에서 숫자를 글에 옮기기 직전에 쓰는 도구입니다. 문장을 붙여 넣으면 조건이 빠진 숫자를 찾아,
 **원문에서 복원되는 꼬리**와 **원문에서도 확인되지 않는 꼬리**를 나눠 보여 주고, 빠진 조건 칸을 채우면
 완성된 인용 문장을 원클릭으로 복사해 줍니다. AI끼리 비교·순위·참거짓 판정은 하지 않습니다.
