@@ -2,7 +2,7 @@
 [PASS] 라이브 첫 HTML 상태 배너: role=status · 「GenRank.com API v2 확인 완료 — 지연·오류 없음」 · HTTP 200 · SHA-256 4/4 일치
 status-html role=status: true
 [PASS] 라이브 상태 배너: role=status · HTTP 200 · 응답 SHA-256 4/4 일치 · 측정 주 2026-12-27 · 방법론 7.3 · GenRank.com ↗ · GenRank.com API v2 확인 완료 — 지연·오류 없음 빌드 때 GET /runs · GET /questions/…/results 호출 HTTP 200 · 응답 SHA-2
-[PASS] 라이브 「최신 스냅샷 다시 확인」 → role=status 「최신 확인 완료」 · 빌드 시 GenRank.com API v2 확인 완료(응답 SHA-256 4/4 일치) · 최신 확인 완료 — 배포된 스냅샷은 그대로입니다 측정 주 2026-12-27 · 방법론 7.3 · 빌드 2026-12-29 02:07:56 KST · 빌드 시 GenRank.com API v2 확인
+[PASS] 라이브 「최신 스냅샷 다시 확인」 → role=status 「최신 확인 완료」 · 빌드 시 GenRank.com API v2 확인 완료(응답 SHA-256 4/4 일치) · 최신 확인 완료 — 배포된 스냅샷은 그대로입니다 측정 주 2026-12-27 · 방법론 7.3 · 빌드 2026-12-29 02:39:47 KST · 빌드 시 GenRank.com API v2 확인
 [PASS] 라이브 HTTP 503(차단 재현) → role=alert 「스냅샷 상태 확인 실패 (HTTP 503)」 + [다시 시도]
 [PASS] 라이브 응답 지연 → slow(role=status) → 4초 타임아웃 role=alert 「응답 시간 초과」 + [다시 시도]
 [PASS] 라이브 네트워크 오류(차단 재현) → role=alert 「네트워크 오류 — 최신 스냅샷을 확인하지 못했습니다」 + [다시 시도]

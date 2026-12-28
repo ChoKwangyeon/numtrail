@@ -1,0 +1,14 @@
+[PASS] 라이브 HTTP 200 · status=200
+[PASS] 라이브 첫 HTML 「숫자 비교 자격표 · 견적 줄자」: 「같은 원(₩)이라고, 같은 기준일까요?」 · 86개 중 56개(65.1%) · 둘 다 복원 5개 · 평당 125만 원 · 기본 두 구간 is-hit 2 · GenRank.com 링크
+[PASS] 라이브 첫 HTML 기본 판정 data-verdict=different_basis · 공식 원자료 미대조 86/86 고지
+[PASS] 라이브 32평 전환 → 평당 93.75만 원 · hit = Claude 중급형 + Google 부분/실속형 · ● 중급형 80~120만 원 | ● 부분/실속형 80만 ~ 120만 원
+[PASS] 라이브 0평 입력 → role=alert 「0보다 큰 숫자」 안내
+[PASS] 라이브 같은 숫자 두 번 → data-verdict=hold · role=status 「비교 보류」
+[PASS] 라이브 [확인해야 할 조건 복사] → 클립보드 질문 목록 · 4줄
+[PASS] 라이브 자격표 GenRank.com 원문 링크 3개 이상 · /t/ 꼬리표 링크 13개 이상 · genrank=3 tail=15
+[PASS] 라이브 desktop 1280 가로 넘침 0 · overflow=0
+[PASS] 라이브 mobile 390 가로 넘침 0 · 자격표 제목 표시 · overflow=0/0
+[PASS] 라이브 브라우저 콘솔 오류 0 · []
+[PASS] 라이브 4xx/5xx 리소스 0 · []
+
+12/12 live compare checks PASS

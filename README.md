@@ -126,7 +126,7 @@ NEXT_PUBLIC_SITE_URL=https://chokwangyeon.github.io NEXT_PUBLIC_BASE_PATH=/numtr
 
 ## 실제 배포 화면 (2026-12-29 · https://chokwangyeon.github.io/numtrail/)
 
-> 배포된 사이트를 헤드리스 Chrome 으로 직접 접속해 캡처했습니다 — 데스크톱 **1280×900**, 모바일 **390×844 @2x** · 라이브 검증 **14/14 PASS**(가로 넘침 0 · 콘솔 오류 0 · 4xx/5xx 리소스 0) · 빌드 시 GenRank.com API `/runs`·`/questions/{slug}/results` **HTTP 200** · 응답 **SHA-256 4/4 일치** · 상태 배너 `role="status"` 「GenRank.com API v2 확인 완료 — 지연·오류 없음」. 검증 로그: `docs/live_verify_v29_output.txt`.
+> 배포된 사이트를 헤드리스 Chrome 으로 직접 접속해 캡처했습니다 — 데스크톱 **1280×900**, 모바일 **390×844 @2x** · 라이브 검증 **14/14 PASS**(가로 넘침 0 · 콘솔 오류 0 · 4xx/5xx 리소스 0) · 빌드 시 GenRank.com API `/runs`·`/questions/{slug}/results` **HTTP 200** · 응답 **SHA-256 4/4 일치** · 상태 배너 `role="status"` 「GenRank.com API v2 확인 완료 — 지연·오류 없음」. 검증 로그: `docs/live_verify_v29_output.txt`. · **숫자 비교 자격표 라이브 검증 12/12 PASS**(`docs/live_verify_compare_output.txt`).
 
 | 데스크톱 1280px — 첫 화면 (상단 상태 배너 + 잘린 꼬리 X-ray) | 모바일 390px — 첫 화면 |
 |---|---|
@@ -139,6 +139,10 @@ NEXT_PUBLIC_SITE_URL=https://chokwangyeon.github.io NEXT_PUBLIC_BASE_PATH=/numtr
 | ![sidebar analysis links](docs/screenshots/deploy_sidebar_analysis_links.png) | ![rep links](docs/screenshots/deploy_genrank_links_rep.png) |
 | **내 꼬리표 보관함 · 주간 갱신 .ics** (예시 1건은 ‘저장 안 됨’ 구분) | **주간 갱신 카드 — 자동 갱신 일정(cron 0 18 * * 0 = 일 18:00 UTC / 월 03:00 KST) · 확인 절차** |
 | ![vault weekly](docs/screenshots/deploy_vault_weekly.png) | ![weekly procedure](docs/screenshots/deploy_weekly_procedure.png) |
+| **배포본 첫 화면 — 「숫자 비교 자격표 · 견적 줄자」**: 「같은 원(₩)이라고, 같은 기준일까요?」 · 86개 중 56개(65.1%) · 24평·3,000만 → 평당 125만 원 → Claude 고급형 vs Gemini 기본형/가성비 | **배포본 32평 전환** — 평당 93.75만 원 → Claude 중급형 + Google 부분/실속형 |
+| ![live compare board](docs/screenshots/deploy_compare_01_desktop.png) | ![live compare 32 pyeong](docs/screenshots/deploy_compare_03_ruler32.png) |
+| **배포본 — 같은 숫자 두 번 → 판정 「비교 보류」** (`data-verdict="hold"` · `role="status"`) | **배포본 모바일 390 — 첫 화면** |
+| ![live compare hold](docs/screenshots/deploy_compare_04_pair_hold.png) | ![live compare mobile](docs/screenshots/deploy_compare_05_mobile_top.png) |
 
 ### 안정성 알림 UI 화면 (배포본에서 실제로 재현 · Playwright)
 
