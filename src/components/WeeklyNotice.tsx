@@ -81,6 +81,44 @@ export default function WeeklyNotice({ weekly }: { weekly: WeeklySummary }) {
           · 캘린더 앱(Google·Apple·Outlook)에서 열면 반복 일정으로 등록됩니다.
         </span>
       </div>
+
+      <div className="weekly-procedure">
+        <h3>주간 스냅샷 자동 갱신 일정</h3>
+        <ul>
+          <li>
+            <code>.github/workflows/weekly-snapshot.yml</code> · <code>cron 0 18 * * 0</code> = <strong>일요일 18:00 UTC</strong> ={" "}
+            <strong>월요일 03:00 KST</strong>
+          </li>
+          <li>
+            지금은 첫 자동 수집 검증 전까지 <code>schedule</code> 을 꺼 두고 <strong>수동 <code>workflow_dispatch</code></strong> 로 실행합니다(워크플로
+            파일에 그대로 적혀 있음).
+          </li>
+          <li>
+            순서: <code>resolve_week.mjs</code>(/runs 완료 주) → <code>fetch_snapshot.mjs</code> → 색인 재빌드·주간 추적 → 테스트 → 빌드(응답
+            SHA-256 대조) → 검증 → 커밋·배포
+          </li>
+        </ul>
+        <h3>빌드·갱신 확인 절차</h3>
+        <ol>
+          <li>
+            <a href="https://github.com/chokwangyeon/numtrail/actions/workflows/weekly-snapshot.yml" target="_blank" rel="noreferrer">
+              GitHub Actions weekly-snapshot 최근 실행
+            </a>{" "}
+            이 success 인지
+          </li>
+          <li>이 카드의 <strong>이번 측정 주</strong>·<strong>기록된 주</strong>가 새 주로 바뀌었는지</li>
+          <li>
+            첫 화면 상단 상태 바와 빌드 HTML 의 <strong>응답 SHA-256 ↔ 스냅샷 responseHash 일치</strong> 표기
+          </li>
+        </ol>
+        <p className="small">
+          원문:{" "}
+          <a className="genrank-link nowrap" href="https://www.genrank.com/" target="_blank" rel="noreferrer">
+            GenRank.com ↗
+          </a>{" "}
+          · <a href="https://github.com/chokwangyeon/numtrail/blob/main/.github/workflows/weekly-snapshot.yml" target="_blank" rel="noreferrer">weekly-snapshot.yml 보기</a>
+        </p>
+      </div>
     </section>
   );
 }

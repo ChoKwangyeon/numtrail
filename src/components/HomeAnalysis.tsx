@@ -16,9 +16,21 @@ function Bars({ analysis }: { analysis: SnapshotAnalysis }) {
         <div className="bar-row" key={r.key}>
           <div className="bar-label">
             <span>{r.label}</span>
-            <strong>
-              {r.count} <span className="bar-of">/ {r.total}</span> <em>{r.pct}%</em>
-            </strong>
+            <span className="bar-figure">
+              <strong>
+                {r.count} <span className="bar-of">/ {r.total}</span> <em>{r.pct}%</em>
+              </strong>
+              <a
+                className="genrank-link nowrap"
+                href={r.sourceQuestion.url}
+                target="_blank"
+                rel="noreferrer"
+                title={`이 수치가 가장 많이 나온 GenRank.com 질문 「${r.sourceQuestion.text}」 (${r.sourceQuestion.count}/${r.sourceQuestion.total})`}
+                aria-label={`${r.label} ${r.count}/${r.total} 수치의 GenRank.com 원문 질문 「${r.sourceQuestion.text}」`}
+              >
+                GenRank.com ↗
+              </a>
+            </span>
           </div>
           <div className="bar-track" role="img" aria-label={`${r.label} ${r.count}/${r.total} (${r.pct}%)`}>
             <div className={`bar-fill bar-${r.key}`} style={{ width: `${r.pct}%` }} />
@@ -37,7 +49,10 @@ function StatsLine({ analysis, live }: { analysis: SnapshotAnalysis; live: LiveS
   return (
     <ul className="analysis-stats" aria-label="이 스냅샷의 실제 집계">
       <li>
-        질문 <strong>{s.questionCount}</strong>개
+        질문 <strong>{s.questionCount}</strong>개{" "}
+        <a className="genrank-link nowrap" href={s.topQuestion.url} target="_blank" rel="noreferrer" title={`공개 숫자가 가장 많은 GenRank.com 질문 「${s.topQuestion.text}」`}>
+          GenRank.com ↗
+        </a>
       </li>
       <li>
         AI 답변 표면 <strong>{s.surfaceCount}</strong>개
@@ -46,7 +61,10 @@ function StatsLine({ analysis, live }: { analysis: SnapshotAnalysis; live: LiveS
         공개 숫자 <strong>{s.totalClaims}</strong>개
       </li>
       <li>
-        측정 주 <strong>{s.measuredWeekCount}</strong>개 ({s.measuredWeeks.join(", ")})
+        측정 주 <strong>{s.measuredWeekCount}</strong>개 ({s.measuredWeeks.join(", ")}){" "}
+        <a className="genrank-link nowrap" href={s.genrankSiteUrl} target="_blank" rel="noreferrer">
+          GenRank.com ↗
+        </a>
       </li>
       <li>
         방법론 <strong>{s.methodologyVersion}</strong>
@@ -82,7 +100,10 @@ export function AnalysisCard({ analysis, live }: { analysis: SnapshotAnalysis; l
       <div className="analysis-top">
         <span className="kicker">이번 주 공개 숫자 {analysis.stats.totalClaims}건 분석</span>
         <span className="analysis-week">
-          {analysis.stats.week} 주 · 방법론 {analysis.stats.methodologyVersion}
+          {analysis.stats.week} 주 · 방법론 {analysis.stats.methodologyVersion} ·{" "}
+          <a className="genrank-link nowrap" href={analysis.stats.genrankSiteUrl} target="_blank" rel="noreferrer">
+            GenRank.com ↗
+          </a>
         </span>
       </div>
       <Bars analysis={analysis} />
@@ -109,16 +130,30 @@ export function AnalysisSection({
       <h2>이번 주 공개 숫자 {analysis.stats.totalClaims}건 분석 — 질문별 대표 사례</h2>
       <p className="small">
         측정 주 {analysis.stats.week} · 방법론 {analysis.stats.methodologyVersion} 공개 스냅샷의 숫자 {analysis.stats.totalClaims}
-        개를 <code>src/data/public_index_v2_7.json</code> claim 필드에서 전부 셌습니다(지어낸 수 없음). 아래 질문 {examples.length}
+        개를 <code>src/data/public_index_v2_7.json</code> claim 필드에서 전부 셌습니다(지어낸 수 없음) · 출처:{" "}
+        <a className="genrank-link nowrap" href={analysis.stats.genrankSiteUrl} target="_blank" rel="noreferrer">
+          GenRank.com ↗
+        </a>
+        {" "}아래 질문 {examples.length}
         개의 대표 사례를 누르면 그 숫자의 꼬리표 페이지와 GenRank.com 원문으로 바로 이동합니다.
       </p>
       <div className="analysis-grid">
         <div className="analysis-panel">
-          <h3>숫자 {analysis.stats.totalClaims}개에서 실제로 드러난 것</h3>
+          <h3>
+            숫자 {analysis.stats.totalClaims}개에서 실제로 드러난 것{" "}
+            <a className="genrank-link nowrap" href={analysis.stats.genrankSiteUrl} target="_blank" rel="noreferrer">
+              GenRank.com ↗
+            </a>
+          </h3>
           <Bars analysis={analysis} />
         </div>
         <div className="analysis-panel">
-          <h3>이 스냅샷의 실제 집계</h3>
+          <h3>
+            이 스냅샷의 실제 집계{" "}
+            <a className="genrank-link nowrap" href={analysis.stats.topQuestion.url} target="_blank" rel="noreferrer">
+              GenRank.com ↗
+            </a>
+          </h3>
           <StatsLine analysis={analysis} live={live} />
           <h3>AI 답변 표면별 숫자 수</h3>
           <ul className="surface-list">

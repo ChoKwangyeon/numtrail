@@ -1,6 +1,7 @@
 import { describe, it, expect } from "vitest";
 import {
   buildAnalysis,
+  buildFindings,
   buildLiveStats,
   buildQuestionExamples,
   buildWeeklySummary,
@@ -140,5 +141,36 @@ describe("첫 화면 분석 카드 — 이번 주 공개 숫자 86건 (실제 �
     expect(s.mode).toBe("snapshot-fallback");
     expect(s.questionResponseCount).toBeNull();
     expect(s.currentWeekQuestionsCompleted).toBeNull();
+  });
+
+  it("데이터 옆 GenRank.com 링크 — 막대 4개·발견 카드 4개·공개 숫자 86건의 출처 질문 URL 이 모두 GenRank.com 질문 페이지다", () => {
+    const a = buildAnalysis();
+    const urlRe = /^https:\/\/www\.genrank\.com\/ko-kr\/q\/[a-z0-9-]+$/;
+    expect(a.stats.genrankSiteUrl).toBe("https://www.genrank.com/");
+    expect(a.stats.topQuestion.url).toMatch(urlRe);
+    expect(a.stats.topQuestion.total).toBe(idx.claims.filter((c) => c.questionSlug === a.stats.topQuestion.slug).length);
+    expect(a.stats.topQuestion.count).toBe(a.stats.topQuestion.total);
+    expect(a.stats.topQuestion.count).toBe(Math.max(...idx.claims.reduce((m, c) => { m.set(c.questionSlug, (m.get(c.questionSlug) ?? 0) + 1); return m; }, new Map<string, number>()).values()));
+    const slugs = new Set(idx.claims.map((c) => c.questionSlug));
+    for (const r of a.rows) {
+      expect(r.sourceQuestion.url).toMatch(urlRe);
+      expect(slugs.has(r.sourceQuestion.slug)).toBe(true);
+      expect(r.sourceQuestion.count).toBeGreaterThan(0);
+      expect(r.sourceQuestion.count).toBeLessThanOrEqual(r.count);
+      expect(r.sourceQuestion.total).toBe(idx.claims.filter((c) => c.questionSlug === r.sourceQuestion.slug).length);
+    }
+    const findings = buildFindings();
+    expect(findings).toHaveLength(4);
+    for (const f of findings) {
+      expect(f.sourceQuestion.url).toMatch(urlRe);
+      expect(f.sourceQuestion.count).toBeGreaterThan(0);
+    }
+    // 첫 발견(기준 시점 미복원)의 원문 질문은 그 조건이 가장 많은 질문이고, count 는 그 질문 안에서의 해당 숫자 수다
+    const asOfInTop = idx.claims.filter(
+      (c) => c.questionSlug === findings[0].sourceQuestion.slug && c.missingConditions.some((m) => m.startsWith("기준 시점")),
+    ).length;
+    expect(findings[0].sourceQuestion.count).toBe(asOfInTop);
+    expect(asOfInTop).toBeGreaterThan(0);
+    expect(asOfInTop).toBeLessThanOrEqual(findings[0].sourceQuestion.total);
   });
 });

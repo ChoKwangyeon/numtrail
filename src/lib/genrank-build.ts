@@ -21,7 +21,7 @@ import {
   genrankQuestionPageUrl,
   type GenrankBuildProvenance,
 } from "../../genrank-api.mjs";
-import type { CitationStatus, PublicIndex } from "@/lib/schema";
+import type { CitationStatus, PublicClaim, PublicIndex } from "@/lib/schema";
 
 const index = publicIndex as unknown as PublicIndex;
 
@@ -65,6 +65,42 @@ export interface QuestionLink {
 export interface DataFinding {
   figure: string;
   text: string;
+  /** 2026-12-29 보완 3: 이 수치가 나온 대표 GenRank.com 질문 원문 링크 (데이터 바로 옆 링크) */
+  sourceQuestion: QuestionSource;
+}
+
+/** 데이터 바로 옆 GenRank.com ↗ 링크에 쓰는 질문 원문 정보 */
+export interface QuestionSource {
+  slug: string;
+  text: string;
+  url: string;
+  /** 이 조건에 해당하는 숫자 수 */
+  count: number;
+  /** 이 질문의 전체 공개 숫자 수 */
+  total: number;
+}
+
+/** 조건에 해당하는 숫자가 가장 많은 질문 1개 — 막대·수치 옆 GenRank.com 원문 링크의 목적지 */
+export function topQuestionFor(pred: (c: PublicClaim) => boolean): QuestionSource {
+  const per = new Map<string, QuestionSource>();
+  for (const c of index.claims) {
+    let q = per.get(c.questionSlug);
+    if (!q) {
+      q = {
+        slug: c.questionSlug,
+        text: c.questionText,
+        url: c.genrankQuestionUrl || genrankQuestionPageUrl(c.questionSlug),
+        count: 0,
+        total: 0,
+      };
+      per.set(c.questionSlug, q);
+    }
+    q.total += 1;
+    if (pred(c)) q.count += 1;
+  }
+  return Array.from(per.values()).sort(
+    (a, b) => b.count - a.count || b.total - a.total || a.slug.localeCompare(b.slug),
+  )[0];
 }
 
 /**
@@ -138,18 +174,22 @@ export function buildFindings(): DataFinding[] {
     {
       figure: `${missingAsOf} / ${total} (${pct(missingAsOf)})`,
       text: "AI 답변에서 기준 시점(언제 기준인지)을 복원하지 못한 숫자 — 측정 주 스냅샷의 공개 숫자 86개를 전부 셌습니다.",
+      sourceQuestion: topQuestionFor((c) => c.missingConditions.some((m) => m.startsWith("기준 시점"))),
     },
     {
       figure: `${missingPop} / ${total} (${pct(missingPop)})`,
       text: `범위·모집단(어디를 대상으로 셌는지)을 복원하지 못한 숫자 — 이 ${missingBoth}개(${pct(missingBoth)})는 모두 기준 시점도 함께 복원하지 못했습니다.`,
+      sourceQuestion: topQuestionFor((c) => c.missingConditions.some((m) => m.startsWith("범위·모집단"))),
     },
     {
       figure: `${answerLevel} / ${total} (${pct(answerLevel)})`,
       text: `숫자에 붙은 출처가 '이 답변의 인용 목록' 수준인 숫자 — 그 숫자 자체를 가리키는 출처가 확인된 숫자는 ${direct}개입니다.`,
+      sourceQuestion: topQuestionFor((c) => c.citationStatus === "answer_level"),
     },
     {
       figure: `${officialUnchecked} / ${total}`,
       text: "아직 공식 원자료와 대조하지 않은 숫자(공식 원자료 미대조). 화면은 이 상태를 그대로 표시합니다.",
+      sourceQuestion: topQuestionFor((c) => c.officialSourceCheck === "not_performed"),
     },
   ];
 }
@@ -193,6 +233,8 @@ export interface AnalysisRow {
   note: string;
   /** 이 꼬리가 빠지면 어떻게 오해되는지 1줄 (해석 — 숫자가 아니라 설명) */
   warn: string;
+  /** 2026-12-29 보완 3: 이 막대 바로 옆에 붙는 GenRank.com ↗ 원문 질문 링크 */
+  sourceQuestion: QuestionSource;
 }
 
 export interface AnalysisStats {
@@ -204,6 +246,10 @@ export interface AnalysisStats {
   measuredWeekCount: number;
   measuredWeeks: string[];
   surfaces: { name: string; count: number }[];
+  /** GenRank.com 사이트(출처) 링크 */
+  genrankSiteUrl: string;
+  /** 공개 숫자가 가장 많은 질문 1개 — 질문 수치 옆 GenRank.com ↗ 원문 링크 */
+  topQuestion: QuestionSource;
 }
 
 export interface SnapshotAnalysis {
@@ -255,6 +301,7 @@ export function buildAnalysis(): SnapshotAnalysis {
       pct: pct(missAsOf),
       note: "AI 답변에서 '언제 기준인지'를 원문으로 복원하지 못한 숫자",
       warn: "언제 기준인지 없이 옮기면 오래된 가격을 오늘 값처럼 인용하게 됩니다.",
+      sourceQuestion: topQuestionFor((c) => c.missingConditions.some((m) => m.startsWith("기준 시점"))),
     },
     {
       key: "population",
@@ -264,6 +311,7 @@ export function buildAnalysis(): SnapshotAnalysis {
       pct: pct(missPop),
       note: "어디를 대상으로 센 값인지(전국·서울, 민간·공공 등) 원문에서 복원하지 못한 숫자",
       warn: "범위가 빠지면 전국 값과 서울 값, 민간과 공공을 섞어 비교하게 됩니다.",
+      sourceQuestion: topQuestionFor((c) => c.missingConditions.some((m) => m.startsWith("범위·모집단"))),
     },
     {
       key: "citation",
@@ -273,6 +321,7 @@ export function buildAnalysis(): SnapshotAnalysis {
       pct: pct(answerLevel),
       note: `출처가 '이 답변의 인용 목록' 수준인 숫자 — 그 숫자 자체를 가리키는 출처가 확인된 숫자는 ${direct}개`,
       warn: "인용 목록만 있으면 이 문장의 출처라고 단정할 수 없습니다.",
+      sourceQuestion: topQuestionFor((c) => c.citationStatus === "answer_level"),
     },
     {
       key: "official",
@@ -282,6 +331,7 @@ export function buildAnalysis(): SnapshotAnalysis {
       pct: pct(officialUnchecked),
       note: "아직 공식 원자료와 대조하지 않은 숫자",
       warn: "공식 통계·고시와 대조하지 않았으니 확정값처럼 쓰지 않습니다.",
+      sourceQuestion: topQuestionFor((c) => c.officialSourceCheck === "not_performed"),
     },
   ];
   const stats: AnalysisStats = {
@@ -293,6 +343,8 @@ export function buildAnalysis(): SnapshotAnalysis {
     measuredWeekCount: wt?.week_count ?? 1,
     measuredWeeks: wt?.measured_weeks ?? [index.generated_for_week],
     surfaces: index.surface_names.map((name) => ({ name, count: surfaceCounts.get(name) ?? 0 })),
+    genrankSiteUrl: "https://www.genrank.com/",
+    topQuestion: topQuestionFor(() => true),
   };
   return { rows, stats };
 }

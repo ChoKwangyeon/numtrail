@@ -44,7 +44,7 @@ export default function MyTagsPage() {
         않습니다). 각 꼬리표 페이지에서 측정 시점 기록과 복사 문장을 다시 볼 수 있습니다.
       </p>
       {ready && ids.length === 0 ? (
-        <div className="callout">
+        <div className="callout" role="status" data-notice="my-empty">
           아직 복사한 꼬리표가 없습니다. <Link href="/">교열기에서 문장을 교열하고 &lsquo;꼬리까지 복사&rsquo;를 눌러 보세요.</Link>
         </div>
       ) : null}
@@ -57,6 +57,14 @@ export default function MyTagsPage() {
               <div style={{ fontWeight: 800 }}>
                 {c ? `${c.rawNumber} — ${c.target}` : "꼬리표"}{" "}
                 <Link href={`/t/${id}/`}>꼬리표 보기 →</Link>
+                {c ? (
+                  <>
+                    {" "}
+                    <a className="genrank-link nowrap" href={c.genrankQuestionUrl} target="_blank" rel="noreferrer">
+                      GenRank.com ↗
+                    </a>
+                  </>
+                ) : null}
               </div>
               {c ? (
                 <div style={{ marginTop: 4 }}>

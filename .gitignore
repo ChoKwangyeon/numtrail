@@ -10,3 +10,6 @@ contract/api_scan/
 
 # v2.5: 개인정보·키 점검 토큰 목록은 저장소에 넣지 않는다 — 미추적 로컬 파일(또는 Actions Secret/환경변수 PRIVATE_TOKENS)에서 읽는다
 .local/
+
+# 2026-12-29 보완 3: 빌드 때 page.tsx 가 생성하는 스냅폿 상태 파일(커밋하지 않음 · check_build_output 이 out/ 로 복사)
+public/snapshot_status.json

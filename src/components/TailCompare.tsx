@@ -243,6 +243,9 @@ export default function TailCompare({
         <a className="btn btn-sm" href={claim.tailPath}>
           이 숫자 꼬리표 보기
         </a>
+        <a className="genrank-link nowrap" href={claim.genrankQuestionUrl} target="_blank" rel="noreferrer" title={`이 숫자의 GenRank.com 질문 원문 「${claim.questionText}」`}>
+          GenRank.com ↗
+        </a>
         {status ? (
           <span className="xray-status" role="status">
             {status}

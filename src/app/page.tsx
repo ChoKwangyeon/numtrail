@@ -2,11 +2,14 @@ import type { Metadata } from "next";
 import EditorApp from "@/components/EditorApp";
 import HomeEvidence from "@/components/HomeEvidence";
 import { AnalysisCard, AnalysisSection } from "@/components/HomeAnalysis";
+import SnapshotStatus from "@/components/SnapshotStatus";
 import TagVault, { type VaultExampleItem, type VaultItem } from "@/components/TagVault";
 import WeeklyNotice from "@/components/WeeklyNotice";
 import publicIndex from "@/data/public_index_v2_7.json";
 import tailStatus from "@/data/tail_status_v2_7.json";
 import { TAIL_STATUS_LABEL, type PublicIndex, type TailStatus } from "@/lib/schema";
+import { buildStatusManifest } from "@/lib/stability";
+import { writeStatusManifest } from "@/lib/status-manifest";
 import {
   buildAnalysis,
   buildFindings,
@@ -64,6 +67,7 @@ export default async function HomePage() {
       measuredAt: c.measuredAt,
       statusLabel: st ? TAIL_STATUS_LABEL[st.latestStatus] ?? st.latestStatus : TAIL_STATUS_LABEL.present,
       weekCount: st?.weekCount ?? 1,
+      genrankQuestionUrl: c.genrankQuestionUrl,
     };
   });
   const example: VaultExampleItem = {
@@ -73,6 +77,34 @@ export default async function HomePage() {
     aiSurface: demoClaim.aiSurface,
     measuredAt: demoClaim.measuredAt,
     missing: demoClaim.missingConditions.map(shortMissingLabel),
+    genrankQuestionUrl: demoClaim.genrankQuestionUrl,
+  };
+
+  // 2026-12-29 보완 3 (안정성): 첫 화면 상단 상태 배너 + 「최신 스냅샷 다시 확인」 버튼이 읽을 정적 상태 파일을 빌드 때 남긴다.
+  const statusManifest = buildStatusManifest({
+    week: meta.week,
+    methodologyVersion: meta.methodologyVersion,
+    mode: provenance.mode,
+    reason: provenance.reason,
+    builtAt: provenance.fetchedAt,
+    hashMatched: provenance.hashMatched,
+    hashCompared: provenance.hashCompared,
+    apiCalls: provenance.calls.length,
+    measuredClaims: meta.totalClaims,
+    measuredQuestions: meta.questionCount,
+  });
+  writeStatusManifest(statusManifest);
+  const statusInitial = {
+    mode: provenance.mode,
+    week: meta.week,
+    methodologyVersion: meta.methodologyVersion,
+    builtAt: provenance.fetchedAt,
+    reason: provenance.reason,
+    hashMatched: provenance.hashMatched,
+    hashCompared: provenance.hashCompared,
+    apiCalls: provenance.calls.length,
+    questionSlug: provenance.demo.questionSlug,
+    genrankUrl: provenance.demo.genrankQuestionUrl,
   };
 
   const asideTop = (
@@ -87,6 +119,7 @@ export default async function HomePage() {
 
   return (
     <>
+      <SnapshotStatus initial={statusInitial} />
       <EditorApp initialSentence={DEMO_SENTENCE} demoChipLabel={provenance.demo.chipLabel} asideTop={asideTop} />
       <AnalysisSection analysis={analysis} live={live} examples={examples} />
       <HomeEvidence provenance={provenance} questions={questions} findings={findings} meta={meta} />

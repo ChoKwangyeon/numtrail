@@ -2,6 +2,17 @@
 
 배포 이후 화면의 값·해석이 바뀐 기록만 남깁니다. 초안 단계 정정(audit)은 `../numtrail_cases_v2_7.json > meta.corrections` (corr-01~45)에 보존됩니다.
 
+## v0.2.7 보완 3 — 2026-12-29 (재심사 47.4/80 감점 직격 · 안정성 알림 UI · 데이터 옆 GenRank.com ↗ 링크 · 주간 갱신 절차 · README 실행 방법)
+
+2026-12-29 00:00 재심사(`e5fbee5`, 47.4/80)에서 크게 떨어진 **안정성 4.5**(빈 결과·느린 응답·API 오류 화면 알림 0/3, README 실행 방법 0.5/3)와 **GenRank.com 연결 8.0**(데이터 옆 링크 3.3/5, 주간 갱신 절차 1.7/2)을 보완했습니다. 점수·수치는 바꾸지 않고 실제 동작·문구·링크·검증만 추가했습니다.
+
+- **안정성 — 화면에 직접 보이는 알림 배너(`role="status"` / `role="alert"`)**: 첫 화면 상단 `src/components/SnapshotStatus.tsx` 가 빌드 때 GenRank.com API v2 확인 결과를 배너로 보여 줍니다 — 라이브면 `role="status"` 「GenRank.com API v2 확인 완료 — 지연·오류 없음 · HTTP 200 · 응답 SHA-256 4/4 일치 · 측정 주 2026-12-27」, 키 없음·지연·실패면 `role="alert"` 「저장된 주간 스냅샷으로 표시 중 — GenRank.com 실시간 확인 지연·실패(사유: …)」 + [다시 확인]. 「최신 스냅샷 다시 확인/다시 시도」 버튼은 빌드가 남긴 정적 상태 파일 `/snapshot_status.json` 을 `AbortController` 4초 타임아웃으로 fetch 해 loading(`status`) · slow(`status` 「응답이 지연되고 있습니다 (경과 N초)」) · timeout(`alert` 「응답 시간 초과 — 4초 안에 응답이 오지 않았습니다」) · HTTP 오류(`alert`) · 네트워크 오류(`alert`) · 형식 오류(`alert`)를 각각 알리고 실제로 다시 요청합니다. 교열기(`EditorApp.tsx`)에는 빈 입력(`alert`) · 숫자 0개 빈 결과(`alert`) · no_match 요약(`status`) · 교열 로딩(`status`) · 느린 교열(`alert` + [다시 시도])을 넣었고, 교열은 한 틱 양보해 「교열 중」 상태가 실제로 그려집니다. 문구는 `src/lib/stability.ts` 순수 함수 · `tests/stability.test.ts` 22건 · Playwright `scripts/stability_check.mjs` 20/20 PASS(503·적의 지연 1.2초·타임아웃 4초·네트워크 실패를 실제로 재현, `docs/screenshots/stability_*.png`).
+- **GenRank.com 연결 — 데이터 바로 옆 `GenRank.com ↗` 링크**: 86건 분석 막대 4개(각 막대의 해당 조건이 가장 많은 질문 페이지 · `title` 에 질문명·건수) · 집계 수치 · 분석 카드 헤더 · 발견 카드 4개 · 질문별 대표 사례 7개 · 교열 결과 카드(머리·인용 상태 줄) · 잘린 꼬리 X-ray · 보관함 항목 · 첫 화면 상태 배너에 붙였습니다(`HomeAnalysis.tsx` · `HomeEvidence.tsx` · `EditorApp.tsx` · `TailCompare.tsx` · `TagVault.tsx` · `SnapshotStatus.tsx` · `src/app/my/page.tsx`).
+- **주간 갱신 일정·확인 절차**: 사이드바 「주간 갱신」 카드(`.weekly-procedure`)와 상단 상태 배너 메타에 `weekly-snapshot.yml` · `cron 0 18 * * 0` = 일요일 18:00 UTC / 월요일 03:00 KST · 현재 수동 `workflow_dispatch` · 해시 검증(응답 SHA-256 ↔ responseHash) · 확인 절차 3~4단계 · Actions 링크를 적었고, README 상단에도 같은 표와 절차를 넣었습니다.
+- **README**: 상단에 `## 핵심 가치` · `## 로컬 실행 방법 (Quick Start)`(clone·install·dev·build·test·선택 `GENRANK_KEY`·키 비노출·자동 폴백) · `## 주간 스냅샷 자동 갱신 일정 · 확인 절차` · `## 안정성` 표 · `## 2026-12-29 보완 3에서 바뀐 것` 을 추가했습니다.
+- **BUILD GUARD**: 빌드 때 쓴 `public/snapshot_status.json`(gitignore) 을 `out/` 으로 복사·검증합니다.
+- **검증**: vitest **282 PASS**(8파일 · stability 22 · home-insights 6) · 스크린샷 UI 57/57 PASS · 안정성 UI 20/20 PASS · `contract/verify_v2_7.py` ALL PASS.
+
 ## v0.2.7 보완 2 — 2026-12-28 (예선 통과 50.0/80 뒤 재심사 대비 · 잘린 꼬리 X-ray · 공유용 진단 카드)
 
 예선 통과 점수(50.0/80)의 AI 심사평에서 지적한 **최대 감점 5개 항목**(사용자와 문제 · 데이터의 새 쓰임 · 디자인과 만듦새 · 독창성 · 검색 노출)을 보완하고, **「잘린 꼬리 X-ray」**와 **「공유용 진단 카드」**를 새로 붙였습니다. 모든 수치는 실제 스냅샷(`src/data/public_index_v2_7.json`)과 빌드 때 실제로 호출한 GenRank.com API v2 `/runs` · `/questions/{slug}/results` 응답에서만 계산했습니다.

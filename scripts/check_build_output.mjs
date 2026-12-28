@@ -114,6 +114,30 @@ if (errors.length) {
   for (const e of errors.slice(0, 30)) console.error("  - " + e);
   process.exit(1);
 }
+
+// 2026-12-29 보완 3 (안정성): 빌드 때 page.tsx 가 쓴 public/snapshot_status.json 을 out/ 로 항상 복사·확인한다.
+// — 첫 화면 상단 「최신 스냅샷 다시 확인 / 다시 시도」 버튼이 fetch 하는 정적 상태 파일이다.
+const statusSrc = path.join(ROOT, "public", "snapshot_status.json");
+const statusOut = path.join(OUT, "snapshot_status.json");
+let statusManifestOk = false;
+if (fs.existsSync(statusSrc)) {
+  try {
+    const manifest = JSON.parse(fs.readFileSync(statusSrc, "utf-8"));
+    if (manifest && manifest.schema === "numtrail-status/v1" && /^\d{4}-\d{2}-\d{2}$/.test(String(manifest.week))) {
+      fs.copyFileSync(statusSrc, statusOut);
+      statusManifestOk = true;
+    } else {
+      console.error("BUILD GUARD: FAIL — public/snapshot_status.json 형식이 올바르지 않습니다.");
+      process.exit(1);
+    }
+  } catch (e) {
+    console.error("BUILD GUARD: FAIL — public/snapshot_status.json 을 읽지 못했습니다: " + e);
+    process.exit(1);
+  }
+} else {
+  console.error("BUILD GUARD: FAIL — public/snapshot_status.json 이 없습니다(빌드 때 page.tsx 가 생성).");
+  process.exit(1);
+}
 console.log(
-  `BUILD GUARD: PASS (out ${scanned} files · data ${dataFiles.length} files · placeholder 0 · absolute tail URL 0 · basePath dup 0 · site=${origin ? `${origin}${basePath}` : "(unset → window.location.origin)"})`,
+  `BUILD GUARD: PASS (out ${scanned} files · data ${dataFiles.length} files · placeholder 0 · absolute tail URL 0 · basePath dup 0 · status manifest ${statusManifestOk ? path.relative(ROOT, statusOut) : "missing"} · site=${origin ? `${origin}${basePath}` : "(unset → window.location.origin)"})`,
 );

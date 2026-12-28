@@ -18,6 +18,8 @@ export interface VaultItem {
   measuredAt: string;
   statusLabel: string;
   weekCount: number;
+  /** 2026-12-29 보완 3: GenRank.com 질문 원문 링크 (데이터 옆 링크) */
+  genrankQuestionUrl: string;
 }
 
 export interface VaultExampleItem {
@@ -27,6 +29,7 @@ export interface VaultExampleItem {
   aiSurface: string;
   measuredAt: string;
   missing: string[];
+  genrankQuestionUrl: string;
 }
 
 const STORAGE_KEY = "numtrail_my_claims";
@@ -135,7 +138,7 @@ export default function TagVault({
       </p>
 
       {ready && ids.length === 0 ? (
-        <p className="vault-empty small">
+        <p className="vault-empty small" role="status" data-notice="vault-empty">
           아직 저장된 꼬리표가 없습니다. 아래 <strong>예시</strong>를 담아 보거나, 교열 결과에서 「짧게 복사」를 눌러 보세요.
         </p>
       ) : null}
@@ -155,7 +158,10 @@ export default function TagVault({
                         </div>
                         <div className="small">
                           {item.aiSurface} · {item.measuredAt} · 최근 상태: {item.statusLabel}
-                          {item.weekCount <= 1 ? " · 측정 시점 고정 기록" : ` · 측정 주 ${item.weekCount}개`}
+                          {item.weekCount <= 1 ? " · 측정 시점 고정 기록" : ` · 측정 주 ${item.weekCount}개`}{" "}
+                          <a className="genrank-link nowrap" href={item.genrankQuestionUrl} target="_blank" rel="noreferrer">
+                            GenRank.com ↗
+                          </a>
                         </div>
                       </>
                     ) : (
@@ -194,7 +200,10 @@ export default function TagVault({
           <strong>{example.rawNumber}</strong> — {example.target}
         </div>
         <div className="small">
-          {example.aiSurface} · {example.measuredAt} · 빠진 꼬리: {example.missing.join(", ") || "없음"}
+          {example.aiSurface} · {example.measuredAt} · 빠진 꼬리: {example.missing.join(", ") || "없음"}{" "}
+          <a className="genrank-link nowrap" href={example.genrankQuestionUrl} target="_blank" rel="noreferrer">
+            GenRank.com ↗
+          </a>
         </div>
         <div className="vault-item-actions">
           <Link className="btn btn-sm" href={`/t/${example.claimId}/`}>

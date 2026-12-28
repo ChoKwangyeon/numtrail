@@ -23,6 +23,16 @@ import {
 import { FIELD_KEY, FIELD_SHORT, REASON_LABEL, RELATION_LABEL, ROLE_LABEL, STATE_CODE, STATE_LABEL } from "@/lib/labels";
 import TailCompare from "@/components/TailCompare";
 import ShareCard from "@/components/ShareCard";
+import {
+  emptyInputNotice,
+  matchLoadingNotice,
+  noMatchSummaryNotice,
+  noNumbersNotice,
+  SLOW_MATCH_MS,
+  slowMatchDoneNotice,
+  slowMatchNotice,
+  type UiNotice,
+} from "@/lib/stability";
 
 const index = publicIndex as unknown as PublicIndex;
 const SUPPORTED_ITEMS = ["타이어", "원룸 이사", "아파트 인테리어", "산후조리원", "스드메", "공기청정기"];
@@ -103,6 +113,12 @@ export default function EditorApp({
   const [slotEdits, setSlotEdits] = useState<Record<string, Record<string, string>>>({});
   const [checkEdits, setCheckEdits] = useState<Record<string, Record<string, string>>>({});
   const [toast, setToast] = useState("");
+  // 2026-12-29 보완 3 (안정성): 교열 실행 단계(loading/done)와 화면 알림 배너(role=status/alert)
+  const [phase, setPhase] = useState<"idle" | "loading" | "done">("idle");
+  const [editorNotice, setEditorNotice] = useState<UiNotice | null>(null);
+  const [matchElapsedMs, setMatchElapsedMs] = useState<number | null>(null);
+  const lastSentenceRef = useRef("");
+  const matchSeqRef = useRef(0);
   const textareaRef = useRef<HTMLTextAreaElement>(null);
   const resultRef = useRef<HTMLDivElement>(null);
   const toastTimer = useRef<number | null>(null);
@@ -138,36 +154,66 @@ export default function EditorApp({
     window.setTimeout(() => resultRef.current?.scrollIntoView({ behavior: "smooth", block: "start" }), 40);
   };
 
-  const run = (text?: string) => {
-    const s = text ?? input;
+  /**
+   * 문장 하나를 교열한다(2026-12-29 보완 3).
+   * - 빈 입력 → role="alert" 「교열할 문장이 비어 있습니다」
+   * - 처리 중 → role="status" 「교열 중 — 숫자와 단위를 대조하고 있습니다…」
+   * - 결과 숫자 0개 → role="alert" 「숫자를 찾지 못했습니다 — 숫자 0개 (빈 결과)」
+   * - 숫자는 있으나 근거 없음(no_match) → role="status" 요약 배너
+   * - 처리 시간 > SLOW_MATCH_MS → role="alert" 「응답이 평소보다 느렸습니다」 + [다시 시도]
+   */
+  const executeMatch = (raw: string) => {
+    const sentence = raw.trim();
+    const seq = ++matchSeqRef.current;
     clearToast();
     setIsDemo(false);
-    setResult(matchSentence(index, s));
     setPickedRes({});
     setConfirmed({});
-    scrollToResult();
+    if (!sentence) {
+      setPhase("idle");
+      setResult(null);
+      setMatchElapsedMs(null);
+      setEditorNotice(emptyInputNotice());
+      return;
+    }
+    lastSentenceRef.current = sentence;
+    setPhase("loading");
+    setEditorNotice(matchLoadingNotice());
+    setResult(null);
+    setMatchElapsedMs(null);
+    const started = typeof performance !== "undefined" ? performance.now() : Date.now();
+    // 한 프레임(다음 틱)까지 양보해 「교열 중」 상태 배너가 실제로 그려지게 한다.
+    window.setTimeout(() => {
+      if (seq !== matchSeqRef.current) return;
+      const res = matchSentence(index, sentence);
+      const elapsed = (typeof performance !== "undefined" ? performance.now() : Date.now()) - started;
+      const numberCount = res.tokens.filter((t) => t.reason !== "no_numeric_token").length;
+      setResult(res);
+      setMatchElapsedMs(Math.max(0, Math.round(elapsed)));
+      setPhase("done");
+      if (numberCount === 0) setEditorNotice(noNumbersNotice());
+      else if (elapsed > SLOW_MATCH_MS) setEditorNotice(slowMatchDoneNotice(elapsed));
+      else if (res.state === "no_match") setEditorNotice(noMatchSummaryNotice(numberCount, index.generated_for_week, index.claims.length));
+      else setEditorNotice(null);
+      scrollToResult();
+    }, 0);
+  };
+
+  const run = (text?: string) => {
+    executeMatch(text ?? input);
   };
 
   const useExample = (ex: Example) => {
-    clearToast();
-    setIsDemo(false);
     setInput(ex.input_sentence);
-    setResult(matchSentence(index, ex.input_sentence));
-    setPickedRes({});
-    setConfirmed({});
-    scrollToResult();
+    executeMatch(ex.input_sentence);
   };
 
   const pasteFromClipboard = async () => {
     clearToast();
     try {
       const t = await navigator.clipboard.readText();
-      setIsDemo(false);
       setInput(t);
-      setResult(matchSentence(index, t));
-      setPickedRes({});
-      setConfirmed({});
-      scrollToResult();
+      executeMatch(t);
     } catch {
       flash("클립보드 읽기 권한이 없습니다. 입력칸에 직접 붙여 넣어 주세요.");
       textareaRef.current?.focus();
@@ -280,11 +326,32 @@ export default function EditorApp({
             ))}
           </div>
 
-          <div className="result-area" ref={resultRef} aria-live="polite">
+          <div className="result-area" ref={resultRef} aria-live="polite" data-phase={phase} data-notice={editorNotice?.kind ?? "none"}>
             {isDemo ? (
               <div className="demo-banner" role="note">
                 <strong>예시 결과 미리보기</strong> — 「{demoChipLabel || "예시"}」 문장으로 교열한 결과를 먼저 채워 두었습니다. 입력칸을 고치고{" "}
                 <strong>교열하기 →</strong>를 누르면 내 문장으로 다시 판정합니다.
+              </div>
+            ) : null}
+            {editorNotice ? (
+              <div
+                className={`status-notice editor-notice tone-${editorNotice.tone}`}
+                role={editorNotice.role}
+                aria-live={editorNotice.role === "alert" ? "assertive" : "polite"}
+                data-notice={editorNotice.kind}
+              >
+                <span className="status-dot" aria-hidden="true" />
+                <div className="status-copy">
+                  <strong className="status-title">{editorNotice.title}</strong>
+                  {editorNotice.body ? <span className="status-body">{editorNotice.body}</span> : null}
+                </div>
+                {editorNotice.action?.kind === "retry-match" ? (
+                  <div className="status-actions">
+                    <button type="button" className="btn btn-sm" onClick={() => executeMatch(lastSentenceRef.current || input)}>
+                      {editorNotice.action.label}
+                    </button>
+                  </div>
+                ) : null}
               </div>
             ) : null}
             {toast ? (
@@ -292,7 +359,7 @@ export default function EditorApp({
                 {toast}
               </div>
             ) : null}
-            {result ? <ResultView result={result} pickedRes={pickedRes} confirmed={confirmed} setPickedRes={setPickedRes} setConfirmed={setConfirmed} slotEdits={slotEdits} setSlotEdits={setSlotEdits} checkEdits={checkEdits} setCheckEdits={setCheckEdits} copySentence={copySentence} flash={flash} userConditionsFor={userConditionsFor} clearToast={clearToast} origin={siteOrigin} /> : null}
+            {result ? <ResultView result={result} pickedRes={pickedRes} confirmed={confirmed} setPickedRes={setPickedRes} setConfirmed={setConfirmed} slotEdits={slotEdits} setSlotEdits={setSlotEdits} checkEdits={checkEdits} setCheckEdits={setCheckEdits} copySentence={copySentence} flash={flash} userConditionsFor={userConditionsFor} clearToast={clearToast} origin={siteOrigin} elapsedMs={matchElapsedMs} /> : null}
           </div>
         </div>
 
@@ -320,6 +387,9 @@ export default function EditorApp({
                 <dd>
                   <a href={selectedClaim.genrankQuestionUrl} target="_blank" rel="noreferrer">
                     {selectedClaim.questionText} ↗
+                  </a>{" "}
+                  <a className="genrank-link" href={selectedClaim.genrankQuestionUrl} target="_blank" rel="noreferrer">
+                    GenRank.com ↗
                   </a>
                 </dd>
                 <dt>인용 상태</dt>
@@ -359,7 +429,7 @@ export default function EditorApp({
           <div className="side-card">
             <h2>출처</h2>
             <p className="small">
-              출처: GenRank.com — 측정 주 {index.generated_for_week} · 방법론 {index.methodology_version} · 정적 스냅샷 v2.7. 이 화면의 데이터는
+              출처: <a className="genrank-link" href="https://www.genrank.com/" target="_blank" rel="noreferrer">GenRank.com ↗</a> — 측정 주 {index.generated_for_week} · 방법론 {index.methodology_version} · 정적 스냅샷 v2.7. 이 화면의 데이터는
               특정 시점의 스냅샷이 아니라, GenRank.com API v2 에서 주 1회 수집한 기록입니다.{" "}
               <a href="#genrank-api">API 사용 위치·호출 기록 보기 ↓</a>
             </p>
@@ -386,19 +456,27 @@ interface ResultViewProps {
   clearToast: () => void;
   /** 절대주소 조립용 origin — 첫 렌더는 CONFIGURED_SITE_URL, 마운트 뒤 runtimeOrigin() */
   origin: string;
+  /** 교열에 걸린 시간(ms) — 새 문장을 직접 교열했을 때만 숫자 */
+  elapsedMs: number | null;
 }
 
 function ResultView(props: ResultViewProps) {
   const { result } = props;
   // v2.4: 숫자가 하나일 때는 카드 머리의 배지와 겹치므로 요약 줄의 배지를 생략한다(배지 중복 제거)
   const multi = result.tokens.length > 1;
+  const numberCount = result.tokens.filter((t) => t.reason !== "no_numeric_token").length;
   return (
     <>
       <div className="small result-summary">
         {multi ? <span className={`state-badge state-${result.state}`}>{STATE_LABEL[result.state]}</span> : null}
         <span>
-          숫자 {result.tokens.filter((t) => t.reason !== "no_numeric_token").length}개 · {index.scope.sample_text}
+          숫자 {numberCount}개 · {index.scope.sample_text}
         </span>
+        {props.elapsedMs !== null ? (
+          <span className="result-done-status" role="status">
+            교열 완료 · {props.elapsedMs}ms
+          </span>
+        ) : null}
       </div>
       {result.tokens.map((t, i) => (
         <TokenCard key={i} t={t} index={i} {...props} />
@@ -603,6 +681,9 @@ function EditorCard({
         <span className="small">
           {claim.aiSurface} · {claim.measuredAt}
         </span>
+        <a className="genrank-link nowrap" href={claim.genrankQuestionUrl} target="_blank" rel="noreferrer" title="이 숫자의 GenRank.com 질문 원문">
+          GenRank.com ↗
+        </a>
       </div>
       {claim.firstRawNumber && claim.firstRawNumber !== claim.rawNumber ? (
         <div className="small value-history">
@@ -632,7 +713,12 @@ function EditorCard({
         </div>
         <ShareCard claim={claim} sentence={sentenceShort} origin={origin} userConditions={userConds} stateLabel={badgeLabel} />
         <div className="meta-line">
-          <span>인용 상태: {CITATION_STATUS_LABEL[claim.citationStatus]}</span>
+          <span>
+            인용 상태: {CITATION_STATUS_LABEL[claim.citationStatus]}{" "}
+            <a className="genrank-link" href={claim.genrankQuestionUrl} target="_blank" rel="noreferrer">
+              GenRank.com 원문 ↗
+            </a>
+          </span>
           <span>공식 원자료 대조: {OFFICIAL_CHECK_LABEL[claim.officialSourceCheck]}</span>
           <span>자동 추출 · 사용자 확인 필요</span>
           <span>측정 주 {claim.measuredWeek} · 방법론 {claim.methodologyVersion}</span>

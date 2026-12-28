@@ -46,7 +46,10 @@ export default function HomeEvidence({
               : ""}
             {provenance.latestCompletedWeek && provenance.latestCompletedWeek !== meta.week
               ? ` · API 최신 완료 주 ${provenance.latestCompletedWeek} (이 사이트 스냅샷은 ${meta.week})`
-              : ""}
+              : ""}{" "}
+            <a className="genrank-link nowrap" href={meta.apiBaseDocUrl} target="_blank" rel="noreferrer">
+              GenRank.com API ↗
+            </a>
           </div>
         ) : (
           <div className="small api-result">
@@ -80,7 +83,10 @@ export default function HomeEvidence({
               {provenance.hashCompared > 0 && provenance.hashMatched === provenance.hashCompared ? " ✓" : ""}
               {provenance.hashCompared < (provenance.question?.responseCount ?? 0)
                 ? ` (스냅샷 수록 모델 ${provenance.hashCompared}개 비교 · 전체 응답 ${provenance.question?.responseCount}개)`
-                : ""}
+                : ""}{" "}
+              <a className="genrank-link nowrap" href={provenance.question?.pageUrl ?? "https://www.genrank.com/"} target="_blank" rel="noreferrer">
+                GenRank.com ↗
+              </a>
             </div>
             <ul className="hash-list">
               {provenance.hashChecks.map((h) => (
@@ -91,7 +97,16 @@ export default function HomeEvidence({
               ))}
             </ul>
           </div>
-        ) : null}
+        ) : (
+          <div className="small api-result" style={{ marginTop: 8 }}>
+            응답 해시 대조: 이 빌드는 GENRANK_KEY 없이(또는 API 지연·실패로) 스냅샷 폴백으로 빌드되어 라이브 응답 텍스트 SHA-256 대조를
+            건너뛰었습니다({provenance.hashMatched}/{provenance.hashCompared}). 키를 주입한 배포 빌드에서는 라이브 응답 텍스트 SHA-256 을
+            스냅샷 responseHash 와 대조해 그 결과를 여기에 적습니다 ·{" "}
+            <a className="genrank-link nowrap" href="https://www.genrank.com/" target="_blank" rel="noreferrer">
+              GenRank.com ↗
+            </a>
+          </div>
+        )}
 
         <div className="small" style={{ marginTop: 8 }}>
           빌드 시각 {provenance.fetchedAt} · 호출 {provenance.calls.length}회
@@ -144,13 +159,25 @@ export default function HomeEvidence({
       <h2>이 데이터에서 드러난 사실</h2>
       <p className="small">
         측정 주 {meta.week} · 방법론 {meta.methodologyVersion} 공개 스냅샷의 숫자 주장 {meta.totalClaims}개를 센 값입니다(모두{" "}
-        <code>src/data/public_index_v2_7.json</code> 의 claim 필드에서 계산 — 지어낸 수 없음).
+        <code>src/data/public_index_v2_7.json</code> 의 claim 필드에서 계산 — 지어낸 수 없음) · 출처:{" "}
+        <a className="genrank-link nowrap" href="https://www.genrank.com/" target="_blank" rel="noreferrer">
+          GenRank.com ↗
+        </a>
       </p>
       <div className="finding-grid">
         {findings.map((f) => (
           <div className="finding-card" key={f.figure}>
             <div className="finding-figure">{f.figure}</div>
             <div className="finding-text">{f.text}</div>
+            <a
+              className="genrank-link nowrap"
+              href={f.sourceQuestion.url}
+              target="_blank"
+              rel="noreferrer"
+              title={`이 수치가 가장 많이 나온 GenRank.com 질문 「${f.sourceQuestion.text}」 (${f.sourceQuestion.count}/${f.sourceQuestion.total})`}
+            >
+              GenRank.com ↗
+            </a>
           </div>
         ))}
       </div>

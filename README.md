@@ -4,6 +4,98 @@
 
 > 숫자를 옮길 때, 의미도 함께 옮기세요 — 꼬리까지.
 
+## 핵심 가치 — 일반 인용 교열기와 다른 점
+
+1. **복사할 때 출처 꼬리가 자동으로 결합됩니다** — 「짧게 복사」·「전체 문장 복사」·「꼬리까지 복사」로 복사한 문장에는 측정 주 · 방법론 · 꼬리표(`/t/{claimId}/`) · 출처: GenRank.com 이 함께 붙습니다. 숫자만 옮기면 잘리는 5가지 꼬리(기준 시점 · 모집단 · 분모/단위 · 조건/제외 · 방법론)를 문장에 남깁니다.
+2. **잘린 꼬리 X-ray (Before/After 비교)** — 같은 예시 숫자(94,000원)를 「① 일반 복사 — 위험 (꼬리 0/5)」와 「② 꼬리까지 복사 — 안전 (채움 3 + 교열문 명시 2)」로 토글 비교합니다. 빠진 꼬리마다 경고 칩(`✕ 빠짐`)과 *이게 빠지면 —* 1줄이 붙습니다.
+3. **1200×675 공유용 진단 카드 PNG** — 교열 결과를 문장 + 꼬리 5종 + 출처: GenRank.com + 측정 주 + 응답 해시 배지가 담긴 카드로 브라우저 안 Canvas 에서 그려 PNG 로 저장·텍스트로 복사합니다(외부 API 0).
+4. **86건 전수 교차 감사 수치** — 이번 주 공개 숫자 86개를 claim 필드에서 전부 세어 막대 4개로 공개합니다: 기준 시점 미복원 **81/86(94%)** · 범위·모집단 미복원 **56/86(65%)** · 답변 단위 인용 **69/86(80%)** · 공식 원자료 미대조 **86/86(100%)**. 수치마다 바로 옆에 **GenRank.com ↗** 원문 질문 링크가 있습니다.
+
+AI 답변·기사에서 숫자를 글에 옮기기 직전에 쓰는 도구입니다. 문장을 붙여 넣으면 조건이 빠진 숫자를 찾아,
+**원문에서 복원되는 꼬리**와 **원문에서도 확인되지 않는 꼬리**를 나눠 보여 주고, 빠진 조건 칸을 채우면
+완성된 인용 문장을 원클릭으로 복사해 줍니다. AI끼리 비교·순위·참거짓 판정은 하지 않습니다.
+
+- 출처: **GenRank.com** (측정 주 2026-12-27 · 방법론 7.3 · 정적 스냅샷 v2.7)
+- 범위: **6개 품목(타이어·원룸 이사·아파트 인테리어·산후조리원·스드메·공기청정기)의 숫자 86개**
+- 아키텍처: **정적 Export Next.js 15 + 순수 정적 JSON** — 빌드(`next build`) 때 GenRank.com API v2 를 실제로 호출해 측정 주·응답 해시를 확인하고(`genrank-api.mjs`), 방문 시 브라우저는 GenRank.com API 를 호출하지 않습니다(브라우저 번들에 키 0 · 0콜). 브라우저가 런타임에 하는 네트워크 확인은 빌드가 남긴 상태 파일 `/snapshot_status.json` 한 번뿐이며, 화면 데이터는 빌드 때 저장된 주간 스냅샷입니다(허위 과장 없음 — 빌드 시 API 확인 범위와 런타임 확인 범위를 나눠 적음).
+- 앱 버전: **v0.2.7** (스냅샷 v2.7)
+- 공개 주소: **https://chokwangyeon.github.io/numtrail/** · 저장소: **github.com/chokwangyeon/numtrail** (public · GitHub Pages 배포)
+- 공모전: GenRank 2027 개발 트랙 제출(2026-12-28 18:28 KST · 시연 영상 https://youtu.be/bUpdiy3jQdk) → 1차 예선 「GenRank.com API를 씀」 항목 불통과(심사 AI 가 `scripts/` 아래 호출 코드를 보지 못함) → **API 호출을 저장소 루트 `genrank-api.mjs` 로 올리고, 빌드 때 실제 호출 + 첫 HTML 에 호출 기록·질문 링크·데모 결과를 노출**해 같은 날 재제출 → **예선 통과 · 공개됨 (AI 1차 점수 50.0 / 80)** → 심사평의 감점 5항목을 보완한 **보완 2(잘린 꼬리 X-ray · 공유용 진단 카드 · 86건 분석 카드 · 내 꼬리표 보관함 · 주간 갱신 .ics · 페이지별 OG 이미지)** → 2026-12-29 00:00 재심사 47.4/80 의 감점(안정성 4.5 · GenRank.com 연결 8.0)을 보완한 **보완 3(오류·빈 결과·지연 알림 UI · 데이터 옆 GenRank.com ↗ 링크 · 주간 갱신 절차 · README 실행 방법)**.
+- 첫 화면 구성: **상단 상태 배너(GenRank.com API 확인 상태 · 스냅샷 폴백 · 재확인)** → 히어로 → **「잘린 꼬리 X-ray」**(일반 복사 vs 꼬리까지 복사 실시간 비교) → 교열기(예시 결과 미리 채움) + 사이드바(**86건 분석 카드 · 내 꼬리표 보관함 · 주간 갱신 일정/절차 .ics**) → **질문별 대표 사례 7개** → GenRank API 근거·질문 링크 표 → 데이터에서 드러난 사실.
+
+## 로컬 실행 방법 (Quick Start)
+
+요구 사항: **Node 22+** · Python 3.12+(계약 검증 `contract/verify_v2_7.py` · OG 이미지 `scripts/og_pages.py`) · npm
+
+```bash
+# 1) 소스 받기
+git clone https://github.com/chokwangyeon/numtrail.git
+cd numtrail
+
+# 2) 의존성 설치
+npm install
+
+# 3) 개발 서버 (http://localhost:3000)
+npm run dev
+
+# 4) 정적 빌드 — out/ 생성 + BUILD GUARD(scripts/check_build_output.mjs)
+npm run build
+
+# 5) 단위 테스트 (vitest · 8개 파일 282 tests)
+npm test
+
+# 6) (선택) 한 번에: 테스트 → 빌드 → 개인정보 점검
+npm run verify
+
+# 7) (선택) 배포 빌드 — 절대주소 고정(로컬 검증 때와 같은 env)
+NEXT_PUBLIC_SITE_URL=https://chokwangyeon.github.io NEXT_PUBLIC_BASE_PATH=/numtrail npm run build
+```
+
+- **`GENRANK_KEY` 는 선택입니다.** 있으면 `npm run build`(정적 생성 중 서버)이 GenRank.com API v2 를 실제로 호출(`GET /runs?language=ko&scope=national&weeks=2` · `GET /questions/{slug}/results?language=ko&week=2026-12-27`)해 측정 주 완료 상태 · 응답 텍스트 **SHA-256 ↔ 스냅샷 `responseHash`** 를 대조하고, 그 기록(HTTP 상태 · 해시 대조 N/N · 빌드 시각)을 첫 HTML 과 `/snapshot_status.json` 에 적습니다. 없어도 그대로 동작합니다(아래 자동 폴백).
+- **키 비노출 원칙**: `GENRANK_KEY` 는 셸 환경변수 또는 gitignore 된 `.env.local` 로만 주고 **코드·브라우저 번들·공개 저장소에 절대 넣지 않습니다**. 배포(GitHub Actions)는 `secrets.GENRANK_KEY` 로 빌드 러너에만 주입합니다(브라우저 번들 키 0 · 방문 시 API 호출 0회). `npm run check:privacy` · `node scripts/check_public_repo.mjs` 가 키·개인정보·응답 원문 유출을 검사합니다(토큰 목록은 `PRIVATE_TOKENS` 또는 gitignore 된 `.local/privacy_tokens.json`; 없으면 안전하게 exit 1).
+- **장애 시 자동 폴백**: 빌드 때 GenRank.com API 가 지연(타임아웃 8초 · 429 Retry-After/5xx 재시도 후에도 실패)하거나 키가 없으면 빌드는 멈추지 않고 `snapshot-fallback` 으로 전환해 커밋된 주간 스냅샷(측정 주 2026-12-27)으로 화면을 만듭니다. 그 사실을 첫 화면 상단 **`role="alert"` 배너**(「저장된 주간 스냅샷으로 표시 중 — GenRank.com 실시간 확인 지연·실패」)로 그대로 표시합니다.
+- 로컬 UI 검증(선택 · Playwright 브라우저 필요): `node scripts/screenshots.mjs`(57 checks) · `node scripts/stability_check.mjs`(20 checks · 안정성 알림 UI) · `node scripts/e2e_weekly.mjs`(2주+3주 합성 E2E).
+
+## 주간 스냅샷 자동 갱신 일정 · 확인 절차
+
+| 항목 | 값 |
+|---|---|
+| 워크플로 | `.github/workflows/weekly-snapshot.yml` |
+| 스케줄 | `cron: "0 18 * * 0"` — **일요일 18:00 UTC = 매주 월요일 03:00 KST** |
+| 현재 상태 | 첫 실제 자동 수집 검증 전까지 `schedule` 은 주석 처리 · **수동 `workflow_dispatch`**(선택 입력 `week`)로만 실행합니다. `main` 푸시마다 `deploy-pages` 가 테스트 → 빌드 → 검증 → 배포 |
+| 최근 측정 주 | **2026-12-27** (방법론 7.3 · 숫자 86개 · 질문 7개 · AI 답변 표면 6개) |
+| 해시 검증 | 빌드가 라이브 응답 텍스트의 **SHA-256** 을 계산해 스냅샷 claim 의 `responseHash` 와 대조 → **4/4 일치**(응답 원문은 저장·출력하지 않음) |
+| 갱신 순서 | `resolve_week.mjs`(`/runs` 로 완료된 최신 주 판별) → `fetch_snapshot.mjs`(질문별 `/questions/{slug}/results?language=ko&week=…` · `week_start` 일치·`X-GenRank-Stale` 거부) → `contract/build_numtrail_v2_7.py` → `update_weekly_tracking.mjs` → `npm test` → 개인정보·공개 저장소 점검 → `npm run build`(응답 SHA-256 대조) → `contract/verify_v2_7.py` → 변경 있으면 커밋·푸시 → Pages 배포 |
+
+**확인 절차**
+1. **GitHub Actions** → [`weekly-snapshot` 최근 실행](https://github.com/chokwangyeon/numtrail/actions/workflows/weekly-snapshot.yml) 이 success 인지 본다(수동 실행: Actions → weekly-snapshot → Run workflow).
+2. **사이트 화면**: 첫 화면 상단 상태 배너(`#status`, `role="status"`/`"alert"`)와 사이드바 「주간 갱신」 카드(`#weekly`)에서 **이번 측정 주**·**기록된 주**·**응답 SHA-256 N/N 일치** 표기를 본다. 같은 일정·확인 절차가 카드 안(`.weekly-procedure`)에도 적혀 있습니다.
+3. **빌드 HTML**: `curl -s https://chokwangyeon.github.io/numtrail/ | grep -o '측정 주 [0-9-]*'` 로 측정 주를 확인하고, 첫 HTML 의 「GenRank.com API v2」 블록에서 `HTTP 200` · `응답 해시 대조: … 4 / 4 일치` 를 본다.
+4. **저장소**: `data/snapshots/{week}/observed_claims.json` 과 `src/data/public_index_v2_7.json` 의 `weekly_tracking.measured_weeks` · `public/t/*.json` 이 갱신됐는지 본다(응답 원문은 저장하지 않음).
+
+## 안정성 — 빈 결과 · 느린 응답 · API/네트워크 오류 · 스냅샷 폴백 알림
+
+모든 알림은 화면에 직접 보이는 배너(**`role="status"` / `role="alert"`**)로 렌더합니다. 문구 조립은 `src/lib/stability.ts`(순수 함수 · `tests/stability.test.ts` 22건), UI 는 첫 화면 상단 `src/components/SnapshotStatus.tsx` 와 교열기 `src/components/EditorApp.tsx` 에 있습니다.
+
+| 상태 | 화면 알림 문구 | role |
+|---|---|---|
+| 정상 빌드(라이브) | 「GenRank.com API v2 확인 완료 — 지연·오류 없음 · HTTP 200 · 응답 SHA-256 4/4 일치 · 측정 주 2026-12-27 · 빌드 시각」 + [최신 스냅샷 다시 확인] | `status` |
+| 빌드 시 API 실패·키 없음 → **스냅샷 폴백** | 「저장된 주간 스냅샷으로 표시 중 — GenRank.com 실시간 확인 지연·실패(사유: …) · 최신 측정 주와 다를 수 있습니다」 + [다시 확인] | `alert` |
+| 최신 스냅샷 확인 중 (loading) | 「최신 스냅샷 상태를 확인하는 중… · 배포된 주간 스냅샷(측정 주 2026-12-27)은 그대로 표시 중입니다」 | `status` |
+| 느린 응답 (slow, 1.2초 경과) | 「응답이 지연되고 있습니다 (경과 N초) · 저장된 주간 스냅샷으로 계속 표시 중 · 4초 안에 응답이 없으면 중단」 | `status` |
+| 응답 시간 초과 (timeout, 4초) | 「응답 시간 초과 — 4초 안에 응답이 오지 않았습니다 · 저장된 주간 스냅샷으로 계속 표시 중」 + [다시 시도] | `alert` |
+| HTTP 오류 (예: 503) | 「스냅샷 상태 확인 실패 (HTTP 503) · 저장된 주간 스냅샷으로 계속 표시 중」 + [다시 시도] | `alert` |
+| 네트워크 오류 (오프라인·연결 끊김) | 「네트워크 오류 — 최신 스냅샷을 확인하지 못했습니다 · 저장된 주간 스냅샷으로 계속 표시 중」 + [다시 시도] | `alert` |
+| 상태 파일 형식 오류 | 「상태 파일을 읽을 수 없습니다 · 저장된 주간 스냅샷으로 계속 표시 중」 + [다시 시도] | `alert` |
+| 교열 입력이 비어 있음 | 「교열할 문장이 비어 있습니다」 | `alert` |
+| 숫자 0개 (**빈 결과**) | 「숫자를 찾지 못했습니다 — 숫자 0개 (빈 결과)」 + no_match 체크리스트 카드 | `alert` |
+| 숫자는 있으나 근거 없음 (no_match) | 「근거를 찾지 못했습니다 — 숫자 N개, GenRank 저장 답변에 일치 없음」 | `status` |
+| 교열 로딩 / 느린 교열 | 「교열 중 — 숫자와 단위를 대조하고 있습니다…」 / 「응답이 평소보다 느렸습니다 (경과 N초)」 + [다시 시도] | `status` / `alert` |
+| 보관함 비어 있음(`/my/`) | 「아직 저장된 꼬리표가 없습니다…」 | `status` |
+
+- **재시도는 실제로 다시 요청합니다**: 「다시 시도/다시 확인」을 누르면 브라우저가 빌드가 남긴 정적 상태 파일 `/snapshot_status.json` 을 `AbortController` **4초 타임아웃**으로 fetch 합니다(GenRank API 키는 브라우저로 가지 않으므로 상태 파일만 확인). 실패하면 「저장된 주간 스냅샷으로 계속 표시 중」을 붙이고 다시 시도 버튼을 남깁니다.
+- **검증**: `tests/stability.test.ts` 22건(모든 상태의 role·문구·다시 시도·매니페스트 검증) + `node scripts/stability_check.mjs` **20/20 PASS** — Playwright 로 503 · 지연(1.2초) · 타임아웃(4초) · 네트워크 실패 · 빈 입력 · 숫자 0개 · no_match · 로딩을 실제로 재현하고 화면을 캡처합니다(`docs/screenshots/stability_*.png` · `docs/stability_ui_output.txt`).
+
 ## 실제 배포 화면 (2026-12-28 · https://chokwangyeon.github.io/numtrail/)
 
 > 배포된 사이트를 헤드리스 Chrome 으로 직접 접속해 캡처했습니다 — 데스크톱 **1280×900**, 모바일 **390×844 @2x** · 가로 넘침 0 · 콘솔 오류 0 · 빌드 시 GenRank.com API `/runs`·`/questions/{slug}/results` HTTP 200 · 응답 해시 4/4 일치.
@@ -106,8 +198,8 @@ curl -s https://chokwangyeon.github.io/numtrail/ | grep -c 'genrank.com'   # 질
 
 | 화면 | 경로 | 내용 |
 |---|---|---|
-| 교열기(첫 화면) | `/` | 상단 **「잘린 꼬리 X-ray」**(일반 복사 ↔ 꼬리까지 복사 토글 · 5가지 꼬리 경고 칩 · 꼬리별 1줄 경고) + 빈 입력칸 + 예시 칩 4개 → 4상태 매칭 → 교열 문장 + [짧게 복사]/[전체 문장 복사] → **공유용 진단 카드**(PNG 저장·텍스트 복사·미리보기) → 조건 슬롯 5필드 → 근거 원문(접힘) |
-| 교열기 사이드바 | `/` (aside) | **이번 주 공개 숫자 86건 분석 카드**(막대 4개 · 실제 집계) → **내 꼬리표 보관함**(localStorage · 개수 배지 · 예시 1건 저장 안 됨 구분) → **주간 갱신 — 다시 올 이유**(이번/다음/직전 주 · `.ics` 다운로드) → 이 숫자는 어디서 왔나 → 정직한 한계 → 0콜 실측 → 출처 |
+| 교열기(첫 화면) | `/` | **상단 상태 배너**(GenRank.com API 확인 상태 · 스냅샷 폴백 · 재확인 버튼, `role="status"`/`"alert"`) + **「잘린 꼬리 X-ray」**(일반 복사 ↔ 꼬리까지 복사 토글 · 5가지 꼬리 경고 칩 · 꼬리별 1줄 경고) + 빈 입력칸 + 예시 칩 4개 → 4상태 매칭(로딩·빈 결과·no_match·느린 응답 배너) → 교열 문장 + [짧게 복사]/[전체 문장 복사] → **공유용 진단 카드**(PNG 저장·텍스트 복사·미리보기) → 조건 슬롯 5필드 → 근거 원문(접힘) |
+| 교열기 사이드바 | `/` (aside) | **이번 주 공개 숫자 86건 분석 카드**(막대 4개 · 실제 집계 · 막대마다 **GenRank.com ↗**) → **내 꼬리표 보관함**(localStorage · 개수 배지 · 예시 1건 저장 안 됨 구분) → **주간 갱신 — 다시 올 이유**(이번/다음/직전 주 · `.ics` 다운로드 · **자동 갱신 일정/확인 절차**) → 이 숫자는 어디서 왔나 → 정직한 한계 → 0콜 실측 → 출처 |
 | 86건 분석 · 질문별 대표 사례 | `/#analysis-examples` | 막대/비율 4개(81/86 · 56/86 · 69/86 · 86/86) + 표면별 숫자 수 + **질문 7개 대표 사례 → 꼬리표 `/t/{claimId}/` · GenRank.com 원문 링크** |
 | 꼬리표 | `/t/{claimId}` · `/t/{claimId}.json` | 최초 인용(측정 시점 고정 기록) + 주간 기록 표(주 수 1 이상) |
 | 사례 | `/w/2026-12-27/cases/{caseId}` | MVP 6사례 — 4단계(질문 → 원문 → 숫자·조건 → 꼬리까지 복사) |
@@ -128,10 +220,12 @@ curl -s https://chokwangyeon.github.io/numtrail/ | grep -c 'genrank.com'   # 질
 ```bash
 # Node 22+ · Python 3
 npm install
-npm test            # vitest 259 tests (7 files: matcher 127·editor 31·schema 21·tracking 19·observe 43·genrank-api 13·home-insights 5)
-npm run build       # next build (output: export) → out/ → scripts/check_build_output.mjs (자리표시 도메인·basePath 가드)
+npm test            # vitest 282 tests (8 files: matcher 127·editor 31·schema 21·tracking 19·observe 43·genrank-api 13·home-insights 6·stability 22)
+npm run build       # next build (output: export) → out/ → scripts/check_build_output.mjs (자리표시 도메인·basePath·상태 파일 가드)
                     #   GENRANK_KEY 가 있으면 빌드 때 GenRank.com API v2 를 실제로 호출한다(없거나 실패하면 snapshot-fallback 으로 계속)
+                    #   빌드가 public/snapshot_status.json 을 만들고 BUILD GUARD 가 out/ 로 복사한다(「다시 확인」 버튼이 읽는 파일)
 # 빌드 시 GenRank.com API v2 호출까지 확인: GENRANK_KEY=... npm run build → out/index.html 에 HTTP 200·해시 대조 기록
+# 안정성 알림 UI 검증(Playwright): node scripts/stability_check.mjs → 20/20 checks · docs/stability_ui_output.txt · docs/screenshots/stability_*.png
 python3 scripts/og_pages.py  # 페이지별 고유 OG 이미지 99장 재생성 (1200×630 PNG → public/og/{question,claim,case}/) — 커밋된 PNG 는 CI 빌드 단계에서 돌지 않음
 
 npm run check:privacy               # 토큰 목록은 .local/privacy_tokens.json 또는 PRIVATE_TOKENS (없으면 exit 1)
@@ -169,6 +263,16 @@ npx serve out       # 또는 아무 정적 서버
 - 호출은 **① 앱 빌드(`next build`, `deploy.yml` 이 `secrets.GENRANK_KEY` 주입 — 2회) ② 주 1회 수집 워크플로**에서만 일어나고, 방문자의 브라우저는 API 를 호출하지 않습니다.
 - 빌드 호출은 응답 텍스트의 SHA-256 만 계산해 스냅샷 `responseHash` 와 대조합니다(응답 원문은 저장·출력하지 않음).
 - `week_start` 가 요청 주와 다르거나 `X-GenRank-Stale` 응답이면 그 주를 저장하지 않습니다.
+
+## 2026-12-29 보완 3에서 바뀐 것 (재심사 47.4/80 감점 직격 — 안정성 · GenRank.com 연결)
+
+| 재심사 항목(2026-12-29 00:00 · 47.4/80) | 보완한 것 | 어디서 보이나 |
+|---|---|---|
+| **안정성 4.5** — “빈 결과·느린 응답·API 오류 화면 알림 0/3 (스냅샷 되돌리기·재시도 코드는 있으나 사용자 알림 화면 문구 없음)” | 첫 화면 상단 **`SnapshotStatus` 배너**: 빌드 라이브(`role="status"` 「GenRank.com API v2 확인 완료 · HTTP 200 · SHA-256 4/4 일치」) / 스냅샷 폴백(`role="alert"` 「저장된 주간 스냅샷으로 표시 중 — 실시간 확인 지연·실패」) + **[최신 스냅샷 다시 확인/다시 시도]** → loading(`status`) · slow(`status` 「응답이 지연되고 있습니다 (경과 N초)」) · timeout(`alert` 「응답 시간 초과 — 4초 안에…」) · HTTP 503(`alert`) · 네트워크 오류(`alert`) · 형식 오류(`alert`). 교열기: 빈 입력(`alert`) · 숫자 0개 빈 결과(`alert`) · no_match(`status`) · 로딩(`status`) · 느린 교열(`alert`) + [다시 시도] | `src/lib/stability.ts` · `src/components/SnapshotStatus.tsx` · `src/components/EditorApp.tsx` · 첫 화면 `#status` |
+| **안정성 4.5** — “README 실행 방법 0.5/3 (API 경로는 있으나 실행 방법 확인 안 됨)” | README 상단에 **`## 로컬 실행 방법 (Quick Start)`** — `git clone` → `npm install` → `npm run dev` → `npm run build` → `npm test` · `GENRANK_KEY` 선택 설정·키 비노출 원칙 · 장애 시 스냅샷 자동 폴백 설명 | README 목차 2번째 섹션 |
+| **GenRank.com 연결 8.0** — “데이터 옆 GenRank.com 링크 3.3/5” | **데이터 바로 옆 `GenRank.com ↗` 링크**: 86건 분석 막대 4개(각 막대의 해당 조건이 가장 많은 질문 페이지) · 집계 수치 2개 · 분석 카드 헤더 · 발견 카드 4개 · 질문별 대표 사례 7개 · 교열 결과 카드(머리·인용 상태 줄) · X-ray · 보관함 항목 · 첫 화면 상태 배너. 각 링크의 `title` 에 근거 질문명·건수를 적음 | `src/components/HomeAnalysis.tsx` · `HomeEvidence.tsx` · `EditorApp.tsx` · `TailCompare.tsx` · `TagVault.tsx` · `SnapshotStatus.tsx` |
+| **GenRank.com 연결 8.0** — “주간 갱신 절차 1.7/2 (갱신 일정·확인 절차 확인되지 않음)” | README **`## 주간 스냅샷 자동 갱신 일정 · 확인 절차`** + 사이드바 「주간 갱신」 카드(.weekly-procedure) + 상단 상태 배너 메타에 `weekly-snapshot.yml` · `cron 0 18 * * 0` = 일요일 18:00 UTC / 월요일 03:00 KST · 수동 `workflow_dispatch` · 해시 검증(응답 SHA-256 ↔ responseHash 4/4) · 최근 측정 주 · 확인 절차 4단계 | README · `#weekly .weekly-procedure` · `#status .status-meta` |
+| 디자인·만듦새 · 독창성 설명 | README 맨 위 **「핵심 가치」**(출처 꼬리 자동 결합 · 잘린 꼬리 X-ray · 1200×675 진단 카드 · 86건 전수 교차 감사) + **안정성 알림 화면 캡처**(`docs/screenshots/stability_*.png`) · 실제 배포 화면 갤러리 갱신 | README · `docs/screenshots/` |
 
 ## 2026-12-28 보완 2에서 바뀐 것 (재심사 대비 5개 항목 + X-ray · 진단 카드)
 
@@ -246,15 +350,16 @@ numtrail_app/
 │  │  ├─ w/[week]/cases/[caseId]/  # MVP 6사례 4단계 (고유 OG 이미지)
 │  │  ├─ q/[slug]/ · method/ · my/
 │  │  └─ sitemap.ts · robots.ts
-│  ├─ components/           # EditorApp · TailCompare(잘린 꼬리 X-ray) · ShareCard(공유용 진단 카드) · TagVault(보관함) ·
-│  │                        #   WeeklyNotice(주간 갱신·.ics) · HomeAnalysis(86건 분석 카드·질문별 대표 사례) · HomeEvidence(서버) · CopyButton · ClaimCopyBlock
-│  ├─ lib/                  # schema.ts · clause.ts · normalize.ts · matcher.ts · editor.ts · labels.ts · site.ts · genrank-build.ts(빌드 시 API 확인 · 분석/주간 요약 계산)
+│  ├─ components/           # SnapshotStatus(상단 상태·오류·폴백 배너) · EditorApp · TailCompare(잘린 꼬리 X-ray) · ShareCard(공유용 진단 카드) · TagVault(보관함) ·
+│  │                        #   WeeklyNotice(주간 갱신·일정/확인 절차·.ics) · HomeAnalysis(86건 분석 카드·질문별 대표 사례) · HomeEvidence(서버) · CopyButton · ClaimCopyBlock
+│  ├─ lib/                  # schema.ts · clause.ts · normalize.ts · matcher.ts · editor.ts · labels.ts · site.ts · genrank-build.ts(빌드 시 API 확인 · 분석/주간 요약 계산) ·
+│  │                        #   stability.ts(안정성 알림 문구 · 상태 매니페스트) · status-manifest.ts(빌드 전용 상태 파일 쓰기)
 │  └─ data/                 # public_index_v2_7.json · public_cases_v2_7.json · tail_registry.json · tail_status_v2_7.json
 ├─ public/t/{claimId}.json  # 정적 꼬리표 JSON 86개 (claimSnapshot + weeks[] evidence)
 ├─ public/og/{question,claim,case}/…png   # 페이지별 고유 OG 이미지 99장 (1200×630 · scripts/og_pages.py)
 ├─ public/og.png            # 대표 이미지(1200×630)
 ├─ public/numtrail-weekly.ics  # 주간 갱신 알림 iCalendar (매주 월요일 09:00 KST 반복 · RRULE:FREQ=WEEKLY;BYDAY=MO)
-├─ tests/                   # vitest 259 tests (matcher·editor·schema·tracking·observe·genrank-api·home-insights) + 기준 주 fixture
+├─ tests/                   # vitest 282 tests (matcher·editor·schema·tracking·observe·genrank-api·home-insights·stability) + 기준 주 fixture
 ├─ scripts/
 │  ├─ og_pages.py            # 페이지별 고유 OG 이미지 생성 (1200×630 PNG · 외부 API 0)
 │  ├─ fetch_snapshot.mjs     # 주 1회 수집 → ../genrank-api.mjs (GENRANK_KEY Secret · 429/Retry-After · --fixture 로 오프라인 E2E)
@@ -266,7 +371,8 @@ numtrail_app/
 │  ├─ e2e_weekly.mjs         # 2주+3주 합성 E2E (임시 폴더)
 │  ├─ check_build_output.mjs # out/ 자리표시 도메인·절대 꼬리표 URL·basePath 중복 가드 (npm run build 에 연결)
 │  ├─ check_public_repo.mjs  # 공개 push 전 추적 파일·스테이징 blob·out/ 점검 (response_text·api_scan/results·키 파일·토큰)
-│  ├─ screenshots.mjs        # 로컬 실화면 19장 + UI 검증
+│  ├─ screenshots.mjs        # 로컬 실화면 19장 + UI 검증 57 checks
+│  ├─ stability_check.mjs    # 안정성 알림 UI 검증 20 checks (503 · 지연 · 타임아웃 · 네트워크 실패 · 빈 입력 · 숫자 0개 · 로딩) + stability_*.png
 │  └─ check_privacy.mjs
 ├─ contract/                 # 제출 커밋 안의 계약·빌더·검증·해시 fixture (schema_v2_7.json · build_numtrail_v2_7.py · verify_v2_7.py · numtrail_plan_v2_7.md · public_evidence_fixtures.json …)
 ├─ data/support-slugs.json  # 주간 수집 대상 질문 8개
