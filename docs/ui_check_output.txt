@@ -1,13 +1,24 @@
 [PASS] desktop 첫 화면: 예시 칩 4개
 [PASS] desktop 첫 화면: 예시 결과 미리보기 배너 + 교열 결과(근거 찾음)가 미리 채워져 있음
-[PASS] 첫 HTML(서버 렌더): GenRank.com 질문 페이지 링크 7개 이상 + 데모 결과 문장 포함 (JS 실행 전) · q-links=35
+[PASS] 첫 HTML(서버 렌더): GenRank.com 질문 페이지 링크 7개 이상 + 데모 결과 문장 포함 (JS 실행 전) · q-links=49
 [PASS] GenRank.com API v2 근거 블록: 엔드포인트·HTTP 200·응답 해시 대조·정적 HTML
+[PASS] 잘린 꼬리 X-ray: 일반 복사(위험) 기본 상태 — 5개 꼬리 경고 칩 + '이게 빠지면' 1줄
+[PASS] 잘린 꼬리 X-ray: 꼬리까지 복사 탭 → 5개 칩이 모두 채워짐/확인 필요로 바뀌고 문장이 교체됨
+[PASS] 잘린 꼬리 X-ray: 꼬리까지 복사 문장이 실제 클립보드로 복사·보관함 저장 · Naver AI Briefing은 2026-12-27 답변에서 금호타이어
+[PASS] 이번 주 공개 숫자 86건 분석 카드: 막대 4개(81/56/69/86)·비율·안내 링크
+[PASS] 질문별 대표 사례 7개: 꼬리표 페이지 링크(/t/clm_…)와 GenRank.com 원문 링크 · rep=7
+[PASS] 주간 갱신: 이번 주·다음 주·직전 주 상태 + 매주 월요일 .ics 실제 다운로드(200 · VCALENDAR · RRULE) · /numtrail-weekly.ics
+[PASS] 보관함: 예시 1건은 '저장 안 됨'으로 구분 표시 · X-ray 복사로 저장된 예시는 '담김' 상태
+[PASS] 보관함: claimId 직접 저장 → 2개, 개별 삭제 → 1개 (localStorage 실제 저장·삭제) · 2→1
 [PASS] desktop 푸터 버전: NumTrail v0.2.7 · 스냅샷 v2.7 (구버전 문자열 0) · 숫자꼬리 / NumTrail v0.2.7 · 스냅샷 v2.7 측정 주 2026-12-27 · 방법론 7.3 출처: GenRank.com — 답변 발췌의 출처는 GenRank.com이며 MIT 라이선스 대상이 아닙니다. 코드 MIT 꼬리표는 측정 시점 고정 기록입니다 — 측정 주 1개(2026-12-27)만 기록되어 있습니다.
 [PASS] desktop 첫 화면 본문에 구버전 문자열(v0.2.4/5/6 · 스냅샷 v2.4/5/6) 0
 [PASS] 타이어 칩 → '근거 찾음' 교열문 (영문 enum 미노출)
 [PASS] 교열문 꼬리표는 지금 서빙 중인 origin 으로 조립 (siteUrl · window.location.origin)
 [PASS] 단일 숫자 결과: 요약 줄 배지 중복 없음(카드 머리에만 배지 1개)
 [PASS] 기본 교열문은 짧게 복사 문장(질문 URL 제외 · 꼬리표·출처 유지)
+[PASS] 공유용 진단 카드: 결과 카드 안에 버튼 3개(PNG 저장·미리보기·텍스트 복사)
+[PASS] 진단 카드 텍스트 복사: 문장 + 꼬리 5종 + 출처: GenRank.com + 측정 주 + 응답 해시 배지 · 702
+[PASS] 진단 카드 PNG 저장: 1200×675 PNG 파일 내려받기(numtrail-card-clm_….png) + Canvas 미리보기 렌더 · numtrail-card-clm_4885d96a611b.png · {"src":"data:image/png;base64,","w":"1200","h":"675"}
 [PASS] 사용자 입력 조건은 별도 문장으로 붙는다
 [PASS] 복사 토스트 문구 = 계약 문구 · 인라인(고정 아님 — 조건 슬롯을 가리지 않음) · 출처와 꼬리표 링크가 포함된 문장을 복사했습니다.
 [PASS] 클립보드 문장에 출처·절대주소 꼬리표 포함 (서빙 origin)
@@ -23,10 +34,12 @@
 [PASS] 꼬리표 페이지에 자리표시 도메인 0건
 [PASS] 꼬리표 상단 제목에는 내부 ID(clm_…)가 아니라 숫자만 · 내부 ID는 접힌 상세에
 [PASS] 정적 JSON 링크는 withBasePath 로 조립(basePath 없으면 /t/{id}.json) · /t/clm_4885d96a611b.json
-[PASS] 꼬리표 페이지 canonical·og:image 존재
+[PASS] 꼬리표 페이지 canonical·페이지별 고유 og:image 존재 · /og/claim/clm_4885d96a611b.png
 [PASS] /my: 복사한 꼬리표 목록(localStorage)
 [PASS] /my: 항목마다 복사 버튼(ClaimCopyBlock)이 있고 문장 전문은 저장하지 않는다
 [PASS] mobile 390 타이어 결과: 가로 넘침 0 · overflow=0
+[PASS] mobile 390 첫 HTML(JS 전): X-ray·86건 분석 카드·보관함·주간 갱신(.ics)·진단 카드 모두 포함
+[PASS] mobile 390 잘린 꼬리 X-ray 폭이 화면을 넘지 않음 · {"w":366,"vw":390}
 [PASS] mobile 390: GenRank API 근거 블록·질문 링크 표 렌더 · overflow=0
 [PASS] 조건 라벨 단어 중간 줄바꿈 금지(word-break: keep-all)
 [PASS] mobile 390 조건 입력칸 placeholder 잘림 없음(짧은 문구·전체 폭) · {"w":226,"ph":"직접 입력 (선택)"}
@@ -36,10 +49,11 @@
 [PASS] mobile 390 꼬리표 제목 숫자·단위 한 줄(nowrap) · {"ws":"nowrap","h":25}
 [PASS] mobile 390 주간 표는 세로 카드로 전환(table) · 한 글자 래핑 없음 · {"display":"block"}
 [PASS] 질문 페이지 title 중복 없음('— 숫자꼬리' 두 번 아님) · 가성비 좋은 타이어는? — 숫자꼬리 NumTrail
+[PASS] 질문 페이지: 페이지별 고유 og:image(/og/question/{slug}.png)·og:title·description·twitter 카드
 [PASS] 사례 페이지에 영문 enum(not_performed) 노출 없음
 [PASS] 방법론 페이지: 판정 순서 19단계 · v2.7 정정 corr-25~44
 [PASS] 방법론 페이지: 스냅샷 v2.7 · 구버전 문자열 0 · 푸터 v0.2.7
 [PASS] mobile 390 방법론 페이지: 가로 넘침 0 · overflow=0
 [PASS] 브라우저 콘솔 오류 0 · []
 
-43/43 checks PASS · screenshots 19
+57/57 checks PASS · screenshots 19

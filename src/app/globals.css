@@ -19,7 +19,9 @@
   --ok: #0d6b4b;
   --warn: #9a4a00;
   --bad: #9b1c1c;
-  --radius: 2px;
+  --radius: 8px;
+  --radius-card: 14px;
+  --shadow-card: 0 1px 2px rgba(12, 13, 14, 0.05), 0 8px 22px rgba(12, 13, 14, 0.05);
 }
 
 * {
@@ -1108,5 +1110,995 @@ details.evidence summary {
 @media (max-width: 640px) {
   .finding-grid {
     grid-template-columns: 1fr;
+  }
+}
+
+/* ─────────────────────────────────────────────────────────────────────────
+ * v2.8 보완(2026-12-28 재심사 대비) — 「잘린 꼬리 X-ray」 · 「이번 주 공개 숫자 86건 분석」 ·
+ * 「내 꼬리표 보관함」 · 「주간 갱신(.ics)」 · 「공유용 진단 카드」 · 디자인 마감
+ * ───────────────────────────────────────────────────────────────────────── */
+
+.kicker {
+  display: inline-block;
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  color: var(--accent);
+  text-transform: none;
+}
+
+/* 카드 기본 마감 — 선은 얇게, 모서리는 둥글게, 숫자는 tabular-nums */
+.draft-box,
+.result-block {
+  border: 1px solid var(--line-strong);
+  border-radius: var(--radius-card);
+  background: var(--paper);
+  box-shadow: var(--shadow-card);
+  overflow: hidden;
+}
+
+.result-head {
+  background: #f7f8fa;
+}
+
+.slot {
+  border-radius: 10px;
+}
+
+.btn {
+  border-radius: 10px;
+  transition: background-color 0.12s ease, border-color 0.12s ease, color 0.12s ease;
+}
+
+.btn:active {
+  transform: translateY(1px);
+}
+
+.btn-ghost {
+  border-color: var(--line-strong);
+  color: var(--muted);
+  background: var(--paper);
+}
+
+.side-card .card-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin-bottom: 8px;
+}
+
+.side-card .card-head h2 {
+  margin: 0;
+}
+
+.pill {
+  display: inline-block;
+  font-size: 10px;
+  font-weight: 800;
+  padding: 2px 8px;
+  border-radius: 999px;
+  border: 1px solid currentColor;
+  white-space: nowrap;
+}
+
+.pill-live {
+  color: var(--ok);
+}
+
+.pill-fallback {
+  color: var(--warn);
+}
+
+/* ── 「잘린 꼬리 X-ray」 ── */
+.xray {
+  margin-top: 18px;
+  border: 1px solid var(--line-strong);
+  border-radius: 16px;
+  background: #fbfcfd;
+  box-shadow: var(--shadow-card);
+  padding: 16px 20px 18px;
+}
+
+.xray-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px 18px;
+}
+
+.xray-title-row h2 {
+  font-size: 17px;
+  letter-spacing: -0.02em;
+  line-height: 1.35;
+  margin: 2px 0 0;
+  word-break: keep-all;
+}
+
+.xray-switch {
+  display: inline-flex;
+  gap: 4px;
+  padding: 4px;
+  border-radius: 999px;
+  background: var(--wash);
+  border: 1px solid var(--line);
+}
+
+.xray-tab {
+  border: 0;
+  background: transparent;
+  border-radius: 999px;
+  padding: 7px 12px;
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--muted);
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  white-space: nowrap;
+}
+
+.xray-tab.is-active {
+  background: var(--ink);
+  color: #fff;
+}
+
+.xray-tab-no {
+  font-weight: 800;
+}
+
+.xray-tab-meta {
+  font-size: 11px;
+  font-weight: 600;
+  opacity: 0.85;
+}
+
+.xray-tab.is-active .xray-tab-meta {
+  color: #dfe6ff;
+}
+
+.xray-preview {
+  margin-top: 12px;
+  border: 1.5px solid var(--warn);
+  border-radius: 12px;
+  padding: 12px 14px;
+  background: #fffaf2;
+}
+
+.xray-safe .xray-preview {
+  border-color: var(--ok);
+  background: #f3faf6;
+}
+
+.xray-preview-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px 10px;
+}
+
+.xray-verdict {
+  display: inline-flex;
+  align-items: center;
+  font-size: 12px;
+  font-weight: 800;
+  padding: 2px 9px;
+  border-radius: 999px;
+  border: 1px solid currentColor;
+  background: #fff;
+}
+
+.xray-verdict.is-warn {
+  color: var(--bad);
+}
+
+.xray-verdict.is-ok {
+  color: var(--ok);
+}
+
+.xray-sentence {
+  margin: 8px 0 4px;
+  font-size: 17px;
+  font-weight: 700;
+  line-height: 1.6;
+  letter-spacing: -0.01em;
+  word-break: keep-all;
+  overflow-wrap: anywhere;
+  font-variant-numeric: tabular-nums;
+}
+
+.xray-risk-line {
+  margin: 4px 0 0;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--warn);
+  word-break: keep-all;
+}
+
+.xray-full {
+  margin-top: 6px;
+  font-size: 12px;
+  color: var(--muted);
+}
+
+.xray-full summary {
+  cursor: pointer;
+  font-weight: 700;
+}
+
+.xray-full-text {
+  margin: 6px 0 0;
+  overflow-wrap: anywhere;
+  word-break: keep-all;
+}
+
+.xray-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 8px;
+  margin-top: 12px;
+}
+
+.tail-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 3px 10px;
+  border-radius: 999px;
+  border: 1px solid;
+  font-size: 12px;
+  font-weight: 700;
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+}
+
+.tail-chip-mark {
+  font-weight: 800;
+}
+
+.tail-chip-state {
+  font-size: 11px;
+  font-weight: 600;
+  opacity: 0.9;
+}
+
+.tail-chip.is-warn {
+  color: var(--bad);
+  border-color: #e7bcbc;
+  background: #fdf3f3;
+}
+
+.tail-chip.is-ok {
+  color: var(--ok);
+  border-color: #b7dcc9;
+  background: #f1faf5;
+}
+
+.tail-chip.is-unknown {
+  color: var(--warn);
+  border-color: #e7c79b;
+  background: #fff8ee;
+}
+
+.xray-rows {
+  list-style: none;
+  padding: 0;
+  margin: 14px 0 0;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.xray-row {
+  display: grid;
+  grid-template-columns: 104px minmax(0, 1fr) minmax(0, 1fr);
+  gap: 6px 14px;
+  align-items: start;
+  padding: 10px 12px;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: var(--paper);
+  transition: border-color 0.12s ease, box-shadow 0.12s ease, opacity 0.12s ease;
+}
+
+.xray-plain .xray-row .xray-before {
+  border-color: #e7bcbc;
+  box-shadow: inset 3px 0 0 #c0392b;
+  padding-left: 10px;
+  border-radius: 6px;
+}
+
+.xray-safe .xray-row .xray-after {
+  border-color: #b7dcc9;
+  box-shadow: inset 3px 0 0 var(--ok);
+  padding-left: 10px;
+  border-radius: 6px;
+}
+
+.xray-plain .xray-row .xray-after,
+.xray-safe .xray-row .xray-before {
+  opacity: 0.55;
+}
+
+.xray-row-title {
+  font-size: 13px;
+  font-weight: 800;
+  letter-spacing: -0.01em;
+  word-break: keep-all;
+  padding-top: 2px;
+}
+
+.cell-tag {
+  display: inline-block;
+  font-size: 10px;
+  font-weight: 800;
+  padding: 1px 7px;
+  border-radius: 999px;
+  border: 1px solid currentColor;
+  white-space: nowrap;
+}
+
+.cell-tag.is-warn {
+  color: var(--bad);
+}
+
+.cell-tag.is-ok {
+  color: var(--ok);
+}
+
+.cell-tag.is-unknown {
+  color: var(--warn);
+}
+
+.xray-cell-text {
+  font-size: 13px;
+  line-height: 1.55;
+  margin-top: 4px;
+  word-break: keep-all;
+  overflow-wrap: anywhere;
+}
+
+.xray-risk {
+  font-size: 12px;
+  line-height: 1.5;
+  color: var(--warn);
+  margin-top: 4px;
+  word-break: keep-all;
+  overflow-wrap: anywhere;
+}
+
+.xray-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  align-items: center;
+  margin-top: 14px;
+}
+
+.xray-status {
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--accent);
+  flex-basis: 100%;
+}
+
+/* ── 「이번 주 공개 숫자 86건 분석」 ── */
+.analysis-card {
+  font-size: 13px;
+}
+
+.analysis-top {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 2px 10px;
+  margin-bottom: 10px;
+}
+
+.analysis-week {
+  font-size: 11px;
+  color: var(--muted);
+  font-variant-numeric: tabular-nums;
+}
+
+.bar-list {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.bar-label {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 2px 8px;
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.bar-label strong {
+  font-size: 15px;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: -0.01em;
+  white-space: nowrap;
+}
+
+.bar-of {
+  font-weight: 500;
+  color: var(--muted);
+}
+
+.bar-label em {
+  font-style: normal;
+  margin-left: 2px;
+}
+
+.bar-track {
+  height: 10px;
+  border-radius: 999px;
+  background: #eceef2;
+  overflow: hidden;
+  margin-top: 4px;
+}
+
+.bar-fill {
+  height: 100%;
+  border-radius: 999px;
+}
+
+.bar-as_of {
+  background: #b42318;
+}
+
+.bar-population {
+  background: #b54708;
+}
+
+.bar-citation {
+  background: #1447c7;
+}
+
+.bar-official {
+  background: #5b6068;
+}
+
+.bar-note {
+  margin-top: 4px;
+  line-height: 1.5;
+  word-break: keep-all;
+  overflow-wrap: anywhere;
+}
+
+.bar-warn {
+  color: #444a52;
+}
+
+ul.analysis-stats {
+  list-style: none;
+  padding: 0;
+  margin: 12px 0 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 6px;
+  color: #1e2227;
+}
+
+ul.analysis-stats li {
+  font-size: 12px;
+  background: var(--wash);
+  border-radius: 999px;
+  padding: 3px 9px;
+  margin: 0;
+}
+
+ul.analysis-stats strong {
+  font-variant-numeric: tabular-nums;
+}
+
+.analysis-jump {
+  display: inline-block;
+  margin-top: 10px;
+  font-weight: 700;
+}
+
+.analysis-section {
+  margin-top: 44px;
+  max-width: 1000px;
+}
+
+.analysis-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.2fr) minmax(0, 0.8fr);
+  gap: 16px;
+  margin-top: 14px;
+}
+
+.analysis-panel {
+  border: 1px solid var(--line-strong);
+  border-radius: var(--radius-card);
+  padding: 14px 16px 16px;
+  background: #fbfcfd;
+  min-width: 0;
+}
+
+.analysis-panel h3 {
+  font-size: 13px;
+  letter-spacing: 0.01em;
+  margin: 0 0 10px;
+}
+
+.analysis-panel h3 + .bar-list {
+  margin-bottom: 16px;
+}
+
+.surface-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  font-size: 12px;
+}
+
+.surface-list li {
+  display: grid;
+  grid-template-columns: minmax(0, 128px) minmax(0, 1fr) 28px;
+  gap: 8px;
+  align-items: center;
+  margin: 0;
+  font-size: 12px;
+  color: #1e2227;
+}
+
+.surface-list li > span:first-child {
+  word-break: keep-all;
+  overflow-wrap: anywhere;
+}
+
+.surface-bar {
+  display: block;
+  height: 8px;
+  background: #eceef2;
+  border-radius: 999px;
+  overflow: hidden;
+}
+
+.surface-bar > span {
+  display: block;
+  height: 100%;
+  background: var(--accent);
+  border-radius: 999px;
+}
+
+.surface-list strong {
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+
+.rep-list {
+  list-style: none;
+  padding: 0;
+  margin: 12px 0 0;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.rep-item {
+  border: 1px solid var(--line);
+  border-radius: var(--radius-card);
+  padding: 12px 14px;
+  background: var(--paper);
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin: 0;
+}
+
+.rep-q {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 2px 10px;
+  align-items: baseline;
+}
+
+.rep-q-text {
+  font-weight: 800;
+  font-size: 15px;
+  letter-spacing: -0.01em;
+  word-break: keep-all;
+}
+
+.rep-main {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 10px;
+  align-items: baseline;
+}
+
+.rep-num {
+  font-weight: 800;
+  font-size: 18px;
+  color: var(--accent);
+  text-decoration: none;
+  border-bottom: 2px solid currentColor;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: -0.01em;
+}
+
+.rep-target {
+  font-weight: 600;
+  font-size: 14px;
+  word-break: keep-all;
+}
+
+.rep-missing {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  align-items: center;
+  width: 100%;
+  font-size: 12px;
+  color: var(--muted);
+  margin-top: 2px;
+}
+
+.rep-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 14px;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+/* ── 「내 꼬리표 보관함」 ── */
+.vault-count {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 2px;
+  background: var(--ink);
+  color: #fff;
+  border-radius: 999px;
+  padding: 2px 10px;
+  font-size: 12px;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.vault-count strong {
+  font-size: 14px;
+}
+
+.vault-empty {
+  margin: 0 0 8px;
+}
+
+.vault-list {
+  list-style: none;
+  padding: 0;
+  margin: 8px 0 6px;
+}
+
+.vault-item {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 6px 10px;
+  padding: 8px 0;
+  border-bottom: 1px dashed var(--line);
+  margin: 0;
+}
+
+.vault-item-main {
+  min-width: 0;
+  flex: 1 1 160px;
+}
+
+.vault-item-title {
+  font-size: 13px;
+  word-break: keep-all;
+  overflow-wrap: anywhere;
+}
+
+.vault-item-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  align-items: center;
+}
+
+.vault-tools {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 12px;
+  align-items: center;
+  margin: 8px 0 4px;
+}
+
+.vault-example {
+  margin-top: 10px;
+  border: 1px dashed var(--line-strong);
+  border-radius: 12px;
+  padding: 10px 12px;
+  background: var(--wash);
+}
+
+.vault-example-head {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 8px;
+  align-items: center;
+  margin-bottom: 4px;
+}
+
+.example-badge {
+  display: inline-block;
+  font-size: 11px;
+  font-weight: 800;
+  border: 1px solid var(--ink);
+  border-radius: 999px;
+  padding: 1px 8px;
+  background: var(--paper);
+  white-space: nowrap;
+}
+
+.vault-example .vault-item-actions {
+  margin-top: 6px;
+}
+
+.vault-manual {
+  margin-top: 8px;
+  font-size: 12px;
+}
+
+.vault-manual summary {
+  cursor: pointer;
+  font-weight: 700;
+  color: var(--accent);
+}
+
+.vault-manual-row {
+  display: flex;
+  gap: 6px;
+  margin-top: 6px;
+}
+
+.vault-manual-row input {
+  flex: 1 1 120px;
+  min-width: 0;
+  min-height: 36px;
+  border: 1px solid var(--line-strong);
+  border-radius: 8px;
+  padding: 6px 8px;
+  font-size: 12px;
+}
+
+.vault-note {
+  margin: 6px 0 0;
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--accent);
+  word-break: keep-all;
+  overflow-wrap: anywhere;
+}
+
+/* ── 「주간 갱신 — 다시 올 이유」 ── */
+.week-facts {
+  font-size: 12px;
+  gap: 4px 10px;
+}
+
+.week-facts dt {
+  white-space: nowrap;
+}
+
+.week-facts dd {
+  word-break: keep-all;
+  overflow-wrap: anywhere;
+  color: #1e2227;
+}
+
+.ics-row {
+  margin-top: 10px;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 6px;
+}
+
+.ics-row .small {
+  line-height: 1.5;
+  word-break: keep-all;
+}
+
+/* ── 「공유용 진단 카드」 ── */
+.share-card {
+  margin-top: 12px;
+  border: 1px solid var(--line-strong);
+  border-radius: 12px;
+  padding: 10px 12px;
+  background: #fbfcfd;
+}
+
+.share-card-head {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 2px 10px;
+  align-items: baseline;
+}
+
+.share-card-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  align-items: center;
+  margin-top: 8px;
+}
+
+.share-card-status {
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--accent);
+  word-break: keep-all;
+  overflow-wrap: anywhere;
+}
+
+.share-card-preview {
+  margin-top: 8px;
+  font-size: 12px;
+}
+
+.share-card-preview summary {
+  cursor: pointer;
+  font-weight: 700;
+}
+
+.share-card-preview img {
+  display: block;
+  max-width: 100%;
+  height: auto;
+  margin-top: 8px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+}
+
+/* 모바일 390 — 여백·타이포·그리드 정리 */
+@media (max-width: 640px) {
+  .xray {
+    padding: 14px 12px 16px;
+    border-radius: 14px;
+  }
+  .xray-title-row h2 {
+    font-size: 15px;
+  }
+  .xray-switch {
+    width: 100%;
+  }
+  .xray-tab {
+    flex: 1 1 0;
+    justify-content: center;
+    padding: 8px 6px;
+    font-size: 12px;
+    flex-wrap: wrap;
+    white-space: normal;
+  }
+  .xray-tab-meta {
+    font-size: 10px;
+  }
+  .xray-sentence {
+    font-size: 15px;
+  }
+  .xray-row {
+    grid-template-columns: 1fr;
+    gap: 6px;
+    padding: 10px;
+  }
+  .analysis-grid {
+    grid-template-columns: 1fr;
+  }
+  .analysis-panel {
+    padding: 12px 12px 14px;
+  }
+  .surface-list li {
+    grid-template-columns: minmax(0, 112px) minmax(0, 1fr) 24px;
+    font-size: 11px;
+  }
+  .rep-item {
+    padding: 10px 12px;
+  }
+  .share-card {
+    padding: 10px;
+  }
+}
+
+
+/* v2.8: 첫 화면 밀도 — X-ray 가 상단에 와도 교열기 입력칸이 빨리 보이도록 여백을 압축 */
+.site-main {
+  padding: 20px 20px 64px;
+}
+
+.hero h1 {
+  font-size: clamp(24px, 3.4vw, 34px);
+  margin-bottom: 6px;
+}
+
+.hero p.lead {
+  font-size: 14px;
+}
+
+.hero .rule {
+  margin-top: 12px;
+}
+
+.xray {
+  margin-top: 14px;
+  padding: 12px 18px 14px;
+}
+
+.xray-title-row h2 {
+  font-size: 15.5px;
+}
+
+.xray-preview {
+  padding: 8px 12px;
+}
+
+.xray-sentence {
+  font-size: 16px;
+  margin: 6px 0 2px;
+}
+
+.xray-chips {
+  margin-top: 8px;
+}
+
+.xray-rows {
+  gap: 6px;
+  margin-top: 10px;
+}
+
+.xray-row {
+  padding: 7px 10px;
+  gap: 4px 12px;
+}
+
+.xray-cell-text {
+  font-size: 12.5px;
+  line-height: 1.45;
+  margin-top: 3px;
+}
+
+.xray-risk {
+  font-size: 11.5px;
+  line-height: 1.45;
+  margin-top: 3px;
+}
+
+.xray-actions {
+  margin-top: 10px;
+}
+
+.editor-layout {
+  margin-top: 16px;
+}
+
+@media (max-width: 640px) {
+  .site-main {
+    padding: 12px 12px 48px;
+  }
+  .xray {
+    padding: 12px 12px 14px;
+  }
+  .xray-sentence {
+    font-size: 15px;
+  }
+  .xray-row {
+    padding: 8px 10px;
   }
 }

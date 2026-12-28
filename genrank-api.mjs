@@ -206,6 +206,57 @@ export function latestCompletedWeek(runsJson) {
   return weeks.length ? weeks[weeks.length - 1] : null;
 }
 
+/** YYYY-MM-DD 에 일수를 더한 날짜(UTC 달력 연산 — 시간대 영향 없음). */
+export function addDaysIso(isoDate, days) {
+  const m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(String(isoDate || ""));
+  if (!m) return null;
+  const d = new Date(Date.UTC(Number(m[1]), Number(m[2]) - 1, Number(m[3])));
+  d.setUTCDate(d.getUTCDate() + Number(days || 0));
+  return d.toISOString().slice(0, 10);
+}
+
+/**
+ * /runs 2주 조회 응답을 주별로 묶는다 (실제 응답에 있는 필드만 — week_start·status·questions_completed·questions_total·completed_at·runs 수).
+ * 같은 주에 failed 실행과 completed 실행이 함께 있으면 completed 실행을 그 주의 상태로 고른다.
+ * 반환: [{ week, completed, status, questionsCompleted, questionsTotal, completedAt, completedRuns, failedRuns }] (최신 주 먼저)
+ */
+export function summarizeRunsWeeks(runsJson) {
+  const list = (runsJson && (runsJson.runs || runsJson.data)) || [];
+  const byWeek = new Map();
+  for (const r of list) {
+    const w = (r && (r.week_start || r.week)) || null;
+    if (!w) continue;
+    let e = byWeek.get(w);
+    if (!e) {
+      e = {
+        week: w,
+        completed: false,
+        status: null,
+        questionsCompleted: null,
+        questionsTotal: null,
+        completedAt: null,
+        completedRuns: 0,
+        failedRuns: 0,
+      };
+      byWeek.set(w, e);
+    }
+    if (isCompletedRun(r)) {
+      e.completed = true;
+      e.completedRuns += 1;
+      // 같은 주에 완료 실행이 여러 개면 첫 completed 실행(응답 순서 = 최신 started_at 먼저)의 질문 수를 쓴다 — pickCompletedRun 과 같은 실행
+      if (e.questionsCompleted === null) {
+        e.status = String(r.status || "completed");
+        e.questionsCompleted = r.questions_completed ?? null;
+        e.questionsTotal = r.questions_total ?? null;
+        e.completedAt = r.completed_at ?? null;
+      }
+    } else {
+      e.failedRuns += 1;
+    }
+  }
+  return Array.from(byWeek.values()).sort((a, b) => (a.week < b.week ? 1 : a.week > b.week ? -1 : 0));
+}
+
 /**
  * 빌드 시 GenRank.com API v2 로 확인한 출처 정보(첫 HTML 에 표시).
  *
@@ -230,6 +281,8 @@ export async function collectBuildProvenance(options = {}) {
     fetchedAt,
     calls: [],
     runs: null,
+    runsWeeks: [],
+    apiMeta: null,
     latestCompletedWeek: null,
     question: null,
     hashChecks: [],
@@ -262,6 +315,16 @@ export async function collectBuildProvenance(options = {}) {
       quotaLimitDay: runsRes.quota.limitDay,
     });
     base.latestCompletedWeek = latestCompletedWeek(runsRes.json);
+    // /runs 2주 응답 전체를 주별로 요약(현재 주·이전 주 완료 기록 — 응답에 있는 필드만)
+    base.runsWeeks = summarizeRunsWeeks(runsRes.json);
+    const rm = (runsRes.json && runsRes.json.meta) || {};
+    base.apiMeta = {
+      apiVersion: rm.api_version ?? null,
+      language: rm.language ?? null,
+      scope: rm.scope ?? null,
+      methodologyVersion: rm.methodology_version ?? null,
+      generatedAt: rm.generated_at ?? null,
+    };
     if (weekRun) {
       base.runs = {
         week: weekRun.week_start || weekRun.week,
@@ -300,12 +363,16 @@ export async function collectBuildProvenance(options = {}) {
       base.hashChecks = hashChecks;
       base.hashCompared = hashChecks.filter((h) => h.matchesSnapshot !== null).length;
       base.hashMatched = hashChecks.filter((h) => h.matchesSnapshot === true).length;
+      const responseModelIds = new Set(responses.map((r) => r.model_id).filter(Boolean));
+      const responseOkCount = responses.filter((r) => !r.status || String(r.status).toLowerCase() === "ok").length;
       base.question = {
         slug: q.slug || slug,
         text: q.text || "",
         weekStart: qRes.json.week_start ?? null,
         methodologyVersion: qRes.json.methodology_version ?? null,
         responseCount: responses.length,
+        responseModelCount: responseModelIds.size,
+        responseOkCount,
         pageUrl: genrankQuestionPageUrl(q.slug || slug),
       };
     }

@@ -5,7 +5,7 @@
    ▲ Next.js 15.5.31
 
    Creating an optimized production build ...
- ✓ Compiled successfully in 5.3s
+ ✓ Compiled successfully in 5.6s
    Linting and checking validity of types ...
    Collecting page data ...
    Generating static pages (0/107) ...
@@ -22,7 +22,7 @@
  ✓ Exporting (2/2)
 
 Route (app)                                                   Size  First Load JS
-┌ ○ /                                                      35.1 kB         175 kB
+┌ ○ /                                                      41.1 kB         181 kB
 ├ ○ /_not-found                                              995 B         104 kB
 ├ ○ /method                                                  164 B         106 kB
 ├ ○ /my                                                       3 kB         143 kB
@@ -31,8 +31,8 @@ Route (app)                                                   Size  First Load J
 ├   ├ /q/logistics-moving-transactional-small-moving
 ├   ├ /q/home-remodeling-transactional-apartment
 ├   └ [+4 more paths]
-├ ○ /robots.txt                                              127 B         103 kB
-├ ○ /sitemap.xml                                             127 B         103 kB
+├ ○ /robots.txt                                              131 B         103 kB
+├ ○ /sitemap.xml                                             131 B         103 kB
 ├ ● /t/[claimId]                                           1.07 kB         111 kB
 ├   ├ /t/clm_442f6536dfdc
 ├   ├ /t/clm_72bc10c00c12
@@ -52,4 +52,4 @@ Route (app)                                                   Size  First Load J
 ○  (Static)  prerendered as static content
 ●  (SSG)     prerendered as static HTML (uses generateStaticParams)
 
-BUILD GUARD: PASS (out 319 files · data 90 files · placeholder 0 · absolute tail URL 0 · basePath dup 0 · site=(unset → window.location.origin))
+BUILD GUARD: PASS (out 320 files · data 90 files · placeholder 0 · absolute tail URL 0 · basePath dup 0 · site=(unset → window.location.origin))

@@ -66,14 +66,29 @@ export async function generateMetadata({ params }: { params: Promise<{ claimId: 
   const tag = readTag(claimId);
   const c = resolveOriginalClaim(claimId, tag);
   if (!c) return { title: "꼬리표를 찾지 못했습니다" };
+  const title = `꼬리표 — ${c.rawNumber} (${c.target})`;
+  const desc = `${c.aiSurface} ${c.measuredAt} 답변의 ${c.rawNumber} 꼬리표. ${c.publicExcerpt} 출처: GenRank.com`;
+  const ogDesc = `${c.aiSurface} ${c.measuredAt} 답변의 숫자 인용 기록 · 빠진 꼬리 ${c.missingConditions.length}개. 출처: GenRank.com`;
+  // v2.8: 꼬리표마다 고유 OG 이미지 (scripts/og_pages.py 가 생성 → public/og/claim/{claimId}.png)
+  const ogImage = `/og/claim/${claimId}.png`;
   return {
-    title: `꼬리표 — ${c.rawNumber} (${c.target})`,
-    description: `${c.aiSurface} ${c.measuredAt} 답변의 ${c.rawNumber} 꼬리표. ${c.publicExcerpt} 출처: GenRank.com`,
+    title,
+    description: desc,
     alternates: { canonical: `/t/${claimId}/` },
     openGraph: {
-      title: `꼬리표 — ${c.rawNumber} (${c.target})`,
-      description: `${c.aiSurface} ${c.measuredAt} 답변의 숫자 인용 기록. 출처: GenRank.com`,
-      images: ["/og.png"],
+      title,
+      description: ogDesc,
+      type: "article",
+      url: `/t/${claimId}/`,
+      siteName: "숫자꼬리 NumTrail",
+      locale: "ko_KR",
+      images: [{ url: ogImage, width: 1200, height: 630, alt: `${c.rawNumber} (${c.target}) 꼬리표` }],
+    },
+    twitter: {
+      card: "summary_large_image",
+      title,
+      description: ogDesc,
+      images: [ogImage],
     },
   };
 }

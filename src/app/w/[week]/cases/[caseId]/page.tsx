@@ -44,6 +44,7 @@ export async function generateMetadata({ params }: { params: Promise<{ week: str
   const { caseId } = await params;
   const c = casesFile.cases.find((x) => x.id === caseId) as (typeof casesFile.cases)[number] | undefined;
   if (!c) return { title: "사례를 찾지 못했습니다" };
+  const ogImage = `/og/case/${caseId}.png`;
   return {
     title: `${c.headline}`,
     description: c.subhead.slice(0, 150),
@@ -51,7 +52,15 @@ export async function generateMetadata({ params }: { params: Promise<{ week: str
     openGraph: {
       title: c.headline,
       description: c.subhead.slice(0, 150),
-      images: ["/og.png"],
+      type: "article",
+      url: `/w/${WEEK}/cases/${caseId}/`,
+      images: [{ url: ogImage, width: 1200, height: 630, alt: c.headline }],
+    },
+    twitter: {
+      card: "summary_large_image",
+      title: c.headline,
+      description: c.subhead.slice(0, 150),
+      images: [ogImage],
     },
   };
 }

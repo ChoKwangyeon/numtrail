@@ -15,12 +15,13 @@
 import publicIndex from "@/data/public_index_v2_7.json";
 import publicCases from "@/data/public_cases_v2_7.json";
 import {
+  addDaysIso,
   collectBuildProvenance,
   GENRANK_API_DOCS_URL,
   genrankQuestionPageUrl,
   type GenrankBuildProvenance,
 } from "../../genrank-api.mjs";
-import type { PublicIndex } from "@/lib/schema";
+import type { CitationStatus, PublicIndex } from "@/lib/schema";
 
 const index = publicIndex as unknown as PublicIndex;
 
@@ -174,5 +175,283 @@ export function buildSnapshotMeta(): SnapshotMeta {
     surfaceNames: index.surface_names,
     apiBaseDocUrl: "https://www.genrank.com/data/api",
     apiDocsUrl: GENRANK_API_DOCS_URL,
+  };
+}
+
+/* ──────────────────────────────────────────────────────────────────────────
+ * v2.7 보완(2026-12-28 재심사 대비) — 첫 화면 「이번 주 공개 숫자 86건 분석」 ·
+ * 주간 갱신 요약 · 질문별 대표 사례. 모두 public_index_v2_7.json 의 claim 필드와
+ * 빌드 시 /runs 응답에서만 계산한다(지어낸 수 없음).
+ * ────────────────────────────────────────────────────────────────────────── */
+
+export interface AnalysisRow {
+  key: "as_of" | "population" | "citation" | "official";
+  label: string;
+  count: number;
+  total: number;
+  pct: number;
+  note: string;
+  /** 이 꼬리가 빠지면 어떻게 오해되는지 1줄 (해석 — 숫자가 아니라 설명) */
+  warn: string;
+}
+
+export interface AnalysisStats {
+  week: string;
+  methodologyVersion: string;
+  totalClaims: number;
+  questionCount: number;
+  surfaceCount: number;
+  measuredWeekCount: number;
+  measuredWeeks: string[];
+  surfaces: { name: string; count: number }[];
+}
+
+export interface SnapshotAnalysis {
+  rows: AnalysisRow[];
+  stats: AnalysisStats;
+}
+
+export interface QuestionExample {
+  slug: string;
+  questionText: string;
+  genrankUrl: string;
+  claimCount: number;
+  rep: {
+    claimId: string;
+    rawNumber: string;
+    target: string;
+    aiSurface: string;
+    missing: string[];
+    tailPath: string;
+    citationStatus: CitationStatus;
+  };
+}
+
+/** missingConditions 라벨의 괄호 안 영문 필드명을 떼어 사람이 읽는 짧은 이름으로 */
+export function shortMissingLabel(m: string): string {
+  const i = m.indexOf("(");
+  return (i > 0 ? m.slice(0, i) : m).trim();
+}
+
+/** 「이번 주 공개 숫자 86건 분석」 — 공개 색인 claim 필드에서만 계산 */
+export function buildAnalysis(): SnapshotAnalysis {
+  const claims = index.claims;
+  const total = claims.length;
+  const pct = (n: number) => Math.round((n / total) * 100);
+  const missAsOf = claims.filter((c) => c.missingConditions.some((m) => m.startsWith("기준 시점"))).length;
+  const missPop = claims.filter((c) => c.missingConditions.some((m) => m.startsWith("범위·모집단"))).length;
+  const answerLevel = claims.filter((c) => c.citationStatus === "answer_level").length;
+  const direct = claims.filter((c) => c.citationStatus === "direct_confirmed").length;
+  const officialUnchecked = claims.filter((c) => c.officialSourceCheck === "not_performed").length;
+  const wt = index.weekly_tracking;
+  const surfaceCounts = new Map<string, number>();
+  for (const c of claims) surfaceCounts.set(c.aiSurface, (surfaceCounts.get(c.aiSurface) ?? 0) + 1);
+  const rows: AnalysisRow[] = [
+    {
+      key: "as_of",
+      label: "기준 시점 미복원",
+      count: missAsOf,
+      total,
+      pct: pct(missAsOf),
+      note: "AI 답변에서 '언제 기준인지'를 원문으로 복원하지 못한 숫자",
+      warn: "언제 기준인지 없이 옮기면 오래된 가격을 오늘 값처럼 인용하게 됩니다.",
+    },
+    {
+      key: "population",
+      label: "범위·모집단 미복원",
+      count: missPop,
+      total,
+      pct: pct(missPop),
+      note: "어디를 대상으로 센 값인지(전국·서울, 민간·공공 등) 원문에서 복원하지 못한 숫자",
+      warn: "범위가 빠지면 전국 값과 서울 값, 민간과 공공을 섞어 비교하게 됩니다.",
+    },
+    {
+      key: "citation",
+      label: "답변 단위 인용",
+      count: answerLevel,
+      total,
+      pct: pct(answerLevel),
+      note: `출처가 '이 답변의 인용 목록' 수준인 숫자 — 그 숫자 자체를 가리키는 출처가 확인된 숫자는 ${direct}개`,
+      warn: "인용 목록만 있으면 이 문장의 출처라고 단정할 수 없습니다.",
+    },
+    {
+      key: "official",
+      label: "공식 원자료 미대조",
+      count: officialUnchecked,
+      total,
+      pct: pct(officialUnchecked),
+      note: "아직 공식 원자료와 대조하지 않은 숫자",
+      warn: "공식 통계·고시와 대조하지 않았으니 확정값처럼 쓰지 않습니다.",
+    },
+  ];
+  const stats: AnalysisStats = {
+    week: index.generated_for_week,
+    methodologyVersion: index.methodology_version,
+    totalClaims: total,
+    questionCount: new Set(claims.map((c) => c.questionSlug)).size,
+    surfaceCount: index.surface_names.length,
+    measuredWeekCount: wt?.week_count ?? 1,
+    measuredWeeks: wt?.measured_weeks ?? [index.generated_for_week],
+    surfaces: index.surface_names.map((name) => ({ name, count: surfaceCounts.get(name) ?? 0 })),
+  };
+  return { rows, stats };
+}
+
+/** 질문 7개 → 대표 숫자 1개(빠진 꼬리가 가장 많은 claim) + 꼬리표·GenRank 원문 링크 */
+export function buildQuestionExamples(): QuestionExample[] {
+  const map = new Map<string, QuestionExample>();
+  for (const c of index.claims) {
+    let q = map.get(c.questionSlug);
+    if (!q) {
+      q = {
+        slug: c.questionSlug,
+        questionText: c.questionText,
+        genrankUrl: c.genrankQuestionUrl || genrankQuestionPageUrl(c.questionSlug),
+        claimCount: 0,
+        rep: {
+          claimId: c.claimId,
+          rawNumber: c.rawNumber,
+          target: c.target,
+          aiSurface: c.aiSurface,
+          missing: c.missingConditions.map(shortMissingLabel),
+          tailPath: c.tailPath,
+          citationStatus: c.citationStatus,
+        },
+      };
+      map.set(c.questionSlug, q);
+    }
+    q.claimCount += 1;
+    // 대표: 빠진 꼬리(조건)가 가장 많은 claim — 같으면 먼저 나온 claim
+    if (c.missingConditions.length > q.rep.missing.length) {
+      q.rep = {
+        claimId: c.claimId,
+        rawNumber: c.rawNumber,
+        target: c.target,
+        aiSurface: c.aiSurface,
+        missing: c.missingConditions.map(shortMissingLabel),
+        tailPath: c.tailPath,
+        citationStatus: c.citationStatus,
+      };
+    }
+  }
+  return Array.from(map.values()).sort((a, b) => b.claimCount - a.claimCount);
+}
+
+export interface WeeklySummary {
+  mode: "live" | "snapshot-fallback";
+  /** 이 사이트 스냅샷이 기록한 측정 주 */
+  siteWeek: string;
+  siteWeeks: string[];
+  siteWeekCount: number;
+  siteHonestLabel: string;
+  /** 빌드 때 GenRank.com API /runs 에서 확인한 이 사이트 주의 완료 실행 (live 일 때만) */
+  liveCurrent: {
+    week: string;
+    status: string;
+    questionsCompleted: number | null;
+    questionsTotal: number | null;
+    completedAt: string | null;
+  } | null;
+  /** /runs 2주 조회에서 이 사이트 주가 아닌 다른 주의 완료 기록 (이전 주) */
+  livePrevious: {
+    week: string;
+    status: string;
+    questionsCompleted: number | null;
+    questionsTotal: number | null;
+    completedAt: string | null;
+  } | null;
+  /** /runs 응답에 있던 주 목록 (최신 먼저) */
+  liveWeeksObserved: string[];
+  /** 다음 측정 주(YYYY-MM-DD) — 완료된 최신 주 + 7일. live 면 API 확인, fallback 이면 스냅샷 주 기준 예상 */
+  nextWeek: string;
+  nextWeekIsEstimate: boolean;
+  /** 다음 주간 알림(월요일 09:00 KST) */
+  nextReminder: { date: string; weekdayKo: string; time: string; daysUntil: number };
+  icsPath: string;
+}
+
+const WEEKDAY_KO = ["일", "월", "화", "수", "목", "금", "토"];
+
+/** 기준 시각(now) 이후의 다음 월요일 09:00 KST */
+export function nextMondayNineKst(now: Date = new Date()): { date: string; weekdayKo: string; time: string; daysUntil: number } {
+  const kstMs = now.getTime() + 9 * 3600 * 1000;
+  const k = new Date(kstMs);
+  const y = k.getUTCFullYear();
+  const mo = k.getUTCMonth();
+  const d = k.getUTCDate();
+  const dow = k.getUTCDay();
+  let add = (1 - dow + 7) % 7;
+  let cand = Date.UTC(y, mo, d + add, 9, 0, 0) - 9 * 3600 * 1000;
+  if (cand <= now.getTime()) {
+    add += 7;
+    cand = Date.UTC(y, mo, d + add, 9, 0, 0) - 9 * 3600 * 1000;
+  }
+  const date = new Date(Date.UTC(y, mo, d + add)).toISOString().slice(0, 10);
+  return { date, weekdayKo: "월", time: "09:00", daysUntil: Math.max(1, Math.ceil((cand - now.getTime()) / 86400000)) };
+}
+
+/** 주간 갱신 요약 — 빌드의 /runs 응답(provenance.runsWeeks)과 스냅샷 weekly_tracking 을 합친다 */
+export function buildWeeklySummary(provenance: GenrankBuildProvenance, now: Date = new Date()): WeeklySummary {
+  const wt = index.weekly_tracking;
+  const siteWeek = index.generated_for_week;
+  const siteWeeks = wt?.measured_weeks ?? [siteWeek];
+  const live = provenance.mode === "live";
+  const weeks = live && Array.isArray(provenance.runsWeeks) ? provenance.runsWeeks : [];
+  const cur = weeks.find((w) => w.week === siteWeek) ?? null;
+  const prev = weeks.find((w) => w.week !== siteWeek && w.completed) ?? null;
+  const latestLive = weeks.find((w) => w.completed)?.week ?? null;
+  const baseWeek = live && latestLive ? latestLive : siteWeek;
+  const nextWeek = addDaysIso(baseWeek, 7) ?? siteWeek;
+  return {
+    mode: provenance.mode,
+    siteWeek,
+    siteWeeks,
+    siteWeekCount: wt?.week_count ?? 1,
+    siteHonestLabel: wt?.honest_label ?? "측정 시점 고정 기록",
+    liveCurrent: live && cur ? { week: cur.week, status: cur.status ?? "completed", questionsCompleted: cur.questionsCompleted, questionsTotal: cur.questionsTotal, completedAt: cur.completedAt } : null,
+    livePrevious: live && prev ? { week: prev.week, status: prev.status ?? "completed", questionsCompleted: prev.questionsCompleted, questionsTotal: prev.questionsTotal, completedAt: prev.completedAt } : null,
+    liveWeeksObserved: weeks.map((w) => w.week),
+    nextWeek,
+    nextWeekIsEstimate: !(live && latestLive),
+    nextReminder: nextMondayNineKst(now),
+    icsPath: "/numtrail-weekly.ics",
+  };
+}
+
+export { WEEKDAY_KO };
+
+export interface LiveStats {
+  mode: "live" | "snapshot-fallback";
+  apiVersion: string | null;
+  methodologyVersion: string | null;
+  week: string | null;
+  currentWeekQuestionsCompleted: number | null;
+  currentWeekQuestionsTotal: number | null;
+  completedAt: string | null;
+  questionResponseCount: number | null;
+  questionResponseModelCount: number | null;
+  questionResponseOkCount: number | null;
+  hashMatched: number;
+  hashCompared: number;
+  fetchedAt: string;
+}
+
+/** 빌드 때 GenRank.com API v2 로 확인한 값(화면 표시용 — 키 없는 빌드에서는 null) */
+export function buildLiveStats(provenance: GenrankBuildProvenance): LiveStats {
+  const live = provenance.mode === "live";
+  return {
+    mode: provenance.mode,
+    apiVersion: live ? provenance.apiMeta?.apiVersion ?? null : null,
+    methodologyVersion: live ? provenance.apiMeta?.methodologyVersion ?? null : null,
+    week: live && provenance.runs ? provenance.runs.week : null,
+    currentWeekQuestionsCompleted: live && provenance.runs ? provenance.runs.questionsCompleted : null,
+    currentWeekQuestionsTotal: live && provenance.runs ? provenance.runs.questionsTotal : null,
+    completedAt: live && provenance.runs ? provenance.runs.completedAt : null,
+    questionResponseCount: live && provenance.question ? provenance.question.responseCount : null,
+    questionResponseModelCount: live && provenance.question ? provenance.question.responseModelCount : null,
+    questionResponseOkCount: live && provenance.question ? provenance.question.responseOkCount : null,
+    hashMatched: live ? provenance.hashMatched : 0,
+    hashCompared: live ? provenance.hashCompared : 0,
+    fetchedAt: provenance.fetchedAt,
   };
 }

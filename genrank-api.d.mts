@@ -64,6 +64,28 @@ export function isCompletedRun(run: { status?: string } | null | undefined): boo
 export function pickCompletedRun(runsJson: any, week: string): any | null;
 // eslint-disable-next-line @typescript-eslint/no-explicit-any
 export function latestCompletedWeek(runsJson: any): string | null;
+export function addDaysIso(isoDate: string, days: number): string | null;
+
+export interface GenrankRunsWeek {
+  week: string;
+  completed: boolean;
+  status: string | null;
+  questionsCompleted: number | null;
+  questionsTotal: number | null;
+  completedAt: string | null;
+  completedRuns: number;
+  failedRuns: number;
+}
+// eslint-disable-next-line @typescript-eslint/no-explicit-any
+export function summarizeRunsWeeks(runsJson: any): GenrankRunsWeek[];
+
+export interface GenrankApiMeta {
+  apiVersion: string | null;
+  language: string | null;
+  scope: string | null;
+  methodologyVersion: string | null;
+  generatedAt: string | null;
+}
 
 export interface GenrankBuildCall {
   path: string;
@@ -97,6 +119,8 @@ export interface GenrankBuildQuestion {
   weekStart: string | null;
   methodologyVersion: string | null;
   responseCount: number;
+  responseModelCount: number;
+  responseOkCount: number;
   pageUrl: string;
 }
 
@@ -109,6 +133,8 @@ export interface GenrankBuildProvenance {
   fetchedAt: string;
   calls: GenrankBuildCall[];
   runs: GenrankBuildRuns | null;
+  runsWeeks: GenrankRunsWeek[];
+  apiMeta: GenrankApiMeta | null;
   latestCompletedWeek: string | null;
   question: GenrankBuildQuestion | null;
   hashChecks: GenrankHashCheck[];

@@ -21,6 +21,8 @@ import {
   type TailStatus,
 } from "@/lib/schema";
 import { FIELD_KEY, FIELD_SHORT, REASON_LABEL, RELATION_LABEL, ROLE_LABEL, STATE_CODE, STATE_LABEL } from "@/lib/labels";
+import TailCompare from "@/components/TailCompare";
+import ShareCard from "@/components/ShareCard";
 
 const index = publicIndex as unknown as PublicIndex;
 const SUPPORTED_ITEMS = ["타이어", "원룸 이사", "아파트 인테리어", "산후조리원", "스드메", "공기청정기"];
@@ -79,7 +81,16 @@ function shortField(field: string): string {
   return FIELD_SHORT[field] ?? field;
 }
 
-export default function EditorApp({ initialSentence = "", demoChipLabel = "" }: { initialSentence?: string; demoChipLabel?: string } = {}) {
+export default function EditorApp({
+  initialSentence = "",
+  demoChipLabel = "",
+  asideTop = null,
+}: {
+  initialSentence?: string;
+  demoChipLabel?: string;
+  /** 서버(page.tsx)에서 렌더해 넘기는 사이드바 상단 카드 — 분석 · 보관함 · 주간 갱신 */
+  asideTop?: React.ReactNode;
+} = {}) {
   // 첫 화면: 서버(빌드)에서 넘긴 예시 문장으로 데모 결과를 미리 보여 준다 — 첫 HTML 에 결과·GenRank 질문 링크가 들어간다.
   const [input, setInput] = useState(initialSentence);
   const [result, setResult] = useState<MatcherResult | null>(() => (initialSentence ? matchSentence(index, initialSentence) : null));
@@ -175,6 +186,7 @@ export default function EditorApp({ initialSentence = "", demoChipLabel = "" }: 
         const next = Array.from(new Set([claim.claimId, ...prev])).slice(0, 100);
         localStorage.setItem(key, JSON.stringify(next));
         localStorage.removeItem(`numtrail_claim_${claim.claimId}`);
+        window.dispatchEvent(new Event("numtrail-vault-changed"));
         void plain;
       } catch {
         // localStorage 사용 불가 시 무시
@@ -200,6 +212,13 @@ export default function EditorApp({ initialSentence = "", demoChipLabel = "" }: 
     return out;
   };
 
+  const previewClaimForXray = useMemo(() => {
+    if (!initialSentence) return null;
+    const r = matchSentence(index, initialSentence);
+    for (const t of r.tokens) if (t.selected) return t.selected.claim;
+    return null;
+  }, [initialSentence]);
+
   const selectedClaim = useMemo(() => {
     if (!result) return null;
     for (let i = 0; i < result.tokens.length; i++) {
@@ -223,6 +242,8 @@ export default function EditorApp({ initialSentence = "", demoChipLabel = "" }: 
         </p>
         <div className="rule" />
       </section>
+
+      {previewClaimForXray ? <TailCompare claim={previewClaimForXray} plainSentence={initialSentence} /> : null}
 
       <div className="editor-layout">
         <div>
@@ -276,6 +297,7 @@ export default function EditorApp({ initialSentence = "", demoChipLabel = "" }: 
         </div>
 
         <aside className="side-panel" aria-label="근거 정보와 한계">
+          {asideTop}
           <div className="side-card">
             <h2>이 숫자는 어디서 왔나</h2>
             {selectedClaim ? (
@@ -608,6 +630,7 @@ function EditorCard({
             GenRank 질문 페이지 ↗
           </a>
         </div>
+        <ShareCard claim={claim} sentence={sentenceShort} origin={origin} userConditions={userConds} stateLabel={badgeLabel} />
         <div className="meta-line">
           <span>인용 상태: {CITATION_STATUS_LABEL[claim.citationStatus]}</span>
           <span>공식 원자료 대조: {OFFICIAL_CHECK_LABEL[claim.officialSourceCheck]}</span>

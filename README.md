@@ -13,7 +13,25 @@ AI 답변·기사에서 숫자를 글에 옮기기 직전에 쓰는 도구입니
 - 아키텍처: **정적 Export Next.js 15 + 순수 정적 JSON** — 빌드(`next build`) 때 GenRank.com API v2 를 실제로 호출해 측정 주·응답 해시를 확인하고(`genrank-api.mjs`), 방문 시 브라우저는 API 를 호출하지 않습니다(브라우저 번들에 키 0)
 - 앱 버전: **v0.2.7** (스냅샷 v2.7)
 - 공개 주소: **https://chokwangyeon.github.io/numtrail/** · 저장소: **github.com/chokwangyeon/numtrail** (public · GitHub Pages 배포)
-- 공모전: GenRank 2027 개발 트랙 제출(2026-12-28 18:28 KST · 시연 영상 https://youtu.be/bUpdiy3jQdk) → 1차 예선 「GenRank.com API를 씀」 항목 불통과(심사 AI 가 `scripts/` 아래 호출 코드를 보지 못함) → **API 호출을 저장소 루트 `genrank-api.mjs` 로 올리고, 빌드 때 실제 호출 + 첫 HTML 에 호출 기록·질문 링크·데모 결과를 노출**해 같은 날 재제출.
+- 공모전: GenRank 2027 개발 트랙 제출(2026-12-28 18:28 KST · 시연 영상 https://youtu.be/bUpdiy3jQdk) → 1차 예선 「GenRank.com API를 씀」 항목 불통과(심사 AI 가 `scripts/` 아래 호출 코드를 보지 못함) → **API 호출을 저장소 루트 `genrank-api.mjs` 로 올리고, 빌드 때 실제 호출 + 첫 HTML 에 호출 기록·질문 링크·데모 결과를 노출**해 같은 날 재제출 → **예선 통과 · 공개됨 (AI 1차 점수 50.0 / 80)** → 심사평의 감점 5항목을 보완한 **보완 2(잘린 꼬리 X-ray · 공유용 진단 카드 · 86건 분석 카드 · 내 꼬리표 보관함 · 주간 갱신 .ics · 페이지별 OG 이미지)** 배포.
+- 첫 화면 구성: 히어로 → **「잘린 꼬리 X-ray」**(일반 복사 vs 꼬리까지 복사 실시간 비교) → 교열기(예시 결과 미리 채움) + 사이드바(**86건 분석 카드 · 내 꼬리표 보관함 · 주간 갱신 .ics**) → **질문별 대표 사례 7개** → GenRank API 근거·질문 링크 표 → 데이터에서 드러난 사실.
+
+## 메타데이터 / 라우트 표 (검색 노출 — 페이지마다 고유 title · description · openGraph · images)
+
+모든 라우트는 정적 export(`output: export`)이고, 동적 라우트는 각각의 `generateMetadata` 가 **페이지별로 다른** 메타데이터를 만듭니다. `metadataBase` 는 `src/app/layout.tsx` 가 배포 주소(`NEXT_PUBLIC_SITE_URL` + `NEXT_PUBLIC_BASE_PATH`)로 설정합니다.
+
+| 라우트 | 페이지 수 | 메타데이터 파일 | 고유 `title` 예시 (빌드된 `out/` HTML) | `meta description` 예시 | `og:image` (빌드된 HTML) |
+|---|---|---|---|---|---|
+| `/` | 1 | `src/app/page.tsx` (`metadata`) + `src/app/layout.tsx` | `숫자꼬리 NumTrail — 숫자를 붙여넣으면 빠진 조건을 찾아 꼬리까지 복사합니다` | `붙여 넣은 문장에서 조건이 빠진 숫자를 찾아 … 출처: GenRank.com · 측정 주 2026-12-27 · 방법론 7.3.` | `https://chokwangyeon.github.io/numtrail/og.png` |
+| `/q/{slug}` | 7 | `src/app/q/[slug]/page.tsx` (`generateMetadata`) | `가성비 좋은 타이어는? — 숫자꼬리 NumTrail` | `가성비 좋은 타이어는? 질문의 2026-12-27 주 GenRank.com 저장 스냅샷에서 찾은 숫자 6개. 출처: GenRank.com` | `https://chokwangyeon.github.io/numtrail/og/question/tires-offer-value-price-ko.png` (질문마다 다른 파일) |
+| `/t/{claimId}` | 86 | `src/app/t/[claimId]/page.tsx` (`generateMetadata`) | `꼬리표 — 94,000원 (금호 솔루스 TA21) — 숫자꼬리 NumTrail` | `Naver AI Briefing 2026-12-27 00:22:40 KST 답변의 94,000원 꼬리표. … 출처: GenRank.com` | `https://chokwangyeon.github.io/numtrail/og/claim/clm_4885d96a611b.png` (꼬리표마다 다른 파일) |
+| `/w/{week}/cases/{caseId}` | 6 | `src/app/w/[week]/cases/[caseId]/page.tsx` (`generateMetadata`) | `금호 솔루스 TA21 94,000원 — 규격·장착비·조회 시점이 없습니다 — 숫자꼬리 NumTrail` | 사례 `subhead` (≤150자) | `https://chokwangyeon.github.io/numtrail/og/case/case-03-tire-ta21.png` (사례마다 다른 파일) |
+| `/method/` | 1 | `src/app/method/page.tsx` (`metadata`) | `방법론·출처·한계 — 숫자꼬리 NumTrail` | 숫자꼬리의 데이터 출처(GenRank.com), 정적 스냅샷 구조, … 정정 기록. | `https://chokwangyeon.github.io/numtrail/og.png` |
+| `/my/` | 1 | `src/app/my/layout.tsx` (`metadata`) | `내 숫자 꼬리표 보관함 — 숫자꼬리 NumTrail` | 「꼬리까지 복사」로 저장한 숫자 꼬리표 목록. 이 브라우저(localStorage)에만 저장되며 서버 저장은 없습니다. 출처: GenRank.com | `https://chokwangyeon.github.io/numtrail/og.png` |
+
+- 각 동적 라우트의 `generateMetadata` 는 `title` · `description` · `alternates.canonical` · `openGraph`(`type: "article"`, `url`, `siteName`, `locale`, **고유 `images`** 1200×630 + `alt`) · `twitter`(`card: summary_large_image`, `title`, `description`, `images`)를 반환합니다.
+- 고유 OG 이미지 99장(`public/og/question/{slug}.png` 7 · `public/og/claim/{claimId}.png` 86 · `public/og/case/{caseId}.png` 6, 1200×630 PNG)을 **`scripts/og_pages.py`** 가 공개 스냅샷에서 생성했습니다(지어낸 수 없음 · 외부 API 0 · Noto Sans CJK KR).
+- 빌드된 HTML 확인: `out/q/tires-offer-value-price-ko/index.html` · `out/t/clm_4885d96a611b/index.html` · `out/w/2026-12-27/cases/case-03-tire-ta21/index.html` 에 각각 다른 `<title>` · `<meta name="description">` · `<link rel="canonical">` · `<meta property="og:title|og:description|og:url|og:image|og:type">` · `<meta name="twitter:card|twitter:title|twitter:image">` 가 들어 있습니다(배포 빌드에서 `og:image` 는 `https://chokwangyeon.github.io/numtrail/og/…` 절대주소).
 
 ## GenRank.com API 사용 위치 (심사용 요약)
 
@@ -71,22 +89,33 @@ curl -s https://chokwangyeon.github.io/numtrail/ | grep -c 'genrank.com'   # 질
 
 | 화면 | 경로 | 내용 |
 |---|---|---|
-| 교열기(첫 화면) | `/` | 빈 입력칸 + 예시 칩 4개 → 4상태 매칭 → 교열 문장 + [짧게 복사]/[전체 문장 복사] → 조건 슬롯 5필드 → 근거 원문(접힘) |
+| 교열기(첫 화면) | `/` | 상단 **「잘린 꼬리 X-ray」**(일반 복사 ↔ 꼬리까지 복사 토글 · 5가지 꼬리 경고 칩 · 꼬리별 1줄 경고) + 빈 입력칸 + 예시 칩 4개 → 4상태 매칭 → 교열 문장 + [짧게 복사]/[전체 문장 복사] → **공유용 진단 카드**(PNG 저장·텍스트 복사·미리보기) → 조건 슬롯 5필드 → 근거 원문(접힘) |
+| 교열기 사이드바 | `/` (aside) | **이번 주 공개 숫자 86건 분석 카드**(막대 4개 · 실제 집계) → **내 꼬리표 보관함**(localStorage · 개수 배지 · 예시 1건 저장 안 됨 구분) → **주간 갱신 — 다시 올 이유**(이번/다음/직전 주 · `.ics` 다운로드) → 이 숫자는 어디서 왔나 → 정직한 한계 → 0콜 실측 → 출처 |
+| 86건 분석 · 질문별 대표 사례 | `/#analysis-examples` | 막대/비율 4개(81/86 · 56/86 · 69/86 · 86/86) + 표면별 숫자 수 + **질문 7개 대표 사례 → 꼬리표 `/t/{claimId}/` · GenRank.com 원문 링크** |
 | 꼬리표 | `/t/{claimId}` · `/t/{claimId}.json` | 최초 인용(측정 시점 고정 기록) + 주간 기록 표(주 수 1 이상) |
 | 사례 | `/w/2026-12-27/cases/{caseId}` | MVP 6사례 — 4단계(질문 → 원문 → 숫자·조건 → 꼬리까지 복사) |
 | 질문 | `/q/{slug}` | 공개 허용 질문별 고유 주소 (저장된 스냅샷 SSG) |
-| 방법론 | `/method/` | 판정 순서 19단계 · 조건 3분리 · 인용 상태 4단계 · 0콜 실측(보조 지표) · 공식 대조 현황 · 정정 기록(corr-13~39) |
+| 방법론 | `/method/` | 판정 순서 19단계 · 조건 3분리 · 인용 상태 4단계 · 0콜 실측(보조 지표) · 공식 대조 현황 · 정정 기록(corr-13~45) |
 | 내 숫자 꼬리표 | `/my/` | 이 브라우저(localStorage)에만 저장된 꼬리표 ID 목록 + 항목별 복사 버튼 |
+
+### 「잘린 꼬리 X-ray」와 「공유용 진단 카드」(2026-12-28 보완 2)
+
+- **잘린 꼬리 X-ray** (`src/components/TailCompare.tsx`, 첫 화면 상단 `#xray`): 같은 예시 숫자(94,000원)를 `① 일반 복사 — 위험 (꼬리 0/5)` 와 `② 꼬리까지 복사 — 안전 (채움 3 + 교열문 명시 2)` 로 실시간 토글 비교합니다. 일반 복사에서 빠지는 **5가지 꼬리(기준 시점 · 모집단 · 분모/단위 · 조건/제외 · 방법론)**가 경고 칩(`✕ 빠짐`)으로 하나씩 표시되고, 꼬리마다 *이게 빠지면 —* 1줄(예: 언제 기준인지 없이 옮기면 오래된 가격을 오늘 값처럼 인용합니다)이 붙습니다. 꼬리까지 복사로 바꾸면 5개 경고 칩이 사라지고 미리보기 문장이 실제 교열 문장으로 교체됩니다. 두 문장 모두 실제 클립보드 복사(꼬리까지 복사는 보관함에도 저장).
+- **공유용 진단 카드** (`src/components/ShareCard.tsx`, 교열 결과 카드 안): 문장 + 꼬리 5종 + `출처: GenRank.com` + 측정 주 + 응답 해시 배지 + 꼬리표를 **1200×675 PNG** 로 저장(브라우저 `canvas.toBlob` → `numtrail-card-{claimId}.png`, 외부 API 0), 같은 내용 텍스트 복사, 카드 미리보기를 제공합니다.
+- **내 꼬리표 보관함** (`src/components/TagVault.tsx`): localStorage(`numtrail_my_claims`) · 개수 배지 · 불러오기/개별 삭제/전체 비우기/claimId 직접 추가. 처음 방문자에게는 **예시 1건을 '예시 1건 · 저장 안 됨'** 으로 명시 구분해 보여 주고 「이 예시를 보관함에 담기」로 실제 저장을 해 볼 수 있습니다.
+- **주간 갱신** (`src/components/WeeklyNotice.tsx` + `public/numtrail-weekly.ics`): 이번 측정 주 · 다음 측정 주(완료 주 + 7일) · 직전 주 상태를 `/runs?weeks=2` 응답의 주별 완료 기록에서 계산하고, 매주 월요일 09:00 KST 반복 `.ics` 알림 파일을 실제로 내려받게 합니다.
+- **이번 주 공개 숫자 86건 분석** (`src/components/HomeAnalysis.tsx`): 사이드바 컴팩트 카드 + 본문 섹션. 81/86(94%) · 56/86(65%) · 69/86(80%) · 86/86(100%) 막대 + 질문 7개 대표 사례(꼬리표·GenRank 원문 링크).
 
 ## 실행
 
 ```bash
 # Node 22+ · Python 3
 npm install
-npm test            # vitest 251 tests (6 files: matcher 127·editor 31·schema 21·tracking 19·observe 43·genrank-api 10)
+npm test            # vitest 259 tests (7 files: matcher 127·editor 31·schema 21·tracking 19·observe 43·genrank-api 13·home-insights 5)
 npm run build       # next build (output: export) → out/ → scripts/check_build_output.mjs (자리표시 도메인·basePath 가드)
                     #   GENRANK_KEY 가 있으면 빌드 때 GenRank.com API v2 를 실제로 호출한다(없거나 실패하면 snapshot-fallback 으로 계속)
 # 빌드 시 GenRank.com API v2 호출까지 확인: GENRANK_KEY=... npm run build → out/index.html 에 HTTP 200·해시 대조 기록
+python3 scripts/og_pages.py  # 페이지별 고유 OG 이미지 99장 재생성 (1200×630 PNG → public/og/{question,claim,case}/) — 커밋된 PNG 는 CI 빌드 단계에서 돌지 않음
 
 npm run check:privacy               # 토큰 목록은 .local/privacy_tokens.json 또는 PRIVATE_TOKENS (없으면 exit 1)
 node scripts/check_public_repo.mjs   # 공개 push 전 점검(스테이징 blob·out/ 포함 · 응답 원문·키 파일 추적 금지)
@@ -99,7 +128,7 @@ npx serve out       # 또는 아무 정적 서버
 
 - 절대주소 조립은 `src/lib/site.ts` 의 `siteUrl()`·`withBasePath()` 한 곳에서만 합니다(데이터에는 `tailPath` 경로만).
 - `npm run build` 결과: 정적 페이지 **107개** (`/` · `/method` · `/my` · `/q` 7 · `/t` 86 · 사례 6 · sitemap · robots).
-- 로컬 실화면 스크린샷(19장)과 UI 검증: `docs/screenshots/` · `docs/screenshots/report.json` (`scripts/screenshots.mjs`).
+- 로컬 실화면 스크린샷(19장)과 UI 검증: `docs/screenshots/` · `docs/screenshots/report.json` (`scripts/screenshots.mjs` — 57/57 검사: X-ray 토글·분석 카드 막대·보관함 저장/삭제·`.ics` 200/VCALENDAR/RRULE·진단 카드 PNG 다운로드·페이지별 og:image 포함). 실제 배포 화면 캡처(데스크톱·모바일·X-ray 비교·86건 분석)는 `docs/screenshots/deploy_*.png`.
 - 데이터 계약·빌더·검증은 저장소 안 `contract/` 에도 포함했습니다(제출 커밋만으로 재현 가능 · 응답 원문은 제외, 해시 fixture 로 검증).
 
 ## 배포 (GitHub Pages)
@@ -123,6 +152,19 @@ npx serve out       # 또는 아무 정적 서버
 - 호출은 **① 앱 빌드(`next build`, `deploy.yml` 이 `secrets.GENRANK_KEY` 주입 — 2회) ② 주 1회 수집 워크플로**에서만 일어나고, 방문자의 브라우저는 API 를 호출하지 않습니다.
 - 빌드 호출은 응답 텍스트의 SHA-256 만 계산해 스냅샷 `responseHash` 와 대조합니다(응답 원문은 저장·출력하지 않음).
 - `week_start` 가 요청 주와 다르거나 `X-GenRank-Stale` 응답이면 그 주를 저장하지 않습니다.
+
+## 2026-12-28 보완 2에서 바뀐 것 (재심사 대비 5개 항목 + X-ray · 진단 카드)
+
+| 심사 항목(50.0/80 예선 통과 때 감점) | 보완한 것 | 어디서 보이나 |
+|---|---|---|
+| 독창성 (+3) | **「잘린 꼬리 X-ray」** 일반 복사 vs 꼬리까지 복사 실시간 토글 — 5가지 꼬리 경고 칩 + 꼬리별 *이게 빠지면* 1줄 + 실제 복사 • **공유용 진단 카드** — Canvas 1200×675 PNG 저장 · 텍스트 복사 · 미리보기 | 첫 화면 `#xray` (`TailCompare.tsx`) · 교열 결과 카드 안 `ShareCard.tsx` |
+| 사용자와 문제 (+5) | **내 꼬리표 보관함** (localStorage · 개수 배지 · 불러오기/삭제/직접 추가 · 예시 1건은 `저장 안 됨` 명시) • **주간 갱신** (이번/다음/직전 주 상태를 `/runs?weeks=2` 응답에서 계산 · 매주 월요일 09:00 `.ics` 다운로드) | 첫 화면 사이드바 `TagVault.tsx` · `WeeklyNotice.tsx` · `public/numtrail-weekly.ics` |
+| 데이터의 새 쓰임 (+4) | **이번 주 공개 숫자 86건 분석 카드** — 막대/비율 4개(기준 시점 81/86 · 범위·모집단 56/86 · 답변 단위 인용 69/86 · 공식 미대조 86/86) + 실제 집계(질문 7 · 표면 6 · 데모 질문 응답 6개 · 완료 실행 질문 500/500) + **질문 7개 대표 사례 → `/t/{claimId}/` · GenRank.com 원문 링크** | 첫 화면 사이드바 `#analysis-card` + 본문 `#analysis-examples` (`HomeAnalysis.tsx`) |
+| 디자인과 만듦새 (+4) | 카드 라운딩·그림자·여백 · `Pretendard` + `tabular-nums` · 색 대비 · 1280px/390px 레이아웃 · **실제 배포 화면 스크린샷 갤러리(README 맨 위)** | `src/app/globals.css` · `docs/screenshots/deploy_*.png` |
+| 검색 노출 (+2.4) | `/q/{slug}` · `/t/{claimId}` · `/w/{week}/cases/{caseId}` 마다 **고유 `title` · `description` · `openGraph`(article · url · 고유 images) · `twitter` · canonical** + 고유 OG 이미지 99장 | 위 메타데이터 표 · `public/og/` |
+
+- **API 응답 활용 확장(추가 호출 0회)**: `genrank-api.mjs` `collectBuildProvenance()` 가 `/runs?language=ko&scope=national&weeks=2` 응답에서 `runsWeeks`(주별 완료 여부·질문 수·완료 시각·완료/실패 실행 수)와 `apiMeta`(API 버전·방법론·생성 시각), `/questions/{slug}/results` 응답에서 응답 모델 수·정상 응답 수를 함께 반환합니다. 키가 없는 빌드는 `snapshot-fallback` 으로 그 사실을 화면에 적고 API 값을 지어내지 않습니다.
+- **검증**: vitest **259 PASS**(7파일) · 스크린샷 UI 검사 **57/57 PASS**(19장) · `BUILD GUARD: PASS` · `verify_v2_7.py` ALL PASS · 개인정보·공개 저장소 검사 PASS. `home-insights` 5건이 81/86·56/86·69/86·86/86 과 주간 요약·다음 월요일 계산을 고정합니다.
 
 ## v2.7에서 바뀐 것 (8차 실구현 QA 핵심 5건)
 
@@ -181,18 +223,23 @@ numtrail_app/
 ├─ genrank-api.d.mts        #   같은 파일의 TypeScript 타입 선언
 ├─ src/
 │  ├─ app/                  # Next.js App Router (전부 SSG, output: export)
-│  │  ├─ page.tsx           # 교열기 첫 화면 (서버 컴포넌트 · 빌드 때 GenRank API 확인 → 예시 결과·근거 블록을 첫 HTML 로)
-│  │  ├─ t/[claimId]/       # 꼬리표 페이지 (최초 인용 claimSnapshot 우선 · 누적 꼬리표 전체)
-│  │  ├─ w/[week]/cases/[caseId]/  # MVP 6사례 4단계
+│  │  ├─ page.tsx           # 교열기 첫 화면 (서버 컴포넌트 · 빌드 때 GenRank API 확인 → 예시 결과·X-ray·분석 카드·보관함·주간 갱신·질문별 대표 사례·근거 블록을 첫 HTML 로)
+│  │  ├─ my/layout.tsx      # /my 메타데이터
+│  │  ├─ t/[claimId]/       # 꼬리표 페이지 (최초 인용 claimSnapshot 우선 · 누적 꼬리표 전체 · 고유 OG 이미지)
+│  │  ├─ w/[week]/cases/[caseId]/  # MVP 6사례 4단계 (고유 OG 이미지)
 │  │  ├─ q/[slug]/ · method/ · my/
 │  │  └─ sitemap.ts · robots.ts
-│  ├─ components/           # EditorApp · HomeEvidence(서버) · CopyButton · ClaimCopyBlock
-│  ├─ lib/                  # schema.ts · clause.ts · normalize.ts · matcher.ts · editor.ts · labels.ts · site.ts · genrank-build.ts(빌드 시 API 확인)
+│  ├─ components/           # EditorApp · TailCompare(잘린 꼬리 X-ray) · ShareCard(공유용 진단 카드) · TagVault(보관함) ·
+│  │                        #   WeeklyNotice(주간 갱신·.ics) · HomeAnalysis(86건 분석 카드·질문별 대표 사례) · HomeEvidence(서버) · CopyButton · ClaimCopyBlock
+│  ├─ lib/                  # schema.ts · clause.ts · normalize.ts · matcher.ts · editor.ts · labels.ts · site.ts · genrank-build.ts(빌드 시 API 확인 · 분석/주간 요약 계산)
 │  └─ data/                 # public_index_v2_7.json · public_cases_v2_7.json · tail_registry.json · tail_status_v2_7.json
 ├─ public/t/{claimId}.json  # 정적 꼬리표 JSON 86개 (claimSnapshot + weeks[] evidence)
+├─ public/og/{question,claim,case}/…png   # 페이지별 고유 OG 이미지 99장 (1200×630 · scripts/og_pages.py)
 ├─ public/og.png            # 대표 이미지(1200×630)
-├─ tests/                   # vitest 251 tests (matcher·editor·schema·tracking·observe·genrank-api) + 기준 주 fixture
+├─ public/numtrail-weekly.ics  # 주간 갱신 알림 iCalendar (매주 월요일 09:00 KST 반복 · RRULE:FREQ=WEEKLY;BYDAY=MO)
+├─ tests/                   # vitest 259 tests (matcher·editor·schema·tracking·observe·genrank-api·home-insights) + 기준 주 fixture
 ├─ scripts/
+│  ├─ og_pages.py            # 페이지별 고유 OG 이미지 생성 (1200×630 PNG · 외부 API 0)
 │  ├─ fetch_snapshot.mjs     # 주 1회 수집 → ../genrank-api.mjs (GENRANK_KEY Secret · 429/Retry-After · --fixture 로 오프라인 E2E)
 │  ├─ lib/observe.mjs        # 문장·표 행 단위 관측기 (교열기 normalize.ts 와 파리티 테스트)
 │  ├─ lib/tracking.mjs       # applyWeek · statusFor · updateIndexFromTags
@@ -229,6 +276,8 @@ numtrail_app/
 - 공개 86개 claim 중 `direct_confirmed` 0건 · `citationStatus` 는 unresolved/answer_level 위주.
 - **측정 주 1개(2026-12-27)뿐** — 화면은 「측정 시점 고정 기록」으로 표시하고, 주간 생존 비교(상태 6종)는 다음 주 관측이 들어와
   `update_weekly_tracking.mjs` 가 계산할 때부터만 표시합니다. 주간 파이프라인은 2주+3주 합성 E2E(`scripts/e2e_weekly.mjs`)로만 검증했습니다(실제 새 주 수집 0회).
+- 빌드 때 `/runs?weeks=2` 로 확인한 이전 주(2026-12-20) 완료 기록은 **GenRank.com 쪽 측정 이력**이며, 이 사이트의 스냅샷·꼬리표에는 아직 수집되지 않았습니다(그래서 「직전 주 대비 변화」는 다음 측정 주부터 붙는다고 화면에 적습니다).
+- 「잘린 꼬리 X-ray」의 꼬리까지 복사 상태에서 기준 시점·모집단은 원문에 없으므로 **지어내지 않고** `원문에도 없음 → 교열문에 명시/남김`(확인 필요)으로 표시합니다(칩 상태: 채워짐 / 교열문에 명시 / 교열문에 남김).
 - 응답 원문은 저장소에 없습니다(응답 해시·인용 해시·길이 fixture 만). 앵커 span == 원문 대조는 출품자 작업 폴더의 full 모드 검증에서 수행합니다.
 - 0콜 실측 **1.4%(17/1,256)는 보조 지표**입니다(규칙 기반 대리 지표, 의미 판정 아님). 62.7% 는 값·단위 키의 질문 간 중복 실측입니다.
 - 자동 검증 PASS 는 **내부 정합성**을 보증하며 의미 정확성·공식 값의 진위를 보증하지 않습니다.

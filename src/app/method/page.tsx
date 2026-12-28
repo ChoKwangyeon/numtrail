@@ -6,10 +6,22 @@ import type { PublicIndex } from "@/lib/schema";
 const index = publicIndex as unknown as PublicIndex;
 
 export const metadata: Metadata = {
-  title: "방법론·출처·한계 — 숫자꼬리 NumTrail",
+  title: "방법론·출처·한계",
   description:
     "숫자꼬리의 데이터 출처(GenRank.com), 정적 스냅샷 구조, 자유 입력 매칭 판정 순서, 조건 3분리, 인용 상태 4단계, 0콜 실측(보조 지표), 공식 원출처 대조 현황(not_performed), 정정 기록.",
   alternates: { canonical: "/method/" },
+  openGraph: {
+    title: "방법론·출처·한계 — 숫자꼬리 NumTrail",
+    description: "판정 순서 19단계 · 조건 3분리 · 인용 상태 4단계 · 공식 원출처 대조 0건 · 정정 기록(corr-13~45)",
+    url: "/method/",
+    images: [{ url: "/og.png", width: 1200, height: 630, alt: "숫자꼬리 방법론·출처·한계" }],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "방법론·출처·한계 — 숫자꼬리 NumTrail",
+    description: "판정 순서 19단계 · 조건 3분리 · 인용 상태 4단계 · 공식 원출처 대조 0건 · 정정 기록(corr-13~45)",
+    images: ["/og.png"],
+  },
 };
 
 const CORRECTIONS = [

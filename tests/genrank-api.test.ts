@@ -2,6 +2,7 @@ import { describe, it, expect } from "vitest";
 import {
   GENRANK_API_BASE_DEFAULT,
   GENRANK_API_DOCS_URL,
+  addDaysIso,
   collectBuildProvenance,
   createGenrankClient,
   genrankApiBase,
@@ -11,6 +12,7 @@ import {
   latestCompletedWeek,
   pickCompletedRun,
   sha256Hex,
+  summarizeRunsWeeks,
 } from "../genrank-api.mjs";
 
 function jsonResponse(body: unknown, status = 200, headers: Record<string, string> = {}) {
@@ -202,5 +204,73 @@ describe("GenRank.com API v2 클라이언트 (저장소 루트 genrank-api.mjs)"
     });
     expect(p.mode).toBe("snapshot-fallback");
     expect(p.reason).toContain("401");
+    expect(p.runsWeeks).toEqual([]);
+    expect(p.apiMeta).toBeNull();
+  });
+
+  it("summarizeRunsWeeks — /runs 2주 응답을 주별로 묶고, 같은 주의 failed 실행 뒤에 completed 실행이 있으면 completed 를 고른다", () => {
+    const weeks = summarizeRunsWeeks({
+      runs: [
+        { week_start: "2026-12-27", status: "failed", questions_total: 3, questions_completed: 0 },
+        { week_start: "2026-12-27", status: "completed", questions_total: 500, questions_completed: 500, completed_at: "2026-12-27T13:15:17Z" },
+        { week_start: "2026-12-27", status: "completed", questions_total: 2939, questions_completed: 2939, completed_at: "2026-12-26T16:29:18Z" },
+        { week_start: "2026-12-20", status: "completed", questions_total: 2938, questions_completed: 2938, completed_at: "2026-12-19T16:32:51Z" },
+      ],
+    });
+    expect(weeks.map((w) => w.week)).toEqual(["2026-12-27", "2026-12-20"]);
+    expect(weeks[0].completed).toBe(true);
+    expect(weeks[0].completedRuns).toBe(2);
+    expect(weeks[0].failedRuns).toBe(1);
+    expect(weeks[0].questionsCompleted).toBe(500);
+    expect(weeks[0].questionsTotal).toBe(500);
+    expect(weeks[1].completed).toBe(true);
+    expect(weeks[1].questionsTotal).toBe(2938);
+  });
+
+  it("addDaysIso — 날짜에 일수를 더한다(월 경계·연 경계)", () => {
+    expect(addDaysIso("2026-12-27", 7)).toBe("2027-01-03");
+    expect(addDaysIso("2026-12-31", 1)).toBe("2027-01-01");
+    expect(addDaysIso("2026-02-27", 3)).toBe("2026-03-02");
+    expect(addDaysIso("", 7)).toBeNull();
+  });
+
+  it("collectBuildProvenance — /runs 응답의 주별 기록·meta 와 질문 응답 모델 수를 함께 담는다(응답 원문·키 없음)", async () => {
+    const fetchImpl = (async (url: string) => {
+      if (url.includes("/runs")) {
+        return jsonResponse({
+          meta: { api_version: "v2", language: "ko", scope: "national", methodology_version: "7.3", generated_at: "2026-12-28T09:35:23Z" },
+          runs: [
+            { week_start: "2026-12-27", status: "completed", questions_total: 500, questions_completed: 500, completed_at: "2026-12-27T13:15:17Z" },
+            { week_start: "2026-12-20", status: "completed", questions_total: 2938, questions_completed: 2938, completed_at: "2026-12-19T16:32:51Z" },
+          ],
+        });
+      }
+      return jsonResponse({
+        week_start: "2026-12-27",
+        methodology_version: "7.3",
+        question: { slug: "tires-offer-value-price-ko", text: "가성비 좋은 타이어는?" },
+        responses: [
+          { model_id: "m1", status: "ok", response_text: "a" },
+          { model_id: "m2", status: "ok", response_text: "b" },
+          { model_id: "m3", status: "failed", response_text: "" },
+        ],
+      });
+    }) as unknown as typeof fetch;
+    const p = await collectBuildProvenance({
+      key: "k",
+      fetchImpl,
+      siteWeek: "2026-12-27",
+      questionSlug: "tires-offer-value-price-ko",
+      snapshotHashes: {},
+      minGapMs: 0,
+    });
+    expect(p.mode).toBe("live");
+    expect(p.runsWeeks.map((w) => w.week)).toEqual(["2026-12-27", "2026-12-20"]);
+    expect(p.apiMeta?.apiVersion).toBe("v2");
+    expect(p.apiMeta?.methodologyVersion).toBe("7.3");
+    expect(p.question?.responseCount).toBe(3);
+    expect(p.question?.responseModelCount).toBe(3);
+    expect(p.question?.responseOkCount).toBe(2);
+    expect(p.latestCompletedWeek).toBe("2026-12-27");
   });
 });

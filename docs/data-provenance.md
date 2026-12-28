@@ -54,9 +54,18 @@ python3 verify_v2_7.py             # → verify_v2_7_output.txt (full 모드 · 
 cd numtrail_app && python3 contract/verify_v2_7.py   # → contract/verify_v2_7_output.txt (fixture 해시 모드 · ALL PASS)
 
 # 앱
-npm test                           # vitest 241 PASS (5파일: matcher 127·editor 31·schema 21·tracking 19·observe 43)
+npm test                           # vitest 259 PASS (7파일: matcher 127·editor 31·schema 21·tracking 19·observe 43·genrank-api 13·home-insights 5)
 npm run build                      # 정적 export 107 페이지 → BUILD GUARD: PASS
 npm run check:privacy              # 토큰 목록은 .local/privacy_tokens.json 또는 PRIVATE_TOKENS → PRIVACY CHECK: PASS
 node scripts/check_public_repo.mjs # 공개 push 전 점검(스테이징 blob·out/ 포함) → PUBLIC REPO CHECK: PASS
 node scripts/e2e_weekly.mjs        # 2주+3주 합성 E2E → docs/e2e_weekly_output.txt
 ```
+
+
+## v2.7 보완 2 (2026-12-28) — 첫 화면 분석 카드·주간 갱신·OG 이미지의 출처
+
+- 「이번 주 공개 숫자 86건 분석」 수치(기준 시점 81/86 · 범위·모집단 56/86 · 답변 단위 인용 69/86 · 공식 원자료 미대조 86/86 · AI 답변 표면별 숫자 수)는 모두 `src/data/public_index_v2_7.json` claim 필드 집계입니다(`tests/home-insights.test.ts` 가 81/86·56/86·69/86·86/86 을 고정).
+- 「주간 갱신」의 이번 주 완료 질문 수·직전 주(2026-12-20)·다음 측정 주는 빌드 때 호출한 `GET /runs?language=ko&scope=national&weeks=2` 응답(주별 완료 기록)과 스냅샷 `weekly_tracking` 에서만 계산합니다. 키가 없는 빌드는 `snapshot-fallback` 으로 API 값을 표시하지 않고 그 사실을 화면에 적습니다.
+- 「잘린 꼬리 X-ray」·「공유용 진단 카드」의 꼬리 5종 값은 예시 claim(`clm_4885d96a611b`)의 `sourceConditions`·`missingConditions`·`conditionAbsenceSentence`·`methodologyVersion`·`responseHash` 에서 그대로 가져옵니다(없는 값을 지어내지 않음).
+- 페이지별 OG 이미지 99장(`public/og/{q,t,w}/…png`)은 `scripts/og_pages.py` 가 같은 공개 스냅샷 JSON 에서 생성합니다.
+- 테스트: v2.7 기준 241개 → 보완 2에서 259개(7파일). 스크린샷 UI 검사 43 → 57개.

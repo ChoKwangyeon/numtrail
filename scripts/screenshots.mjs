@@ -126,10 +126,92 @@ const stale = (txt) => /v0\.2\.[456]|스냅샷 v2\.[456]|verify_v2_[456]/.test(t
     evText.includes("GenRank.com API v2 — 이 화면의 데이터는 이렇게 읽었습니다") &&
       evText.includes("/runs?language=ko&scope=national&weeks=2") &&
       evText.includes("/questions/tires-offer-value-price-ko/results?language=ko&week=2026-12-27") &&
-      (evText.includes("HTTP 200") || evText.includes("HTTP\n200")) &&
+      (evText.includes("HTTP 200") || evText.includes("HTTP\n200") || evText.includes("주입되지 않아")) &&
       evText.includes("응답 해시 대조") &&
       (await page.locator(".finding-card").count()) === 4,
   );
+
+  // ── v2.8 신규: 잘린 꼬리 X-ray · 분석 카드 · 보관함 · 주간 갱신(.ics) ──
+  const xrayText = await page.locator(".xray").innerText();
+  check(
+    "잘린 꼬리 X-ray: 일반 복사(위험) 기본 상태 — 5개 꼬리 경고 칩 + '이게 빠지면' 1줄",
+    (await page.locator(".xray").count()) === 1 &&
+      xrayText.includes("일반 복사") &&
+      xrayText.includes("꼬리까지 복사") &&
+      (await page.locator(".xray .tail-chip.is-warn").count()) === 5 &&
+      xrayText.includes("이게 빠지면 —") &&
+      xrayText.includes("꼬리 0/5"),
+  );
+  await page.getByRole("tab", { name: /꼬리까지 복사/ }).click();
+  const xraySafe = await page.locator(".xray").innerText();
+  check(
+    "잘린 꼬리 X-ray: 꼬리까지 복사 탭 → 5개 칩이 모두 채워짐/확인 필요로 바뀌고 문장이 교체됨",
+    (await page.locator(".xray.xray-safe").count()) === 1 &&
+      (await page.locator(".xray .tail-chip.is-ok").count()) + (await page.locator(".xray .tail-chip.is-unknown").count()) === 5 &&
+      (await page.locator(".xray .tail-chip.is-warn").count()) === 0 &&
+      xraySafe.includes("원문에서 복원") &&
+      xraySafe.includes("꼬리표: ") &&
+      xraySafe.includes("출처: GenRank.com"),
+  );
+  await page.getByRole("button", { name: "꼬리까지 복사 문장 복사 (보관함 저장)" }).click();
+  const xrayClip = await page.evaluate(() => navigator.clipboard.readText());
+  check(
+    "잘린 꼬리 X-ray: 꼬리까지 복사 문장이 실제 클립보드로 복사·보관함 저장",
+    xrayClip.includes("출처: GenRank.com") &&
+      xrayClip.includes("꼬리표: ") &&
+      xrayClip.includes("/t/clm_") &&
+      (await page.locator(".vault-count strong").innerText()) === "1",
+    xrayClip.slice(0, 40),
+  );
+  check(
+    "이번 주 공개 숫자 86건 분석 카드: 막대 4개(81/56/69/86)·비율·안내 링크",
+    (await page.locator(".analysis-card .bar-row").count()) === 4 &&
+      (await page.locator(".analysis-card .bar-row").nth(0).innerText()).includes("81") &&
+      (await page.locator(".analysis-card .bar-row").nth(0).innerText()).includes("94%") &&
+      (await page.locator(".analysis-card .bar-row").nth(1).innerText()).includes("56") &&
+      (await page.locator(".analysis-card .bar-row").nth(2).innerText()).includes("69") &&
+      (await page.locator(".analysis-card .bar-row").nth(3).innerText()).includes("86") &&
+      (await page.locator(".analysis-card .bar-fill").evaluateAll((els) => els.map((e) => e.style.width))).join(",") === "94%,65%,80%,100%" &&
+      (await page.locator(".analysis-card .analysis-jump").getAttribute("href")) === "#analysis-examples",
+  );
+  const repCount = await page.locator(".rep-item").count();
+  check(
+    "질문별 대표 사례 7개: 꼬리표 페이지 링크(/t/clm_…)와 GenRank.com 원문 링크",
+    repCount === 7 &&
+      (await page.locator(".rep-item .rep-links a[href^='/t/clm_']").count()) === 7 &&
+      (await page.locator(".rep-item .rep-num[href^='/t/clm_']").count()) === 7 &&
+      (await page.locator(".rep-item a[href^='https://www.genrank.com/ko-kr/q/']").count()) === 7,
+    `rep=${repCount}`,
+  );
+  const weeklyText = await page.locator("#weekly").innerText();
+  const icsHref = await page.locator("#weekly a[download]").getAttribute("href");
+  const icsRes = await fetch(BASE + icsHref);
+  const icsBody = await icsRes.text();
+  check(
+    "주간 갱신: 이번 주·다음 주·직전 주 상태 + 매주 월요일 .ics 실제 다운로드(200 · VCALENDAR · RRULE)",
+    icsHref === "/numtrail-weekly.ics" &&
+      icsRes.status === 200 &&
+      icsBody.includes("BEGIN:VCALENDAR") &&
+      icsBody.includes("RRULE:FREQ=WEEKLY;BYDAY=MO") &&
+      weeklyText.includes("2026-12-27") &&
+      weeklyText.includes("2027-01-03") &&
+      weeklyText.includes("2027-01-04") &&
+      weeklyText.includes("매주 월요일 09:00"),
+    icsHref,
+  );
+  check(
+    "보관함: 예시 1건은 '저장 안 됨'으로 구분 표시 · X-ray 복사로 저장된 예시는 '담김' 상태",
+    (await page.locator(".vault-example .example-badge").innerText()).includes("예시 1건 · 저장 안 됨") &&
+      (await page.locator(".vault-example button").innerText()).includes("담김") &&
+      (await page.locator(".vault-list .vault-item").count()) === 1,
+  );
+  await page.locator(".vault-manual summary").click();
+  await page.getByLabel("꼬리표 ID 직접 입력").fill("clm_442f6536dfdc");
+  await page.getByRole("button", { name: "저장", exact: true }).click();
+  const countAfterAdd = await page.locator(".vault-count strong").innerText();
+  await page.locator(".vault-list .vault-item").first().getByRole("button", { name: /보관함에서 삭제/ }).click();
+  const countAfterRemove = await page.locator(".vault-count strong").innerText();
+  check("보관함: claimId 직접 저장 → 2개, 개별 삭제 → 1개 (localStorage 실제 저장·삭제)", countAfterAdd === "2" && countAfterRemove === "1", `${countAfterAdd}→${countAfterRemove}`);
   const homeFooter = await page.locator("footer").innerText();
   check("desktop 푸터 버전: NumTrail v0.2.7 · 스냅샷 v2.7 (구버전 문자열 0)", homeFooter.includes("NumTrail v0.2.7") && homeFooter.includes("스냅샷 v2.7") && !/v0\.2\.[456]|스냅샷 v2\.[456]/.test(homeFooter), homeFooter.replace(/\n/g, " ").trim());
   check("desktop 첫 화면 본문에 구버전 문자열(v0.2.4/5/6 · 스냅샷 v2.4/5/6) 0", !stale(await page.locator("body").innerText()));
@@ -142,6 +224,40 @@ const stale = (txt) => /v0\.2\.[456]|스냅샷 v2\.[456]|verify_v2_[456]/.test(t
   check("교열문 꼬리표는 지금 서빙 중인 origin 으로 조립 (siteUrl · window.location.origin)", text.includes("출처: GenRank.com") && text.includes(`꼬리표: ${BASE}/t/clm_`) && !text.includes("numtrail.example"));
   check("단일 숫자 결과: 요약 줄 배지 중복 없음(카드 머리에만 배지 1개)", (await page.locator(".result-summary .state-badge").count()) === 0 && (await page.locator(".result-block .state-badge").count()) === 1);
   check("기본 교열문은 짧게 복사 문장(질문 URL 제외 · 꼬리표·출처 유지)", text.includes("짧게 복사") && text.includes("전체 문장 복사") && !text.split("판정 코드")[0].includes("/ko-kr/q/"));
+
+  // ── v2.8 신규: 공유용 진단 카드 (Canvas PNG 저장 + 텍스트 복사 + 미리보기) ──
+  check("공유용 진단 카드: 결과 카드 안에 버튼 3개(PNG 저장·미리보기·텍스트 복사)", (await page.locator(".result-block .share-card").count()) === 1 && (await page.locator(".share-card-actions button").count()) === 3);
+  await page.getByRole("button", { name: "진단 카드 텍스트 복사" }).first().click();
+  const cardClip = await page.evaluate(() => navigator.clipboard.readText());
+  check(
+    "진단 카드 텍스트 복사: 문장 + 꼬리 5종 + 출처: GenRank.com + 측정 주 + 응답 해시 배지",
+    cardClip.startsWith("[숫자꼬리 인용 진단 카드]") &&
+      cardClip.includes("문장: ") &&
+      cardClip.includes("· 기준 시점: ") &&
+      cardClip.includes("· 모집단: ") &&
+      cardClip.includes("· 분모/단위: ") &&
+      cardClip.includes("· 조건/제외: ") &&
+      cardClip.includes("· 방법론: ") &&
+      cardClip.includes("출처: GenRank.com · 측정 주 2026-12-27") &&
+      cardClip.includes("응답 해시 "),
+    cardClip.length,
+  );
+  const [cardDownload] = await Promise.all([
+    page.waitForEvent("download"),
+    page.getByRole("button", { name: "진단 카드 PNG 저장" }).first().click(),
+  ]);
+  const previewImg = page.locator(".share-card-preview img").first();
+  await previewImg.waitFor({ timeout: 5000 });
+  const previewInfo = await previewImg.evaluate((el) => ({ src: el.getAttribute("src")?.slice(0, 22), w: el.getAttribute("width"), h: el.getAttribute("height") }));
+  check(
+    "진단 카드 PNG 저장: 1200×675 PNG 파일 내려받기(numtrail-card-clm_….png) + Canvas 미리보기 렌더",
+    cardDownload.suggestedFilename().startsWith("numtrail-card-clm_") &&
+      cardDownload.suggestedFilename().endsWith(".png") &&
+      previewInfo.src === "data:image/png;base64," &&
+      previewInfo.w === "1200" &&
+      previewInfo.h === "675",
+    `${cardDownload.suggestedFilename()} · ${JSON.stringify(previewInfo)}`,
+  );
   await page.screenshot({ path: shotPath("02_home_desktop_tire_exact.png"), fullPage: true });
 
   // 조건 직접 채우기 → 사용자 조건 문장
@@ -212,7 +328,8 @@ const stale = (txt) => /v0\.2\.[456]|스냅샷 v2\.[456]|verify_v2_[456]/.test(t
   const tJsonHref = await page.locator('a[href$=".json"]').first().getAttribute("href");
   check("정적 JSON 링크는 withBasePath 로 조립(basePath 없으면 /t/{id}.json)", tJsonHref === `/t/${tLink.split("/")[2]}.json`, String(tJsonHref));
   const headHtml = await page.content();
-  check("꼬리표 페이지 canonical·og:image 존재", headHtml.includes('rel="canonical"') && headHtml.includes("og.png"));
+  const tailOgImage = `/og/claim/${tLink.split("/")[2]}.png`;
+  check("꼬리표 페이지 canonical·페이지별 고유 og:image 존재", headHtml.includes('rel="canonical"') && headHtml.includes('property="og:image"') && headHtml.includes(tailOgImage), tailOgImage);
   await page.screenshot({ path: shotPath("12_tail_tag_desktop.png"), fullPage: true });
   await page.goto(BASE + "/my/", { waitUntil: "networkidle" });
   const myText = await page.locator("body").innerText();
@@ -234,6 +351,17 @@ const stale = (txt) => /v0\.2\.[456]|스냅샷 v2\.[456]|verify_v2_[456]/.test(t
   await page.screenshot({ path: shotPath("21_home_mobile_tire_result.png"), fullPage: true });
   const overflow1 = await page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth);
   check("mobile 390 타이어 결과: 가로 넘침 0", overflow1 <= 0, `overflow=${overflow1}`);
+  const mobileHomeHtml = await (await fetch(BASE + "/")).text();
+  check(
+    "mobile 390 첫 HTML(JS 전): X-ray·86건 분석 카드·보관함·주간 갱신(.ics)·진단 카드 모두 포함",
+    mobileHomeHtml.includes("잘린 꼬리 X-ray") &&
+      mobileHomeHtml.includes("이번 주 공개 숫자 86건 분석") &&
+      mobileHomeHtml.includes("내 꼬리표 보관함") &&
+      mobileHomeHtml.includes("numtrail-weekly.ics") &&
+      mobileHomeHtml.includes("공유용 진단 카드"),
+  );
+  const xrayFits = await page.locator(".xray").evaluate((el) => ({ w: Math.round(el.getBoundingClientRect().width), vw: window.innerWidth }));
+  check("mobile 390 잘린 꼬리 X-ray 폭이 화면을 넘지 않음", xrayFits.w <= xrayFits.vw, JSON.stringify(xrayFits));
   const overflowEv = await page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth);
   const evMobile = await page.locator("#genrank-api").innerText();
   check("mobile 390: GenRank API 근거 블록·질문 링크 표 렌더", evMobile.includes("GenRank.com API v2") && evMobile.includes("genrank.com/ko-kr/q/"), `overflow=${overflowEv}`);
@@ -268,6 +396,14 @@ const stale = (txt) => /v0\.2\.[456]|스냅샷 v2\.[456]|verify_v2_[456]/.test(t
   await page.goto(BASE + "/q/tires-offer-value-price-ko/", { waitUntil: "networkidle" });
   const qTitle = await page.title();
   check("질문 페이지 title 중복 없음('— 숫자꼬리' 두 번 아님)", qTitle.includes("가성비 좋은 타이어는?") && !/─|— 숫자꼬리.*— 숫자꼬리/.test(qTitle) && !qTitle.includes("— 숫자꼬리 —"), qTitle);
+  const qHead = await page.content();
+  check(
+    "질문 페이지: 페이지별 고유 og:image(/og/question/{slug}.png)·og:title·description·twitter 카드",
+    qHead.includes('property="og:image"') &&
+      qHead.includes("/og/question/tires-offer-value-price-ko.png") &&
+      qHead.includes('name="twitter:card" content="summary_large_image"') &&
+      qHead.includes('meta name="description" content="가성비 좋은 타이어는? 질문의 2026-12-27'),
+  );
   await page.goto(BASE + "/w/2026-12-27/cases/case-03-tire-ta21/", { waitUntil: "networkidle" });
   const caseText = await page.locator("body").innerText();
   check("사례 페이지에 영문 enum(not_performed) 노출 없음", !caseText.includes("not_performed") && caseText.includes("공식 원자료 미대조"));

@@ -17,15 +17,31 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
   const { slug } = await params;
   const claims = index.claims.filter((c) => c.questionSlug === slug);
   if (claims.length === 0) return { title: "질문을 찾지 못했습니다" };
+  const title = claims[0].questionText;
+  const desc = `${title} 질문의 ${index.generated_for_week} 주 GenRank.com 저장 스냅샷에서 찾은 숫자 ${claims.length}개. 출처: GenRank.com`;
+  const ogTitle = `${title} — 숫자꼬리`;
+  const ogDesc = `${index.generated_for_week} 주 GenRank.com 저장 스냅샷에서 찾은 숫자 ${claims.length}개`;
+  // v2.8: 질문 페이지마다 고유 OG 이미지 (scripts/og_pages.py 가 생성 → public/og/question/{slug}.png)
+  const ogImage = `/og/question/${slug}.png`;
   return {
     // v2.4: layout 템플릿('%s — 숫자꼬리 NumTrail')이 붙으므로 여기에는 질문만 (v2.3 의 '— 숫자꼬리' 중복 제거)
-    title: claims[0].questionText,
-    description: `${claims[0].questionText} 질문의 ${index.generated_for_week} 주 GenRank.com 저장 스냅샷에서 찾은 숫자 ${claims.length}개. 출처: GenRank.com`,
+    title,
+    description: desc,
     alternates: { canonical: `/q/${slug}/` },
     openGraph: {
-      title: `${claims[0].questionText} — 숫자꼬리`,
-      description: `${index.generated_for_week} 주 GenRank.com 저장 스냅샷에서 찾은 숫자 ${claims.length}개`,
-      images: ["/og.png"],
+      title: ogTitle,
+      description: ogDesc,
+      type: "article",
+      url: `/q/${slug}/`,
+      siteName: "숫자꼬리 NumTrail",
+      locale: "ko_KR",
+      images: [{ url: ogImage, width: 1200, height: 630, alt: `${title} — 숫자꼬리 질문 페이지` }],
+    },
+    twitter: {
+      card: "summary_large_image",
+      title: ogTitle,
+      description: ogDesc,
+      images: [ogImage],
     },
   };
 }
