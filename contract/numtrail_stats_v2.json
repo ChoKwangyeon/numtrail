@@ -1,0 +1,169 @@
+{
+  "script": "downloads/genrank_2027/measure_conditions_v2.py",
+  "reproduce": "python3 downloads/genrank_2027/measure_conditions_v2.py",
+  "api_calls_this_run": 0,
+  "source": "downloads/genrank_2027/api_scan/results/*.json (최신 주 43개 질문 파일, hist__·x__ 제외)",
+  "scope": {
+    "questions": 43,
+    "responses": 258,
+    "response_chars": 304912,
+    "citations": 1262,
+    "unique_domains": 478,
+    "week_start": "2026-12-27",
+    "methodology_version": "7.3"
+  },
+  "rules": {
+    "numeric_expression": "숫자(+천 단위 콤마·소수) + 바로 뒤 단위(원·만 원·%·점·㎡·평·SHU·mg/kg·kcal·km·회·분·개·위 …)",
+    "excluded_time_units": [
+      "개월",
+      "년",
+      "분",
+      "시간",
+      "일",
+      "주"
+    ],
+    "sentence_split": "줄 → 문장 종결부호(. ! ?) 뒤 공백 기준. 표 행은 한 문장.",
+    "block_split": "빈 줄로 구분된 문단(표 블록 포함)",
+    "slots_3": {
+      "period": "(?:19|20)\\d{2}\\s*년|\\d{1,2}\\s*월|\\d{4}[-.]\\d{1,2}|\\d{1,2}\\s*일|현재|올해|작년|연간|월평균|분기|상반기|하반기|수시|당시",
+      "scope": "전국|서울|수도권|비수도권|경기|인천|강남|지역|국적사|아시아|글로벌|세계|국내|해외|민간|공공|호텔식|일반실|특실|기본형|올수리|반포장|포장이사|단순\\s?용달|원룸|아파트|평형|1톤|개당|평당|1인|인치|규격|트림|모델",
+      "basis": "평균|중간값|중앙값|최저|최고|최대|최소|정가|할인|회원|후기|커뮤니티|별도|포함|VAT|부가세|시작가|시작\\s?가격|인기\\s?트림|기준|누적|합계|범위|이내"
+    },
+    "unit_slot": "수치 표현 정의에 단위가 포함되어 있으므로 별도 슬롯 없음(단위 없는 맨숫자는 추출 대상 아님).",
+    "all3_meaning": "같은 문장(엄격) 또는 같은 문단(완화) 안에 기간·범위·기준 세 슬롯 키워드가 모두 있을 것. '조건을 다 적었다'의 대리 지표이며 의미 판정은 아님."
+  },
+  "s2_sentence_level": {
+    "universe_numeric_expressions": 1256,
+    "with_all_3_conditions": 17,
+    "with_all_3_conditions_pct": 1.4,
+    "missing_at_least_one": 1239,
+    "missing_at_least_one_pct": 98.6,
+    "slot_present": {
+      "period": {
+        "n": 101,
+        "pct": 8.0
+      },
+      "scope": {
+        "n": 373,
+        "pct": 29.7
+      },
+      "basis": {
+        "n": 303,
+        "pct": 24.1
+      }
+    },
+    "by_category": {
+      "금액": {
+        "total": 345,
+        "all3": 7,
+        "all3_pct": 2.0
+      },
+      "면적": {
+        "total": 196,
+        "all3": 0,
+        "all3_pct": 0.0
+      },
+      "수량": {
+        "total": 114,
+        "all3": 0,
+        "all3_pct": 0.0
+      },
+      "비율": {
+        "total": 327,
+        "all3": 7,
+        "all3_pct": 2.1
+      },
+      "크기": {
+        "total": 20,
+        "all3": 0,
+        "all3_pct": 0.0
+      },
+      "순위": {
+        "total": 120,
+        "all3": 3,
+        "all3_pct": 2.5
+      },
+      "전력": {
+        "total": 2,
+        "all3": 0,
+        "all3_pct": 0.0
+      },
+      "점수": {
+        "total": 7,
+        "all3": 0,
+        "all3_pct": 0.0
+      },
+      "거리": {
+        "total": 32,
+        "all3": 0,
+        "all3_pct": 0.0
+      },
+      "영양": {
+        "total": 77,
+        "all3": 0,
+        "all3_pct": 0.0
+      },
+      "맵기·함량": {
+        "total": 13,
+        "all3": 0,
+        "all3_pct": 0.0
+      },
+      "온도": {
+        "total": 3,
+        "all3": 0,
+        "all3_pct": 0.0
+      }
+    },
+    "excluded_time_unit_tokens": 233
+  },
+  "s2_block_level": {
+    "universe_numeric_expressions": 1256,
+    "with_all_3_conditions": 104,
+    "with_all_3_conditions_pct": 8.3
+  },
+  "s3_amount_only": {
+    "universe": 345,
+    "with_all_3_conditions": 7,
+    "with_all_3_conditions_pct": 2.0,
+    "missing_at_least_one_pct": 98.0
+  },
+  "s4_citation_integrity": {
+    "responses": 258,
+    "responses_with_refs": 79,
+    "responses_empty_citations": 26,
+    "responses_refs_beyond_citations": 43,
+    "max_ref_minus_citations_len": 7,
+    "by_model": {
+      "anthropic/claude-haiku-5.5": {
+        "total": 43,
+        "empty_citations": 8,
+        "refs_beyond_citations": 0
+      },
+      "google/gemini-3.5-flash-lite": {
+        "total": 43,
+        "empty_citations": 0,
+        "refs_beyond_citations": 0
+      },
+      "openai/gpt-6-luna": {
+        "total": 43,
+        "empty_citations": 5,
+        "refs_beyond_citations": 0
+      },
+      "serpapi/google-ai-overview": {
+        "total": 43,
+        "empty_citations": 6,
+        "refs_beyond_citations": 0
+      },
+      "serpapi/naver-ai-mode": {
+        "total": 43,
+        "empty_citations": 7,
+        "refs_beyond_citations": 0
+      },
+      "serpapi/naver-ai-overview": {
+        "total": 43,
+        "empty_citations": 0,
+        "refs_beyond_citations": 43
+      }
+    }
+  }
+}

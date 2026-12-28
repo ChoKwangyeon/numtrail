@@ -1,0 +1,203 @@
+{
+  "tagId": "clm_671f26b16c41",
+  "claimId": "clm_671f26b16c41",
+  "evidenceId": "c07-q07",
+  "caseId": "case-07-remodeling-per-pyeong",
+  "questionSlug": "home-remodeling-transactional-apartment",
+  "questionText": "아파트 인테리어 평당 단가 합리적인 업체 추천해 줘",
+  "genrankQuestionUrl": "https://www.genrank.com/ko-kr/q/home-remodeling-transactional-apartment",
+  "aiSurface": "Google AI Overviews",
+  "modelId": "serpapi/google-ai-overview",
+  "measuredAt": "2026-12-27 00:26:43 KST",
+  "measuredWeek": "2026-12-27",
+  "methodologyVersion": "7.3",
+  "responseId": "home-remodeling-transactional-apartment:serpapi/google-ai-overview:2026-12-27",
+  "responseHash": "6e97591a37ce98d11a4ebffa52a389dd78ab2e08acb64bded0fd58a79c0cca79",
+  "target": "아파트 인테리어 부분/실속형",
+  "metric": "평당 단가 (부분·실속형)",
+  "rawNumber": "80만 ~ 120만 원",
+  "normalizedValue": null,
+  "min": 800000,
+  "max": 1200000,
+  "unit": "원",
+  "unitDenominator": "원/평",
+  "valueKey": "800000~1200000|원",
+  "trackingKey": {
+    "questionId": "399f3737-d6ec-487e-9a97-683bc23fac1b",
+    "modelId": "serpapi/google-ai-overview",
+    "target": "아파트 인테리어 부분/실속형",
+    "metric": "평당 단가 (부분·실속형)",
+    "value": [
+      800000,
+      1200000
+    ],
+    "unitDenominator": "원/평"
+  },
+  "trackingKeyCanonical": "399f3737-d6ec-487e-9a97-683bc23fac1b|serpapi/google-ai-overview|아파트 인테리어 부분/실속형|평당 단가 (부분·실속형)|원/평",
+  "firstSeenWeek": "2026-12-27",
+  "lastSeenWeek": "2026-12-27",
+  "weeks": [
+    {
+      "week": "2026-12-27",
+      "status": "present",
+      "measuredAt": "2026-12-27 00:26:43 KST",
+      "methodologyVersion": "7.3",
+      "evidenceId": "c07-q07",
+      "quoteId": "c07-q07",
+      "valueSpan": {
+        "start": 728,
+        "end": 740
+      },
+      "note": "측정 시점 저장본에서 같은 응답·같은 값·같은 단위를 확인",
+      "evidence": null,
+      "source": "collected",
+      "missingConditions": []
+    }
+  ],
+  "weekCount": 1,
+  "latestStatus": "present",
+  "trackingComparison": "single_week_no_comparison",
+  "trackingNote": "측정 주 2026-12-27 1개만 기록되어 있습니다. 측정 시점 고정 기록입니다. 주간 비교는 다음 주 관측이 쌓이면 표시합니다.",
+  "statusEnum": [
+    "present",
+    "value_changed",
+    "conditions_changed",
+    "not_found",
+    "ambiguous",
+    "not_checked"
+  ],
+  "statusAliases": {
+    "changed": "value_changed",
+    "disappeared": "not_found",
+    "model_changed": "ambiguous",
+    "not_tracked": "not_checked"
+  },
+  "tailPath": "/t/clm_671f26b16c41/",
+  "note": "숫자가 사라졌다고 틀린 것은 아닙니다 — '이번 주 답변에는 없음'까지만 표시합니다. 상태 6종: present·value_changed·conditions_changed·not_found·ambiguous·not_checked.",
+  "officialSourceCheck": "not_performed",
+  "citationStatus": "answer_level",
+  "visibility": "public_mvp",
+  "claimSnapshot": {
+    "claimId": "clm_671f26b16c41",
+    "evidenceId": "c07-q07",
+    "quoteId": "c07-q07",
+    "caseId": "case-07-remodeling-per-pyeong",
+    "questionSlug": "home-remodeling-transactional-apartment",
+    "questionText": "아파트 인테리어 평당 단가 합리적인 업체 추천해 줘",
+    "questionId": "399f3737-d6ec-487e-9a97-683bc23fac1b",
+    "genrankQuestionUrl": "https://www.genrank.com/ko-kr/q/home-remodeling-transactional-apartment",
+    "aiSurface": "Google AI Overviews",
+    "modelId": "serpapi/google-ai-overview",
+    "measuredAt": "2026-12-27 00:26:43 KST",
+    "measuredWeek": "2026-12-27",
+    "methodologyVersion": "7.3",
+    "responseId": "home-remodeling-transactional-apartment:serpapi/google-ai-overview:2026-12-27",
+    "responseHash": "6e97591a37ce98d11a4ebffa52a389dd78ab2e08acb64bded0fd58a79c0cca79",
+    "rawNumber": "80만 ~ 120만 원",
+    "normalizedValue": null,
+    "min": 800000,
+    "max": 1200000,
+    "unit": "원",
+    "unitDenominator": "원/평",
+    "valueKey": "800000~1200000|원",
+    "target": "아파트 인테리어 부분/실속형",
+    "targetAliases": [
+      "부분/실속형",
+      "실속형",
+      "부분 인테리어"
+    ],
+    "targetGeneric": [
+      "아파트 인테리어",
+      "인테리어"
+    ],
+    "metric": "평당 단가 (부분·실속형)",
+    "metricClass": "per_pyeong",
+    "metricKey": "평당",
+    "metricAliases": [
+      "평당",
+      "실속형"
+    ],
+    "populationLabel": null,
+    "asOfLabel": null,
+    "spec": null,
+    "publicExcerpt": "부분 / 실속형 | 80만 ~ 120만 원 | 도배, 바닥(장판/강마루), 필름, 조명, 욕실·주방 부분 교체",
+    "visibility": "public_mvp",
+    "citationStatus": "answer_level",
+    "officialSourceCheck": "not_performed",
+    "valueSpan": {
+      "start": 728,
+      "end": 740
+    },
+    "quoteSpan": {
+      "start": 717,
+      "end": 778
+    },
+    "sourceConditions": [
+      "대상(target): 아파트 인테리어 부분/실속형",
+      "단위·분모(unit_denominator): 원/평"
+    ],
+    "missingConditions": [
+      {
+        "field": "metric",
+        "label": "지표(metric)",
+        "question": "어떤 지표·통계량인가요?",
+        "curatedValue": "평당 단가 (부분·실속형)"
+      },
+      {
+        "field": "as_of",
+        "label": "기준 시점(as_of)",
+        "question": "언제 기준인가요?",
+        "curatedValue": null
+      },
+      {
+        "field": "population",
+        "label": "범위·모집단(population)",
+        "question": "어떤 범위·모집단인가요?",
+        "curatedValue": null
+      }
+    ],
+    "checklist": [
+      "지표",
+      "기준 시점",
+      "범위·모집단"
+    ],
+    "conditionStatus": "condition_missing",
+    "evidenceAnchors": [
+      {
+        "responseId": "home-remodeling-transactional-apartment:serpapi/google-ai-overview:2026-12-27",
+        "quoteId": "c07-q07",
+        "start": 722,
+        "end": 725,
+        "text": "실속형",
+        "role": "target",
+        "relation": "same_sentence",
+        "responseHash": "6e97591a37ce98d11a4ebffa52a389dd78ab2e08acb64bded0fd58a79c0cca79"
+      },
+      {
+        "responseId": "home-remodeling-transactional-apartment:serpapi/google-ai-overview:2026-12-27",
+        "quoteId": "c07-q07",
+        "start": 728,
+        "end": 740,
+        "text": "80만 ~ 120만 원",
+        "role": "unit_denominator",
+        "relation": "same_sentence",
+        "responseHash": "6e97591a37ce98d11a4ebffa52a389dd78ab2e08acb64bded0fd58a79c0cca79"
+      }
+    ],
+    "sentenceCore": "Google AI Overviews은 2026-12-27 답변에서 아파트 인테리어 부분/실속형의 '평당 단가 (부분·실속형)' 값이 80만 ~ 120만 원라고 적었습니다.",
+    "conditionAbsenceSentence": "",
+    "officialNote": "",
+    "citationSentence": "이 답변의 인용 목록은 있으나 이 숫자의 출처는 문장에 표시되지 않았습니다.",
+    "citationAbsenceScope": "quote",
+    "sourceLine": "출처: GenRank.com · 질문 「아파트 인테리어 평당 단가 합리적인 업체 추천해 줘」 · 2026-12-27 주 · 방법론 7.3 · https://www.genrank.com/ko-kr/q/home-remodeling-transactional-apartment",
+    "tailPath": "/t/clm_671f26b16c41/",
+    "copySentence": "Google AI Overviews은 2026-12-27 답변에서 아파트 인테리어 부분/실속형의 '평당 단가 (부분·실속형)' 값이 80만 ~ 120만 원라고 적었습니다. 이 답변의 인용 목록은 있으나 이 숫자의 출처는 문장에 표시되지 않았습니다. (출처: GenRank.com · 질문 「아파트 인테리어 평당 단가 합리적인 업체 추천해 줘」 · 2026-12-27 주 · 방법론 7.3 · https://www.genrank.com/ko-kr/q/home-remodeling-transactional-apartment · 꼬리표: /t/clm_671f26b16c41/)",
+    "absenceStatements": [
+      {
+        "text": "이 답변의 인용 목록은 있으나 이 숫자의 출처는 문장에 표시되지 않았습니다.",
+        "scope": "quote"
+      }
+    ],
+    "trackingKeyCanonical": "399f3737-d6ec-487e-9a97-683bc23fac1b|serpapi/google-ai-overview|아파트 인테리어 부분/실속형|평당 단가 (부분·실속형)|원/평"
+  }
+}

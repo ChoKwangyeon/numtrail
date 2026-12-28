@@ -1,0 +1,29 @@
+{
+  "name": "numtrail",
+  "version": "0.2.7",
+  "private": true,
+  "description": "숫자꼬리(NumTrail) — 숫자를 옮길 때 의미도 함께 옮기세요. 꼬리까지 복사하는 인용 교열기 (GenRank.com 개발·영상 공모전 2027 개발 트랙)",
+  "license": "MIT",
+  "scripts": {
+    "dev": "next dev",
+    "build": "next build && node scripts/check_build_output.mjs",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "check:privacy": "node scripts/check_privacy.mjs",
+    "verify": "npm run test && npm run build && npm run check:privacy",
+    "check:build": "node scripts/check_build_output.mjs"
+  },
+  "dependencies": {
+    "next": "15.5.31",
+    "react": "19.2.9",
+    "react-dom": "19.2.9"
+  },
+  "devDependencies": {
+    "@types/node": "^22",
+    "@types/react": "19.3.4",
+    "@types/react-dom": "^19",
+    "playwright": "^1.66.1",
+    "typescript": "5.9.3",
+    "vitest": "3.2.7"
+  }
+}

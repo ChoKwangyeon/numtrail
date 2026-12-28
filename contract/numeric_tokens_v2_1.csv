@@ -1,0 +1,1257 @@
+token_index,question_slug,ai_surface,model_id,measured_week,methodology_version,char_start,char_end,unit_category,unit,normalized_value,has_period,has_scope,has_basis,all3_sentence,all3_block,sentence_sha256
+1,air-purifiers-offer-value-money-ko,Claude Haiku 5.5,anthropic/claude-haiku-5.5,2026-12-27,7.3,15,20,금액,원,100000.0,0,1,0,0,0,80f033bfe879f337
+2,air-purifiers-offer-value-money-ko,Claude Haiku 5.5,anthropic/claude-haiku-5.5,2026-12-27,7.3,38,43,금액,원,250000.0,0,1,0,0,0,80f033bfe879f337
+3,air-purifiers-offer-value-money-ko,Claude Haiku 5.5,anthropic/claude-haiku-5.5,2026-12-27,7.3,183,187,금액,원,100000.0,0,1,0,0,0,b115856b62715a4b
+4,air-purifiers-offer-value-money-ko,Claude Haiku 5.5,anthropic/claude-haiku-5.5,2026-12-27,7.3,205,208,금액,원,20000.0,0,1,0,0,0,b115856b62715a4b
+5,air-purifiers-offer-value-money-ko,Claude Haiku 5.5,anthropic/claude-haiku-5.5,2026-12-27,7.3,255,260,금액,원,100000.0,0,0,0,0,0,f550e32ab3585768
+6,air-purifiers-offer-value-money-ko,Claude Haiku 5.5,anthropic/claude-haiku-5.5,2026-12-27,7.3,318,322,금액,원,80000.0,0,1,0,0,0,62a17158d30a1d2f
+7,air-purifiers-offer-value-money-ko,Claude Haiku 5.5,anthropic/claude-haiku-5.5,2026-12-27,7.3,346,350,금액,원,20000.0,0,1,0,0,0,62a17158d30a1d2f
+8,air-purifiers-offer-value-money-ko,Claude Haiku 5.5,anthropic/claude-haiku-5.5,2026-12-27,7.3,465,468,면적,평,20.0,0,0,0,0,0,44a5ba547136a615
+9,air-purifiers-offer-value-money-ko,Claude Haiku 5.5,anthropic/claude-haiku-5.5,2026-12-27,7.3,491,494,면적,평,21.0,0,1,0,0,0,1d3fdf0012613603
+10,air-purifiers-offer-value-money-ko,Claude Haiku 5.5,anthropic/claude-haiku-5.5,2026-12-27,7.3,502,507,금액,원,250000.0,0,1,0,0,0,1d3fdf0012613603
+11,air-purifiers-offer-value-money-ko,Claude Haiku 5.5,anthropic/claude-haiku-5.5,2026-12-27,7.3,563,568,금액,원,150000.0,0,0,0,0,0,d275073411c5e81e
+12,air-purifiers-offer-value-money-ko,Claude Haiku 5.5,anthropic/claude-haiku-5.5,2026-12-27,7.3,581,586,면적,㎡,53.8,0,0,0,0,0,d275073411c5e81e
+13,air-purifiers-offer-value-money-ko,Claude Haiku 5.5,anthropic/claude-haiku-5.5,2026-12-27,7.3,619,624,면적,㎡,43.1,0,0,0,0,0,50659530b43d66f8
+14,air-purifiers-offer-value-money-ko,Claude Haiku 5.5,anthropic/claude-haiku-5.5,2026-12-27,7.3,648,653,금액,원,150000.0,0,0,0,0,0,50659530b43d66f8
+15,air-purifiers-offer-value-money-ko,Claude Haiku 5.5,anthropic/claude-haiku-5.5,2026-12-27,7.3,702,705,면적,㎡,62.0,0,0,0,0,0,63d4acbcd5abf6b5
+16,air-purifiers-offer-value-money-ko,Claude Haiku 5.5,anthropic/claude-haiku-5.5,2026-12-27,7.3,716,721,금액,원,350000.0,0,0,0,0,0,63d4acbcd5abf6b5
+17,air-purifiers-offer-value-money-ko,Gemini 3.5 Flash-Lite,google/gemini-3.5-flash-lite,2026-12-27,7.3,173,178,금액,원,200000.0,0,1,0,0,0,51b8c331192ad3b8
+18,air-purifiers-offer-value-money-ko,Gemini 3.5 Flash-Lite,google/gemini-3.5-flash-lite,2026-12-27,7.3,207,212,금액,원,200000.0,0,0,0,0,0,5d28a7bdad996e18
+19,air-purifiers-offer-value-money-ko,Gemini 3.5 Flash-Lite,google/gemini-3.5-flash-lite,2026-12-27,7.3,236,239,면적,㎡,33.0,0,0,0,0,0,6647687c1908f269
+20,air-purifiers-offer-value-money-ko,Gemini 3.5 Flash-Lite,google/gemini-3.5-flash-lite,2026-12-27,7.3,243,246,면적,평,10.0,0,0,0,0,0,6647687c1908f269
+21,air-purifiers-offer-value-money-ko,Gemini 3.5 Flash-Lite,google/gemini-3.5-flash-lite,2026-12-27,7.3,448,453,금액,원,100000.0,0,0,0,0,0,e50fe9009614c4e8
+22,air-purifiers-offer-value-money-ko,Gemini 3.5 Flash-Lite,google/gemini-3.5-flash-lite,2026-12-27,7.3,478,481,면적,㎡,43.0,0,0,0,0,0,f67c61186a5307f9
+23,air-purifiers-offer-value-money-ko,Gemini 3.5 Flash-Lite,google/gemini-3.5-flash-lite,2026-12-27,7.3,644,649,금액,원,300000.0,0,0,0,0,0,bde9cbee7a911de4
+24,air-purifiers-offer-value-money-ko,Gemini 3.5 Flash-Lite,google/gemini-3.5-flash-lite,2026-12-27,7.3,676,681,금액,원,200000.0,0,0,0,0,0,ecc88dfea9b738d4
+25,air-purifiers-offer-value-money-ko,Gemini 3.5 Flash-Lite,google/gemini-3.5-flash-lite,2026-12-27,7.3,703,706,면적,㎡,43.0,0,0,0,0,0,a248ce47a983cb20
+26,air-purifiers-offer-value-money-ko,Gemini 3.5 Flash-Lite,google/gemini-3.5-flash-lite,2026-12-27,7.3,710,713,면적,평,13.0,0,0,0,0,0,a248ce47a983cb20
+27,air-purifiers-offer-value-money-ko,Gemini 3.5 Flash-Lite,google/gemini-3.5-flash-lite,2026-12-27,7.3,875,880,금액,원,300000.0,0,0,0,0,0,07e08dc26e7ce469
+28,air-purifiers-offer-value-money-ko,Gemini 3.5 Flash-Lite,google/gemini-3.5-flash-lite,2026-12-27,7.3,906,909,면적,㎡,62.0,0,0,0,0,0,f1c2e4905a603af6
+29,air-purifiers-offer-value-money-ko,Gemini 3.5 Flash-Lite,google/gemini-3.5-flash-lite,2026-12-27,7.3,916,919,면적,평,19.0,0,0,0,0,0,f1c2e4905a603af6
+30,air-purifiers-offer-value-money-ko,Gemini 3.5 Flash-Lite,google/gemini-3.5-flash-lite,2026-12-27,7.3,1398,1401,면적,평,10.0,0,1,0,0,0,2e97a99a272b9fc5
+31,air-purifiers-offer-value-money-ko,Gemini 3.5 Flash-Lite,google/gemini-3.5-flash-lite,2026-12-27,7.3,1448,1451,면적,평,20.0,0,1,0,0,0,2e97a99a272b9fc5
+32,air-purifiers-offer-value-money-ko,GPT-6 Luna,openai/gpt-6-luna,2026-12-27,7.3,32,35,면적,㎡,60.0,0,0,0,0,0,3c4c5fdd1f13454e
+33,air-purifiers-offer-value-money-ko,GPT-6 Luna,openai/gpt-6-luna,2026-12-27,7.3,70,74,금액,원,348000.0,0,0,1,0,0,022859e649f18fbc
+34,air-purifiers-offer-value-money-ko,GPT-6 Luna,openai/gpt-6-luna,2026-12-27,7.3,274,279,면적,㎡,19.8,0,1,0,0,0,d0b6e990cfb8df44
+35,air-purifiers-offer-value-money-ko,GPT-6 Luna,openai/gpt-6-luna,2026-12-27,7.3,282,284,면적,평,6.0,0,1,0,0,0,d0b6e990cfb8df44
+36,air-purifiers-offer-value-money-ko,GPT-6 Luna,openai/gpt-6-luna,2026-12-27,7.3,409,412,면적,㎡,27.0,0,0,1,0,0,23e1e1ba8ed4e995
+37,air-purifiers-offer-value-money-ko,GPT-6 Luna,openai/gpt-6-luna,2026-12-27,7.3,420,425,금액,원,110000.0,0,0,1,0,0,23e1e1ba8ed4e995
+38,air-purifiers-offer-value-money-ko,Google AI Overviews,serpapi/google-ai-overview,2026-12-27,7.3,51,56,금액,원,210000.0,0,1,1,0,0,43dea7fa75edbb5f
+39,air-purifiers-offer-value-money-ko,Google AI Overviews,serpapi/google-ai-overview,2026-12-27,7.3,60,63,면적,평,20.0,0,1,1,0,0,43dea7fa75edbb5f
+40,air-purifiers-offer-value-money-ko,Google AI Overviews,serpapi/google-ai-overview,2026-12-27,7.3,107,112,금액,원,400000.0,0,1,1,0,0,43dea7fa75edbb5f
+41,air-purifiers-offer-value-money-ko,Google AI Overviews,serpapi/google-ai-overview,2026-12-27,7.3,150,155,금액,원,190000.0,0,1,1,0,0,43dea7fa75edbb5f
+42,air-purifiers-offer-value-money-ko,Google AI Overviews,serpapi/google-ai-overview,2026-12-27,7.3,221,226,면적,㎡,33.1,0,0,0,0,0,c71d5ab247a5bec1
+43,air-purifiers-offer-value-money-ko,Google AI Overviews,serpapi/google-ai-overview,2026-12-27,7.3,229,232,면적,평,10.0,0,0,0,0,0,c71d5ab247a5bec1
+44,air-purifiers-offer-value-money-ko,Google AI Overviews,serpapi/google-ai-overview,2026-12-27,7.3,321,324,면적,평,15.0,0,1,0,0,0,8ce80c6e47efca7b
+45,air-purifiers-offer-value-money-ko,Google AI Overviews,serpapi/google-ai-overview,2026-12-27,7.3,325,328,면적,㎡,50.0,0,1,0,0,0,8ce80c6e47efca7b
+46,air-purifiers-offer-value-money-ko,Google AI Overviews,serpapi/google-ai-overview,2026-12-27,7.3,391,394,면적,평,20.0,0,0,0,0,0,552fa2e38dbfdc27
+47,air-purifiers-offer-value-money-ko,Google AI Overviews,serpapi/google-ai-overview,2026-12-27,7.3,434,439,면적,평,18.8,0,1,0,0,0,91e2c3dea37e2d94
+48,air-purifiers-offer-value-money-ko,Google AI Overviews,serpapi/google-ai-overview,2026-12-27,7.3,440,443,면적,㎡,62.0,0,1,0,0,0,91e2c3dea37e2d94
+49,air-purifiers-offer-value-money-ko,Google AI Overviews,serpapi/google-ai-overview,2026-12-27,7.3,529,534,면적,평,18.1,0,0,0,0,0,8f3bf17de03da3a7
+50,air-purifiers-offer-value-money-ko,Google AI Overviews,serpapi/google-ai-overview,2026-12-27,7.3,535,538,면적,㎡,60.0,0,0,0,0,0,8f3bf17de03da3a7
+51,air-purifiers-offer-value-money-ko,Google AI Overviews,serpapi/google-ai-overview,2026-12-27,7.3,623,628,금액,원,100000.0,0,0,0,0,0,ad96751d2101a0da
+52,air-purifiers-offer-value-money-ko,Google AI Overviews,serpapi/google-ai-overview,2026-12-27,7.3,641,646,면적,평,16.3,0,0,0,0,0,ad96751d2101a0da
+53,air-purifiers-offer-value-money-ko,Google AI Overviews,serpapi/google-ai-overview,2026-12-27,7.3,647,652,면적,㎡,53.8,0,0,0,0,0,ad96751d2101a0da
+54,air-purifiers-offer-value-money-ko,Naver AI Tab,serpapi/naver-ai-mode,2026-12-27,7.3,44,48,금액,원,118000.0,0,0,0,0,0,c9be9d45afa9636e
+55,air-purifiers-offer-value-money-ko,Naver AI Tab,serpapi/naver-ai-mode,2026-12-27,7.3,74,77,면적,㎡,48.0,0,0,0,0,0,c9be9d45afa9636e
+56,air-purifiers-offer-value-money-ko,Naver AI Tab,serpapi/naver-ai-mode,2026-12-27,7.3,321,324,면적,㎡,13.0,0,0,0,0,0,a834e7dba742ed50
+57,air-purifiers-offer-value-money-ko,Naver AI Tab,serpapi/naver-ai-mode,2026-12-27,7.3,1011,1014,면적,평,11.0,0,1,0,0,0,ab2b8931a124ab7d
+58,air-purifiers-offer-value-money-ko,Naver AI Tab,serpapi/naver-ai-mode,2026-12-27,7.3,1037,1040,면적,평,11.0,0,1,0,0,0,36fd07ee71e09030
+59,air-purifiers-offer-value-money-ko,Naver AI Tab,serpapi/naver-ai-mode,2026-12-27,7.3,1294,1301,금액,원,34800.0,0,0,0,0,0,3c0918fa23742c4f
+60,air-purifiers-offer-value-money-ko,Naver AI Tab,serpapi/naver-ai-mode,2026-12-27,7.3,1304,1307,면적,㎡,13.0,0,0,0,0,0,3c0918fa23742c4f
+61,air-purifiers-offer-value-money-ko,Naver AI Tab,serpapi/naver-ai-mode,2026-12-27,7.3,1328,1336,금액,원,126500.0,0,0,0,0,0,f6edd3132a764cb1
+62,air-purifiers-offer-value-money-ko,Naver AI Tab,serpapi/naver-ai-mode,2026-12-27,7.3,1363,1371,금액,원,118000.0,0,0,0,0,0,fbbafae9d09c3dc9
+63,air-purifiers-offer-value-money-ko,Naver AI Tab,serpapi/naver-ai-mode,2026-12-27,7.3,1374,1377,면적,㎡,48.0,0,0,0,0,0,fbbafae9d09c3dc9
+64,air-purifiers-offer-value-money-ko,Naver AI Tab,serpapi/naver-ai-mode,2026-12-27,7.3,1395,1403,금액,원,159000.0,0,0,0,0,0,37b69bd0f6debe32
+65,air-purifiers-offer-value-money-ko,Naver AI Tab,serpapi/naver-ai-mode,2026-12-27,7.3,1406,1409,면적,㎡,43.0,0,0,0,0,0,37b69bd0f6debe32
+66,air-purifiers-offer-value-money-ko,Naver AI Tab,serpapi/naver-ai-mode,2026-12-27,7.3,1428,1436,금액,원,178000.0,0,0,0,0,0,eeed82e2b4d42191
+67,air-purifiers-offer-value-money-ko,Naver AI Tab,serpapi/naver-ai-mode,2026-12-27,7.3,1439,1444,면적,㎡,36.3,0,0,0,0,0,eeed82e2b4d42191
+68,air-purifiers-offer-value-money-ko,Naver AI Tab,serpapi/naver-ai-mode,2026-12-27,7.3,2586,2589,면적,평,11.0,0,1,0,0,0,5ee9e65621d27617
+69,air-purifiers-offer-value-money-ko,Naver AI Briefing,serpapi/naver-ai-overview,2026-12-27,7.3,199,202,면적,평,13.0,0,1,0,0,0,3a45720c02e889e3
+70,air-purifiers-offer-value-money-ko,Naver AI Briefing,serpapi/naver-ai-overview,2026-12-27,7.3,205,208,면적,㎡,43.0,0,1,0,0,0,3a45720c02e889e3
+71,air-purifiers-offer-value-money-ko,Naver AI Briefing,serpapi/naver-ai-overview,2026-12-27,7.3,254,257,면적,평,10.0,0,1,0,0,0,a95d3ffccd9a4796
+72,air-purifiers-offer-value-money-ko,Naver AI Briefing,serpapi/naver-ai-overview,2026-12-27,7.3,260,265,면적,㎡,33.1,0,1,0,0,0,a95d3ffccd9a4796
+73,air-purifiers-offer-value-money-ko,Naver AI Briefing,serpapi/naver-ai-overview,2026-12-27,7.3,301,304,면적,평,20.0,0,1,0,0,0,cd0ad458b95b66fd
+74,air-purifiers-offer-value-money-ko,Naver AI Briefing,serpapi/naver-ai-overview,2026-12-27,7.3,319,322,면적,평,19.0,0,1,0,0,0,cd0ad458b95b66fd
+75,air-purifiers-offer-value-money-ko,Naver AI Briefing,serpapi/naver-ai-overview,2026-12-27,7.3,325,328,면적,㎡,62.0,0,1,0,0,0,cd0ad458b95b66fd
+76,air-purifiers-offer-value-money-ko,Naver AI Briefing,serpapi/naver-ai-overview,2026-12-27,7.3,380,383,면적,㎡,50.0,0,0,0,0,0,5b1dd98c0be0ddda
+77,air-purifiers-offer-value-money-ko,Naver AI Briefing,serpapi/naver-ai-overview,2026-12-27,7.3,436,440,수량,배,1.5,0,0,0,0,0,bde24bed16d46bdc
+78,home-air-best-fan,Claude Haiku 5.5,anthropic/claude-haiku-5.5,2026-12-27,7.3,141,145,금액,원,30000.0,0,0,0,0,0,7e25ff2e8d5c059e
+79,home-air-best-fan,Claude Haiku 5.5,anthropic/claude-haiku-5.5,2026-12-27,7.3,170,174,금액,원,30000.0,0,0,1,0,0,770362c6efeac7ee
+80,home-air-best-fan,Claude Haiku 5.5,anthropic/claude-haiku-5.5,2026-12-27,7.3,335,340,금액,원,100000.0,0,0,0,0,0,9caa72fc610b160d
+81,home-air-best-fan,Claude Haiku 5.5,anthropic/claude-haiku-5.5,2026-12-27,7.3,360,364,금액,원,100000.0,0,0,0,0,0,4b2a266dd2f97ec6
+82,home-air-best-fan,Claude Haiku 5.5,anthropic/claude-haiku-5.5,2026-12-27,7.3,476,481,금액,원,100000.0,0,0,1,0,0,c68e3a4fda596254
+83,home-air-best-fan,Claude Haiku 5.5,anthropic/claude-haiku-5.5,2026-12-27,7.3,733,738,금액,원,140000.0,0,0,0,0,0,6bb452b5a546efee
+84,home-air-best-fan,Claude Haiku 5.5,anthropic/claude-haiku-5.5,2026-12-27,7.3,1028,1031,비율,%,60.0,0,0,0,0,0,e7d252c1ddbec98e
+85,home-air-best-fan,Gemini 3.5 Flash-Lite,google/gemini-3.5-flash-lite,2026-12-27,7.3,493,497,금액,원,30000.0,0,0,0,0,0,a3b37cec486b55e3
+86,home-air-best-fan,GPT-6 Luna,openai/gpt-6-luna,2026-12-27,7.3,492,497,금액,원,120000.0,0,0,0,0,0,95c751f32581e4da
+87,home-air-best-fan,Google AI Overviews,serpapi/google-ai-overview,2026-12-27,7.3,367,371,금액,원,30000.0,0,1,1,0,0,b0f5931bbea7ad59
+88,home-air-best-fan,Google AI Overviews,serpapi/google-ai-overview,2026-12-27,7.3,391,395,크기,cm,82.0,0,1,1,0,0,b0f5931bbea7ad59
+89,home-air-best-fan,Naver AI Tab,serpapi/naver-ai-mode,2026-12-27,7.3,600,605,크기,cm,107.0,0,0,0,0,0,f61aba479171c434
+90,home-air-best-fan,Naver AI Tab,serpapi/naver-ai-mode,2026-12-27,7.3,1859,1863,크기,cm,85.0,0,0,0,0,0,5630de6c0b3b528e
+91,home-air-best-heating,Gemini 3.5 Flash-Lite,google/gemini-3.5-flash-lite,2026-12-27,7.3,197,200,크기,mm,1.0,0,0,0,0,0,f12306dc09262f0a
+92,home-air-best-heating,Gemini 3.5 Flash-Lite,google/gemini-3.5-flash-lite,2026-12-27,7.3,1080,1085,금액,원,100000.0,0,0,0,0,0,c4ecfc774286fd0b
+93,home-air-best-heating,Google AI Overviews,serpapi/google-ai-overview,2026-12-27,7.3,1036,1041,금액,원,100000.0,0,0,0,0,0,a74c08a826bef04d
+94,home-air-best-heating,Google AI Overviews,serpapi/google-ai-overview,2026-12-27,7.3,1073,1077,비율,%,100.0,0,0,0,0,0,3553222ea075f0c7
+95,home-air-best-heating,Google AI Overviews,serpapi/google-ai-overview,2026-12-27,7.3,1101,1106,금액,원,100000.0,0,0,0,0,0,f3ee7c7a4b881390
+96,home-air-best-heating,Google AI Overviews,serpapi/google-ai-overview,2026-12-27,7.3,1144,1148,비율,%,100.0,0,0,0,0,0,fabb0680dbf81044
+97,home-air-best-heating,Google AI Overviews,serpapi/google-ai-overview,2026-12-27,7.3,1384,1389,금액,원,400000.0,0,0,0,0,0,315a24e80fffc01b
+98,home-air-best-heating,Google AI Overviews,serpapi/google-ai-overview,2026-12-27,7.3,1455,1460,금액,원,200000.0,0,0,0,0,0,20b5796b7ba26182
+99,home-air-best-heating,Google AI Overviews,serpapi/google-ai-overview,2026-12-27,7.3,1522,1527,금액,원,100000.0,0,0,0,0,0,241f631d5bd91922
+100,home-air-best-heating,Naver AI Tab,serpapi/naver-ai-mode,2026-12-27,7.3,554,559,금액,원,212.0,0,0,0,0,0,a548ef831525589a
+101,home-air-best-heating,Naver AI Tab,serpapi/naver-ai-mode,2026-12-27,7.3,1655,1660,금액,원,212.0,0,0,0,0,0,b81fd494b13046db
+102,home-air-best-humidity,Claude Haiku 5.5,anthropic/claude-haiku-5.5,2026-12-27,7.3,182,186,수량,개,492.0,0,0,0,0,0,e16dde475c831b1d
+103,home-air-best-humidity,Claude Haiku 5.5,anthropic/claude-haiku-5.5,2026-12-27,7.3,198,201,비율,%,97.0,0,0,0,0,0,e16dde475c831b1d
+104,home-air-best-humidity,Claude Haiku 5.5,anthropic/claude-haiku-5.5,2026-12-27,7.3,220,222,순위,위,2.0,0,0,0,0,0,e16dde475c831b1d
+105,home-air-best-humidity,Claude Haiku 5.5,anthropic/claude-haiku-5.5,2026-12-27,7.3,331,337,수량,개,1029.0,0,0,0,0,0,a6cea8275907cbff
+106,home-air-best-humidity,Claude Haiku 5.5,anthropic/claude-haiku-5.5,2026-12-27,7.3,482,485,면적,평,30.0,0,0,1,0,0,a362377b44ebbec6
+107,home-air-best-humidity,Claude Haiku 5.5,anthropic/claude-haiku-5.5,2026-12-27,7.3,655,658,면적,평,10.0,0,1,0,0,0,3ca6fb07e551ebb9
+108,home-air-best-humidity,Claude Haiku 5.5,anthropic/claude-haiku-5.5,2026-12-27,7.3,719,722,면적,평,30.0,0,0,0,0,0,7962211bc4116358
+109,home-air-best-humidity,Gemini 3.5 Flash-Lite,google/gemini-3.5-flash-lite,2026-12-27,7.3,1049,1054,금액,원,200000.0,0,0,0,0,0,4b2fb235ed79b1f9
+110,home-air-best-humidity,Gemini 3.5 Flash-Lite,google/gemini-3.5-flash-lite,2026-12-27,7.3,1215,1220,금액,원,100000.0,0,0,0,0,0,481a9c5d99d2bf2f
+111,home-air-best-humidity,Gemini 3.5 Flash-Lite,google/gemini-3.5-flash-lite,2026-12-27,7.3,1222,1227,금액,원,200000.0,0,0,0,0,0,481a9c5d99d2bf2f
+112,home-air-best-humidity,GPT-6 Luna,openai/gpt-6-luna,2026-12-27,7.3,305,308,비율,%,82.0,0,0,0,0,0,5950c818b576e49f
+113,home-air-best-humidity,GPT-6 Luna,openai/gpt-6-luna,2026-12-27,7.3,314,317,비율,%,84.0,0,0,0,0,0,5950c818b576e49f
+114,home-air-best-humidity,GPT-6 Luna,openai/gpt-6-luna,2026-12-27,7.3,318,320,비율,%,1.0,0,0,0,0,0,5950c818b576e49f
+115,home-air-best-humidity,GPT-6 Luna,openai/gpt-6-luna,2026-12-27,7.3,324,326,비율,%,0.0,0,0,0,0,0,5950c818b576e49f
+116,home-air-best-humidity,GPT-6 Luna,openai/gpt-6-luna,2026-12-27,7.3,326,329,비율,%,84.0,0,0,0,0,0,5950c818b576e49f
+117,home-air-best-humidity,GPT-6 Luna,openai/gpt-6-luna,2026-12-27,7.3,343,345,비율,%,3.0,0,0,0,0,0,5950c818b576e49f
+118,home-air-best-humidity,GPT-6 Luna,openai/gpt-6-luna,2026-12-27,7.3,346,348,비율,%,0.0,0,0,0,0,0,5950c818b576e49f
+119,home-air-best-humidity,GPT-6 Luna,openai/gpt-6-luna,2026-12-27,7.3,355,357,비율,%,8.0,0,0,0,0,0,5950c818b576e49f
+120,home-air-best-humidity,GPT-6 Luna,openai/gpt-6-luna,2026-12-27,7.3,364,366,비율,%,8.0,0,0,0,0,0,5950c818b576e49f
+121,home-air-best-humidity,GPT-6 Luna,openai/gpt-6-luna,2026-12-27,7.3,367,369,비율,%,2.0,0,0,0,0,0,5950c818b576e49f
+122,home-air-best-humidity,GPT-6 Luna,openai/gpt-6-luna,2026-12-27,7.3,370,372,비율,%,7.0,0,0,0,0,0,5950c818b576e49f
+123,home-air-best-humidity,GPT-6 Luna,openai/gpt-6-luna,2026-12-27,7.3,378,381,비율,%,80.0,0,0,0,0,0,5950c818b576e49f
+124,home-air-best-humidity,GPT-6 Luna,openai/gpt-6-luna,2026-12-27,7.3,388,390,비율,%,9.0,0,0,0,0,0,5950c818b576e49f
+125,home-air-best-humidity,GPT-6 Luna,openai/gpt-6-luna,2026-12-27,7.3,404,406,비율,%,0.0,0,0,0,0,0,5950c818b576e49f
+126,home-air-best-humidity,GPT-6 Luna,openai/gpt-6-luna,2026-12-27,7.3,422,425,비율,%,84.0,0,0,0,0,0,5950c818b576e49f
+127,home-air-best-humidity,GPT-6 Luna,openai/gpt-6-luna,2026-12-27,7.3,426,428,비율,%,1.0,0,0,0,0,0,5950c818b576e49f
+128,home-air-best-humidity,GPT-6 Luna,openai/gpt-6-luna,2026-12-27,7.3,442,444,비율,%,0.0,0,0,0,0,0,5950c818b576e49f
+129,home-air-best-humidity,GPT-6 Luna,openai/gpt-6-luna,2026-12-27,7.3,444,447,비율,%,96.0,0,0,0,0,0,5950c818b576e49f
+130,home-air-best-humidity,GPT-6 Luna,openai/gpt-6-luna,2026-12-27,7.3,451,453,비율,%,6.0,0,0,0,0,0,5950c818b576e49f
+131,home-air-best-humidity,GPT-6 Luna,openai/gpt-6-luna,2026-12-27,7.3,456,461,비율,%,2026.0,0,0,0,0,0,5950c818b576e49f
+132,home-air-best-humidity,GPT-6 Luna,openai/gpt-6-luna,2026-12-27,7.3,464,467,비율,%,85.0,0,0,0,0,0,5950c818b576e49f
+133,home-air-best-humidity,GPT-6 Luna,openai/gpt-6-luna,2026-12-27,7.3,467,470,비율,%,84.0,0,0,0,0,0,5950c818b576e49f
+134,home-air-best-humidity,GPT-6 Luna,openai/gpt-6-luna,2026-12-27,7.3,473,476,비율,%,98.0,0,0,0,0,0,5950c818b576e49f
+135,home-air-best-humidity,GPT-6 Luna,openai/gpt-6-luna,2026-12-27,7.3,487,489,비율,%,8.0,0,0,0,0,0,5950c818b576e49f
+136,home-air-best-humidity,GPT-6 Luna,openai/gpt-6-luna,2026-12-27,7.3,493,495,비율,%,2.0,0,0,0,0,0,5950c818b576e49f
+137,home-air-best-humidity,Google AI Overviews,serpapi/google-ai-overview,2026-12-27,7.3,1233,1236,면적,평,30.0,0,1,0,0,0,716cd6bac0a0de56
+138,home-air-best-large-space,Claude Haiku 5.5,anthropic/claude-haiku-5.5,2026-12-27,7.3,2,5,면적,평,30.0,0,0,0,0,0,3026168d608498a2
+139,home-air-best-large-space,Claude Haiku 5.5,anthropic/claude-haiku-5.5,2026-12-27,7.3,72,75,면적,평,20.0,0,0,0,0,0,c6dd554ad181ef60
+140,home-air-best-large-space,Claude Haiku 5.5,anthropic/claude-haiku-5.5,2026-12-27,7.3,112,115,면적,평,30.0,0,0,0,0,0,0d3019e14623a3d6
+141,home-air-best-large-space,Claude Haiku 5.5,anthropic/claude-haiku-5.5,2026-12-27,7.3,182,185,면적,평,30.0,0,0,0,0,0,297de73da7c463c6
+142,home-air-best-large-space,Claude Haiku 5.5,anthropic/claude-haiku-5.5,2026-12-27,7.3,186,190,면적,㎡,100.0,0,0,0,0,0,297de73da7c463c6
+143,home-air-best-large-space,Claude Haiku 5.5,anthropic/claude-haiku-5.5,2026-12-27,7.3,203,206,면적,평,40.0,0,0,0,0,0,297de73da7c463c6
+144,home-air-best-large-space,Claude Haiku 5.5,anthropic/claude-haiku-5.5,2026-12-27,7.3,343,348,면적,㎡,96.8,0,0,0,0,0,ddd52bc258eb1970
+145,home-air-best-large-space,Claude Haiku 5.5,anthropic/claude-haiku-5.5,2026-12-27,7.3,353,358,금액,원,300000.0,0,0,0,0,0,ddd52bc258eb1970
+146,home-air-best-large-space,Claude Haiku 5.5,anthropic/claude-haiku-5.5,2026-12-27,7.3,456,461,면적,㎡,85.8,0,0,0,0,0,ff03ec0fb304ee82
+147,home-air-best-large-space,Claude Haiku 5.5,anthropic/claude-haiku-5.5,2026-12-27,7.3,469,475,면적,㎡,122.1,0,0,0,0,0,ff03ec0fb304ee82
+148,home-air-best-large-space,Claude Haiku 5.5,anthropic/claude-haiku-5.5,2026-12-27,7.3,574,577,면적,평,20.0,0,0,0,0,0,a0483006bbc2537d
+149,home-air-best-large-space,Claude Haiku 5.5,anthropic/claude-haiku-5.5,2026-12-27,7.3,636,641,금액,원,300000.0,0,0,0,0,0,2795133507a507a3
+150,home-air-best-large-space,Claude Haiku 5.5,anthropic/claude-haiku-5.5,2026-12-27,7.3,690,693,면적,㎡,62.0,0,0,0,0,0,45d9a155a3ab60a3
+151,home-air-best-large-space,Claude Haiku 5.5,anthropic/claude-haiku-5.5,2026-12-27,7.3,734,739,금액,원,150000.0,0,0,0,0,0,b061879075463ca2
+152,home-air-best-large-space,Claude Haiku 5.5,anthropic/claude-haiku-5.5,2026-12-27,7.3,745,750,면적,㎡,53.8,0,0,0,0,0,b061879075463ca2
+153,home-air-best-large-space,Claude Haiku 5.5,anthropic/claude-haiku-5.5,2026-12-27,7.3,824,828,수량,배,1.5,0,0,1,0,0,f2398f481981c515
+154,home-air-best-large-space,Claude Haiku 5.5,anthropic/claude-haiku-5.5,2026-12-27,7.3,988,993,금액,원,100000.0,0,0,0,0,0,8ec3fa97c0a8e4fc
+155,home-air-best-large-space,Gemini 3.5 Flash-Lite,google/gemini-3.5-flash-lite,2026-12-27,7.3,70,74,수량,배,1.3,0,0,0,0,0,c41894ca4e50feeb
+156,home-air-best-large-space,Gemini 3.5 Flash-Lite,google/gemini-3.5-flash-lite,2026-12-27,7.3,258,262,면적,㎡,100.0,0,0,0,0,0,dcc9105938d719ae
+157,home-air-best-large-space,Gemini 3.5 Flash-Lite,google/gemini-3.5-flash-lite,2026-12-27,7.3,263,267,면적,㎡,114.0,0,0,0,0,0,dcc9105938d719ae
+158,home-air-best-large-space,Gemini 3.5 Flash-Lite,google/gemini-3.5-flash-lite,2026-12-27,7.3,488,491,면적,평,30.0,0,0,0,0,0,e558dd6487950a05
+159,home-air-best-large-space,Gemini 3.5 Flash-Lite,google/gemini-3.5-flash-lite,2026-12-27,7.3,958,961,면적,평,30.0,0,0,0,0,0,5046e09636545f23
+160,home-air-best-large-space,Gemini 3.5 Flash-Lite,google/gemini-3.5-flash-lite,2026-12-27,7.3,1053,1058,금액,원,400000.0,0,0,0,0,0,a3b3a0d7fccd5db0
+161,home-air-best-large-space,Gemini 3.5 Flash-Lite,google/gemini-3.5-flash-lite,2026-12-27,7.3,1108,1112,면적,㎡,115.0,0,0,0,0,0,681e8801710685af
+162,home-air-best-large-space,Gemini 3.5 Flash-Lite,google/gemini-3.5-flash-lite,2026-12-27,7.3,1155,1158,면적,평,40.0,0,1,0,0,0,0ee3f444b59c480d
+163,home-air-best-large-space,Gemini 3.5 Flash-Lite,google/gemini-3.5-flash-lite,2026-12-27,7.3,1425,1428,면적,평,30.0,0,1,1,0,0,a1b2a47218d8f367
+164,home-air-best-large-space,Gemini 3.5 Flash-Lite,google/gemini-3.5-flash-lite,2026-12-27,7.3,1443,1446,면적,㎡,66.0,0,1,1,0,0,a1b2a47218d8f367
+165,home-air-best-large-space,Gemini 3.5 Flash-Lite,google/gemini-3.5-flash-lite,2026-12-27,7.3,1447,1450,면적,평,20.0,0,1,1,0,0,a1b2a47218d8f367
+166,home-air-best-large-space,Gemini 3.5 Flash-Lite,google/gemini-3.5-flash-lite,2026-12-27,7.3,1464,1468,면적,㎡,100.0,0,1,1,0,0,a1b2a47218d8f367
+167,home-air-best-large-space,GPT-6 Luna,openai/gpt-6-luna,2026-12-27,7.3,65,71,면적,㎡,116.3,0,1,1,0,0,94685fe9c711b246
+168,home-air-best-large-space,GPT-6 Luna,openai/gpt-6-luna,2026-12-27,7.3,72,75,면적,평,35.0,0,1,1,0,0,94685fe9c711b246
+169,home-air-best-large-space,GPT-6 Luna,openai/gpt-6-luna,2026-12-27,7.3,109,113,금액,원,559000.0,0,1,1,0,0,94685fe9c711b246
+170,home-air-best-large-space,GPT-6 Luna,openai/gpt-6-luna,2026-12-27,7.3,124,128,금액,원,499000.0,0,1,1,0,0,94685fe9c711b246
+171,home-air-best-large-space,GPT-6 Luna,openai/gpt-6-luna,2026-12-27,7.3,315,319,면적,㎡,100.0,0,1,0,0,0,42667930d5206074
+172,home-air-best-large-space,GPT-6 Luna,openai/gpt-6-luna,2026-12-27,7.3,322,325,면적,평,30.0,0,1,0,0,0,42667930d5206074
+173,home-air-best-large-space,GPT-6 Luna,openai/gpt-6-luna,2026-12-27,7.3,408,412,금액,원,899000.0,0,0,0,0,0,3df7f0916acd8ee0
+174,home-air-best-large-space,GPT-6 Luna,openai/gpt-6-luna,2026-12-27,7.3,517,521,면적,㎡,100.0,0,1,0,0,0,b6b46aef7e03ff09
+175,home-air-best-large-space,GPT-6 Luna,openai/gpt-6-luna,2026-12-27,7.3,606,609,면적,㎡,90.0,0,0,0,0,0,85cdfa57e9b69ab5
+176,home-air-best-large-space,Google AI Overviews,serpapi/google-ai-overview,2026-12-27,7.3,11,14,면적,평,30.0,0,0,1,0,0,67e71e4f3c697211
+177,home-air-best-large-space,Google AI Overviews,serpapi/google-ai-overview,2026-12-27,7.3,38,42,면적,㎡,114.0,0,0,1,0,0,67e71e4f3c697211
+178,home-air-best-large-space,Google AI Overviews,serpapi/google-ai-overview,2026-12-27,7.3,171,175,면적,㎡,114.0,0,0,0,0,0,72f8694b90a5f5c0
+179,home-air-best-large-space,Google AI Overviews,serpapi/google-ai-overview,2026-12-27,7.3,270,280,금액,원,1378700.0,1,0,1,0,0,c6d8e539d87ac2aa
+180,home-air-best-large-space,Google AI Overviews,serpapi/google-ai-overview,2026-12-27,7.3,377,381,면적,㎡,100.0,0,1,0,0,0,964c5b25543f6e80
+181,home-air-best-large-space,Google AI Overviews,serpapi/google-ai-overview,2026-12-27,7.3,385,388,면적,평,30.0,0,1,0,0,0,964c5b25543f6e80
+182,home-air-best-large-space,Google AI Overviews,serpapi/google-ai-overview,2026-12-27,7.3,436,446,금액,원,1199000.0,1,0,1,0,0,42ba0a248ee0e927
+183,home-air-best-large-space,Google AI Overviews,serpapi/google-ai-overview,2026-12-27,7.3,528,532,면적,㎡,165.0,0,1,1,0,0,94260126185a555c
+184,home-air-best-large-space,Google AI Overviews,serpapi/google-ai-overview,2026-12-27,7.3,536,539,면적,평,50.0,0,1,1,0,0,94260126185a555c
+185,home-air-best-large-space,Google AI Overviews,serpapi/google-ai-overview,2026-12-27,7.3,658,661,면적,평,30.0,0,0,0,0,0,701dec54cc6f2f26
+186,home-air-best-large-space,Google AI Overviews,serpapi/google-ai-overview,2026-12-27,7.3,691,694,면적,평,20.0,0,0,0,0,0,701dec54cc6f2f26
+187,home-air-best-large-space,Google AI Overviews,serpapi/google-ai-overview,2026-12-27,7.3,751,756,금액,원,440000.0,1,0,0,0,0,58fc69cc806f2b9f
+188,home-air-best-large-space,Google AI Overviews,serpapi/google-ai-overview,2026-12-27,7.3,1027,1030,면적,평,20.0,0,0,0,0,0,3bbd7d945069110a
+189,home-air-best-large-space,Google AI Overviews,serpapi/google-ai-overview,2026-12-27,7.3,1033,1036,면적,평,30.0,0,0,0,0,0,3bbd7d945069110a
+190,home-air-best-large-space,Google AI Overviews,serpapi/google-ai-overview,2026-12-27,7.3,1039,1042,면적,평,40.0,0,0,0,0,0,3bbd7d945069110a
+191,home-air-best-large-space,Naver AI Tab,serpapi/naver-ai-mode,2026-12-27,7.3,206,209,면적,평,29.0,0,1,0,0,0,3bd42145ec98e4d0
+192,home-air-best-large-space,Naver AI Tab,serpapi/naver-ai-mode,2026-12-27,7.3,211,216,면적,㎡,96.8,0,1,0,0,0,3bd42145ec98e4d0
+193,home-air-best-large-space,Naver AI Tab,serpapi/naver-ai-mode,2026-12-27,7.3,323,328,면적,㎡,96.8,0,0,0,0,0,fbec518f165ad695
+194,home-air-best-large-space,Naver AI Tab,serpapi/naver-ai-mode,2026-12-27,7.3,885,888,면적,평,30.0,0,1,0,0,0,aea2adb771a1ba5f
+195,home-air-best-large-space,Naver AI Tab,serpapi/naver-ai-mode,2026-12-27,7.3,914,917,면적,평,30.0,0,1,0,0,0,3631301716ac6cab
+196,home-air-best-large-space,Naver AI Tab,serpapi/naver-ai-mode,2026-12-27,7.3,1036,1039,면적,㎡,99.0,0,0,0,0,0,cf123eb61c1ea249
+197,home-air-best-large-space,Naver AI Tab,serpapi/naver-ai-mode,2026-12-27,7.3,1141,1144,면적,평,70.0,0,1,0,0,0,b2f55e3b3ff769ee
+198,home-air-best-large-space,Naver AI Tab,serpapi/naver-ai-mode,2026-12-27,7.3,1170,1173,면적,평,70.0,0,1,0,0,0,22fa7b41bd15d795
+199,home-air-best-large-space,Naver AI Tab,serpapi/naver-ai-mode,2026-12-27,7.3,1292,1296,면적,㎡,231.0,0,0,0,0,0,d6d4c7c91ab8be00
+200,home-air-best-large-space,Naver AI Tab,serpapi/naver-ai-mode,2026-12-27,7.3,1735,1738,면적,㎡,50.0,0,0,0,0,0,7f7e4bb6ab7def57
+201,home-air-best-large-space,Naver AI Tab,serpapi/naver-ai-mode,2026-12-27,7.3,2162,2165,면적,평,29.0,0,1,0,0,0,8addbf56be50645a
+202,home-air-best-large-space,Naver AI Tab,serpapi/naver-ai-mode,2026-12-27,7.3,2167,2172,면적,㎡,96.8,0,1,0,0,0,8addbf56be50645a
+203,home-air-best-large-space,Naver AI Tab,serpapi/naver-ai-mode,2026-12-27,7.3,2531,2534,면적,평,30.0,0,1,0,0,0,740576f537966116
+204,home-air-best-large-space,Naver AI Tab,serpapi/naver-ai-mode,2026-12-27,7.3,2667,2670,면적,평,70.0,0,1,0,0,0,12442a109ff6e8a5
+205,home-air-best-large-space,Naver AI Briefing,serpapi/naver-ai-overview,2026-12-27,7.3,187,190,면적,평,28.0,0,1,1,0,0,ab2dcd439692c8bc
+206,home-air-best-large-space,Naver AI Briefing,serpapi/naver-ai-overview,2026-12-27,7.3,193,196,면적,㎡,93.0,0,1,1,0,0,ab2dcd439692c8bc
+207,home-air-best-large-space,Naver AI Briefing,serpapi/naver-ai-overview,2026-12-27,7.3,241,245,금액,원,410000.0,0,1,1,0,0,ab2dcd439692c8bc
+208,home-air-best-large-space,Naver AI Briefing,serpapi/naver-ai-overview,2026-12-27,7.3,250,258,금액,원,519000.0,0,1,1,0,0,ab2dcd439692c8bc
+209,home-air-best-large-space,Naver AI Briefing,serpapi/naver-ai-overview,2026-12-27,7.3,282,287,면적,평,30.3,0,0,0,0,0,2c9d1f6ef3a3a9ee
+210,home-air-best-large-space,Naver AI Briefing,serpapi/naver-ai-overview,2026-12-27,7.3,289,293,면적,㎡,100.0,0,0,0,0,0,2c9d1f6ef3a3a9ee
+211,home-air-best-large-space,Naver AI Briefing,serpapi/naver-ai-overview,2026-12-27,7.3,334,342,금액,원,654660.0,0,0,0,0,0,2c9d1f6ef3a3a9ee
+212,home-air-best-large-space,Naver AI Briefing,serpapi/naver-ai-overview,2026-12-27,7.3,346,354,금액,원,899000.0,0,0,0,0,0,2c9d1f6ef3a3a9ee
+213,home-air-best-large-space,Naver AI Briefing,serpapi/naver-ai-overview,2026-12-27,7.3,376,381,면적,평,30.2,0,0,0,0,0,9490398183cc6c11
+214,home-air-best-large-space,Naver AI Briefing,serpapi/naver-ai-overview,2026-12-27,7.3,383,387,면적,㎡,100.0,0,0,0,0,0,9490398183cc6c11
+215,home-air-best-large-space,Naver AI Briefing,serpapi/naver-ai-overview,2026-12-27,7.3,433,438,금액,원,1100000.0,0,0,0,0,0,9490398183cc6c11
+216,home-air-best-large-space,Naver AI Briefing,serpapi/naver-ai-overview,2026-12-27,7.3,460,465,면적,평,35.8,0,0,0,0,0,836500d25e626476
+217,home-air-best-large-space,Naver AI Briefing,serpapi/naver-ai-overview,2026-12-27,7.3,467,473,면적,㎡,118.5,0,0,0,0,0,836500d25e626476
+218,home-air-best-large-space,Naver AI Briefing,serpapi/naver-ai-overview,2026-12-27,7.3,514,522,금액,원,139000.0,0,0,0,0,0,836500d25e626476
+219,home-air-best-large-space,Naver AI Briefing,serpapi/naver-ai-overview,2026-12-27,7.3,526,534,금액,원,259000.0,0,0,0,0,0,836500d25e626476
+220,home-air-best-large-space,Naver AI Briefing,serpapi/naver-ai-overview,2026-12-27,7.3,605,609,수량,배,1.3,0,0,1,0,0,632de13a98f46e09
+221,home-air-best-large-space,Naver AI Briefing,serpapi/naver-ai-overview,2026-12-27,7.3,652,655,면적,평,30.0,0,1,0,0,0,a6b538d00fc86825
+222,home-air-best-pet,Claude Haiku 5.5,anthropic/claude-haiku-5.5,2026-12-27,7.3,754,759,금액,원,300000.0,0,0,0,0,0,988cfe0736092368
+223,home-air-best-pet,Claude Haiku 5.5,anthropic/claude-haiku-5.5,2026-12-27,7.3,850,858,금액,원,329000.0,0,0,0,0,0,0b62c6885190e6cc
+224,home-air-best-pet,Claude Haiku 5.5,anthropic/claude-haiku-5.5,2026-12-27,7.3,1042,1047,금액,원,200000.0,0,0,0,0,0,941315304ed48223
+225,home-air-best-pet,Claude Haiku 5.5,anthropic/claude-haiku-5.5,2026-12-27,7.3,1148,1151,면적,평,15.0,0,0,0,0,0,e20ac7be5f8d4440
+226,home-air-best-pet,Gemini 3.5 Flash-Lite,google/gemini-3.5-flash-lite,2026-12-27,7.3,1683,1687,수량,배,1.5,0,0,0,0,0,c77a08a556b298ff
+227,home-air-best-pet,GPT-6 Luna,openai/gpt-6-luna,2026-12-27,7.3,111,115,면적,㎡,106.0,0,0,0,0,0,dcda3cdfe47a28b9
+228,home-air-best-pet,GPT-6 Luna,openai/gpt-6-luna,2026-12-27,7.3,118,121,면적,㎡,53.0,0,0,0,0,0,dcda3cdfe47a28b9
+229,home-air-best-pet,GPT-6 Luna,openai/gpt-6-luna,2026-12-27,7.3,347,351,면적,㎡,100.0,0,0,0,0,0,5b46e073850577f9
+230,home-air-best-pet,GPT-6 Luna,openai/gpt-6-luna,2026-12-27,7.3,554,557,비율,%,93.0,0,0,0,0,0,3929782c4de4e72c
+231,home-air-best-pet,GPT-6 Luna,openai/gpt-6-luna,2026-12-27,7.3,558,560,비율,%,8.0,0,0,0,0,0,3929782c4de4e72c
+232,home-air-best-pet,GPT-6 Luna,openai/gpt-6-luna,2026-12-27,7.3,564,566,비율,%,6.0,0,0,0,0,0,3929782c4de4e72c
+233,home-air-best-pet,GPT-6 Luna,openai/gpt-6-luna,2026-12-27,7.3,575,578,비율,%,80.0,0,0,0,0,0,3929782c4de4e72c
+234,home-air-best-pet,GPT-6 Luna,openai/gpt-6-luna,2026-12-27,7.3,581,584,비율,%,96.0,0,0,0,0,0,3929782c4de4e72c
+235,home-air-best-pet,GPT-6 Luna,openai/gpt-6-luna,2026-12-27,7.3,592,594,비율,%,3.0,0,0,0,0,0,3929782c4de4e72c
+236,home-air-best-pet,GPT-6 Luna,openai/gpt-6-luna,2026-12-27,7.3,595,597,비율,%,5.0,0,0,0,0,0,3929782c4de4e72c
+237,home-air-best-pet,GPT-6 Luna,openai/gpt-6-luna,2026-12-27,7.3,601,603,비율,%,8.0,0,0,0,0,0,3929782c4de4e72c
+238,home-air-best-pet,GPT-6 Luna,openai/gpt-6-luna,2026-12-27,7.3,604,606,비율,%,0.0,0,0,0,0,0,3929782c4de4e72c
+239,home-air-best-pet,GPT-6 Luna,openai/gpt-6-luna,2026-12-27,7.3,610,612,비율,%,2.0,0,0,0,0,0,3929782c4de4e72c
+240,home-air-best-pet,GPT-6 Luna,openai/gpt-6-luna,2026-12-27,7.3,619,621,비율,%,0.0,0,0,0,0,0,3929782c4de4e72c
+241,home-air-best-pet,GPT-6 Luna,openai/gpt-6-luna,2026-12-27,7.3,621,624,비율,%,95.0,0,0,0,0,0,3929782c4de4e72c
+242,home-air-best-pet,GPT-6 Luna,openai/gpt-6-luna,2026-12-27,7.3,628,630,비율,%,8.0,0,0,0,0,0,3929782c4de4e72c
+243,home-air-best-pet,GPT-6 Luna,openai/gpt-6-luna,2026-12-27,7.3,724,728,면적,㎡,133.0,0,0,0,0,0,e124e07705227277
+244,home-air-best-pet,Google AI Overviews,serpapi/google-ai-overview,2026-12-27,7.3,330,334,면적,㎡,114.0,0,1,0,0,0,09ba156962c7300c
+245,home-air-best-pet,Google AI Overviews,serpapi/google-ai-overview,2026-12-27,7.3,337,340,면적,평,34.0,0,1,0,0,0,09ba156962c7300c
+246,home-air-best-pet,Google AI Overviews,serpapi/google-ai-overview,2026-12-27,7.3,602,605,면적,㎡,53.0,0,0,0,0,0,4e042dad5a8e7011
+247,home-air-best-pet,Google AI Overviews,serpapi/google-ai-overview,2026-12-27,7.3,606,609,면적,㎡,53.0,0,0,0,0,0,4e042dad5a8e7011
+248,home-air-best-pet,Google AI Overviews,serpapi/google-ai-overview,2026-12-27,7.3,724,727,면적,평,20.0,0,1,0,0,0,2bc3d26655d81162
+249,home-air-best-pet,Google AI Overviews,serpapi/google-ai-overview,2026-12-27,7.3,931,936,금액,원,200000.0,0,0,0,0,0,d9e6e1b180389038
+250,home-air-best-pet,Google AI Overviews,serpapi/google-ai-overview,2026-12-27,7.3,1119,1122,면적,㎡,43.0,0,1,0,0,0,4d1cf9b461e217c9
+251,home-air-best-pet,Google AI Overviews,serpapi/google-ai-overview,2026-12-27,7.3,1126,1129,면적,평,13.0,0,1,0,0,0,4d1cf9b461e217c9
+252,home-air-best-pet,Google AI Overviews,serpapi/google-ai-overview,2026-12-27,7.3,1197,1201,수량,배,1.5,0,0,0,0,0,f0059ee2cafdc428
+253,home-air-best-pet,Google AI Overviews,serpapi/google-ai-overview,2026-12-27,7.3,1414,1417,면적,평,20.0,0,1,0,0,0,965e4fbb53b10898
+254,home-air-best-pet,Naver AI Tab,serpapi/naver-ai-mode,2026-12-27,7.3,462,465,면적,㎡,33.0,0,0,0,0,0,c03eeb06c9e7980a
+255,home-air-best-pet,Naver AI Tab,serpapi/naver-ai-mode,2026-12-27,7.3,1335,1338,면적,평,23.0,0,1,0,0,0,42ea6daff7197121
+256,home-air-best-pet,Naver AI Tab,serpapi/naver-ai-mode,2026-12-27,7.3,1361,1364,면적,평,23.0,0,1,0,0,0,d3ba1b1363b1ba86
+257,home-air-best-pet,Naver AI Tab,serpapi/naver-ai-mode,2026-12-27,7.3,1725,1728,면적,평,12.0,0,1,0,0,0,f58b84ea0e4d8d34
+258,home-air-best-pet,Naver AI Tab,serpapi/naver-ai-mode,2026-12-27,7.3,2285,2288,면적,㎡,33.0,0,0,0,0,0,9e3ff75659c1f21c
+259,home-air-best-pet,Naver AI Tab,serpapi/naver-ai-mode,2026-12-27,7.3,2783,2786,면적,평,23.0,0,1,0,0,0,fca20dc95efdc652
+260,home-air-best-pet,Naver AI Tab,serpapi/naver-ai-mode,2026-12-27,7.3,3052,3055,면적,평,12.0,0,1,0,0,0,8e5a7eec7adfaa6b
+261,home-air-best-pet,Naver AI Briefing,serpapi/naver-ai-overview,2026-12-27,7.3,444,447,면적,평,13.0,0,0,0,0,0,7e5718ece570f8b2
+262,home-air-best-pet,Naver AI Briefing,serpapi/naver-ai-overview,2026-12-27,7.3,448,451,면적,㎡,43.0,0,0,0,0,0,7e5718ece570f8b2
+263,home-air-best-portable,Claude Haiku 5.5,anthropic/claude-haiku-5.5,2026-12-27,7.3,331,336,금액,원,900000.0,0,0,0,0,0,5ead9db62287435d
+264,home-air-best-portable,Claude Haiku 5.5,anthropic/claude-haiku-5.5,2026-12-27,7.3,427,430,비율,%,63.0,0,0,0,0,0,1bb04c9b9726a1ad
+265,home-air-best-portable,Claude Haiku 5.5,anthropic/claude-haiku-5.5,2026-12-27,7.3,529,534,크기,cm,140.0,0,0,0,0,0,d8097374fbd654d0
+266,home-air-best-portable,Claude Haiku 5.5,anthropic/claude-haiku-5.5,2026-12-27,7.3,596,600,크기,cm,77.0,0,1,1,0,0,09938c4dac641cfa
+267,home-air-best-portable,Claude Haiku 5.5,anthropic/claude-haiku-5.5,2026-12-27,7.3,891,897,전력,kW,0.72,0,0,0,0,0,074d8b4c0c844bb0
+268,home-air-best-portable,Claude Haiku 5.5,anthropic/claude-haiku-5.5,2026-12-27,7.3,969,973,크기,cm,85.0,0,0,0,0,0,6c5b235e45228847
+269,home-air-best-portable,Claude Haiku 5.5,anthropic/claude-haiku-5.5,2026-12-27,7.3,1045,1048,비율,%,16.0,0,0,0,0,0,ae1cc29c9952f25f
+270,home-air-best-portable,Claude Haiku 5.5,anthropic/claude-haiku-5.5,2026-12-27,7.3,1171,1176,금액,원,350000.0,0,0,0,0,0,dd03f38a7a6c369d
+271,home-air-best-portable,Gemini 3.5 Flash-Lite,google/gemini-3.5-flash-lite,2026-12-27,7.3,87,89,수량,곳,4.0,1,1,0,0,0,c00cef9f247f0ed4
+272,home-air-best-portable,Gemini 3.5 Flash-Lite,google/gemini-3.5-flash-lite,2026-12-27,7.3,1121,1126,금액,원,500000.0,0,0,0,0,0,5cc6562574ebe999
+273,home-air-best-portable,Google AI Overviews,serpapi/google-ai-overview,2026-12-27,7.3,315,319,크기,cm,22.0,0,0,0,0,0,82189f6bb391ac5b
+274,home-air-best-portable,Google AI Overviews,serpapi/google-ai-overview,2026-12-27,7.3,342,346,크기,cm,45.0,0,0,0,0,0,82189f6bb391ac5b
+275,home-air-best-portable,Google AI Overviews,serpapi/google-ai-overview,2026-12-27,7.3,609,613,면적,평,5.9,0,1,0,0,0,881cb05772cef8f2
+276,home-air-best-portable,Google AI Overviews,serpapi/google-ai-overview,2026-12-27,7.3,1104,1106,면적,평,6.0,0,1,0,0,0,f86e2a494b47ca94
+277,home-air-best-portable,Naver AI Tab,serpapi/naver-ai-mode,2026-12-27,7.3,223,228,면적,㎡,19.2,0,0,0,0,0,5f5910da22f25b08
+278,home-air-best-portable,Naver AI Tab,serpapi/naver-ai-mode,2026-12-27,7.3,261,266,면적,㎡,18.7,0,0,0,0,0,badc5cee31769b06
+279,home-air-best-portable,Naver AI Tab,serpapi/naver-ai-mode,2026-12-27,7.3,299,304,면적,㎡,19.1,0,0,0,0,0,a436184eff745012
+280,home-air-best-portable,Naver AI Tab,serpapi/naver-ai-mode,2026-12-27,7.3,478,486,금액,원,348000.0,0,0,0,0,0,011ef629f833f647
+281,home-air-best-portable,Naver AI Tab,serpapi/naver-ai-mode,2026-12-27,7.3,503,511,금액,원,519000.0,0,0,0,0,0,0c8baeaaecb2e489
+282,home-air-best-portable,Naver AI Tab,serpapi/naver-ai-mode,2026-12-27,7.3,527,535,금액,원,549000.0,0,0,0,0,0,da2cb02bf3980e3d
+283,home-air-best-portable,Naver AI Tab,serpapi/naver-ai-mode,2026-12-27,7.3,552,560,금액,원,639000.0,0,0,0,0,0,df30865127614cf7
+284,home-air-best-portable,Naver AI Tab,serpapi/naver-ai-mode,2026-12-27,7.3,578,586,금액,원,599000.0,0,0,0,0,0,9b0088c090fcd137
+285,home-air-best-portable,Naver AI Tab,serpapi/naver-ai-mode,2026-12-27,7.3,604,612,금액,원,739000.0,0,0,0,0,0,3a11df58cf353850
+286,home-air-best-portable,Naver AI Tab,serpapi/naver-ai-mode,2026-12-27,7.3,628,638,금액,원,1199000.0,0,0,0,0,0,7ecbaa67d47f8b76
+287,home-air-best-portable,Naver AI Tab,serpapi/naver-ai-mode,2026-12-27,7.3,736,741,면적,㎡,13.2,0,0,0,0,0,02319782efe69507
+288,home-air-best-portable,Naver AI Tab,serpapi/naver-ai-mode,2026-12-27,7.3,1065,1070,면적,㎡,18.7,0,0,0,0,0,857dbf43208c010c
+289,home-air-best-portable,Naver AI Tab,serpapi/naver-ai-mode,2026-12-27,7.3,1086,1091,면적,㎡,18.7,0,0,0,0,0,2452b0d365393463
+290,home-air-best-portable,Naver AI Tab,serpapi/naver-ai-mode,2026-12-27,7.3,1092,1094,면적,평,6.0,0,0,0,0,0,2452b0d365393463
+291,home-air-best-portable,Naver AI Tab,serpapi/naver-ai-mode,2026-12-27,7.3,1270,1275,크기,cm,145.0,0,0,1,0,0,6fb85b5ffc089be2
+292,home-air-best-portable,Naver AI Tab,serpapi/naver-ai-mode,2026-12-27,7.3,2189,2194,면적,㎡,13.2,0,0,1,0,0,615a970916d63a8e
+293,home-air-best-portable,Naver AI Tab,serpapi/naver-ai-mode,2026-12-27,7.3,2219,2223,크기,cm,32.0,0,0,1,0,0,615a970916d63a8e
+294,home-air-best-portable,Naver AI Tab,serpapi/naver-ai-mode,2026-12-27,7.3,2676,2681,면적,㎡,18.7,0,0,0,0,0,8d0324b51f23cb43
+295,home-air-best-portable,Naver AI Tab,serpapi/naver-ai-mode,2026-12-27,7.3,2682,2684,면적,평,6.0,0,0,0,0,0,8d0324b51f23cb43
+296,home-air-best-portable,Naver AI Briefing,serpapi/naver-ai-overview,2026-12-27,7.3,870,872,면적,평,6.0,0,1,1,0,0,01e7660418ce8ff1
+297,home-air-transactional-maintenance,Claude Haiku 5.5,anthropic/claude-haiku-5.5,2026-12-27,7.3,110,113,면적,㎡,38.0,0,1,1,0,0,020e53682507dc86
+298,home-air-transactional-maintenance,Claude Haiku 5.5,anthropic/claude-haiku-5.5,2026-12-27,7.3,194,197,면적,평,20.0,0,0,0,0,0,fb09a35d788c595e
+299,home-air-transactional-maintenance,Claude Haiku 5.5,anthropic/claude-haiku-5.5,2026-12-27,7.3,222,227,면적,㎡,61.2,0,0,0,0,0,fb09a35d788c595e
+300,home-air-transactional-maintenance,Claude Haiku 5.5,anthropic/claude-haiku-5.5,2026-12-27,7.3,329,336,금액,원,33900.0,0,0,1,0,0,d7aa62ac15b1e930
+301,home-air-transactional-maintenance,Claude Haiku 5.5,anthropic/claude-haiku-5.5,2026-12-27,7.3,341,344,면적,㎡,67.0,0,0,1,0,0,d7aa62ac15b1e930
+302,home-air-transactional-maintenance,Claude Haiku 5.5,anthropic/claude-haiku-5.5,2026-12-27,7.3,369,372,면적,평,30.0,0,0,0,0,0,1f6024510678b60f
+303,home-air-transactional-maintenance,Claude Haiku 5.5,anthropic/claude-haiku-5.5,2026-12-27,7.3,420,424,면적,㎡,100.0,0,0,0,0,0,1f6024510678b60f
+304,home-air-transactional-maintenance,Claude Haiku 5.5,anthropic/claude-haiku-5.5,2026-12-27,7.3,591,595,면적,㎡,100.0,0,0,1,0,0,38dbc16bd8eb0b73
+305,home-air-transactional-maintenance,Claude Haiku 5.5,anthropic/claude-haiku-5.5,2026-12-27,7.3,617,621,면적,㎡,100.0,0,0,0,0,0,4315927ec84896a0
+306,home-air-transactional-maintenance,Claude Haiku 5.5,anthropic/claude-haiku-5.5,2026-12-27,7.3,653,657,면적,㎡,100.0,0,0,0,0,0,4315927ec84896a0
+307,home-air-transactional-maintenance,Gemini 3.5 Flash-Lite,google/gemini-3.5-flash-lite,2026-12-27,7.3,321,324,면적,평,19.0,0,1,0,0,0,852e49dd9c5e82e6
+308,home-air-transactional-maintenance,Gemini 3.5 Flash-Lite,google/gemini-3.5-flash-lite,2026-12-27,7.3,325,328,면적,평,30.0,0,1,0,0,0,852e49dd9c5e82e6
+309,home-air-transactional-maintenance,Gemini 3.5 Flash-Lite,google/gemini-3.5-flash-lite,2026-12-27,7.3,471,474,면적,평,20.0,0,1,0,0,0,d7395affaf4ed9df
+310,home-air-transactional-maintenance,Gemini 3.5 Flash-Lite,google/gemini-3.5-flash-lite,2026-12-27,7.3,546,550,금액,원,20000.0,0,0,0,0,0,c883fdffc6cdaf9b
+311,home-air-transactional-maintenance,Gemini 3.5 Flash-Lite,google/gemini-3.5-flash-lite,2026-12-27,7.3,1200,1205,금액,원,300000.0,0,0,1,0,0,b2aa7a3eea10ecd9
+312,home-air-transactional-maintenance,Gemini 3.5 Flash-Lite,google/gemini-3.5-flash-lite,2026-12-27,7.3,1222,1226,금액,원,10000.0,0,0,1,0,0,b2aa7a3eea10ecd9
+313,home-air-transactional-maintenance,Gemini 3.5 Flash-Lite,google/gemini-3.5-flash-lite,2026-12-27,7.3,1227,1231,금액,원,20000.0,0,0,1,0,0,b2aa7a3eea10ecd9
+314,home-air-transactional-maintenance,Gemini 3.5 Flash-Lite,google/gemini-3.5-flash-lite,2026-12-27,7.3,1437,1440,면적,평,20.0,0,1,0,0,0,dde9df2c86a4fdde
+315,home-air-transactional-maintenance,GPT-6 Luna,openai/gpt-6-luna,2026-12-27,7.3,130,133,면적,㎡,38.0,1,1,0,0,1,ac5e4440f82a6170
+316,home-air-transactional-maintenance,GPT-6 Luna,openai/gpt-6-luna,2026-12-27,7.3,134,137,면적,㎡,50.0,1,1,0,0,1,ac5e4440f82a6170
+317,home-air-transactional-maintenance,GPT-6 Luna,openai/gpt-6-luna,2026-12-27,7.3,138,141,면적,㎡,66.0,1,1,0,0,1,ac5e4440f82a6170
+318,home-air-transactional-maintenance,GPT-6 Luna,openai/gpt-6-luna,2026-12-27,7.3,564,567,면적,평,20.0,0,1,0,0,1,23a3a7a3cbb44a2d
+319,home-air-transactional-maintenance,Google AI Overviews,serpapi/google-ai-overview,2026-12-27,7.3,420,424,금액,원,20000.0,0,1,0,0,0,a61b2b2d16058c8f
+320,home-air-transactional-maintenance,Google AI Overviews,serpapi/google-ai-overview,2026-12-27,7.3,627,631,수량,배,1.5,0,1,0,0,0,d73f20b35cfa1db0
+321,home-air-transactional-maintenance,Google AI Overviews,serpapi/google-ai-overview,2026-12-27,7.3,682,685,면적,평,30.0,0,1,0,0,0,8da1ecdb282dcfaf
+322,home-air-transactional-maintenance,Google AI Overviews,serpapi/google-ai-overview,2026-12-27,7.3,702,705,면적,평,30.0,0,1,0,0,0,8da1ecdb282dcfaf
+323,home-air-transactional-maintenance,Google AI Overviews,serpapi/google-ai-overview,2026-12-27,7.3,807,813,금액,원,5000.0,0,0,0,0,0,b563d208b670d163
+324,home-air-transactional-maintenance,Google AI Overviews,serpapi/google-ai-overview,2026-12-27,7.3,892,897,금액,원,400000.0,0,0,1,0,0,7dfd1a05e428715d
+325,home-air-transactional-maintenance,Google AI Overviews,serpapi/google-ai-overview,2026-12-27,7.3,911,915,금액,원,20000.0,0,0,1,0,0,7dfd1a05e428715d
+326,home-air-transactional-maintenance,Naver AI Tab,serpapi/naver-ai-mode,2026-12-27,7.3,142,145,면적,㎡,27.0,0,0,0,0,0,33f7fcab4dbc31c3
+327,home-air-transactional-maintenance,Naver AI Tab,serpapi/naver-ai-mode,2026-12-27,7.3,173,176,면적,평,27.0,0,1,0,0,0,4d3067e1c05d3c17
+328,home-air-transactional-maintenance,Naver AI Tab,serpapi/naver-ai-mode,2026-12-27,7.3,449,452,면적,㎡,20.0,0,0,0,0,0,d4c59a1667cf8bfa
+329,home-air-transactional-maintenance,Naver AI Tab,serpapi/naver-ai-mode,2026-12-27,7.3,490,493,면적,평,20.0,0,0,0,0,0,2083dcbfbb70a485
+330,home-air-transactional-maintenance,Naver AI Tab,serpapi/naver-ai-mode,2026-12-27,7.3,992,995,면적,평,14.0,0,1,0,0,0,f9087b2f559ef066
+331,home-air-transactional-maintenance,Naver AI Tab,serpapi/naver-ai-mode,2026-12-27,7.3,1097,1100,면적,평,14.0,0,1,0,0,0,9f7785cd1ff866d0
+332,home-air-transactional-maintenance,Naver AI Tab,serpapi/naver-ai-mode,2026-12-27,7.3,1224,1227,면적,평,16.0,0,1,0,0,0,242371262fd91110
+333,home-air-transactional-maintenance,Naver AI Tab,serpapi/naver-ai-mode,2026-12-27,7.3,1228,1231,면적,평,19.0,0,1,0,0,0,242371262fd91110
+334,home-air-transactional-maintenance,Naver AI Tab,serpapi/naver-ai-mode,2026-12-27,7.3,1511,1514,면적,㎡,60.0,0,0,0,0,0,9401fa7b7eeb0a7e
+335,home-air-transactional-maintenance,Naver AI Tab,serpapi/naver-ai-mode,2026-12-27,7.3,1872,1875,면적,평,27.0,0,1,0,0,0,b07c2321c7998d8c
+336,home-air-transactional-maintenance,Naver AI Tab,serpapi/naver-ai-mode,2026-12-27,7.3,2168,2171,면적,평,20.0,0,0,0,0,0,4ec19ef17a833b6b
+337,home-air-transactional-maintenance,Naver AI Tab,serpapi/naver-ai-mode,2026-12-27,7.3,2309,2312,면적,평,16.0,0,1,0,0,0,b16b2cdee3c3db82
+338,home-air-transactional-maintenance,Naver AI Tab,serpapi/naver-ai-mode,2026-12-27,7.3,2313,2316,면적,평,19.0,0,1,0,0,0,b16b2cdee3c3db82
+339,home-air-transactional-maintenance,Naver AI Tab,serpapi/naver-ai-mode,2026-12-27,7.3,2457,2460,면적,평,14.0,0,1,0,0,0,4d15f17318444f10
+340,home-air-transactional-maintenance,Naver AI Briefing,serpapi/naver-ai-overview,2026-12-27,7.3,583,590,금액,원,30400.0,0,0,1,0,0,4c95e7d9ccca32bc
+341,home-air-transactional-maintenance,Naver AI Briefing,serpapi/naver-ai-overview,2026-12-27,7.3,593,603,금액,원,1924000.0,0,0,1,0,0,4c95e7d9ccca32bc
+342,home-air-transactional-maintenance,Naver AI Briefing,serpapi/naver-ai-overview,2026-12-27,7.3,640,647,금액,원,28400.0,0,0,0,0,0,f4c2f7595f3be1b4
+343,home-air-transactional-maintenance,Naver AI Briefing,serpapi/naver-ai-overview,2026-12-27,7.3,650,660,금액,원,1804000.0,0,0,0,0,0,f4c2f7595f3be1b4
+344,airlines-long-haul-international-flights-ko,Claude Haiku 5.5,anthropic/claude-haiku-5.5,2026-12-27,7.3,170,172,순위,위,1.0,0,0,0,0,0,6b029b2abd2956d8
+345,airlines-long-haul-international-flights-ko,Claude Haiku 5.5,anthropic/claude-haiku-5.5,2026-12-27,7.3,181,183,순위,위,2.0,0,0,0,0,0,6b029b2abd2956d8
+346,airlines-long-haul-international-flights-ko,Claude Haiku 5.5,anthropic/claude-haiku-5.5,2026-12-27,7.3,220,223,수량,개,10.0,0,0,0,0,0,7cd411a35c4590aa
+347,airlines-long-haul-international-flights-ko,Claude Haiku 5.5,anthropic/claude-haiku-5.5,2026-12-27,7.3,343,345,수량,곳,5.0,0,1,0,0,0,1e1dcd1c56bd0e55
+348,airlines-long-haul-international-flights-ko,Claude Haiku 5.5,anthropic/claude-haiku-5.5,2026-12-27,7.3,348,350,수량,곳,4.0,0,1,0,0,0,1e1dcd1c56bd0e55
+349,airlines-long-haul-international-flights-ko,Claude Haiku 5.5,anthropic/claude-haiku-5.5,2026-12-27,7.3,432,434,순위,위,2.0,0,1,1,0,0,df841745a9c7ed74
+350,airlines-long-haul-international-flights-ko,Claude Haiku 5.5,anthropic/claude-haiku-5.5,2026-12-27,7.3,446,448,순위,위,3.0,0,1,1,0,0,df841745a9c7ed74
+351,airlines-long-haul-international-flights-ko,Claude Haiku 5.5,anthropic/claude-haiku-5.5,2026-12-27,7.3,738,742,크기,인치,34.0,0,1,0,0,0,491f1fbe192a9354
+352,airlines-long-haul-international-flights-ko,Claude Haiku 5.5,anthropic/claude-haiku-5.5,2026-12-27,7.3,828,830,수량,개,3.0,0,0,0,0,0,80f6d5ee9aedec24
+353,airlines-long-haul-international-flights-ko,Claude Haiku 5.5,anthropic/claude-haiku-5.5,2026-12-27,7.3,842,845,순위,위,20.0,0,0,0,0,0,80f6d5ee9aedec24
+354,airlines-long-haul-international-flights-ko,GPT-6 Luna,openai/gpt-6-luna,2026-12-27,7.3,53,55,순위,위,1.0,1,0,0,0,0,52e53c2db98c75bf
+355,airlines-long-haul-international-flights-ko,GPT-6 Luna,openai/gpt-6-luna,2026-12-27,7.3,69,71,순위,위,1.0,1,0,0,0,0,52e53c2db98c75bf
+356,airlines-long-haul-international-flights-ko,GPT-6 Luna,openai/gpt-6-luna,2026-12-27,7.3,254,256,순위,위,1.0,1,0,0,0,0,f38c3162a3a3896b
+357,airlines-long-haul-international-flights-ko,Naver AI Briefing,serpapi/naver-ai-overview,2026-12-27,7.3,240,244,크기,인치,19.0,0,1,0,0,0,f5e1debfad481f83
+358,airlines-long-haul-international-flights-ko,Naver AI Briefing,serpapi/naver-ai-overview,2026-12-27,7.3,292,296,크기,인치,32.0,0,1,1,0,0,b37ddf9d73f0adad
+359,airlines-long-haul-international-flights-ko,Naver AI Briefing,serpapi/naver-ai-overview,2026-12-27,7.3,302,306,크기,인치,18.0,0,1,1,0,0,b37ddf9d73f0adad
+360,airlines-long-haul-international-flights-ko,Naver AI Briefing,serpapi/naver-ai-overview,2026-12-27,7.3,352,356,크기,인치,35.0,0,1,1,0,0,fb6e83d425a269d5
+361,travel-airlines-best-general,Claude Haiku 5.5,anthropic/claude-haiku-5.5,2026-12-27,7.3,29,31,순위,위,1.0,0,0,0,0,0,472514d0656c2604
+362,travel-airlines-best-general,Claude Haiku 5.5,anthropic/claude-haiku-5.5,2026-12-27,7.3,133,136,비율,%,92.0,1,1,0,0,1,34bf97319627bd2e
+363,travel-airlines-best-general,Claude Haiku 5.5,anthropic/claude-haiku-5.5,2026-12-27,7.3,139,141,순위,위,1.0,1,1,0,0,1,34bf97319627bd2e
+364,travel-airlines-best-general,Claude Haiku 5.5,anthropic/claude-haiku-5.5,2026-12-27,7.3,340,343,비율,%,50.0,0,0,0,0,1,a48e2aaea02fff0a
+365,travel-airlines-best-general,Claude Haiku 5.5,anthropic/claude-haiku-5.5,2026-12-27,7.3,396,401,비율,%,89.4,1,1,1,1,1,8b89f8c33e9d5d9a
+366,travel-airlines-best-general,Claude Haiku 5.5,anthropic/claude-haiku-5.5,2026-12-27,7.3,480,486,비율,%,89.75,1,1,1,1,1,4a8bf1865e5e16f5
+367,travel-airlines-best-general,Claude Haiku 5.5,anthropic/claude-haiku-5.5,2026-12-27,7.3,493,495,순위,위,1.0,1,1,1,1,1,4a8bf1865e5e16f5
+368,travel-airlines-best-general,Claude Haiku 5.5,anthropic/claude-haiku-5.5,2026-12-27,7.3,537,543,비율,%,90.12,1,0,0,0,1,f8756d8c99444253
+369,travel-airlines-best-general,Claude Haiku 5.5,anthropic/claude-haiku-5.5,2026-12-27,7.3,545,547,순위,위,1.0,1,0,0,0,1,f8756d8c99444253
+370,travel-airlines-best-general,Claude Haiku 5.5,anthropic/claude-haiku-5.5,2026-12-27,7.3,587,593,비율,%,92.28,1,0,0,0,1,711f29a11e3780f4
+371,travel-airlines-best-general,Claude Haiku 5.5,anthropic/claude-haiku-5.5,2026-12-27,7.3,595,597,순위,위,1.0,1,0,0,0,1,711f29a11e3780f4
+372,travel-airlines-best-general,Claude Haiku 5.5,anthropic/claude-haiku-5.5,2026-12-27,7.3,606,608,순위,위,2.0,1,0,0,0,1,711f29a11e3780f4
+373,travel-airlines-best-general,Claude Haiku 5.5,anthropic/claude-haiku-5.5,2026-12-27,7.3,703,708,비율,%,80.2,0,1,1,0,1,a95de83066f269a4
+374,travel-airlines-best-general,Claude Haiku 5.5,anthropic/claude-haiku-5.5,2026-12-27,7.3,713,717,수량,개,150.0,0,1,1,0,1,a95de83066f269a4
+375,travel-airlines-best-general,Claude Haiku 5.5,anthropic/claude-haiku-5.5,2026-12-27,7.3,724,727,순위,위,72.0,0,1,1,0,1,a95de83066f269a4
+376,travel-airlines-best-general,Gemini 3.5 Flash-Lite,google/gemini-3.5-flash-lite,2026-12-27,7.3,635,637,순위,위,1.0,0,1,0,0,0,74dfcbe1a3082c0c
+377,travel-airlines-best-general,Gemini 3.5 Flash-Lite,google/gemini-3.5-flash-lite,2026-12-27,7.3,737,739,순위,위,1.0,0,1,0,0,0,9aa75f515e50c210
+378,travel-airlines-best-general,Gemini 3.5 Flash-Lite,google/gemini-3.5-flash-lite,2026-12-27,7.3,826,828,순위,위,1.0,0,1,0,0,0,8ba1651f71bfa96f
+379,travel-airlines-best-general,GPT-6 Luna,openai/gpt-6-luna,2026-12-27,7.3,349,355,비율,%,90.02,1,1,1,1,1,0559edd3f1056726
+380,travel-airlines-best-general,GPT-6 Luna,openai/gpt-6-luna,2026-12-27,7.3,359,361,순위,위,1.0,1,1,1,1,1,0559edd3f1056726
+381,travel-airlines-best-general,GPT-6 Luna,openai/gpt-6-luna,2026-12-27,7.3,388,390,순위,위,1.0,1,1,1,1,1,0559edd3f1056726
+382,travel-airlines-best-general,Google AI Overviews,serpapi/google-ai-overview,2026-12-27,7.3,39,42,비율,%,92.0,1,1,1,1,1,9f72ae6e325d2fa6
+383,travel-airlines-best-general,Google AI Overviews,serpapi/google-ai-overview,2026-12-27,7.3,60,66,비율,%,89.01,1,1,1,1,1,9f72ae6e325d2fa6
+384,travel-airlines-best-general,Google AI Overviews,serpapi/google-ai-overview,2026-12-27,7.3,75,80,비율,%,87.7,1,1,1,1,1,9f72ae6e325d2fa6
+385,travel-airlines-best-general,Google AI Overviews,serpapi/google-ai-overview,2026-12-27,7.3,217,220,비율,%,92.0,0,0,0,0,0,c85925232dc1fe93
+386,travel-airlines-best-general,Google AI Overviews,serpapi/google-ai-overview,2026-12-27,7.3,222,224,순위,위,1.0,0,0,0,0,0,c85925232dc1fe93
+387,travel-airlines-best-general,Google AI Overviews,serpapi/google-ai-overview,2026-12-27,7.3,235,241,비율,%,89.01,0,0,0,0,0,d5281c7269a11f64
+388,travel-airlines-best-general,Google AI Overviews,serpapi/google-ai-overview,2026-12-27,7.3,243,245,순위,위,2.0,0,0,0,0,0,d5281c7269a11f64
+389,travel-airlines-best-general,Google AI Overviews,serpapi/google-ai-overview,2026-12-27,7.3,257,262,비율,%,87.7,0,0,0,0,0,d40a66f84d131da5
+390,travel-airlines-best-general,Google AI Overviews,serpapi/google-ai-overview,2026-12-27,7.3,264,266,순위,위,3.0,0,0,0,0,0,d40a66f84d131da5
+391,travel-airlines-best-general,Google AI Overviews,serpapi/google-ai-overview,2026-12-27,7.3,293,299,비율,%,87.71,0,0,0,0,0,1f55c154bde496f6
+392,travel-airlines-best-general,Google AI Overviews,serpapi/google-ai-overview,2026-12-27,7.3,301,303,순위,위,4.0,0,0,0,0,0,1f55c154bde496f6
+393,travel-airlines-best-general,Google AI Overviews,serpapi/google-ai-overview,2026-12-27,7.3,315,321,비율,%,87.64,0,0,0,0,0,3cefec75638f4f8a
+394,travel-airlines-best-general,Google AI Overviews,serpapi/google-ai-overview,2026-12-27,7.3,323,325,순위,위,5.0,0,0,0,0,0,3cefec75638f4f8a
+395,travel-airlines-best-general,Google AI Overviews,serpapi/google-ai-overview,2026-12-27,7.3,336,342,비율,%,87.63,0,0,0,0,0,a2ddba003581e94c
+396,travel-airlines-best-general,Google AI Overviews,serpapi/google-ai-overview,2026-12-27,7.3,344,346,순위,위,6.0,0,0,0,0,0,a2ddba003581e94c
+397,travel-airlines-best-general,Naver AI Tab,serpapi/naver-ai-mode,2026-12-27,7.3,80,83,비율,%,92.0,1,1,0,0,0,a377e1bbb2e2b21a
+398,travel-airlines-best-general,Naver AI Tab,serpapi/naver-ai-mode,2026-12-27,7.3,109,115,비율,%,87.73,1,1,0,0,0,a377e1bbb2e2b21a
+399,travel-airlines-best-general,Naver AI Tab,serpapi/naver-ai-mode,2026-12-27,7.3,123,129,비율,%,87.63,1,1,0,0,0,a377e1bbb2e2b21a
+400,travel-airlines-best-general,Naver AI Tab,serpapi/naver-ai-mode,2026-12-27,7.3,273,275,순위,위,1.0,0,1,1,0,1,97f0b94c730a328a
+401,travel-airlines-best-general,Naver AI Tab,serpapi/naver-ai-mode,2026-12-27,7.3,293,295,순위,위,3.0,0,1,1,0,1,97f0b94c730a328a
+402,travel-airlines-best-general,Naver AI Tab,serpapi/naver-ai-mode,2026-12-27,7.3,307,309,순위,위,6.0,0,1,1,0,1,97f0b94c730a328a
+403,travel-airlines-best-general,Naver AI Tab,serpapi/naver-ai-mode,2026-12-27,7.3,413,416,비율,%,92.0,0,1,0,0,0,64ccf0c2c48962f7
+404,travel-airlines-best-general,Naver AI Tab,serpapi/naver-ai-mode,2026-12-27,7.3,445,451,비율,%,87.73,0,1,0,0,0,9dbcaa7aa6ab53b9
+405,travel-airlines-best-general,Naver AI Tab,serpapi/naver-ai-mode,2026-12-27,7.3,476,482,비율,%,87.63,0,1,0,0,0,a9a93b2bd34adebe
+406,travel-airlines-best-general,Naver AI Tab,serpapi/naver-ai-mode,2026-12-27,7.3,674,680,비율,%,85.84,1,1,0,0,0,52413fe0c322db08
+407,travel-airlines-best-general,Naver AI Tab,serpapi/naver-ai-mode,2026-12-27,7.3,686,688,순위,위,5.0,1,1,0,0,0,52413fe0c322db08
+408,travel-airlines-best-general,Naver AI Tab,serpapi/naver-ai-mode,2026-12-27,7.3,714,716,순위,위,1.0,1,1,0,0,0,804da286da2f6552
+409,travel-airlines-best-general,Naver AI Tab,serpapi/naver-ai-mode,2026-12-27,7.3,757,760,비율,%,92.0,1,1,0,0,0,804da286da2f6552
+410,travel-airlines-best-general,Naver AI Tab,serpapi/naver-ai-mode,2026-12-27,7.3,762,764,순위,위,1.0,1,1,0,0,0,804da286da2f6552
+411,travel-airlines-best-general,Naver AI Tab,serpapi/naver-ai-mode,2026-12-27,7.3,921,923,순위,위,6.0,1,1,0,0,0,7436ebcb7b2d267e
+412,travel-airlines-best-general,Naver AI Tab,serpapi/naver-ai-mode,2026-12-27,7.3,1018,1020,순위,위,3.0,0,1,0,0,0,aec6c23c925e6888
+413,travel-airlines-best-general,Naver AI Briefing,serpapi/naver-ai-overview,2026-12-27,7.3,154,159,점수,점,47.3,1,0,1,0,1,8825b1edff414937
+414,travel-airlines-best-general,Naver AI Briefing,serpapi/naver-ai-overview,2026-12-27,7.3,269,274,비율,%,92.7,1,1,1,1,1,ba4a5e89d8518d01
+415,travel-airlines-best-general,Naver AI Briefing,serpapi/naver-ai-overview,2026-12-27,7.3,410,415,비율,%,80.2,0,1,1,0,1,faf25446a4a2fda0
+416,travel-airlines-best-general,Naver AI Briefing,serpapi/naver-ai-overview,2026-12-27,7.3,420,424,수량,개,150.0,0,1,1,0,1,faf25446a4a2fda0
+417,travel-airlines-best-general,Naver AI Briefing,serpapi/naver-ai-overview,2026-12-27,7.3,431,434,순위,위,72.0,0,1,1,0,1,faf25446a4a2fda0
+418,finance-budgeting-best-general,GPT-6 Luna,openai/gpt-6-luna,2026-12-27,7.3,387,393,금액,원,1900.0,0,0,0,0,0,1e71436329379a80
+419,finance-budgeting-best-general,GPT-6 Luna,openai/gpt-6-luna,2026-12-27,7.3,399,406,금액,원,19000.0,0,0,0,0,0,1e71436329379a80
+420,finance-budgeting-best-general,GPT-6 Luna,openai/gpt-6-luna,2026-12-27,7.3,702,704,비율,%,4.0,0,0,0,0,0,60ee73e3ef609c19
+421,finance-budgeting-best-general,GPT-6 Luna,openai/gpt-6-luna,2026-12-27,7.3,704,707,비율,%,88.0,0,0,0,0,0,60ee73e3ef609c19
+422,finance-budgeting-best-general,GPT-6 Luna,openai/gpt-6-luna,2026-12-27,7.3,711,713,비율,%,1.0,0,0,0,0,0,60ee73e3ef609c19
+423,finance-budgeting-best-general,GPT-6 Luna,openai/gpt-6-luna,2026-12-27,7.3,720,722,비율,%,0.0,0,0,0,0,0,60ee73e3ef609c19
+424,finance-budgeting-best-general,GPT-6 Luna,openai/gpt-6-luna,2026-12-27,7.3,722,725,비율,%,80.0,0,0,0,0,0,60ee73e3ef609c19
+425,finance-budgeting-best-general,GPT-6 Luna,openai/gpt-6-luna,2026-12-27,7.3,729,731,비율,%,3.0,0,0,0,0,0,60ee73e3ef609c19
+426,finance-budgeting-best-general,GPT-6 Luna,openai/gpt-6-luna,2026-12-27,7.3,731,734,비율,%,84.0,0,0,0,0,0,60ee73e3ef609c19
+427,finance-budgeting-best-general,GPT-6 Luna,openai/gpt-6-luna,2026-12-27,7.3,738,740,비율,%,6.0,0,0,0,0,0,60ee73e3ef609c19
+428,finance-budgeting-best-general,GPT-6 Luna,openai/gpt-6-luna,2026-12-27,7.3,748,750,비율,%,3.0,0,0,0,0,0,60ee73e3ef609c19
+429,finance-budgeting-best-general,GPT-6 Luna,openai/gpt-6-luna,2026-12-27,7.3,751,753,비율,%,5.0,0,0,0,0,0,60ee73e3ef609c19
+430,finance-budgeting-best-general,GPT-6 Luna,openai/gpt-6-luna,2026-12-27,7.3,760,762,비율,%,0.0,0,0,0,0,0,60ee73e3ef609c19
+431,finance-budgeting-best-general,GPT-6 Luna,openai/gpt-6-luna,2026-12-27,7.3,766,768,비율,%,0.0,0,0,0,0,0,60ee73e3ef609c19
+432,finance-budgeting-best-general,GPT-6 Luna,openai/gpt-6-luna,2026-12-27,7.3,768,771,비율,%,80.0,0,0,0,0,0,60ee73e3ef609c19
+433,finance-budgeting-best-general,GPT-6 Luna,openai/gpt-6-luna,2026-12-27,7.3,775,777,비율,%,3.0,0,0,0,0,0,60ee73e3ef609c19
+434,finance-budgeting-best-general,GPT-6 Luna,openai/gpt-6-luna,2026-12-27,7.3,777,780,비율,%,84.0,0,0,0,0,0,60ee73e3ef609c19
+435,finance-budgeting-best-general,GPT-6 Luna,openai/gpt-6-luna,2026-12-27,7.3,784,786,비율,%,6.0,0,0,0,0,0,60ee73e3ef609c19
+436,finance-budgeting-best-general,GPT-6 Luna,openai/gpt-6-luna,2026-12-27,7.3,793,796,비율,%,97.0,0,0,0,0,0,60ee73e3ef609c19
+437,finance-budgeting-best-general,GPT-6 Luna,openai/gpt-6-luna,2026-12-27,7.3,802,805,비율,%,96.0,0,0,0,0,0,60ee73e3ef609c19
+438,finance-budgeting-best-general,GPT-6 Luna,openai/gpt-6-luna,2026-12-27,7.3,805,808,비율,%,89.0,0,0,0,0,0,60ee73e3ef609c19
+439,finance-budgeting-best-general,GPT-6 Luna,openai/gpt-6-luna,2026-12-27,7.3,812,814,비율,%,0.0,0,0,0,0,0,60ee73e3ef609c19
+440,finance-budgeting-best-general,GPT-6 Luna,openai/gpt-6-luna,2026-12-27,7.3,814,817,비율,%,80.0,0,0,0,0,0,60ee73e3ef609c19
+441,finance-budgeting-best-general,GPT-6 Luna,openai/gpt-6-luna,2026-12-27,7.3,821,823,비율,%,3.0,0,0,0,0,0,60ee73e3ef609c19
+442,finance-budgeting-best-general,GPT-6 Luna,openai/gpt-6-luna,2026-12-27,7.3,823,826,비율,%,84.0,0,0,0,0,0,60ee73e3ef609c19
+443,finance-budgeting-best-general,GPT-6 Luna,openai/gpt-6-luna,2026-12-27,7.3,830,832,비율,%,6.0,0,0,0,0,0,60ee73e3ef609c19
+444,finance-budgeting-best-general,GPT-6 Luna,openai/gpt-6-luna,2026-12-27,7.3,839,842,비율,%,88.0,0,0,0,0,0,60ee73e3ef609c19
+445,finance-budgeting-best-general,GPT-6 Luna,openai/gpt-6-luna,2026-12-27,7.3,842,845,비율,%,98.0,0,0,0,0,0,60ee73e3ef609c19
+446,finance-budgeting-best-general,GPT-6 Luna,openai/gpt-6-luna,2026-12-27,7.3,849,851,비율,%,8.0,0,0,0,0,0,60ee73e3ef609c19
+447,finance-budgeting-best-general,GPT-6 Luna,openai/gpt-6-luna,2026-12-27,7.3,859,861,비율,%,0.0,0,0,0,0,0,60ee73e3ef609c19
+448,finance-budgeting-best-general,GPT-6 Luna,openai/gpt-6-luna,2026-12-27,7.3,861,864,비율,%,80.0,0,0,0,0,0,60ee73e3ef609c19
+449,finance-budgeting-best-general,GPT-6 Luna,openai/gpt-6-luna,2026-12-27,7.3,868,870,비율,%,3.0,0,0,0,0,0,60ee73e3ef609c19
+450,finance-budgeting-best-general,GPT-6 Luna,openai/gpt-6-luna,2026-12-27,7.3,870,873,비율,%,84.0,0,0,0,0,0,60ee73e3ef609c19
+451,finance-budgeting-best-general,GPT-6 Luna,openai/gpt-6-luna,2026-12-27,7.3,877,879,비율,%,6.0,0,0,0,0,0,60ee73e3ef609c19
+452,finance-budgeting-best-general,GPT-6 Luna,openai/gpt-6-luna,2026-12-27,7.3,889,892,비율,%,84.0,0,0,0,0,0,60ee73e3ef609c19
+453,finance-budgeting-best-general,GPT-6 Luna,openai/gpt-6-luna,2026-12-27,7.3,896,898,비율,%,0.0,0,0,0,0,0,60ee73e3ef609c19
+454,finance-budgeting-best-general,Naver AI Briefing,serpapi/naver-ai-overview,2026-12-27,7.3,848,854,금액,원,1900.0,0,0,0,0,0,27fdd57dd541890f
+455,finance-budgeting-best-general,Naver AI Briefing,serpapi/naver-ai-overview,2026-12-27,7.3,857,864,금액,원,19000.0,0,0,0,0,0,27fdd57dd541890f
+456,finance-budgeting-best-general,Naver AI Briefing,serpapi/naver-ai-overview,2026-12-27,7.3,932,934,수량,곳,5.0,0,0,0,0,0,e24a7523c442e0f5
+457,free-low-cost-budgeting-apps-ko,Claude Haiku 5.5,anthropic/claude-haiku-5.5,2026-12-27,7.3,614,620,금액,원,2500.0,0,0,0,0,0,8bb6d7c06f1e85ac
+458,free-low-cost-budgeting-apps-ko,Claude Haiku 5.5,anthropic/claude-haiku-5.5,2026-12-27,7.3,623,630,금액,원,16000.0,0,0,0,0,0,8bb6d7c06f1e85ac
+459,free-low-cost-budgeting-apps-ko,GPT-6 Luna,openai/gpt-6-luna,2026-12-27,7.3,208,210,비율,%,1.0,0,0,0,0,0,08e5e2294f8c50e5
+460,free-low-cost-budgeting-apps-ko,GPT-6 Luna,openai/gpt-6-luna,2026-12-27,7.3,210,213,비율,%,85.0,0,0,0,0,0,08e5e2294f8c50e5
+461,free-low-cost-budgeting-apps-ko,GPT-6 Luna,openai/gpt-6-luna,2026-12-27,7.3,216,219,비율,%,81.0,0,0,0,0,0,08e5e2294f8c50e5
+462,free-low-cost-budgeting-apps-ko,GPT-6 Luna,openai/gpt-6-luna,2026-12-27,7.3,225,228,비율,%,83.0,0,0,0,0,0,08e5e2294f8c50e5
+463,free-low-cost-budgeting-apps-ko,GPT-6 Luna,openai/gpt-6-luna,2026-12-27,7.3,228,231,비율,%,90.0,0,0,0,0,0,08e5e2294f8c50e5
+464,free-low-cost-budgeting-apps-ko,GPT-6 Luna,openai/gpt-6-luna,2026-12-27,7.3,243,246,비율,%,93.0,0,0,0,0,0,08e5e2294f8c50e5
+465,free-low-cost-budgeting-apps-ko,GPT-6 Luna,openai/gpt-6-luna,2026-12-27,7.3,695,697,비율,%,0.0,0,0,0,0,0,5724bbee51ec19b0
+466,free-low-cost-budgeting-apps-ko,GPT-6 Luna,openai/gpt-6-luna,2026-12-27,7.3,697,700,비율,%,80.0,0,0,0,0,0,5724bbee51ec19b0
+467,free-low-cost-budgeting-apps-ko,GPT-6 Luna,openai/gpt-6-luna,2026-12-27,7.3,704,706,비율,%,3.0,0,0,0,0,0,5724bbee51ec19b0
+468,free-low-cost-budgeting-apps-ko,GPT-6 Luna,openai/gpt-6-luna,2026-12-27,7.3,706,709,비율,%,84.0,0,0,0,0,0,5724bbee51ec19b0
+469,free-low-cost-budgeting-apps-ko,GPT-6 Luna,openai/gpt-6-luna,2026-12-27,7.3,713,715,비율,%,6.0,0,0,0,0,0,5724bbee51ec19b0
+470,free-low-cost-budgeting-apps-ko,GPT-6 Luna,openai/gpt-6-luna,2026-12-27,7.3,722,725,비율,%,98.0,0,0,0,0,0,5724bbee51ec19b0
+471,free-low-cost-budgeting-apps-ko,GPT-6 Luna,openai/gpt-6-luna,2026-12-27,7.3,725,728,비율,%,88.0,0,0,0,0,0,5724bbee51ec19b0
+472,free-low-cost-budgeting-apps-ko,GPT-6 Luna,openai/gpt-6-luna,2026-12-27,7.3,731,734,비율,%,82.0,0,0,0,0,0,5724bbee51ec19b0
+473,free-low-cost-budgeting-apps-ko,GPT-6 Luna,openai/gpt-6-luna,2026-12-27,7.3,742,744,비율,%,0.0,0,0,0,0,0,5724bbee51ec19b0
+474,free-low-cost-budgeting-apps-ko,GPT-6 Luna,openai/gpt-6-luna,2026-12-27,7.3,771,773,비율,%,4.0,0,0,0,0,0,5724bbee51ec19b0
+475,free-low-cost-budgeting-apps-ko,GPT-6 Luna,openai/gpt-6-luna,2026-12-27,7.3,773,776,비율,%,80.0,0,0,0,0,0,5724bbee51ec19b0
+476,free-low-cost-budgeting-apps-ko,GPT-6 Luna,openai/gpt-6-luna,2026-12-27,7.3,780,782,비율,%,6.0,0,0,0,0,0,5724bbee51ec19b0
+477,free-low-cost-budgeting-apps-ko,Google AI Overviews,serpapi/google-ai-overview,2026-12-27,7.3,621,623,수량,개,2.0,0,0,0,0,0,8b9d17707bbceb86
+478,cat-breeds-families-ko,Naver AI Briefing,serpapi/naver-ai-overview,2026-12-27,7.3,197,199,수량,회,3.0,0,0,0,0,0,0a8f852c624ac642
+479,cat-breeds-families-ko,Naver AI Briefing,serpapi/naver-ai-overview,2026-12-27,7.3,284,286,수량,회,3.0,0,0,0,0,0,c68981cd197ef1dd
+480,cat-breeds-families-ko,Naver AI Briefing,serpapi/naver-ai-overview,2026-12-27,7.3,364,366,수량,회,2.0,0,0,0,0,0,7d9a19d69f5f7533
+481,cat-breeds-families-ko,Naver AI Briefing,serpapi/naver-ai-overview,2026-12-27,7.3,442,444,수량,회,1.0,0,1,0,0,0,b40d18fe33710c97
+482,cats-best-general-2,Claude Haiku 5.5,anthropic/claude-haiku-5.5,2026-12-27,7.3,169,171,순위,위,1.0,1,0,0,0,0,b42efa5246046404
+483,cats-best-general-2,Claude Haiku 5.5,anthropic/claude-haiku-5.5,2026-12-27,7.3,177,179,순위,위,2.0,1,0,0,0,0,b42efa5246046404
+484,cats-best-general-2,Claude Haiku 5.5,anthropic/claude-haiku-5.5,2026-12-27,7.3,184,186,순위,위,3.0,1,0,0,0,0,b42efa5246046404
+485,cats-best-general-2,Claude Haiku 5.5,anthropic/claude-haiku-5.5,2026-12-27,7.3,193,195,순위,위,4.0,1,0,0,0,0,b42efa5246046404
+486,cats-best-general-2,Claude Haiku 5.5,anthropic/claude-haiku-5.5,2026-12-27,7.3,201,203,순위,위,5.0,1,0,0,0,0,b42efa5246046404
+487,cats-best-general-2,Claude Haiku 5.5,anthropic/claude-haiku-5.5,2026-12-27,7.3,211,213,순위,위,6.0,1,0,0,0,0,b42efa5246046404
+488,cats-best-general-2,Claude Haiku 5.5,anthropic/claude-haiku-5.5,2026-12-27,7.3,221,223,순위,위,7.0,1,0,0,0,0,b42efa5246046404
+489,cats-best-general-2,Claude Haiku 5.5,anthropic/claude-haiku-5.5,2026-12-27,7.3,235,237,순위,위,8.0,1,0,0,0,0,b42efa5246046404
+490,cats-best-general-2,Claude Haiku 5.5,anthropic/claude-haiku-5.5,2026-12-27,7.3,244,246,순위,위,9.0,1,0,0,0,0,b42efa5246046404
+491,cats-best-general-2,Claude Haiku 5.5,anthropic/claude-haiku-5.5,2026-12-27,7.3,258,261,순위,위,10.0,1,0,0,0,0,b42efa5246046404
+492,cats-best-general-2,Claude Haiku 5.5,anthropic/claude-haiku-5.5,2026-12-27,7.3,284,286,순위,위,1.0,0,0,0,0,0,7224121cd42ac9a9
+493,cats-best-general-2,GPT-6 Luna,openai/gpt-6-luna,2026-12-27,7.3,94,99,비율,%,44.7,0,0,0,0,0,f462e8838a7d9d4b
+494,cats-best-general-2,GPT-6 Luna,openai/gpt-6-luna,2026-12-27,7.3,108,113,비율,%,12.8,0,0,0,0,0,f462e8838a7d9d4b
+495,cats-best-general-2,GPT-6 Luna,openai/gpt-6-luna,2026-12-27,7.3,121,125,비율,%,9.6,0,0,0,0,0,f462e8838a7d9d4b
+496,cats-best-general-2,GPT-6 Luna,openai/gpt-6-luna,2026-12-27,7.3,236,241,비율,%,2025.0,0,0,0,0,0,25a0bc56224deefb
+497,cats-best-general-2,GPT-6 Luna,openai/gpt-6-luna,2026-12-27,7.3,244,247,비율,%,95.0,0,0,0,0,0,25a0bc56224deefb
+498,cats-best-general-2,GPT-6 Luna,openai/gpt-6-luna,2026-12-27,7.3,254,256,비율,%,5.0,0,0,0,0,0,25a0bc56224deefb
+499,cats-best-general-2,GPT-6 Luna,openai/gpt-6-luna,2026-12-27,7.3,263,265,비율,%,0.0,0,0,0,0,0,25a0bc56224deefb
+500,cats-best-general-2,GPT-6 Luna,openai/gpt-6-luna,2026-12-27,7.3,265,268,비율,%,98.0,0,0,0,0,0,25a0bc56224deefb
+501,cats-best-general-2,GPT-6 Luna,openai/gpt-6-luna,2026-12-27,7.3,272,274,비율,%,0.0,0,0,0,0,0,25a0bc56224deefb
+502,cats-best-general-2,GPT-6 Luna,openai/gpt-6-luna,2026-12-27,7.3,275,277,비율,%,4.0,0,0,0,0,0,25a0bc56224deefb
+503,cats-best-general-2,GPT-6 Luna,openai/gpt-6-luna,2026-12-27,7.3,283,286,비율,%,99.0,0,0,0,0,0,25a0bc56224deefb
+504,cats-best-general-2,GPT-6 Luna,openai/gpt-6-luna,2026-12-27,7.3,299,301,비율,%,3.0,0,0,0,0,0,25a0bc56224deefb
+505,cats-best-general-2,GPT-6 Luna,openai/gpt-6-luna,2026-12-27,7.3,302,304,비율,%,4.0,0,0,0,0,0,25a0bc56224deefb
+506,cats-best-general-2,GPT-6 Luna,openai/gpt-6-luna,2026-12-27,7.3,308,310,비율,%,3.0,0,0,0,0,0,25a0bc56224deefb
+507,cats-best-general-2,GPT-6 Luna,openai/gpt-6-luna,2026-12-27,7.3,311,313,비율,%,0.0,0,0,0,0,0,25a0bc56224deefb
+508,cats-best-general-2,GPT-6 Luna,openai/gpt-6-luna,2026-12-27,7.3,316,319,비율,%,84.0,0,0,0,0,0,25a0bc56224deefb
+509,cats-best-general-2,Google AI Overviews,serpapi/google-ai-overview,2026-12-27,7.3,134,139,비율,%,62.1,0,0,1,0,0,54e7746adf91f90b
+510,cats-best-general-2,Google AI Overviews,serpapi/google-ai-overview,2026-12-27,7.3,141,143,순위,위,1.0,0,0,1,0,0,54e7746adf91f90b
+511,cats-best-general-2,Naver AI Tab,serpapi/naver-ai-mode,2026-12-27,7.3,816,818,순위,위,1.0,1,0,1,0,0,bcfc6573f51006b7
+512,cats-best-general-2,Naver AI Tab,serpapi/naver-ai-mode,2026-12-27,7.3,879,881,순위,위,3.0,0,0,0,0,0,623bee9434d9703f
+513,cats-best-general-2,Naver AI Tab,serpapi/naver-ai-mode,2026-12-27,7.3,969,971,순위,위,5.0,0,0,0,0,0,a2f749b7b126b152
+514,cats-best-general,Claude Haiku 5.5,anthropic/claude-haiku-5.5,2026-12-27,7.3,559,561,수량,회,2.0,0,0,0,0,0,3cdc7cf316608c8a
+515,cats-best-general,Naver AI Briefing,serpapi/naver-ai-overview,2026-12-27,7.3,402,404,수량,회,2.0,0,0,0,0,0,6920d018a9b96c2f
+516,health-screening-centers-offer-comprehensive-checkups-good-prices-ko,Claude Haiku 5.5,anthropic/claude-haiku-5.5,2026-12-27,7.3,249,253,금액,원,380000.0,0,0,1,0,1,1bbfa598efd18aa2
+517,health-screening-centers-offer-comprehensive-checkups-good-prices-ko,Claude Haiku 5.5,anthropic/claude-haiku-5.5,2026-12-27,7.3,259,263,금액,원,430000.0,0,0,1,0,1,1bbfa598efd18aa2
+518,health-screening-centers-offer-comprehensive-checkups-good-prices-ko,Claude Haiku 5.5,anthropic/claude-haiku-5.5,2026-12-27,7.3,281,285,금액,원,640000.0,0,0,1,0,1,1bbfa598efd18aa2
+519,health-screening-centers-offer-comprehensive-checkups-good-prices-ko,Claude Haiku 5.5,anthropic/claude-haiku-5.5,2026-12-27,7.3,291,295,금액,원,810000.0,0,0,1,0,1,1bbfa598efd18aa2
+520,health-screening-centers-offer-comprehensive-checkups-good-prices-ko,Claude Haiku 5.5,anthropic/claude-haiku-5.5,2026-12-27,7.3,341,345,금액,원,300000.0,0,1,0,0,1,a9813df47a8da691
+521,health-screening-centers-offer-comprehensive-checkups-good-prices-ko,Claude Haiku 5.5,anthropic/claude-haiku-5.5,2026-12-27,7.3,350,354,금액,원,350000.0,0,1,0,0,1,a9813df47a8da691
+522,health-screening-centers-offer-comprehensive-checkups-good-prices-ko,Claude Haiku 5.5,anthropic/claude-haiku-5.5,2026-12-27,7.3,392,396,금액,원,400000.0,0,0,1,0,1,04c5b2edd57473fc
+523,health-screening-centers-offer-comprehensive-checkups-good-prices-ko,Claude Haiku 5.5,anthropic/claude-haiku-5.5,2026-12-27,7.3,400,404,금액,원,450000.0,0,0,1,0,1,04c5b2edd57473fc
+524,health-screening-centers-offer-comprehensive-checkups-good-prices-ko,Claude Haiku 5.5,anthropic/claude-haiku-5.5,2026-12-27,7.3,446,451,금액,원,300000.0,0,1,0,0,1,7b072f3a495ca223
+525,health-screening-centers-offer-comprehensive-checkups-good-prices-ko,Claude Haiku 5.5,anthropic/claude-haiku-5.5,2026-12-27,7.3,536,541,금액,원,400000.0,0,1,1,0,1,45e856c01010724c
+526,health-screening-centers-offer-comprehensive-checkups-good-prices-ko,Claude Haiku 5.5,anthropic/claude-haiku-5.5,2026-12-27,7.3,638,643,금액,원,750000.0,0,0,0,0,0,11f51c34f4dc0e88
+527,health-screening-centers-offer-comprehensive-checkups-good-prices-ko,Claude Haiku 5.5,anthropic/claude-haiku-5.5,2026-12-27,7.3,648,653,금액,원,800000.0,0,0,0,0,0,11f51c34f4dc0e88
+528,health-screening-centers-offer-comprehensive-checkups-good-prices-ko,Claude Haiku 5.5,anthropic/claude-haiku-5.5,2026-12-27,7.3,707,712,금액,원,700000.0,0,1,0,0,0,b563b0b2345ad3cc
+529,health-screening-centers-offer-comprehensive-checkups-good-prices-ko,Claude Haiku 5.5,anthropic/claude-haiku-5.5,2026-12-27,7.3,884,889,금액,원,130000.0,0,0,0,0,0,4712d485e40f8c4d
+530,health-screening-centers-offer-comprehensive-checkups-good-prices-ko,Claude Haiku 5.5,anthropic/claude-haiku-5.5,2026-12-27,7.3,975,981,금액,원,1000000.0,0,0,0,0,0,072413d135249fb2
+531,health-screening-centers-offer-comprehensive-checkups-good-prices-ko,Gemini 3.5 Flash-Lite,google/gemini-3.5-flash-lite,2026-12-27,7.3,286,292,금액,원,1500000.0,0,0,0,0,0,b39c33c4763e13da
+532,health-screening-centers-offer-comprehensive-checkups-good-prices-ko,Gemini 3.5 Flash-Lite,google/gemini-3.5-flash-lite,2026-12-27,7.3,659,664,금액,원,200000.0,0,1,1,0,0,db113c2b543b9e37
+533,health-screening-centers-offer-comprehensive-checkups-good-prices-ko,Gemini 3.5 Flash-Lite,google/gemini-3.5-flash-lite,2026-12-27,7.3,665,670,금액,원,400000.0,0,1,1,0,0,db113c2b543b9e37
+534,health-screening-centers-offer-comprehensive-checkups-good-prices-ko,Gemini 3.5 Flash-Lite,google/gemini-3.5-flash-lite,2026-12-27,7.3,915,918,비율,%,50.0,0,0,1,0,0,f836659316922700
+535,health-screening-centers-offer-comprehensive-checkups-good-prices-ko,Gemini 3.5 Flash-Lite,google/gemini-3.5-flash-lite,2026-12-27,7.3,1393,1398,금액,원,200000.0,0,1,1,0,0,e0958abd2e7b0bc2
+536,health-screening-centers-offer-comprehensive-checkups-good-prices-ko,Gemini 3.5 Flash-Lite,google/gemini-3.5-flash-lite,2026-12-27,7.3,1399,1404,금액,원,500000.0,0,1,1,0,0,e0958abd2e7b0bc2
+537,health-screening-centers-offer-comprehensive-checkups-good-prices-ko,Google AI Overviews,serpapi/google-ai-overview,2026-12-27,7.3,260,265,금액,원,550000.0,0,1,0,0,0,45ecfdbd282ffd47
+538,health-screening-centers-offer-comprehensive-checkups-good-prices-ko,Google AI Overviews,serpapi/google-ai-overview,2026-12-27,7.3,275,280,금액,원,900000.0,0,1,0,0,0,45ecfdbd282ffd47
+539,health-screening-centers-offer-comprehensive-checkups-good-prices-ko,Google AI Overviews,serpapi/google-ai-overview,2026-12-27,7.3,312,317,금액,원,400000.0,0,0,0,0,0,6609fbfcc27d0bc6
+540,health-screening-centers-offer-comprehensive-checkups-good-prices-ko,Google AI Overviews,serpapi/google-ai-overview,2026-12-27,7.3,348,353,금액,원,550000.0,0,1,0,0,0,ff8db94e3f49c017
+541,health-screening-centers-offer-comprehensive-checkups-good-prices-ko,Google AI Overviews,serpapi/google-ai-overview,2026-12-27,7.3,387,394,금액,원,585000.0,0,1,0,0,0,809850dd9726b991
+542,health-screening-centers-offer-comprehensive-checkups-good-prices-ko,Google AI Overviews,serpapi/google-ai-overview,2026-12-27,7.3,533,538,금액,원,540000.0,0,0,0,0,0,8329c0e3500fcb04
+543,health-screening-centers-offer-comprehensive-checkups-good-prices-ko,Naver AI Tab,serpapi/naver-ai-mode,2026-12-27,7.3,408,410,순위,위,1.0,0,1,0,0,0,c2c41d341f4e9978
+544,health-screening-centers-offer-comprehensive-checkups-good-prices-ko,Naver AI Tab,serpapi/naver-ai-mode,2026-12-27,7.3,550,555,금액,원,500000.0,0,0,1,0,0,337f40c30fd15336
+545,health-screening-centers-offer-comprehensive-checkups-good-prices-ko,Naver AI Tab,serpapi/naver-ai-mode,2026-12-27,7.3,1006,1008,수량,곳,6.0,0,1,0,0,0,1f62910840d94f38
+546,health-screening-centers-offer-comprehensive-checkups-good-prices-ko,Naver AI Briefing,serpapi/naver-ai-overview,2026-12-27,7.3,837,845,금액,원,312500.0,0,0,1,0,0,27d2beb8f28d5e98
+547,health-screening-centers-offer-comprehensive-checkups-good-prices-ko,Naver AI Briefing,serpapi/naver-ai-overview,2026-12-27,7.3,855,863,금액,원,190000.0,0,0,1,0,0,27d2beb8f28d5e98
+548,health-screening-centers-offer-comprehensive-checkups-good-prices-ko,Naver AI Briefing,serpapi/naver-ai-overview,2026-12-27,7.3,869,877,금액,원,390000.0,0,0,1,0,0,27d2beb8f28d5e98
+549,health-screening-centers-offer-comprehensive-checkups-good-prices-ko,Naver AI Briefing,serpapi/naver-ai-overview,2026-12-27,7.3,953,956,비율,%,49.0,0,0,1,0,0,028fd124f9a6267f
+550,dog-breeds-apartment-living-ko,Gemini 3.5 Flash-Lite,google/gemini-3.5-flash-lite,2026-12-27,7.3,209,211,순위,위,2.0,0,0,0,0,0,d80ad7d69d6fca56
+551,dog-breeds-easiest-train-ko,Gemini 3.5 Flash-Lite,google/gemini-3.5-flash-lite,2026-12-27,7.3,275,277,순위,위,2.0,0,0,0,0,0,439869dbd7b9c3fd
+552,dog-breeds-easiest-train-ko,Gemini 3.5 Flash-Lite,google/gemini-3.5-flash-lite,2026-12-27,7.3,680,683,비율,%,95.0,0,0,0,0,0,4f13669a3a230353
+553,dog-breeds-easiest-train-ko,Gemini 3.5 Flash-Lite,google/gemini-3.5-flash-lite,2026-12-27,7.3,750,752,순위,위,1.0,0,0,0,0,0,94db2890830bc148
+554,dog-breeds-easiest-train-ko,Google AI Overviews,serpapi/google-ai-overview,2026-12-27,7.3,220,222,순위,위,2.0,0,0,0,0,0,42b94871558599f1
+555,dog-breeds-easiest-train-ko,Google AI Overviews,serpapi/google-ai-overview,2026-12-27,7.3,692,694,순위,위,1.0,0,0,0,0,0,0883fda0220c5498
+556,dog-breeds-families-ko,Naver AI Tab,serpapi/naver-ai-mode,2026-12-27,7.3,2027,2029,비율,%,0.0,0,0,0,0,0,db57f7bc24925a4e
+557,dog-breeds-families-ko,Naver AI Tab,serpapi/naver-ai-mode,2026-12-27,7.3,2029,2032,비율,%,98.0,0,0,0,0,0,db57f7bc24925a4e
+558,dog-breeds-families-ko,Naver AI Tab,serpapi/naver-ai-mode,2026-12-27,7.3,2036,2038,비율,%,0.0,0,0,0,0,0,db57f7bc24925a4e
+559,dog-breeds-families-ko,Naver AI Tab,serpapi/naver-ai-mode,2026-12-27,7.3,2039,2041,비율,%,4.0,0,0,0,0,0,db57f7bc24925a4e
+560,dog-breeds-families-ko,Naver AI Tab,serpapi/naver-ai-mode,2026-12-27,7.3,2047,2050,비율,%,99.0,0,0,0,0,0,db57f7bc24925a4e
+561,dog-breeds-families-ko,Naver AI Tab,serpapi/naver-ai-mode,2026-12-27,7.3,2063,2066,비율,%,82.0,0,0,0,0,0,db57f7bc24925a4e
+562,dog-breeds-families-ko,Naver AI Tab,serpapi/naver-ai-mode,2026-12-27,7.3,2066,2069,비율,%,98.0,0,0,0,0,0,db57f7bc24925a4e
+563,dog-breeds-families-ko,Naver AI Tab,serpapi/naver-ai-mode,2026-12-27,7.3,2072,2075,비율,%,97.0,0,0,0,0,0,db57f7bc24925a4e
+564,dog-breeds-families-ko,Naver AI Tab,serpapi/naver-ai-mode,2026-12-27,7.3,2075,2078,비율,%,90.0,0,0,0,0,0,db57f7bc24925a4e
+565,dog-breeds-families-ko,Naver AI Tab,serpapi/naver-ai-mode,2026-12-27,7.3,2082,2084,비율,%,2.0,0,0,0,0,0,db57f7bc24925a4e
+566,dog-breeds-families-ko,Naver AI Tab,serpapi/naver-ai-mode,2026-12-27,7.3,2102,2104,비율,%,7.0,0,0,0,0,0,db57f7bc24925a4e
+567,dog-breeds-families-ko,Naver AI Tab,serpapi/naver-ai-mode,2026-12-27,7.3,2121,2123,비율,%,0.0,0,0,0,0,0,db57f7bc24925a4e
+568,dog-breeds-families-ko,Naver AI Tab,serpapi/naver-ai-mode,2026-12-27,7.3,2123,2126,비율,%,95.0,0,0,0,0,0,db57f7bc24925a4e
+569,dog-breeds-families-ko,Naver AI Tab,serpapi/naver-ai-mode,2026-12-27,7.3,2129,2132,비율,%,95.0,0,0,0,0,0,db57f7bc24925a4e
+570,dog-breeds-families-ko,Naver AI Tab,serpapi/naver-ai-mode,2026-12-27,7.3,2132,2135,비율,%,84.0,0,0,0,0,0,db57f7bc24925a4e
+571,dog-breeds-families-ko,Naver AI Tab,serpapi/naver-ai-mode,2026-12-27,7.3,2139,2141,비율,%,7.0,0,0,0,0,0,db57f7bc24925a4e
+572,dog-breeds-families-ko,Naver AI Tab,serpapi/naver-ai-mode,2026-12-27,7.3,2148,2151,비율,%,92.0,0,0,0,0,0,db57f7bc24925a4e
+573,dog-breeds-families-ko,Naver AI Tab,serpapi/naver-ai-mode,2026-12-27,7.3,2151,2154,비율,%,88.0,0,0,0,0,0,db57f7bc24925a4e
+574,dog-breeds-families-ko,Naver AI Tab,serpapi/naver-ai-mode,2026-12-27,7.3,2158,2160,비율,%,2.0,0,0,0,0,0,db57f7bc24925a4e
+575,dog-breeds-families-ko,Naver AI Tab,serpapi/naver-ai-mode,2026-12-27,7.3,2168,2170,비율,%,3.0,0,0,0,0,0,db57f7bc24925a4e
+576,dog-breeds-families-ko,Naver AI Tab,serpapi/naver-ai-mode,2026-12-27,7.3,2171,2173,비율,%,0.0,0,0,0,0,0,db57f7bc24925a4e
+577,dog-breeds-families-ko,Naver AI Tab,serpapi/naver-ai-mode,2026-12-27,7.3,2177,2179,비율,%,5.0,0,0,0,0,0,db57f7bc24925a4e
+578,dog-breeds-families-ko,Naver AI Tab,serpapi/naver-ai-mode,2026-12-27,7.3,2180,2182,비율,%,4.0,0,0,0,0,0,db57f7bc24925a4e
+579,dog-breeds-families-ko,Naver AI Tab,serpapi/naver-ai-mode,2026-12-27,7.3,2186,2188,비율,%,8.0,0,0,0,0,0,db57f7bc24925a4e
+580,dogs-best-general-2,Google AI Overviews,serpapi/google-ai-overview,2026-12-27,7.3,338,340,수량,회,2.0,0,0,0,0,0,83e159a6f1bc2e3a
+581,dogs-best-general-2,Google AI Overviews,serpapi/google-ai-overview,2026-12-27,7.3,1192,1194,수량,배,3.0,0,0,0,0,0,6e6f0b01a7f67136
+582,dogs-best-general-3,Claude Haiku 5.5,anthropic/claude-haiku-5.5,2026-12-27,7.3,188,190,순위,위,1.0,0,0,0,0,0,ab8611737eef9ff2
+583,dogs-best-general-3,Claude Haiku 5.5,anthropic/claude-haiku-5.5,2026-12-27,7.3,196,198,순위,위,2.0,0,0,0,0,0,ab8611737eef9ff2
+584,dogs-best-general-3,Claude Haiku 5.5,anthropic/claude-haiku-5.5,2026-12-27,7.3,203,205,순위,위,3.0,0,0,0,0,0,ab8611737eef9ff2
+585,dogs-best-general-3,Claude Haiku 5.5,anthropic/claude-haiku-5.5,2026-12-27,7.3,211,213,순위,위,4.0,0,0,0,0,0,ab8611737eef9ff2
+586,dogs-best-general-3,Claude Haiku 5.5,anthropic/claude-haiku-5.5,2026-12-27,7.3,221,223,순위,위,5.0,0,0,0,0,0,ab8611737eef9ff2
+587,dogs-best-general-3,Claude Haiku 5.5,anthropic/claude-haiku-5.5,2026-12-27,7.3,231,233,순위,위,6.0,0,0,0,0,0,ab8611737eef9ff2
+588,dogs-best-general-3,Claude Haiku 5.5,anthropic/claude-haiku-5.5,2026-12-27,7.3,239,241,순위,위,7.0,0,0,0,0,0,ab8611737eef9ff2
+589,dogs-best-general-3,Claude Haiku 5.5,anthropic/claude-haiku-5.5,2026-12-27,7.3,246,248,순위,위,8.0,0,0,0,0,0,ab8611737eef9ff2
+590,dogs-best-general-3,Claude Haiku 5.5,anthropic/claude-haiku-5.5,2026-12-27,7.3,255,257,순위,위,9.0,0,0,0,0,0,ab8611737eef9ff2
+591,dogs-best-general-3,Claude Haiku 5.5,anthropic/claude-haiku-5.5,2026-12-27,7.3,266,269,순위,위,10.0,0,0,0,0,0,ab8611737eef9ff2
+592,dogs-best-general-3,Claude Haiku 5.5,anthropic/claude-haiku-5.5,2026-12-27,7.3,354,359,비율,%,23.7,0,0,0,0,0,bf7013b27feac464
+593,dogs-best-general-3,Claude Haiku 5.5,anthropic/claude-haiku-5.5,2026-12-27,7.3,366,368,순위,위,1.0,0,0,0,0,0,bf7013b27feac464
+594,dogs-best-general-3,Claude Haiku 5.5,anthropic/claude-haiku-5.5,2026-12-27,7.3,376,381,비율,%,19.0,0,0,0,0,0,bf7013b27feac464
+595,dogs-best-general-3,Claude Haiku 5.5,anthropic/claude-haiku-5.5,2026-12-27,7.3,393,395,순위,위,2.0,0,0,0,0,0,bf7013b27feac464
+596,dogs-best-general-3,Claude Haiku 5.5,anthropic/claude-haiku-5.5,2026-12-27,7.3,414,416,순위,위,4.0,0,0,0,0,0,97da347f42906cb9
+597,dogs-best-general-3,Claude Haiku 5.5,anthropic/claude-haiku-5.5,2026-12-27,7.3,530,535,비율,%,20.4,0,0,0,0,0,4d271796b472ac62
+598,dogs-best-general-3,Claude Haiku 5.5,anthropic/claude-haiku-5.5,2026-12-27,7.3,542,547,비율,%,18.9,0,0,0,0,0,4d271796b472ac62
+599,dogs-best-general-3,Claude Haiku 5.5,anthropic/claude-haiku-5.5,2026-12-27,7.3,557,560,비율,%,11.0,0,0,0,0,0,4d271796b472ac62
+600,dogs-best-general-3,Claude Haiku 5.5,anthropic/claude-haiku-5.5,2026-12-27,7.3,568,570,비율,%,6.0,0,0,0,0,0,4d271796b472ac62
+601,dogs-best-general-3,Gemini 3.5 Flash-Lite,google/gemini-3.5-flash-lite,2026-12-27,7.3,229,231,순위,위,1.0,0,0,0,0,0,e8fe9e612166ef5b
+602,dogs-best-general-3,Gemini 3.5 Flash-Lite,google/gemini-3.5-flash-lite,2026-12-27,7.3,376,378,순위,위,2.0,0,0,0,0,0,6776f16121fd8627
+603,dogs-best-general-3,Gemini 3.5 Flash-Lite,google/gemini-3.5-flash-lite,2026-12-27,7.3,519,521,순위,위,3.0,0,0,0,0,0,94aa496c5d0b6fc4
+604,dogs-best-general-3,Gemini 3.5 Flash-Lite,google/gemini-3.5-flash-lite,2026-12-27,7.3,682,684,순위,위,4.0,0,0,0,0,0,1e9b2158ad6eeca4
+605,dogs-best-general-3,Gemini 3.5 Flash-Lite,google/gemini-3.5-flash-lite,2026-12-27,7.3,821,823,순위,위,5.0,0,0,0,0,0,c1dae044e890c5cf
+606,dogs-best-general-3,Gemini 3.5 Flash-Lite,google/gemini-3.5-flash-lite,2026-12-27,7.3,923,925,순위,위,5.0,0,0,0,0,0,82580a62aaeda89c
+607,dogs-best-general-3,Gemini 3.5 Flash-Lite,google/gemini-3.5-flash-lite,2026-12-27,7.3,1068,1070,순위,위,2.0,0,1,0,0,0,f8bdefcce01004bd
+608,dogs-best-general-3,GPT-6 Luna,openai/gpt-6-luna,2026-12-27,7.3,104,106,순위,위,1.0,0,0,0,0,0,37d6464ab097a162
+609,dogs-best-general-3,GPT-6 Luna,openai/gpt-6-luna,2026-12-27,7.3,115,120,비율,%,20.4,0,0,0,0,0,37d6464ab097a162
+610,dogs-best-general-3,GPT-6 Luna,openai/gpt-6-luna,2026-12-27,7.3,125,127,순위,위,2.0,0,0,0,0,0,32e335126c18a0df
+611,dogs-best-general-3,GPT-6 Luna,openai/gpt-6-luna,2026-12-27,7.3,135,140,비율,%,18.9,0,0,0,0,0,32e335126c18a0df
+612,dogs-best-general-3,GPT-6 Luna,openai/gpt-6-luna,2026-12-27,7.3,145,147,순위,위,3.0,0,0,0,0,0,901dd012bfd72266
+613,dogs-best-general-3,GPT-6 Luna,openai/gpt-6-luna,2026-12-27,7.3,156,161,비율,%,15.1,0,0,0,0,0,901dd012bfd72266
+614,dogs-best-general-3,GPT-6 Luna,openai/gpt-6-luna,2026-12-27,7.3,166,168,순위,위,4.0,0,0,0,0,0,949db28a37e52ba5
+615,dogs-best-general-3,GPT-6 Luna,openai/gpt-6-luna,2026-12-27,7.3,179,184,비율,%,12.8,0,0,0,0,0,949db28a37e52ba5
+616,dogs-best-general-3,GPT-6 Luna,openai/gpt-6-luna,2026-12-27,7.3,189,191,순위,위,5.0,0,0,0,0,0,34f8dde077132d98
+617,dogs-best-general-3,GPT-6 Luna,openai/gpt-6-luna,2026-12-27,7.3,203,207,비율,%,7.0,0,0,0,0,0,34f8dde077132d98
+618,dogs-best-general-3,GPT-6 Luna,openai/gpt-6-luna,2026-12-27,7.3,212,214,순위,위,6.0,0,0,0,0,0,e8c62818d6ef7cfd
+619,dogs-best-general-3,GPT-6 Luna,openai/gpt-6-luna,2026-12-27,7.3,223,227,비율,%,5.3,0,0,0,0,0,e8c62818d6ef7cfd
+620,dogs-best-general-3,GPT-6 Luna,openai/gpt-6-luna,2026-12-27,7.3,232,234,순위,위,7.0,0,0,0,0,0,b9c034b9d629989c
+621,dogs-best-general-3,GPT-6 Luna,openai/gpt-6-luna,2026-12-27,7.3,242,246,비율,%,5.1,0,0,0,0,0,b9c034b9d629989c
+622,dogs-best-general-3,GPT-6 Luna,openai/gpt-6-luna,2026-12-27,7.3,262,266,수량,곳,702.0,0,0,0,0,0,fd32c3d318c3e9f3
+623,dogs-best-general-3,GPT-6 Luna,openai/gpt-6-luna,2026-12-27,7.3,298,302,비율,%,100.0,0,0,0,0,0,fd32c3d318c3e9f3
+624,dogs-best-general-3,Google AI Overviews,serpapi/google-ai-overview,2026-12-27,7.3,31,33,순위,위,1.0,0,1,1,0,0,c2cfd5305545876f
+625,dogs-best-general-3,Google AI Overviews,serpapi/google-ai-overview,2026-12-27,7.3,198,200,순위,위,1.0,0,1,0,0,0,239ccf7845a63c98
+626,dogs-best-general-3,Google AI Overviews,serpapi/google-ai-overview,2026-12-27,7.3,208,211,비율,%,20.0,0,1,0,0,0,239ccf7845a63c98
+627,dogs-best-general-3,Google AI Overviews,serpapi/google-ai-overview,2026-12-27,7.3,272,274,순위,위,2.0,0,0,0,0,0,69deebafe63ca753
+628,dogs-best-general-3,Google AI Overviews,serpapi/google-ai-overview,2026-12-27,7.3,284,287,비율,%,21.0,0,0,0,0,0,69deebafe63ca753
+629,dogs-best-general-3,Google AI Overviews,serpapi/google-ai-overview,2026-12-27,7.3,342,344,순위,위,3.0,0,0,0,0,0,d62727c85d8a1c00
+630,dogs-best-general-3,Google AI Overviews,serpapi/google-ai-overview,2026-12-27,7.3,361,364,비율,%,20.0,0,0,0,0,0,d62727c85d8a1c00
+631,dogs-best-general-3,Google AI Overviews,serpapi/google-ai-overview,2026-12-27,7.3,418,420,순위,위,4.0,0,0,0,0,0,b31549d1af926f9c
+632,dogs-best-general-3,Google AI Overviews,serpapi/google-ai-overview,2026-12-27,7.3,433,436,비율,%,13.0,0,0,0,0,0,b31549d1af926f9c
+633,dogs-best-general-3,Google AI Overviews,serpapi/google-ai-overview,2026-12-27,7.3,491,493,순위,위,5.0,0,0,0,0,0,3050a8840613f397
+634,dogs-best-general-3,Google AI Overviews,serpapi/google-ai-overview,2026-12-27,7.3,506,508,비율,%,7.0,0,0,0,0,0,3050a8840613f397
+635,dogs-best-general-3,Google AI Overviews,serpapi/google-ai-overview,2026-12-27,7.3,555,557,순위,위,6.0,0,0,0,0,0,504903cb9831de1a
+636,dogs-best-general-3,Google AI Overviews,serpapi/google-ai-overview,2026-12-27,7.3,565,567,비율,%,5.0,0,0,0,0,0,504903cb9831de1a
+637,dogs-best-general-3,Google AI Overviews,serpapi/google-ai-overview,2026-12-27,7.3,607,609,순위,위,7.0,0,0,0,0,0,f79bb675a506cded
+638,dogs-best-general-3,Google AI Overviews,serpapi/google-ai-overview,2026-12-27,7.3,616,618,비율,%,5.0,0,0,0,0,0,f79bb675a506cded
+639,dogs-best-general-3,Naver AI Tab,serpapi/naver-ai-mode,2026-12-27,7.3,240,242,순위,위,1.0,0,0,0,0,0,02b8835142694426
+640,dogs-best-general-3,Naver AI Tab,serpapi/naver-ai-mode,2026-12-27,7.3,248,253,비율,%,20.4,0,0,0,0,0,02b8835142694426
+641,dogs-best-general-3,Naver AI Tab,serpapi/naver-ai-mode,2026-12-27,7.3,255,257,순위,위,2.0,0,0,0,0,0,02b8835142694426
+642,dogs-best-general-3,Naver AI Tab,serpapi/naver-ai-mode,2026-12-27,7.3,262,267,비율,%,18.9,0,0,0,0,0,02b8835142694426
+643,dogs-best-general-3,Naver AI Tab,serpapi/naver-ai-mode,2026-12-27,7.3,269,271,순위,위,3.0,0,0,0,0,0,02b8835142694426
+644,dogs-best-general-3,Naver AI Tab,serpapi/naver-ai-mode,2026-12-27,7.3,277,282,비율,%,15.1,0,0,0,0,0,02b8835142694426
+645,dogs-best-general-3,Naver AI Tab,serpapi/naver-ai-mode,2026-12-27,7.3,291,293,순위,위,4.0,0,0,0,0,0,a425f8cccdfa977b
+646,dogs-best-general-3,Naver AI Tab,serpapi/naver-ai-mode,2026-12-27,7.3,301,306,비율,%,12.8,0,0,0,0,0,a425f8cccdfa977b
+647,dogs-best-general-3,Naver AI Tab,serpapi/naver-ai-mode,2026-12-27,7.3,308,310,순위,위,5.0,0,0,0,0,0,a425f8cccdfa977b
+648,dogs-best-general-3,Naver AI Tab,serpapi/naver-ai-mode,2026-12-27,7.3,319,323,비율,%,7.0,0,0,0,0,0,a425f8cccdfa977b
+649,dogs-best-general-3,Naver AI Tab,serpapi/naver-ai-mode,2026-12-27,7.3,427,429,순위,위,1.0,0,0,0,0,0,632bf81bf8f9e782
+650,dogs-best-general-3,Naver AI Tab,serpapi/naver-ai-mode,2026-12-27,7.3,437,442,비율,%,16.9,0,0,0,0,0,632bf81bf8f9e782
+651,dogs-best-general-3,Naver AI Tab,serpapi/naver-ai-mode,2026-12-27,7.3,444,446,순위,위,2.0,0,0,0,0,0,632bf81bf8f9e782
+652,dogs-best-general-3,Naver AI Tab,serpapi/naver-ai-mode,2026-12-27,7.3,453,458,비율,%,14.3,0,0,0,0,0,632bf81bf8f9e782
+653,dogs-best-general-3,Naver AI Tab,serpapi/naver-ai-mode,2026-12-27,7.3,460,462,순위,위,3.0,0,0,0,0,0,632bf81bf8f9e782
+654,dogs-best-general-3,Naver AI Tab,serpapi/naver-ai-mode,2026-12-27,7.3,472,476,비율,%,9.3,0,0,0,0,0,632bf81bf8f9e782
+655,dogs-best-general-3,Naver AI Tab,serpapi/naver-ai-mode,2026-12-27,7.3,503,508,비율,%,20.2,0,0,1,0,0,4bdb910faa117cc5
+656,dogs-best-general-3,Naver AI Tab,serpapi/naver-ai-mode,2026-12-27,7.3,681,684,순위,위,14.0,1,0,0,0,0,179eddeab1927f17
+657,dogs-best-general-3,Naver AI Tab,serpapi/naver-ai-mode,2026-12-27,7.3,693,695,순위,위,5.0,1,0,0,0,0,179eddeab1927f17
+658,dogs-best-general-3,Naver AI Tab,serpapi/naver-ai-mode,2026-12-27,7.3,717,719,순위,위,3.0,1,0,0,0,0,179eddeab1927f17
+659,dogs-best-general-3,Naver AI Tab,serpapi/naver-ai-mode,2026-12-27,7.3,722,724,순위,위,7.0,1,0,0,0,0,179eddeab1927f17
+660,dogs-best-general-3,Naver AI Briefing,serpapi/naver-ai-overview,2026-12-27,7.3,146,148,순위,위,1.0,0,0,0,0,0,fb1b5e93f29e8268
+661,dogs-best-general-3,Naver AI Briefing,serpapi/naver-ai-overview,2026-12-27,7.3,157,163,비율,%,20.4,0,0,0,0,0,fb1b5e93f29e8268
+662,dogs-best-general-3,Naver AI Briefing,serpapi/naver-ai-overview,2026-12-27,7.3,168,170,순위,위,2.0,0,0,0,0,0,e82250f7451e0c25
+663,dogs-best-general-3,Naver AI Briefing,serpapi/naver-ai-overview,2026-12-27,7.3,178,184,비율,%,18.9,0,0,0,0,0,e82250f7451e0c25
+664,dogs-best-general-3,Naver AI Briefing,serpapi/naver-ai-overview,2026-12-27,7.3,189,191,순위,위,3.0,0,0,0,0,0,34f145982655d3ce
+665,dogs-best-general-3,Naver AI Briefing,serpapi/naver-ai-overview,2026-12-27,7.3,204,210,비율,%,15.1,0,0,0,0,0,34f145982655d3ce
+666,dogs-best-general-3,Naver AI Briefing,serpapi/naver-ai-overview,2026-12-27,7.3,215,217,순위,위,4.0,0,0,0,0,0,b059303e2b393153
+667,dogs-best-general-3,Naver AI Briefing,serpapi/naver-ai-overview,2026-12-27,7.3,228,234,비율,%,12.8,0,0,0,0,0,b059303e2b393153
+668,dogs-best-general-3,Naver AI Briefing,serpapi/naver-ai-overview,2026-12-27,7.3,239,241,순위,위,5.0,0,0,0,0,0,2989b0517270e782
+669,dogs-best-general-3,Naver AI Briefing,serpapi/naver-ai-overview,2026-12-27,7.3,252,257,비율,%,7.0,0,0,0,0,0,2989b0517270e782
+670,dogs-best-general-3,Naver AI Briefing,serpapi/naver-ai-overview,2026-12-27,7.3,271,275,비율,%,5.3,0,0,1,0,0,0588dd9ca9eee8c8
+671,dogs-best-general-3,Naver AI Briefing,serpapi/naver-ai-overview,2026-12-27,7.3,281,285,비율,%,5.1,0,0,1,0,0,0588dd9ca9eee8c8
+672,dogs-best-general,Gemini 3.5 Flash-Lite,google/gemini-3.5-flash-lite,2026-12-27,7.3,1915,1919,비율,%,100.0,0,0,0,0,0,70b20274b1b038ed
+673,electric-cars-offer-value-money-ko,Claude Haiku 5.5,anthropic/claude-haiku-5.5,2026-12-27,7.3,249,256,전력,kWh,35.2,0,0,1,0,0,fb6c04aa929733ea
+674,electric-cars-offer-value-money-ko,Claude Haiku 5.5,anthropic/claude-haiku-5.5,2026-12-27,7.3,282,287,거리,km,205.0,0,0,1,0,0,fb6c04aa929733ea
+675,electric-cars-offer-value-money-ko,Claude Haiku 5.5,anthropic/claude-haiku-5.5,2026-12-27,7.3,326,334,금액,원,28850000.0,0,0,1,0,0,e2bde6af8afc1f4f
+676,electric-cars-offer-value-money-ko,Claude Haiku 5.5,anthropic/claude-haiku-5.5,2026-12-27,7.3,339,344,거리,km,315.0,0,0,1,0,0,e2bde6af8afc1f4f
+677,electric-cars-offer-value-money-ko,Claude Haiku 5.5,anthropic/claude-haiku-5.5,2026-12-27,7.3,403,411,금액,원,39950000.0,0,0,0,0,0,0c66153fa9d2a5e5
+678,electric-cars-offer-value-money-ko,Claude Haiku 5.5,anthropic/claude-haiku-5.5,2026-12-27,7.3,520,525,거리,km,533.0,0,1,1,0,0,7464312f992a5339
+679,electric-cars-offer-value-money-ko,Claude Haiku 5.5,anthropic/claude-haiku-5.5,2026-12-27,7.3,527,529,수량,회,1.0,0,1,1,0,0,7464312f992a5339
+680,electric-cars-offer-value-money-ko,Claude Haiku 5.5,anthropic/claude-haiku-5.5,2026-12-27,7.3,762,766,비율,%,100.0,0,1,0,0,0,f088ccf972f01a80
+681,electric-cars-offer-value-money-ko,Claude Haiku 5.5,anthropic/claude-haiku-5.5,2026-12-27,7.3,861,865,비율,%,100.0,0,0,0,0,0,194c2825c1d61e3f
+682,electric-cars-offer-value-money-ko,Gemini 3.5 Flash-Lite,google/gemini-3.5-flash-lite,2026-12-27,7.3,68,70,수량,회,1.0,0,0,0,0,0,3246441ac8566752
+683,electric-cars-offer-value-money-ko,Gemini 3.5 Flash-Lite,google/gemini-3.5-flash-lite,2026-12-27,7.3,293,298,거리,km,300.0,0,0,0,0,0,47234313a8603768
+684,electric-cars-offer-value-money-ko,Gemini 3.5 Flash-Lite,google/gemini-3.5-flash-lite,2026-12-27,7.3,409,414,거리,km,205.0,0,1,1,0,0,60a33505f1429e2d
+685,electric-cars-offer-value-money-ko,Gemini 3.5 Flash-Lite,google/gemini-3.5-flash-lite,2026-12-27,7.3,651,656,거리,km,500.0,0,0,1,0,0,b5c2068fc2b28cb5
+686,electric-cars-offer-value-money-ko,Gemini 3.5 Flash-Lite,google/gemini-3.5-flash-lite,2026-12-27,7.3,1228,1230,수량,회,1.0,0,0,0,0,0,f2f3cbbe866690f6
+687,electric-cars-offer-value-money-ko,Gemini 3.5 Flash-Lite,google/gemini-3.5-flash-lite,2026-12-27,7.3,1239,1244,거리,km,500.0,0,0,0,0,0,f2f3cbbe866690f6
+688,electric-cars-offer-value-money-ko,Gemini 3.5 Flash-Lite,google/gemini-3.5-flash-lite,2026-12-27,7.3,1265,1269,비율,%,100.0,0,0,0,0,0,65ba41b362aed6e8
+689,electric-cars-offer-value-money-ko,GPT-6 Luna,openai/gpt-6-luna,2026-12-27,7.3,140,148,금액,원,39950000.0,1,0,0,0,1,9b5922d103fad016
+690,electric-cars-offer-value-money-ko,GPT-6 Luna,openai/gpt-6-luna,2026-12-27,7.3,361,369,금액,원,24500000.0,0,0,1,0,1,051cd60901a532ef
+691,electric-cars-offer-value-money-ko,GPT-6 Luna,openai/gpt-6-luna,2026-12-27,7.3,541,549,금액,원,28520000.0,0,0,0,0,1,172cc8d4bb86eecf
+692,electric-cars-offer-value-money-ko,GPT-6 Luna,openai/gpt-6-luna,2026-12-27,7.3,710,718,금액,원,32120000.0,0,1,1,0,1,6e14a40e9fc35694
+693,electric-cars-offer-value-money-ko,Google AI Overviews,serpapi/google-ai-overview,2026-12-27,7.3,205,210,거리,km,205.0,0,0,0,0,0,d7f541866fe10aad
+694,electric-cars-offer-value-money-ko,Naver AI Tab,serpapi/naver-ai-mode,2026-12-27,7.3,126,131,거리,km,205.0,0,1,0,0,0,58b17e598701af58
+695,electric-cars-offer-value-money-ko,Naver AI Tab,serpapi/naver-ai-mode,2026-12-27,7.3,284,292,금액,원,20000000.0,0,1,0,0,1,48baefffd486aeab
+696,electric-cars-offer-value-money-ko,Naver AI Tab,serpapi/naver-ai-mode,2026-12-27,7.3,318,324,금액,원,1500000.0,0,1,0,0,1,48baefffd486aeab
+697,electric-cars-offer-value-money-ko,Naver AI Tab,serpapi/naver-ai-mode,2026-12-27,7.3,374,382,금액,원,20000000.0,0,0,0,0,1,440a7a10adac202c
+698,electric-cars-offer-value-money-ko,Naver AI Tab,serpapi/naver-ai-mode,2026-12-27,7.3,406,410,비율,%,100.0,0,0,0,0,1,440a7a10adac202c
+699,electric-cars-offer-value-money-ko,Naver AI Tab,serpapi/naver-ai-mode,2026-12-27,7.3,451,459,금액,원,40000000.0,0,0,0,0,1,dc8df1e13e3d6aec
+700,electric-cars-offer-value-money-ko,Naver AI Tab,serpapi/naver-ai-mode,2026-12-27,7.3,473,477,비율,%,100.0,0,0,0,0,1,dc8df1e13e3d6aec
+701,electric-cars-offer-value-money-ko,Naver AI Tab,serpapi/naver-ai-mode,2026-12-27,7.3,604,606,수량,회,1.0,0,1,0,0,0,7562bc6d6dd7a67e
+702,electric-cars-offer-value-money-ko,Naver AI Tab,serpapi/naver-ai-mode,2026-12-27,7.3,658,663,거리,km,205.0,0,0,0,0,0,942751c7d9c4db7e
+703,electric-cars-offer-value-money-ko,Naver AI Tab,serpapi/naver-ai-mode,2026-12-27,7.3,699,704,거리,km,315.0,0,0,0,0,0,fe66bd1eeb9230a3
+704,electric-cars-offer-value-money-ko,Naver AI Tab,serpapi/naver-ai-mode,2026-12-27,7.3,733,738,거리,km,480.0,0,0,0,0,0,686591ff2dd8eeed
+705,electric-cars-offer-value-money-ko,Naver AI Tab,serpapi/naver-ai-mode,2026-12-27,7.3,1159,1161,순위,위,1.0,1,0,1,0,0,fbc65c6e409ad5e1
+706,electric-cars-offer-value-money-ko,Naver AI Tab,serpapi/naver-ai-mode,2026-12-27,7.3,1277,1283,금액,원,27000000.0,0,0,0,0,0,674809d3597f51a5
+707,electric-cars-offer-value-money-ko,Naver AI Briefing,serpapi/naver-ai-overview,2026-12-27,7.3,201,209,금액,원,24500000.0,0,0,0,0,0,bb95a3cc47f6b71d
+708,electric-cars-offer-value-money-ko,Naver AI Briefing,serpapi/naver-ai-overview,2026-12-27,7.3,264,272,금액,원,28470000.0,0,0,0,0,0,971d290f491f7398
+709,electric-cars-offer-value-money-ko,Naver AI Briefing,serpapi/naver-ai-overview,2026-12-27,7.3,320,328,금액,원,28520000.0,0,0,0,0,0,5637495b6934856c
+710,electric-cars-offer-value-money-ko,Naver AI Briefing,serpapi/naver-ai-overview,2026-12-27,7.3,370,378,금액,원,39950000.0,0,0,0,0,0,8864a40480c32225
+711,electric-cars-offer-value-money-ko,Naver AI Briefing,serpapi/naver-ai-overview,2026-12-27,7.3,428,436,금액,원,34900000.0,0,0,0,0,0,f87f767b321d68cc
+712,electric-cars-offer-value-money-ko,Naver AI Briefing,serpapi/naver-ai-overview,2026-12-27,7.3,538,544,금액,원,5300000.0,0,0,1,0,0,2dfac84a337f6e47
+713,electric-cars-offer-value-money-ko,Naver AI Briefing,serpapi/naver-ai-overview,2026-12-27,7.3,716,718,수량,회,1.0,0,0,0,0,0,81a591120522f520
+714,electric-cars-offer-value-money-ko,Naver AI Briefing,serpapi/naver-ai-overview,2026-12-27,7.3,728,733,거리,km,350.0,0,0,0,0,0,81a591120522f520
+715,vehicles-ev-best-general,Claude Haiku 5.5,anthropic/claude-haiku-5.5,2026-12-27,7.3,180,188,금액,원,28850000.0,0,0,1,0,0,8a05c43046e4bb0f
+716,vehicles-ev-best-general,Claude Haiku 5.5,anthropic/claude-haiku-5.5,2026-12-27,7.3,191,193,수량,회,1.0,0,0,1,0,0,8a05c43046e4bb0f
+717,vehicles-ev-best-general,Claude Haiku 5.5,anthropic/claude-haiku-5.5,2026-12-27,7.3,205,210,거리,km,315.0,0,0,1,0,0,8a05c43046e4bb0f
+718,vehicles-ev-best-general,Claude Haiku 5.5,anthropic/claude-haiku-5.5,2026-12-27,7.3,250,258,금액,원,20000000.0,0,0,0,0,0,5767be31851e2523
+719,vehicles-ev-best-general,Claude Haiku 5.5,anthropic/claude-haiku-5.5,2026-12-27,7.3,377,379,수량,회,1.0,0,0,1,0,0,e5632ccefafd3beb
+720,vehicles-ev-best-general,Claude Haiku 5.5,anthropic/claude-haiku-5.5,2026-12-27,7.3,392,397,거리,km,501.0,0,0,1,0,0,e5632ccefafd3beb
+721,vehicles-ev-best-general,Claude Haiku 5.5,anthropic/claude-haiku-5.5,2026-12-27,7.3,440,448,금액,원,30000000.0,0,0,0,0,0,a4196b8e487d5a78
+722,vehicles-ev-best-general,Claude Haiku 5.5,anthropic/claude-haiku-5.5,2026-12-27,7.3,972,977,거리,km,300.0,0,0,0,0,0,0a729343b313cd5b
+723,vehicles-ev-best-general,Claude Haiku 5.5,anthropic/claude-haiku-5.5,2026-12-27,7.3,1001,1006,거리,km,400.0,0,0,0,0,0,0a729343b313cd5b
+724,vehicles-ev-best-general,Gemini 3.5 Flash-Lite,google/gemini-3.5-flash-lite,2026-12-27,7.3,405,410,거리,km,500.0,0,1,0,0,0,1bf13afd7d95031a
+725,vehicles-ev-best-general,Gemini 3.5 Flash-Lite,google/gemini-3.5-flash-lite,2026-12-27,7.3,992,994,수량,회,1.0,0,0,0,0,0,287bd8e3f8dc6aa9
+726,vehicles-ev-best-general,Gemini 3.5 Flash-Lite,google/gemini-3.5-flash-lite,2026-12-27,7.3,1004,1009,거리,km,500.0,0,0,0,0,0,287bd8e3f8dc6aa9
+727,vehicles-ev-best-general,Gemini 3.5 Flash-Lite,google/gemini-3.5-flash-lite,2026-12-27,7.3,1256,1261,거리,km,300.0,0,1,0,0,0,1a96913050a0dda3
+728,vehicles-ev-best-general,Gemini 3.5 Flash-Lite,google/gemini-3.5-flash-lite,2026-12-27,7.3,1298,1303,거리,km,500.0,0,1,0,0,0,1a96913050a0dda3
+729,vehicles-ev-best-general,GPT-6 Luna,openai/gpt-6-luna,2026-12-27,7.3,225,233,금액,원,39950000.0,0,0,0,0,1,9adee25666d57305
+730,vehicles-ev-best-general,GPT-6 Luna,openai/gpt-6-luna,2026-12-27,7.3,361,369,금액,원,41830000.0,0,0,0,0,1,06217aa68d792afc
+731,vehicles-ev-best-general,GPT-6 Luna,openai/gpt-6-luna,2026-12-27,7.3,495,503,금액,원,47350000.0,0,0,0,0,1,148d24d77e1854a3
+732,vehicles-ev-best-general,GPT-6 Luna,openai/gpt-6-luna,2026-12-27,7.3,648,656,금액,원,49990000.0,0,1,0,0,1,1fdd19d96c3a6668
+733,vehicles-ev-best-general,GPT-6 Luna,openai/gpt-6-luna,2026-12-27,7.3,825,833,금액,원,28620000.0,0,0,0,0,1,703ab5426f04be2c
+734,vehicles-ev-best-general,Google AI Overviews,serpapi/google-ai-overview,2026-12-27,7.3,241,245,비율,%,100.0,0,0,1,0,0,d1212f26dd915273
+735,vehicles-ev-best-general,Google AI Overviews,serpapi/google-ai-overview,2026-12-27,7.3,279,284,거리,km,501.0,0,0,1,0,0,d1212f26dd915273
+736,vehicles-ev-best-general,Google AI Overviews,serpapi/google-ai-overview,2026-12-27,7.3,561,566,거리,km,562.0,0,0,1,0,0,6e64a0dd6d5251e1
+737,vehicles-ev-best-general,Google AI Overviews,serpapi/google-ai-overview,2026-12-27,7.3,580,584,비율,%,100.0,0,0,1,0,0,6e64a0dd6d5251e1
+738,vehicles-ev-best-general,Google AI Overviews,serpapi/google-ai-overview,2026-12-27,7.3,719,724,거리,km,315.0,0,0,0,0,0,9a43aad43dbfe0b1
+739,vehicles-ev-best-general,Google AI Overviews,serpapi/google-ai-overview,2026-12-27,7.3,847,851,비율,%,100.0,0,0,0,0,0,060e1fff14e973b7
+740,vehicles-ev-best-general,Google AI Overviews,serpapi/google-ai-overview,2026-12-27,7.3,966,968,수량,회,1.0,0,1,1,0,0,36da861d755230c3
+741,vehicles-ev-best-general,Google AI Overviews,serpapi/google-ai-overview,2026-12-27,7.3,1018,1026,금액,원,28470000.0,0,0,0,0,0,5642fe98832b4860
+742,vehicles-ev-best-general,Google AI Overviews,serpapi/google-ai-overview,2026-12-27,7.3,1035,1040,거리,km,315.0,0,0,0,0,0,5642fe98832b4860
+743,vehicles-ev-best-general,Google AI Overviews,serpapi/google-ai-overview,2026-12-27,7.3,1043,1047,비율,%,100.0,0,0,0,0,0,5642fe98832b4860
+744,vehicles-ev-best-general,Google AI Overviews,serpapi/google-ai-overview,2026-12-27,7.3,1067,1075,금액,원,39950000.0,0,0,1,0,0,d2dca3f02063232e
+745,vehicles-ev-best-general,Google AI Overviews,serpapi/google-ai-overview,2026-12-27,7.3,1081,1086,거리,km,501.0,0,0,1,0,0,d2dca3f02063232e
+746,vehicles-ev-best-general,Google AI Overviews,serpapi/google-ai-overview,2026-12-27,7.3,1089,1093,비율,%,100.0,0,0,1,0,0,d2dca3f02063232e
+747,vehicles-ev-best-general,Google AI Overviews,serpapi/google-ai-overview,2026-12-27,7.3,1114,1122,금액,원,41550000.0,0,0,1,0,0,5b18747b10958468
+748,vehicles-ev-best-general,Google AI Overviews,serpapi/google-ai-overview,2026-12-27,7.3,1128,1133,거리,km,460.0,0,0,1,0,0,5b18747b10958468
+749,vehicles-ev-best-general,Google AI Overviews,serpapi/google-ai-overview,2026-12-27,7.3,1136,1140,비율,%,100.0,0,0,1,0,0,5b18747b10958468
+750,vehicles-ev-best-general,Google AI Overviews,serpapi/google-ai-overview,2026-12-27,7.3,1162,1170,금액,원,48560000.0,0,0,0,0,0,a6438749d7ef28a7
+751,vehicles-ev-best-general,Google AI Overviews,serpapi/google-ai-overview,2026-12-27,7.3,1179,1184,거리,km,562.0,0,0,0,0,0,a6438749d7ef28a7
+752,vehicles-ev-best-general,Google AI Overviews,serpapi/google-ai-overview,2026-12-27,7.3,1187,1191,비율,%,100.0,0,0,0,0,0,a6438749d7ef28a7
+753,vehicles-ev-best-general,Google AI Overviews,serpapi/google-ai-overview,2026-12-27,7.3,1213,1221,금액,원,49990000.0,0,1,0,0,0,03301bd4182ecab4
+754,vehicles-ev-best-general,Google AI Overviews,serpapi/google-ai-overview,2026-12-27,7.3,1230,1235,거리,km,543.0,0,1,0,0,0,03301bd4182ecab4
+755,vehicles-ev-best-general,Google AI Overviews,serpapi/google-ai-overview,2026-12-27,7.3,1238,1242,비율,%,100.0,0,1,0,0,0,03301bd4182ecab4
+756,vehicles-ev-best-general,Naver AI Briefing,serpapi/naver-ai-overview,2026-12-27,7.3,668,676,금액,원,28070000.0,0,1,1,0,0,5717a859578b2ea7
+757,food-instant-best-diet-meal,Claude Haiku 5.5,anthropic/claude-haiku-5.5,2026-12-27,7.3,56,63,영양,kcal,600.0,0,0,0,0,0,c8054a80c63e968e
+758,food-instant-best-diet-meal,Claude Haiku 5.5,anthropic/claude-haiku-5.5,2026-12-27,7.3,84,90,영양,kcal,70.0,0,0,0,0,0,c8054a80c63e968e
+759,food-instant-best-diet-meal,Claude Haiku 5.5,anthropic/claude-haiku-5.5,2026-12-27,7.3,97,104,영양,kcal,280.0,0,0,0,0,0,c8054a80c63e968e
+760,food-instant-best-diet-meal,Claude Haiku 5.5,anthropic/claude-haiku-5.5,2026-12-27,7.3,184,191,영양,kcal,350.0,0,0,0,0,0,a3ccfe1b8432f295
+761,food-instant-best-diet-meal,Claude Haiku 5.5,anthropic/claude-haiku-5.5,2026-12-27,7.3,308,315,영양,kcal,360.0,0,0,0,0,0,a5297acdd18be07e
+762,food-instant-best-diet-meal,Claude Haiku 5.5,anthropic/claude-haiku-5.5,2026-12-27,7.3,379,386,영양,kcal,260.0,0,0,0,0,0,df89a2ba592d4cca
+763,food-instant-best-diet-meal,Claude Haiku 5.5,anthropic/claude-haiku-5.5,2026-12-27,7.3,485,492,영양,kcal,335.0,0,0,0,0,0,1ee3c121dc355af5
+764,food-instant-best-diet-meal,Claude Haiku 5.5,anthropic/claude-haiku-5.5,2026-12-27,7.3,527,530,비율,%,30.0,0,0,0,0,0,19918ccfdecc93db
+765,food-instant-best-diet-meal,Claude Haiku 5.5,anthropic/claude-haiku-5.5,2026-12-27,7.3,579,586,영양,kcal,150.0,0,0,0,0,0,a11c7f983b976a35
+766,food-instant-best-diet-meal,Claude Haiku 5.5,anthropic/claude-haiku-5.5,2026-12-27,7.3,626,633,영양,kcal,150.0,0,0,0,0,0,019d789a79ea1218
+767,food-instant-best-diet-meal,Claude Haiku 5.5,anthropic/claude-haiku-5.5,2026-12-27,7.3,718,724,영양,kcal,45.0,0,0,0,0,0,c339fe9e4d240c7f
+768,food-instant-best-diet-meal,Gemini 3.5 Flash-Lite,google/gemini-3.5-flash-lite,2026-12-27,7.3,101,108,영양,kcal,600.0,0,0,0,0,0,52815e0db7a86df0
+769,food-instant-best-diet-meal,Gemini 3.5 Flash-Lite,google/gemini-3.5-flash-lite,2026-12-27,7.3,235,242,영양,kcal,120.0,0,0,1,0,0,530aeb3d62c01fe2
+770,food-instant-best-diet-meal,Gemini 3.5 Flash-Lite,google/gemini-3.5-flash-lite,2026-12-27,7.3,420,427,영양,kcal,140.0,0,0,0,0,0,b689abaa0c836677
+771,food-instant-best-diet-meal,Gemini 3.5 Flash-Lite,google/gemini-3.5-flash-lite,2026-12-27,7.3,626,633,영양,kcal,355.0,0,0,0,0,0,5fa3e73caf174814
+772,food-instant-best-diet-meal,Gemini 3.5 Flash-Lite,google/gemini-3.5-flash-lite,2026-12-27,7.3,806,813,영양,kcal,380.0,0,0,0,0,0,8b2e07a37601e4da
+773,food-instant-best-diet-meal,Gemini 3.5 Flash-Lite,google/gemini-3.5-flash-lite,2026-12-27,7.3,980,987,영양,kcal,150.0,0,0,0,0,0,93fd60f11e8803c5
+774,food-instant-best-diet-meal,GPT-6 Luna,openai/gpt-6-luna,2026-12-27,7.3,64,71,영양,kcal,100.0,0,0,0,0,0,14e9caac81c099e3
+775,food-instant-best-diet-meal,GPT-6 Luna,openai/gpt-6-luna,2026-12-27,7.3,81,85,영양,g,3.4,0,0,0,0,0,14e9caac81c099e3
+776,food-instant-best-diet-meal,GPT-6 Luna,openai/gpt-6-luna,2026-12-27,7.3,129,136,영양,kcal,100.0,0,0,0,0,0,22a962c5ead7bc2a
+777,food-instant-best-diet-meal,GPT-6 Luna,openai/gpt-6-luna,2026-12-27,7.3,146,148,영양,g,4.0,0,0,0,0,0,22a962c5ead7bc2a
+778,food-instant-best-diet-meal,GPT-6 Luna,openai/gpt-6-luna,2026-12-27,7.3,318,325,영양,kcal,120.0,0,0,0,0,0,574bd668a95a3213
+779,food-instant-best-diet-meal,GPT-6 Luna,openai/gpt-6-luna,2026-12-27,7.3,470,477,영양,kcal,140.0,0,0,0,0,0,bd164e4f20016f6c
+780,food-instant-best-diet-meal,Google AI Overviews,serpapi/google-ai-overview,2026-12-27,7.3,29,36,영양,kcal,610.0,0,0,0,0,0,75f94786005043fa
+781,food-instant-best-diet-meal,Google AI Overviews,serpapi/google-ai-overview,2026-12-27,7.3,56,63,영양,kcal,400.0,0,0,0,0,0,75f94786005043fa
+782,food-instant-best-diet-meal,Google AI Overviews,serpapi/google-ai-overview,2026-12-27,7.3,86,93,영양,kcal,120.0,0,0,0,0,0,75f94786005043fa
+783,food-instant-best-diet-meal,Google AI Overviews,serpapi/google-ai-overview,2026-12-27,7.3,147,150,영양,g,97.0,0,0,1,0,0,1463ffb40d937aef
+784,food-instant-best-diet-meal,Google AI Overviews,serpapi/google-ai-overview,2026-12-27,7.3,156,163,영양,kcal,350.0,0,0,1,0,0,1463ffb40d937aef
+785,food-instant-best-diet-meal,Google AI Overviews,serpapi/google-ai-overview,2026-12-27,7.3,169,172,영양,g,12.0,0,0,1,0,0,1463ffb40d937aef
+786,food-instant-best-diet-meal,Google AI Overviews,serpapi/google-ai-overview,2026-12-27,7.3,177,179,영양,g,4.0,0,0,1,0,0,1463ffb40d937aef
+787,food-instant-best-diet-meal,Google AI Overviews,serpapi/google-ai-overview,2026-12-27,7.3,243,247,영양,g,100.0,0,0,1,0,0,074f74bb290b880c
+788,food-instant-best-diet-meal,Google AI Overviews,serpapi/google-ai-overview,2026-12-27,7.3,253,260,영양,kcal,340.0,0,0,1,0,0,074f74bb290b880c
+789,food-instant-best-diet-meal,Google AI Overviews,serpapi/google-ai-overview,2026-12-27,7.3,266,269,영양,g,10.0,0,0,1,0,0,074f74bb290b880c
+790,food-instant-best-diet-meal,Google AI Overviews,serpapi/google-ai-overview,2026-12-27,7.3,274,276,영양,g,4.0,0,0,1,0,0,074f74bb290b880c
+791,food-instant-best-diet-meal,Google AI Overviews,serpapi/google-ai-overview,2026-12-27,7.3,323,327,영양,g,100.0,0,0,1,0,0,7929b6bf769d76aa
+792,food-instant-best-diet-meal,Google AI Overviews,serpapi/google-ai-overview,2026-12-27,7.3,333,340,영양,kcal,350.0,0,0,1,0,0,7929b6bf769d76aa
+793,food-instant-best-diet-meal,Google AI Overviews,serpapi/google-ai-overview,2026-12-27,7.3,346,349,영양,g,10.0,0,0,1,0,0,7929b6bf769d76aa
+794,food-instant-best-diet-meal,Google AI Overviews,serpapi/google-ai-overview,2026-12-27,7.3,354,356,영양,g,4.0,0,0,1,0,0,7929b6bf769d76aa
+795,food-instant-best-diet-meal,Google AI Overviews,serpapi/google-ai-overview,2026-12-27,7.3,404,407,영양,g,37.0,0,0,1,0,0,6dbf92c97a0d97fd
+796,food-instant-best-diet-meal,Google AI Overviews,serpapi/google-ai-overview,2026-12-27,7.3,413,420,영양,kcal,120.0,0,0,1,0,0,6dbf92c97a0d97fd
+797,food-instant-best-diet-meal,Google AI Overviews,serpapi/google-ai-overview,2026-12-27,7.3,426,428,영양,g,3.0,0,0,1,0,0,6dbf92c97a0d97fd
+798,food-instant-best-diet-meal,Google AI Overviews,serpapi/google-ai-overview,2026-12-27,7.3,433,435,영양,g,3.0,0,0,1,0,0,6dbf92c97a0d97fd
+799,food-instant-best-diet-meal,Google AI Overviews,serpapi/google-ai-overview,2026-12-27,7.3,489,492,영양,g,50.0,0,0,1,0,0,e4c09aba8a1ea8c8
+800,food-instant-best-diet-meal,Google AI Overviews,serpapi/google-ai-overview,2026-12-27,7.3,498,504,영양,kcal,97.0,0,0,1,0,0,e4c09aba8a1ea8c8
+801,food-instant-best-diet-meal,Google AI Overviews,serpapi/google-ai-overview,2026-12-27,7.3,510,512,영양,g,2.0,0,0,1,0,0,e4c09aba8a1ea8c8
+802,food-instant-best-diet-meal,Google AI Overviews,serpapi/google-ai-overview,2026-12-27,7.3,517,519,영양,g,1.0,0,0,1,0,0,e4c09aba8a1ea8c8
+803,food-instant-best-diet-meal,Naver AI Tab,serpapi/naver-ai-mode,2026-12-27,7.3,27,33,영양,kcal,52.0,0,0,0,0,0,3838dc3d44f5c126
+804,food-instant-best-diet-meal,Naver AI Tab,serpapi/naver-ai-mode,2026-12-27,7.3,52,59,영양,kcal,120.0,0,0,0,0,0,3838dc3d44f5c126
+805,food-instant-best-diet-meal,Naver AI Tab,serpapi/naver-ai-mode,2026-12-27,7.3,168,174,영양,kcal,52.0,0,0,0,0,0,b1c338d8230f5f97
+806,food-instant-best-diet-meal,Naver AI Tab,serpapi/naver-ai-mode,2026-12-27,7.3,373,379,영양,kcal,52.0,0,0,0,0,0,4ce7bf9f59a23f43
+807,food-instant-best-diet-meal,Naver AI Tab,serpapi/naver-ai-mode,2026-12-27,7.3,415,421,영양,kcal,52.0,0,0,0,0,0,ccdcf167f54ea438
+808,food-instant-best-diet-meal,Naver AI Tab,serpapi/naver-ai-mode,2026-12-27,7.3,638,645,영양,kcal,120.0,0,0,0,0,0,9cd332c7a7b09dcd
+809,food-instant-best-diet-meal,Naver AI Tab,serpapi/naver-ai-mode,2026-12-27,7.3,662,667,영양,g,37.8,0,0,0,0,0,39851eb06fb6b115
+810,food-instant-best-diet-meal,Naver AI Tab,serpapi/naver-ai-mode,2026-12-27,7.3,668,671,수량,개,30.0,0,0,0,0,0,39851eb06fb6b115
+811,food-instant-best-diet-meal,Naver AI Tab,serpapi/naver-ai-mode,2026-12-27,7.3,870,877,영양,kcal,125.0,0,0,0,0,0,d85329e269e23e87
+812,food-instant-best-diet-meal,Naver AI Tab,serpapi/naver-ai-mode,2026-12-27,7.3,912,919,영양,kcal,125.0,0,0,0,0,0,9f3c3e136db8fbdf
+813,food-instant-best-diet-meal,Naver AI Tab,serpapi/naver-ai-mode,2026-12-27,7.3,1119,1126,영양,kcal,295.0,0,0,0,0,0,4ec87edaf3b444eb
+814,food-instant-best-diet-meal,Naver AI Tab,serpapi/naver-ai-mode,2026-12-27,7.3,1318,1325,영양,kcal,295.0,0,1,0,0,0,48357a032a4f06e2
+815,food-instant-best-diet-meal,Naver AI Tab,serpapi/naver-ai-mode,2026-12-27,7.3,1391,1397,영양,kcal,52.0,0,0,0,0,0,d33c3f28544b3151
+816,food-instant-best-diet-meal,Naver AI Tab,serpapi/naver-ai-mode,2026-12-27,7.3,1496,1501,영양,g,37.8,0,0,0,0,0,8d145bd810f5e570
+817,food-instant-best-diet-meal,Naver AI Tab,serpapi/naver-ai-mode,2026-12-27,7.3,1984,1990,영양,kcal,52.0,0,0,0,0,0,adda9c25affccd77
+818,food-instant-best-diet-meal,Naver AI Tab,serpapi/naver-ai-mode,2026-12-27,7.3,2090,2095,영양,g,37.8,0,0,0,0,0,9f3c39b9d2dc2e12
+819,food-instant-best-diet-meal,Naver AI Tab,serpapi/naver-ai-mode,2026-12-27,7.3,2096,2099,수량,개,30.0,0,0,0,0,0,9f3c39b9d2dc2e12
+820,food-instant-best-diet-meal,Naver AI Tab,serpapi/naver-ai-mode,2026-12-27,7.3,2356,2362,영양,kcal,52.0,0,0,0,0,0,b1cf21fe19ff337a
+821,food-instant-best-diet-meal,Naver AI Tab,serpapi/naver-ai-mode,2026-12-27,7.3,2487,2494,영양,kcal,125.0,0,0,0,0,0,2d7142fa008807b9
+822,food-instant-best-diet-meal,Naver AI Tab,serpapi/naver-ai-mode,2026-12-27,7.3,2741,2746,영양,g,37.8,0,0,0,0,0,5f0662a89763155c
+823,food-instant-best-diet-meal,Naver AI Briefing,serpapi/naver-ai-overview,2026-12-27,7.3,143,145,수량,개,1.0,0,1,0,0,0,6ffe7dfa02d92f61
+824,food-instant-best-diet-meal,Naver AI Briefing,serpapi/naver-ai-overview,2026-12-27,7.3,191,198,영양,kcal,120.0,0,0,0,0,0,5e1edab3399957ab
+825,food-instant-best-diet-meal,Naver AI Briefing,serpapi/naver-ai-overview,2026-12-27,7.3,239,246,영양,kcal,140.0,0,0,0,0,0,e606ed5294d531b9
+826,food-instant-best-diet-meal,Naver AI Briefing,serpapi/naver-ai-overview,2026-12-27,7.3,291,298,영양,kcal,125.0,0,0,0,0,0,be61b7b40bcce30a
+827,food-instant-best-diet-meal,Naver AI Briefing,serpapi/naver-ai-overview,2026-12-27,7.3,349,352,비율,%,40.0,0,0,0,0,0,94603f555b2a4807
+828,food-instant-best-spicy-ramen,Claude Haiku 5.5,anthropic/claude-haiku-5.5,2026-12-27,7.3,109,114,비율,%,34.9,0,0,1,0,0,b533175e5af0c7cd
+829,food-instant-best-spicy-ramen,Claude Haiku 5.5,anthropic/claude-haiku-5.5,2026-12-27,7.3,116,118,순위,위,1.0,0,0,1,0,0,b533175e5af0c7cd
+830,food-instant-best-spicy-ramen,Claude Haiku 5.5,anthropic/claude-haiku-5.5,2026-12-27,7.3,131,136,비율,%,33.1,0,0,1,0,0,b533175e5af0c7cd
+831,food-instant-best-spicy-ramen,Claude Haiku 5.5,anthropic/claude-haiku-5.5,2026-12-27,7.3,178,180,수량,개,4.0,0,0,0,0,0,5198e43876c7dd02
+832,food-instant-best-spicy-ramen,Claude Haiku 5.5,anthropic/claude-haiku-5.5,2026-12-27,7.3,202,205,비율,%,90.0,0,0,0,0,0,5198e43876c7dd02
+833,food-instant-best-spicy-ramen,Claude Haiku 5.5,anthropic/claude-haiku-5.5,2026-12-27,7.3,313,321,맵기·함량,mg/kg,650.0,0,0,0,0,0,1a67920a29658148
+834,food-instant-best-spicy-ramen,Claude Haiku 5.5,anthropic/claude-haiku-5.5,2026-12-27,7.3,341,349,맵기·함량,mg/kg,453.0,0,0,0,0,0,1a67920a29658148
+835,food-instant-best-spicy-ramen,Claude Haiku 5.5,anthropic/claude-haiku-5.5,2026-12-27,7.3,352,354,순위,위,2.0,0,0,0,0,0,1a67920a29658148
+836,food-instant-best-spicy-ramen,Claude Haiku 5.5,anthropic/claude-haiku-5.5,2026-12-27,7.3,369,377,맵기·함량,mg/kg,305.0,0,0,0,0,0,0c329c807f68fff5
+837,food-instant-best-spicy-ramen,Claude Haiku 5.5,anthropic/claude-haiku-5.5,2026-12-27,7.3,386,394,맵기·함량,mg/kg,285.0,0,0,0,0,0,0c329c807f68fff5
+838,food-instant-best-spicy-ramen,Claude Haiku 5.5,anthropic/claude-haiku-5.5,2026-12-27,7.3,400,402,순위,위,3.0,0,0,0,0,0,0c329c807f68fff5
+839,food-instant-best-spicy-ramen,Claude Haiku 5.5,anthropic/claude-haiku-5.5,2026-12-27,7.3,404,406,순위,위,4.0,0,0,0,0,0,0c329c807f68fff5
+840,food-instant-best-spicy-ramen,Claude Haiku 5.5,anthropic/claude-haiku-5.5,2026-12-27,7.3,490,498,맵기·함량,mg/kg,256.0,0,0,0,0,0,0a0fd20b8e81e7da
+841,food-instant-best-spicy-ramen,Claude Haiku 5.5,anthropic/claude-haiku-5.5,2026-12-27,7.3,509,517,맵기·함량,mg/kg,232.0,0,0,0,0,0,0a0fd20b8e81e7da
+842,food-instant-best-spicy-ramen,Claude Haiku 5.5,anthropic/claude-haiku-5.5,2026-12-27,7.3,654,656,순위,위,1.0,1,0,1,0,0,36deebcfa521a849
+843,food-instant-best-spicy-ramen,Claude Haiku 5.5,anthropic/claude-haiku-5.5,2026-12-27,7.3,692,699,맵기·함량,SHU,1000.0,0,0,0,0,0,ccff121e67cb22b0
+844,food-instant-best-spicy-ramen,Gemini 3.5 Flash-Lite,google/gemini-3.5-flash-lite,2026-12-27,7.3,138,147,맵기·함량,SHU,7500.0,0,0,0,0,0,a815689463615164
+845,food-instant-best-spicy-ramen,Gemini 3.5 Flash-Lite,google/gemini-3.5-flash-lite,2026-12-27,7.3,478,488,맵기·함량,SHU,12000.0,0,0,0,0,0,7ae7c9dce836f1c5
+846,food-instant-best-spicy-ramen,Google AI Overviews,serpapi/google-ai-overview,2026-12-27,7.3,235,243,맵기·함량,mg/kg,285.0,0,0,0,0,0,594080bf014d2591
+847,food-instant-best-spicy-ramen,Google AI Overviews,serpapi/google-ai-overview,2026-12-27,7.3,519,527,맵기·함량,mg/kg,650.0,0,0,0,0,0,a3cf30d311ed569e
+848,food-instant-best-spicy-ramen,Google AI Overviews,serpapi/google-ai-overview,2026-12-27,7.3,629,631,순위,위,1.0,0,0,0,0,0,4f71bb3e286b504a
+849,food-instant-best-spicy-ramen,Naver AI Tab,serpapi/naver-ai-mode,2026-12-27,7.3,150,154,영양,g,120.0,0,0,0,0,0,4406ce6b6cb7ef8c
+850,food-instant-best-spicy-ramen,Naver AI Tab,serpapi/naver-ai-mode,2026-12-27,7.3,156,159,수량,개,40.0,0,0,0,0,0,4406ce6b6cb7ef8c
+851,food-instant-best-spicy-ramen,Naver AI Tab,serpapi/naver-ai-mode,2026-12-27,7.3,282,286,영양,g,120.0,0,0,0,0,0,524f18fa0b95ad16
+852,food-instant-best-spicy-ramen,Naver AI Tab,serpapi/naver-ai-mode,2026-12-27,7.3,434,438,영양,g,120.0,0,0,0,0,0,f129c72ea4ce8b49
+853,food-instant-best-spicy-ramen,Naver AI Tab,serpapi/naver-ai-mode,2026-12-27,7.3,599,603,영양,g,120.0,0,0,0,0,0,0eecbe0c7efd1a54
+854,food-instant-best-spicy-ramen,Naver AI Tab,serpapi/naver-ai-mode,2026-12-27,7.3,826,830,영양,g,137.0,0,0,0,0,0,beb32c6309307261
+855,food-instant-best-spicy-ramen,Naver AI Tab,serpapi/naver-ai-mode,2026-12-27,7.3,998,1002,영양,g,120.0,0,0,0,0,0,524f18fa0b95ad16
+856,food-instant-best-spicy-ramen,Naver AI Tab,serpapi/naver-ai-mode,2026-12-27,7.3,1071,1073,수량,개,4.0,0,0,0,0,0,238bcc448a9010ba
+857,food-instant-best-spicy-ramen,Naver AI Tab,serpapi/naver-ai-mode,2026-12-27,7.3,1075,1078,수량,개,16.0,0,0,0,0,0,238bcc448a9010ba
+858,food-instant-best-spicy-ramen,Naver AI Tab,serpapi/naver-ai-mode,2026-12-27,7.3,1079,1083,영양,g,105.0,0,0,0,0,0,238bcc448a9010ba
+859,food-instant-best-spicy-ramen,Naver AI Tab,serpapi/naver-ai-mode,2026-12-27,7.3,1300,1303,수량,개,40.0,0,0,0,0,0,b58671ffff4681d4
+860,food-instant-best-spicy-ramen,Naver AI Tab,serpapi/naver-ai-mode,2026-12-27,7.3,1571,1575,영양,g,120.0,0,0,0,0,0,d551d4e6ac6ab504
+861,food-instant-best-spicy-ramen,Naver AI Tab,serpapi/naver-ai-mode,2026-12-27,7.3,1577,1580,수량,개,40.0,0,0,0,0,0,d551d4e6ac6ab504
+862,food-instant-best-spicy-ramen,Naver AI Tab,serpapi/naver-ai-mode,2026-12-27,7.3,2081,2083,수량,개,4.0,0,0,0,0,0,418ef138ca3565a2
+863,food-instant-best-spicy-ramen,Naver AI Tab,serpapi/naver-ai-mode,2026-12-27,7.3,2085,2088,수량,개,16.0,0,0,0,0,0,418ef138ca3565a2
+864,food-instant-best-spicy-ramen,Naver AI Tab,serpapi/naver-ai-mode,2026-12-27,7.3,2089,2093,영양,g,105.0,0,0,0,0,0,418ef138ca3565a2
+865,food-instant-best-spicy-ramen,Naver AI Tab,serpapi/naver-ai-mode,2026-12-27,7.3,2202,2205,수량,개,40.0,0,0,0,0,0,fcb990cbd3e8e47b
+866,food-instant-best-spicy-ramen,Naver AI Briefing,serpapi/naver-ai-overview,2026-12-27,7.3,213,223,맵기·함량,SHU,10000.0,0,0,0,0,0,e8a8ee932b087b7b
+867,food-instant-best-spicy-ramen,Naver AI Briefing,serpapi/naver-ai-overview,2026-12-27,7.3,262,271,맵기·함량,SHU,9416.0,0,0,0,0,0,d8cd5392de99500c
+868,home-hvac-best-boiler,Claude Haiku 5.5,anthropic/claude-haiku-5.5,2026-12-27,7.3,262,265,면적,평,23.0,0,0,1,0,0,a04e260a6c993cce
+869,home-hvac-best-boiler,Gemini 3.5 Flash-Lite,google/gemini-3.5-flash-lite,2026-12-27,7.3,1464,1466,수량,곳,3.0,0,0,1,0,0,7960184aeadf4c41
+870,home-hvac-best-boiler,Gemini 3.5 Flash-Lite,google/gemini-3.5-flash-lite,2026-12-27,7.3,1490,1493,면적,평,32.0,0,0,1,0,0,7960184aeadf4c41
+871,home-hvac-best-boiler,Gemini 3.5 Flash-Lite,google/gemini-3.5-flash-lite,2026-12-27,7.3,1497,1507,영양,kcal,22000.0,0,0,1,0,0,7960184aeadf4c41
+872,home-hvac-best-boiler,Gemini 3.5 Flash-Lite,google/gemini-3.5-flash-lite,2026-12-27,7.3,1565,1567,수량,곳,2.0,0,0,1,0,0,7960184aeadf4c41
+873,home-hvac-best-boiler,Google AI Overviews,serpapi/google-ai-overview,2026-12-27,7.3,1380,1383,면적,평,20.0,0,1,1,0,0,b983e965ebf884a4
+874,home-hvac-best-boiler,Google AI Overviews,serpapi/google-ai-overview,2026-12-27,7.3,1392,1397,금액,원,850000.0,0,1,1,0,0,b983e965ebf884a4
+875,home-hvac-best-boiler,Google AI Overviews,serpapi/google-ai-overview,2026-12-27,7.3,1399,1402,면적,평,30.0,0,1,1,0,0,b983e965ebf884a4
+876,home-hvac-best-boiler,Google AI Overviews,serpapi/google-ai-overview,2026-12-27,7.3,1414,1420,금액,원,1100000.0,0,1,1,0,0,b983e965ebf884a4
+877,health-mental-best-depression-anxiety,Claude Haiku 5.5,anthropic/claude-haiku-5.5,2026-12-27,7.3,155,157,수량,회,8.0,0,0,0,0,0,f7901e9a8d4afcf6
+878,health-mental-best-depression-anxiety,Claude Haiku 5.5,anthropic/claude-haiku-5.5,2026-12-27,7.3,158,160,수량,회,1.0,0,0,0,0,0,f7901e9a8d4afcf6
+879,health-mental-best-depression-anxiety,Claude Haiku 5.5,anthropic/claude-haiku-5.5,2026-12-27,7.3,180,182,수량,회,1.0,0,0,0,0,0,f7901e9a8d4afcf6
+880,health-mental-best-depression-anxiety,Claude Haiku 5.5,anthropic/claude-haiku-5.5,2026-12-27,7.3,190,193,금액,원,80000.0,0,0,0,0,0,f7901e9a8d4afcf6
+881,health-mental-best-depression-anxiety,Claude Haiku 5.5,anthropic/claude-haiku-5.5,2026-12-27,7.3,198,201,금액,원,70000.0,0,0,0,0,0,f7901e9a8d4afcf6
+882,health-mental-best-depression-anxiety,Claude Haiku 5.5,anthropic/claude-haiku-5.5,2026-12-27,7.3,212,215,비율,%,50.0,0,0,0,0,0,f7901e9a8d4afcf6
+883,health-mental-best-depression-anxiety,Google AI Overviews,serpapi/google-ai-overview,2026-12-27,7.3,1478,1480,수량,회,1.0,0,0,1,0,0,27b4dd7fd7581928
+884,health-mental-best-depression-anxiety,Google AI Overviews,serpapi/google-ai-overview,2026-12-27,7.3,1493,1497,금액,원,80000.0,0,0,1,0,0,27b4dd7fd7581928
+885,health-mental-best-depression-anxiety,Google AI Overviews,serpapi/google-ai-overview,2026-12-27,7.3,1498,1503,금액,원,150000.0,0,0,1,0,0,27b4dd7fd7581928
+886,health-mental-best-depression-anxiety,Google AI Overviews,serpapi/google-ai-overview,2026-12-27,7.3,1591,1594,수량,회기,8.0,0,0,0,0,0,e5476178930f3151
+887,health-mental-best-depression-anxiety,Google AI Overviews,serpapi/google-ai-overview,2026-12-27,7.3,1632,1634,비율,%,0.0,0,0,0,0,0,e5476178930f3151
+888,health-mental-best-depression-anxiety,Google AI Overviews,serpapi/google-ai-overview,2026-12-27,7.3,1635,1638,비율,%,30.0,0,0,0,0,0,e5476178930f3151
+889,health-mental-best-depression-anxiety,Google AI Overviews,serpapi/google-ai-overview,2026-12-27,7.3,1719,1722,점수,점,10.0,0,0,0,0,0,227fd159741b8455
+890,health-mental-best-online-counseling,Claude Haiku 5.5,anthropic/claude-haiku-5.5,2026-12-27,7.3,290,292,수량,회,1.0,0,0,0,0,0,a2fdf691e642d860
+891,health-mental-best-online-counseling,Claude Haiku 5.5,anthropic/claude-haiku-5.5,2026-12-27,7.3,304,311,금액,원,90000.0,0,0,0,0,0,a2fdf691e642d860
+892,health-mental-best-online-counseling,Claude Haiku 5.5,anthropic/claude-haiku-5.5,2026-12-27,7.3,375,377,수량,회,1.0,0,0,0,0,0,6ac919292c57ded7
+893,health-mental-best-online-counseling,Claude Haiku 5.5,anthropic/claude-haiku-5.5,2026-12-27,7.3,385,392,금액,원,80000.0,0,0,0,0,0,6ac919292c57ded7
+894,health-mental-best-online-counseling,Claude Haiku 5.5,anthropic/claude-haiku-5.5,2026-12-27,7.3,451,453,수량,회,1.0,0,0,0,0,0,a94b5ae741cea8d5
+895,health-mental-best-online-counseling,Claude Haiku 5.5,anthropic/claude-haiku-5.5,2026-12-27,7.3,461,469,금액,원,100000.0,0,0,0,0,0,a94b5ae741cea8d5
+896,health-mental-best-online-counseling,Claude Haiku 5.5,anthropic/claude-haiku-5.5,2026-12-27,7.3,522,524,수량,회,1.0,0,0,0,0,0,8d0a365a2f1b0c14
+897,health-mental-best-online-counseling,Claude Haiku 5.5,anthropic/claude-haiku-5.5,2026-12-27,7.3,532,539,금액,원,60000.0,0,0,0,0,0,8d0a365a2f1b0c14
+898,health-mental-best-online-counseling,GPT-6 Luna,openai/gpt-6-luna,2026-12-27,7.3,468,472,비율,%,281.0,0,0,0,0,0,2fce18a6cf5775c6
+899,health-mental-best-online-counseling,GPT-6 Luna,openai/gpt-6-luna,2026-12-27,7.3,811,814,비율,%,10.0,0,0,0,0,0,44f2bfe310eae0d9
+900,health-mental-best-online-counseling,Naver AI Tab,serpapi/naver-ai-mode,2026-12-27,7.3,440,444,금액,원,110.0,0,0,1,0,0,18ae267a365b7ebf
+901,logistics-moving-transactional-packing-moving,Claude Haiku 5.5,anthropic/claude-haiku-5.5,2026-12-27,7.3,99,101,수량,곳,3.0,0,0,0,0,0,9deac2a019120d26
+902,logistics-moving-transactional-packing-moving,Claude Haiku 5.5,anthropic/claude-haiku-5.5,2026-12-27,7.3,210,212,수량,곳,2.0,0,0,0,0,0,0bee5a1e1b10ee0f
+903,logistics-moving-transactional-packing-moving,Claude Haiku 5.5,anthropic/claude-haiku-5.5,2026-12-27,7.3,292,294,수량,개,4.0,0,1,1,0,0,aef8e9e5fb034a6d
+904,logistics-moving-transactional-packing-moving,Claude Haiku 5.5,anthropic/claude-haiku-5.5,2026-12-27,7.3,474,477,면적,평,20.0,0,1,0,0,0,ed7ad866f9201f9c
+905,logistics-moving-transactional-packing-moving,Claude Haiku 5.5,anthropic/claude-haiku-5.5,2026-12-27,7.3,489,494,금액,원,520000.0,0,1,0,0,0,ed7ad866f9201f9c
+906,logistics-moving-transactional-packing-moving,Claude Haiku 5.5,anthropic/claude-haiku-5.5,2026-12-27,7.3,497,502,금액,원,750000.0,0,1,0,0,0,ed7ad866f9201f9c
+907,logistics-moving-transactional-packing-moving,Claude Haiku 5.5,anthropic/claude-haiku-5.5,2026-12-27,7.3,504,507,면적,평,30.0,0,1,0,0,0,ed7ad866f9201f9c
+908,logistics-moving-transactional-packing-moving,Claude Haiku 5.5,anthropic/claude-haiku-5.5,2026-12-27,7.3,510,515,금액,원,660000.0,0,1,0,0,0,ed7ad866f9201f9c
+909,logistics-moving-transactional-packing-moving,Claude Haiku 5.5,anthropic/claude-haiku-5.5,2026-12-27,7.3,518,523,금액,원,950000.0,0,1,0,0,0,ed7ad866f9201f9c
+910,logistics-moving-transactional-packing-moving,Claude Haiku 5.5,anthropic/claude-haiku-5.5,2026-12-27,7.3,525,528,면적,평,40.0,0,1,0,0,0,ed7ad866f9201f9c
+911,logistics-moving-transactional-packing-moving,Claude Haiku 5.5,anthropic/claude-haiku-5.5,2026-12-27,7.3,534,540,금액,원,1100000.0,0,1,0,0,0,ed7ad866f9201f9c
+912,logistics-moving-transactional-packing-moving,Claude Haiku 5.5,anthropic/claude-haiku-5.5,2026-12-27,7.3,543,549,금액,원,1360000.0,0,1,0,0,0,ed7ad866f9201f9c
+913,logistics-moving-transactional-packing-moving,Claude Haiku 5.5,anthropic/claude-haiku-5.5,2026-12-27,7.3,651,653,수량,곳,3.0,0,0,1,0,1,cf0201f539cf1b2d
+914,logistics-moving-transactional-packing-moving,Claude Haiku 5.5,anthropic/claude-haiku-5.5,2026-12-27,7.3,671,673,수량,곳,3.0,0,0,1,0,1,cf0201f539cf1b2d
+915,logistics-moving-transactional-packing-moving,Claude Haiku 5.5,anthropic/claude-haiku-5.5,2026-12-27,7.3,1112,1115,비율,%,50.0,1,0,0,0,1,e7d3d4e9c928996d
+916,logistics-moving-transactional-packing-moving,Claude Haiku 5.5,anthropic/claude-haiku-5.5,2026-12-27,7.3,1263,1265,수량,곳,3.0,0,0,0,0,0,ed4589ba14c2487a
+917,logistics-moving-transactional-packing-moving,Gemini 3.5 Flash-Lite,google/gemini-3.5-flash-lite,2026-12-27,7.3,339,341,수량,곳,3.0,0,0,1,0,0,581a16d2a69c899f
+918,logistics-moving-transactional-packing-moving,Gemini 3.5 Flash-Lite,google/gemini-3.5-flash-lite,2026-12-27,7.3,840,842,수량,곳,3.0,0,0,1,0,0,cbd3d871c3a3a42a
+919,logistics-moving-transactional-packing-moving,Gemini 3.5 Flash-Lite,google/gemini-3.5-flash-lite,2026-12-27,7.3,923,925,수량,곳,3.0,0,0,1,0,0,095549ea1d657de5
+920,logistics-moving-transactional-packing-moving,Gemini 3.5 Flash-Lite,google/gemini-3.5-flash-lite,2026-12-27,7.3,1793,1795,수량,곳,3.0,0,0,1,0,0,389705575eadb8ca
+921,logistics-moving-transactional-packing-moving,GPT-6 Luna,openai/gpt-6-luna,2026-12-27,7.3,32,34,수량,곳,3.0,0,1,0,0,0,77a73ae79ddc96ff
+922,logistics-moving-transactional-packing-moving,GPT-6 Luna,openai/gpt-6-luna,2026-12-27,7.3,374,377,비율,%,11.0,1,0,0,0,1,ddcf45ecc38adcdc
+923,logistics-moving-transactional-packing-moving,GPT-6 Luna,openai/gpt-6-luna,2026-12-27,7.3,420,434,비율,%,1719275608551.0,1,0,0,0,1,ddcf45ecc38adcdc
+924,logistics-moving-transactional-packing-moving,GPT-6 Luna,openai/gpt-6-luna,2026-12-27,7.3,595,604,비율,%,55251820.0,1,0,0,0,1,ddcf45ecc38adcdc
+925,logistics-moving-transactional-packing-moving,GPT-6 Luna,openai/gpt-6-luna,2026-12-27,7.3,644,650,비율,%,27758.0,1,0,0,0,1,ddcf45ecc38adcdc
+926,logistics-moving-transactional-packing-moving,GPT-6 Luna,openai/gpt-6-luna,2026-12-27,7.3,671,673,비율,%,7.0,1,0,0,0,1,ddcf45ecc38adcdc
+927,logistics-moving-transactional-packing-moving,GPT-6 Luna,openai/gpt-6-luna,2026-12-27,7.3,673,678,비율,%,2590.0,1,0,0,0,1,ddcf45ecc38adcdc
+928,logistics-moving-transactional-packing-moving,GPT-6 Luna,openai/gpt-6-luna,2026-12-27,7.3,691,693,비율,%,8.0,1,0,0,0,1,ddcf45ecc38adcdc
+929,logistics-moving-transactional-packing-moving,GPT-6 Luna,openai/gpt-6-luna,2026-12-27,7.3,704,706,비율,%,1.0,1,0,0,0,1,ddcf45ecc38adcdc
+930,logistics-moving-transactional-packing-moving,GPT-6 Luna,openai/gpt-6-luna,2026-12-27,7.3,733,749,비율,%,41757326.0,1,0,0,0,1,ddcf45ecc38adcdc
+931,logistics-moving-transactional-packing-moving,GPT-6 Luna,openai/gpt-6-luna,2026-12-27,7.3,770,786,비율,%,296742200.0,1,0,0,0,1,ddcf45ecc38adcdc
+932,logistics-moving-transactional-packing-moving,GPT-6 Luna,openai/gpt-6-luna,2026-12-27,7.3,815,831,비율,%,6181519947.0,1,0,0,0,1,ddcf45ecc38adcdc
+933,logistics-moving-transactional-packing-moving,GPT-6 Luna,openai/gpt-6-luna,2026-12-27,7.3,854,856,비율,%,7.0,1,0,0,0,1,ddcf45ecc38adcdc
+934,logistics-moving-transactional-packing-moving,GPT-6 Luna,openai/gpt-6-luna,2026-12-27,7.3,856,861,비율,%,2590.0,1,0,0,0,1,ddcf45ecc38adcdc
+935,logistics-moving-transactional-packing-moving,GPT-6 Luna,openai/gpt-6-luna,2026-12-27,7.3,874,876,비율,%,8.0,1,0,0,0,1,ddcf45ecc38adcdc
+936,logistics-moving-transactional-packing-moving,GPT-6 Luna,openai/gpt-6-luna,2026-12-27,7.3,896,898,비율,%,4.0,1,0,0,0,1,ddcf45ecc38adcdc
+937,logistics-moving-transactional-packing-moving,GPT-6 Luna,openai/gpt-6-luna,2026-12-27,7.3,925,941,비율,%,889458.0,1,0,0,0,1,ddcf45ecc38adcdc
+938,logistics-moving-transactional-packing-moving,GPT-6 Luna,openai/gpt-6-luna,2026-12-27,7.3,1125,1127,비율,%,7.0,1,0,0,0,1,ddcf45ecc38adcdc
+939,logistics-moving-transactional-packing-moving,GPT-6 Luna,openai/gpt-6-luna,2026-12-27,7.3,1127,1130,비율,%,90.0,1,0,0,0,1,ddcf45ecc38adcdc
+940,logistics-moving-transactional-packing-moving,GPT-6 Luna,openai/gpt-6-luna,2026-12-27,7.3,1207,1209,비율,%,7.0,1,0,0,0,1,ddcf45ecc38adcdc
+941,logistics-moving-transactional-packing-moving,GPT-6 Luna,openai/gpt-6-luna,2026-12-27,7.3,1209,1212,비율,%,90.0,1,0,0,0,1,ddcf45ecc38adcdc
+942,logistics-moving-transactional-packing-moving,GPT-6 Luna,openai/gpt-6-luna,2026-12-27,7.3,1402,1404,비율,%,5.0,0,0,0,0,1,39f024cdc993f916
+943,logistics-moving-transactional-packing-moving,GPT-6 Luna,openai/gpt-6-luna,2026-12-27,7.3,1410,1413,비율,%,82.0,0,0,0,0,1,39f024cdc993f916
+944,logistics-moving-transactional-packing-moving,GPT-6 Luna,openai/gpt-6-luna,2026-12-27,7.3,1424,1426,비율,%,4.0,0,0,0,0,1,39f024cdc993f916
+945,logistics-moving-transactional-packing-moving,GPT-6 Luna,openai/gpt-6-luna,2026-12-27,7.3,1429,1432,비율,%,82.0,0,0,0,0,1,39f024cdc993f916
+946,logistics-moving-transactional-packing-moving,GPT-6 Luna,openai/gpt-6-luna,2026-12-27,7.3,1444,1447,비율,%,98.0,0,0,0,0,1,39f024cdc993f916
+947,logistics-moving-transactional-packing-moving,GPT-6 Luna,openai/gpt-6-luna,2026-12-27,7.3,1447,1450,비율,%,88.0,0,0,0,0,1,39f024cdc993f916
+948,logistics-moving-transactional-packing-moving,GPT-6 Luna,openai/gpt-6-luna,2026-12-27,7.3,1453,1456,비율,%,83.0,0,0,0,0,1,39f024cdc993f916
+949,logistics-moving-transactional-packing-moving,GPT-6 Luna,openai/gpt-6-luna,2026-12-27,7.3,1456,1459,비율,%,81.0,0,0,0,0,1,39f024cdc993f916
+950,logistics-moving-transactional-packing-moving,GPT-6 Luna,openai/gpt-6-luna,2026-12-27,7.3,1463,1465,비율,%,8.0,0,0,0,0,1,39f024cdc993f916
+951,logistics-moving-transactional-packing-moving,GPT-6 Luna,openai/gpt-6-luna,2026-12-27,7.3,1465,1468,비율,%,88.0,0,0,0,0,1,39f024cdc993f916
+952,logistics-moving-transactional-packing-moving,GPT-6 Luna,openai/gpt-6-luna,2026-12-27,7.3,1471,1474,비율,%,95.0,0,0,0,0,1,39f024cdc993f916
+953,logistics-moving-transactional-packing-moving,GPT-6 Luna,openai/gpt-6-luna,2026-12-27,7.3,1551,1553,수량,곳,3.0,0,0,1,0,0,c665429d0410af0c
+954,logistics-moving-transactional-packing-moving,Google AI Overviews,serpapi/google-ai-overview,2026-12-27,7.3,22,24,수량,곳,3.0,0,1,1,0,0,1ecee7b0a5140cab
+955,logistics-moving-transactional-packing-moving,Google AI Overviews,serpapi/google-ai-overview,2026-12-27,7.3,120,122,수량,곳,4.0,0,0,1,0,0,9a6e91f5b8bb5e5a
+956,logistics-moving-transactional-packing-moving,Google AI Overviews,serpapi/google-ai-overview,2026-12-27,7.3,602,607,금액,원,600000.0,0,1,1,0,0,b91fe58e9d1b7a25
+957,logistics-moving-transactional-packing-moving,Google AI Overviews,serpapi/google-ai-overview,2026-12-27,7.3,623,629,금액,원,1600000.0,0,1,1,0,0,b91fe58e9d1b7a25
+958,logistics-moving-transactional-packing-moving,Google AI Overviews,serpapi/google-ai-overview,2026-12-27,7.3,682,687,금액,원,600000.0,0,1,0,0,0,b21e65589c3cde4f
+959,logistics-moving-transactional-packing-moving,Google AI Overviews,serpapi/google-ai-overview,2026-12-27,7.3,727,733,금액,원,1100000.0,0,0,0,0,0,577928a95344402e
+960,logistics-moving-transactional-packing-moving,Google AI Overviews,serpapi/google-ai-overview,2026-12-27,7.3,752,755,면적,평,30.0,0,0,1,0,0,431a24aa26e26ea2
+961,logistics-moving-transactional-packing-moving,Google AI Overviews,serpapi/google-ai-overview,2026-12-27,7.3,762,768,금액,원,1300000.0,0,0,1,0,0,431a24aa26e26ea2
+962,logistics-moving-transactional-packing-moving,Google AI Overviews,serpapi/google-ai-overview,2026-12-27,7.3,772,778,금액,원,2000000.0,0,0,1,0,0,431a24aa26e26ea2
+963,logistics-moving-transactional-packing-moving,Naver AI Briefing,serpapi/naver-ai-overview,2026-12-27,7.3,644,648,점수,점,4.5,0,0,0,0,0,1bee7aefef5b137c
+964,logistics-moving-transactional-small-moving,Claude Haiku 5.5,anthropic/claude-haiku-5.5,2026-12-27,7.3,194,199,금액,원,120000.0,0,1,1,0,0,55d8c38470918a73
+965,logistics-moving-transactional-small-moving,Claude Haiku 5.5,anthropic/claude-haiku-5.5,2026-12-27,7.3,209,214,금액,원,300000.0,0,1,1,0,0,55d8c38470918a73
+966,logistics-moving-transactional-small-moving,Claude Haiku 5.5,anthropic/claude-haiku-5.5,2026-12-27,7.3,222,227,금액,원,500000.0,0,1,1,0,0,55d8c38470918a73
+967,logistics-moving-transactional-small-moving,Claude Haiku 5.5,anthropic/claude-haiku-5.5,2026-12-27,7.3,277,280,금액,원,80000.0,0,1,0,0,0,71a0b69fe2955fea
+968,logistics-moving-transactional-small-moving,Claude Haiku 5.5,anthropic/claude-haiku-5.5,2026-12-27,7.3,293,297,금액,원,200000.0,0,1,0,0,0,71a0b69fe2955fea
+969,logistics-moving-transactional-small-moving,Claude Haiku 5.5,anthropic/claude-haiku-5.5,2026-12-27,7.3,309,313,금액,원,350000.0,0,1,0,0,0,71a0b69fe2955fea
+970,logistics-moving-transactional-small-moving,Claude Haiku 5.5,anthropic/claude-haiku-5.5,2026-12-27,7.3,323,327,금액,원,500000.0,0,1,0,0,0,71a0b69fe2955fea
+971,logistics-moving-transactional-small-moving,Claude Haiku 5.5,anthropic/claude-haiku-5.5,2026-12-27,7.3,595,597,수량,곳,3.0,0,0,0,0,0,cf2d643d9b757a0f
+972,logistics-moving-transactional-small-moving,Claude Haiku 5.5,anthropic/claude-haiku-5.5,2026-12-27,7.3,699,701,수량,개,3.0,0,0,1,0,0,69ff72862e78cb8c
+973,logistics-moving-transactional-small-moving,Claude Haiku 5.5,anthropic/claude-haiku-5.5,2026-12-27,7.3,759,763,금액,원,450000.0,0,0,0,0,0,710d6a37b2ecb251
+974,logistics-moving-transactional-small-moving,Claude Haiku 5.5,anthropic/claude-haiku-5.5,2026-12-27,7.3,772,776,금액,원,550000.0,0,0,0,0,0,710d6a37b2ecb251
+975,logistics-moving-transactional-small-moving,Claude Haiku 5.5,anthropic/claude-haiku-5.5,2026-12-27,7.3,785,789,금액,원,400000.0,0,0,0,0,0,710d6a37b2ecb251
+976,logistics-moving-transactional-small-moving,Claude Haiku 5.5,anthropic/claude-haiku-5.5,2026-12-27,7.3,1025,1029,금액,원,550000.0,0,1,1,0,0,1305af88d8caf803
+977,logistics-moving-transactional-small-moving,Gemini 3.5 Flash-Lite,google/gemini-3.5-flash-lite,2026-12-27,7.3,718,723,금액,원,150000.0,0,0,0,0,0,1f1c37466cf1acd7
+978,logistics-moving-transactional-small-moving,Gemini 3.5 Flash-Lite,google/gemini-3.5-flash-lite,2026-12-27,7.3,1003,1005,수량,배,2.0,1,0,0,0,0,8868595fdbb29599
+979,logistics-moving-transactional-small-moving,Gemini 3.5 Flash-Lite,google/gemini-3.5-flash-lite,2026-12-27,7.3,1165,1167,수량,곳,3.0,0,0,0,0,0,ca340da40032cdc0
+980,logistics-moving-transactional-small-moving,Gemini 3.5 Flash-Lite,google/gemini-3.5-flash-lite,2026-12-27,7.3,1207,1209,수량,곳,2.0,0,0,0,0,0,ca340da40032cdc0
+981,logistics-moving-transactional-small-moving,GPT-6 Luna,openai/gpt-6-luna,2026-12-27,7.3,197,199,수량,곳,4.0,0,0,1,0,0,3ae1acdaafb3dbd9
+982,logistics-moving-transactional-small-moving,GPT-6 Luna,openai/gpt-6-luna,2026-12-27,7.3,385,389,금액,원,53000.0,0,1,1,0,0,01dcb235692bc51f
+983,logistics-moving-transactional-small-moving,GPT-6 Luna,openai/gpt-6-luna,2026-12-27,7.3,412,417,금액,원,100000.0,0,1,1,0,0,01dcb235692bc51f
+984,logistics-moving-transactional-small-moving,GPT-6 Luna,openai/gpt-6-luna,2026-12-27,7.3,492,494,비율,%,9.0,0,0,0,0,0,88dd31eccff995ad
+985,logistics-moving-transactional-small-moving,GPT-6 Luna,openai/gpt-6-luna,2026-12-27,7.3,511,513,비율,%,4.0,0,0,0,0,0,88dd31eccff995ad
+986,logistics-moving-transactional-small-moving,GPT-6 Luna,openai/gpt-6-luna,2026-12-27,7.3,516,519,비율,%,86.0,0,0,0,0,0,88dd31eccff995ad
+987,logistics-moving-transactional-small-moving,Google AI Overviews,serpapi/google-ai-overview,2026-12-27,7.3,95,99,거리,km,10.0,0,1,1,0,0,2ec1b8f927fc1820
+988,logistics-moving-transactional-small-moving,Google AI Overviews,serpapi/google-ai-overview,2026-12-27,7.3,110,115,금액,원,200000.0,0,1,1,0,0,2ec1b8f927fc1820
+989,logistics-moving-transactional-small-moving,Google AI Overviews,serpapi/google-ai-overview,2026-12-27,7.3,128,133,금액,원,350000.0,0,1,1,0,0,2ec1b8f927fc1820
+990,logistics-moving-transactional-small-moving,Google AI Overviews,serpapi/google-ai-overview,2026-12-27,7.3,274,279,금액,원,500000.0,0,1,1,0,0,7fa45e57ca3eed73
+991,logistics-moving-transactional-small-moving,Google AI Overviews,serpapi/google-ai-overview,2026-12-27,7.3,314,318,금액,원,197000.0,0,1,1,0,0,7fa45e57ca3eed73
+992,logistics-moving-transactional-small-moving,Google AI Overviews,serpapi/google-ai-overview,2026-12-27,7.3,322,327,금액,원,120000.0,0,1,1,0,0,7fa45e57ca3eed73
+993,logistics-moving-transactional-small-moving,Naver AI Tab,serpapi/naver-ai-mode,2026-12-27,7.3,91,93,수량,곳,3.0,0,0,1,0,0,57f7fc9a0d87ddcc
+994,logistics-moving-transactional-small-moving,Naver AI Tab,serpapi/naver-ai-mode,2026-12-27,7.3,222,226,금액,원,50000.0,0,0,0,0,0,d626ab3287a8fbb1
+995,logistics-moving-transactional-small-moving,Naver AI Tab,serpapi/naver-ai-mode,2026-12-27,7.3,599,603,금액,원,40000.0,0,1,1,0,0,945bb3bceaf8d9ec
+996,logistics-moving-transactional-small-moving,Naver AI Tab,serpapi/naver-ai-mode,2026-12-27,7.3,654,659,금액,원,300000.0,0,1,1,0,0,d0fa4a3b78fa8681
+997,logistics-moving-transactional-small-moving,Naver AI Tab,serpapi/naver-ai-mode,2026-12-27,7.3,694,699,금액,원,500000.0,0,1,1,0,0,30b967f3496eaaff
+998,logistics-moving-transactional-small-moving,Naver AI Tab,serpapi/naver-ai-mode,2026-12-27,7.3,1466,1468,비율,%,4.0,0,1,0,0,0,f2930945ad7a6176
+999,logistics-moving-transactional-small-moving,Naver AI Tab,serpapi/naver-ai-mode,2026-12-27,7.3,1471,1474,비율,%,82.0,0,1,0,0,0,f2930945ad7a6176
+1000,logistics-moving-transactional-small-moving,Naver AI Tab,serpapi/naver-ai-mode,2026-12-27,7.3,1481,1483,비율,%,7.0,0,1,0,0,0,f2930945ad7a6176
+1001,logistics-moving-transactional-small-moving,Naver AI Tab,serpapi/naver-ai-mode,2026-12-27,7.3,1483,1486,비율,%,90.0,0,1,0,0,0,f2930945ad7a6176
+1002,logistics-moving-transactional-small-moving,Naver AI Tab,serpapi/naver-ai-mode,2026-12-27,7.3,1489,1492,비율,%,84.0,0,1,0,0,0,f2930945ad7a6176
+1003,logistics-moving-transactional-small-moving,Naver AI Tab,serpapi/naver-ai-mode,2026-12-27,7.3,1498,1501,비율,%,84.0,0,1,0,0,0,f2930945ad7a6176
+1004,logistics-moving-transactional-small-moving,Naver AI Tab,serpapi/naver-ai-mode,2026-12-27,7.3,1509,1511,비율,%,9.0,0,1,0,0,0,f2930945ad7a6176
+1005,logistics-moving-transactional-small-moving,Naver AI Tab,serpapi/naver-ai-mode,2026-12-27,7.3,1511,1514,비율,%,84.0,0,1,0,0,0,f2930945ad7a6176
+1006,logistics-moving-transactional-small-moving,Naver AI Tab,serpapi/naver-ai-mode,2026-12-27,7.3,1528,1530,비율,%,9.0,0,1,0,0,0,f2930945ad7a6176
+1007,logistics-moving-transactional-small-moving,Naver AI Tab,serpapi/naver-ai-mode,2026-12-27,7.3,1530,1533,비율,%,84.0,0,1,0,0,0,f2930945ad7a6176
+1008,logistics-moving-transactional-small-moving,Naver AI Tab,serpapi/naver-ai-mode,2026-12-27,7.3,1537,1539,비율,%,5.0,0,1,0,0,0,f2930945ad7a6176
+1009,logistics-moving-transactional-small-moving,Naver AI Tab,serpapi/naver-ai-mode,2026-12-27,7.3,1539,1542,비율,%,90.0,0,1,0,0,0,f2930945ad7a6176
+1010,logistics-moving-transactional-small-moving,Naver AI Tab,serpapi/naver-ai-mode,2026-12-27,7.3,1567,1569,비율,%,5.0,0,1,0,0,0,f2930945ad7a6176
+1011,logistics-moving-transactional-small-moving,Naver AI Tab,serpapi/naver-ai-mode,2026-12-27,7.3,1576,1578,비율,%,4.0,0,1,0,0,0,f2930945ad7a6176
+1012,logistics-moving-transactional-small-moving,Naver AI Tab,serpapi/naver-ai-mode,2026-12-27,7.3,1581,1584,비율,%,82.0,0,1,0,0,0,f2930945ad7a6176
+1013,logistics-moving-transactional-small-moving,Naver AI Tab,serpapi/naver-ai-mode,2026-12-27,7.3,1592,1594,비율,%,2.0,0,1,0,0,0,f2930945ad7a6176
+1014,logistics-moving-transactional-small-moving,Naver AI Tab,serpapi/naver-ai-mode,2026-12-27,7.3,1601,1603,비율,%,0.0,0,1,0,0,0,f2930945ad7a6176
+1015,logistics-moving-transactional-small-moving,Naver AI Tab,serpapi/naver-ai-mode,2026-12-27,7.3,1611,1613,비율,%,4.0,0,1,0,0,0,f2930945ad7a6176
+1016,logistics-moving-transactional-small-moving,Naver AI Tab,serpapi/naver-ai-mode,2026-12-27,7.3,1620,1622,비율,%,0.0,0,1,0,0,0,f2930945ad7a6176
+1017,logistics-moving-transactional-small-moving,Naver AI Tab,serpapi/naver-ai-mode,2026-12-27,7.3,1622,1625,비율,%,95.0,0,1,0,0,0,f2930945ad7a6176
+1018,logistics-moving-transactional-small-moving,Naver AI Tab,serpapi/naver-ai-mode,2026-12-27,7.3,1629,1631,비율,%,6.0,0,1,0,0,0,f2930945ad7a6176
+1019,logistics-moving-transactional-small-moving,Naver AI Tab,serpapi/naver-ai-mode,2026-12-27,7.3,1808,1811,비율,%,84.0,0,1,0,0,0,34674a7338f1ba7c
+1020,logistics-moving-transactional-small-moving,Naver AI Tab,serpapi/naver-ai-mode,2026-12-27,7.3,1831,1833,비율,%,4.0,0,1,0,0,0,34674a7338f1ba7c
+1021,logistics-moving-transactional-small-moving,Naver AI Tab,serpapi/naver-ai-mode,2026-12-27,7.3,1836,1839,비율,%,82.0,0,1,0,0,0,34674a7338f1ba7c
+1022,logistics-moving-transactional-small-moving,Naver AI Tab,serpapi/naver-ai-mode,2026-12-27,7.3,1845,1848,비율,%,97.0,0,1,0,0,0,34674a7338f1ba7c
+1023,logistics-moving-transactional-small-moving,Naver AI Tab,serpapi/naver-ai-mode,2026-12-27,7.3,1848,1851,비율,%,85.0,0,1,0,0,0,34674a7338f1ba7c
+1024,logistics-moving-transactional-small-moving,Naver AI Tab,serpapi/naver-ai-mode,2026-12-27,7.3,1855,1857,비율,%,2.0,0,1,0,0,0,34674a7338f1ba7c
+1025,logistics-moving-transactional-small-moving,Naver AI Tab,serpapi/naver-ai-mode,2026-12-27,7.3,1865,1867,비율,%,6.0,0,1,0,0,0,34674a7338f1ba7c
+1026,logistics-moving-transactional-small-moving,Naver AI Tab,serpapi/naver-ai-mode,2026-12-27,7.3,1867,1870,비율,%,94.0,0,1,0,0,0,34674a7338f1ba7c
+1027,logistics-moving-transactional-small-moving,Naver AI Tab,serpapi/naver-ai-mode,2026-12-27,7.3,1874,1876,비율,%,2.0,0,1,0,0,0,34674a7338f1ba7c
+1028,logistics-moving-transactional-small-moving,Naver AI Tab,serpapi/naver-ai-mode,2026-12-27,7.3,1891,1894,비율,%,84.0,0,1,0,0,0,34674a7338f1ba7c
+1029,logistics-moving-transactional-small-moving,Naver AI Tab,serpapi/naver-ai-mode,2026-12-27,7.3,1907,1910,비율,%,97.0,0,1,0,0,0,34674a7338f1ba7c
+1030,logistics-moving-transactional-small-moving,Naver AI Tab,serpapi/naver-ai-mode,2026-12-27,7.3,1910,1913,비율,%,86.0,0,1,0,0,0,34674a7338f1ba7c
+1031,logistics-moving-transactional-small-moving,Naver AI Tab,serpapi/naver-ai-mode,2026-12-27,7.3,1927,1929,비율,%,3.0,0,1,0,0,0,34674a7338f1ba7c
+1032,logistics-moving-transactional-small-moving,Naver AI Tab,serpapi/naver-ai-mode,2026-12-27,7.3,1930,1932,비율,%,0.0,0,1,0,0,0,34674a7338f1ba7c
+1033,logistics-moving-transactional-small-moving,Naver AI Tab,serpapi/naver-ai-mode,2026-12-27,7.3,1936,1938,비율,%,5.0,0,1,0,0,0,34674a7338f1ba7c
+1034,logistics-moving-transactional-small-moving,Naver AI Tab,serpapi/naver-ai-mode,2026-12-27,7.3,1939,1941,비율,%,4.0,0,1,0,0,0,34674a7338f1ba7c
+1035,logistics-moving-transactional-small-moving,Naver AI Tab,serpapi/naver-ai-mode,2026-12-27,7.3,1954,1957,비율,%,98.0,0,1,0,0,0,34674a7338f1ba7c
+1036,logistics-moving-transactional-small-moving,Naver AI Tab,serpapi/naver-ai-mode,2026-12-27,7.3,1957,1960,비율,%,84.0,0,1,0,0,0,34674a7338f1ba7c
+1037,logistics-moving-transactional-small-moving,Naver AI Tab,serpapi/naver-ai-mode,2026-12-27,7.3,1974,1976,비율,%,0.0,0,1,0,0,0,34674a7338f1ba7c
+1038,logistics-moving-transactional-small-moving,Naver AI Tab,serpapi/naver-ai-mode,2026-12-27,7.3,1976,1979,비율,%,80.0,0,1,0,0,0,34674a7338f1ba7c
+1039,logistics-moving-transactional-small-moving,Naver AI Tab,serpapi/naver-ai-mode,2026-12-27,7.3,1986,1988,비율,%,4.0,0,1,0,0,0,34674a7338f1ba7c
+1040,logistics-moving-transactional-small-moving,Naver AI Tab,serpapi/naver-ai-mode,2026-12-27,7.3,1991,1994,비율,%,93.0,0,1,0,0,0,34674a7338f1ba7c
+1041,logistics-moving-transactional-small-moving,Naver AI Briefing,serpapi/naver-ai-overview,2026-12-27,7.3,498,503,금액,원,100000.0,0,1,1,0,0,7223bf9603b49ae7
+1042,logistics-moving-transactional-small-moving,Naver AI Briefing,serpapi/naver-ai-overview,2026-12-27,7.3,506,511,금액,원,200000.0,0,1,1,0,0,7223bf9603b49ae7
+1043,care-postpartum-best-general-7,Naver AI Tab,serpapi/naver-ai-mode,2026-12-27,7.3,1462,1464,수량,명,3.0,0,0,0,0,0,e841c6fdcc26d531
+1044,care-postpartum-best-general-7,Naver AI Tab,serpapi/naver-ai-mode,2026-12-27,7.3,1573,1575,수량,곳,7.0,0,0,1,0,0,861b202adabfd0d4
+1045,care-postpartum-best-general-7,Naver AI Briefing,serpapi/naver-ai-overview,2026-12-27,7.3,557,560,점수,점,98.0,0,1,0,0,0,e7ee1f3da56046f1
+1046,care-postpartum-best-general-7,Naver AI Briefing,serpapi/naver-ai-overview,2026-12-27,7.3,597,600,점수,점,98.0,0,0,0,0,0,0f0dcfa11bc5478d
+1047,care-postpartum-best-general-7,Naver AI Briefing,serpapi/naver-ai-overview,2026-12-27,7.3,627,630,점수,점,98.0,0,1,0,0,0,36cd567d094046d4
+1048,care-postpartum-best-general-7,Naver AI Briefing,serpapi/naver-ai-overview,2026-12-27,7.3,660,663,점수,점,98.0,0,0,0,0,0,11da35787daccac9
+1049,care-postpartum-transactional-general,Claude Haiku 5.5,anthropic/claude-haiku-5.5,2026-12-27,7.3,117,122,금액,원,4360000.0,0,1,1,0,0,16289b8a9c5ec79d
+1050,care-postpartum-transactional-general,Claude Haiku 5.5,anthropic/claude-haiku-5.5,2026-12-27,7.3,144,149,금액,원,1790000.0,0,1,1,0,0,16289b8a9c5ec79d
+1051,care-postpartum-transactional-general,Claude Haiku 5.5,anthropic/claude-haiku-5.5,2026-12-27,7.3,158,162,수량,배,2.4,0,1,1,0,0,16289b8a9c5ec79d
+1052,care-postpartum-transactional-general,Claude Haiku 5.5,anthropic/claude-haiku-5.5,2026-12-27,7.3,188,191,수량,곳,29.0,0,1,0,0,0,6aea451c0dbd81d5
+1053,care-postpartum-transactional-general,Claude Haiku 5.5,anthropic/claude-haiku-5.5,2026-12-27,7.3,323,329,금액,원,4000000.0,0,1,0,0,0,d73c5c970ee8fad6
+1054,care-postpartum-transactional-general,Claude Haiku 5.5,anthropic/claude-haiku-5.5,2026-12-27,7.3,345,351,금액,원,2000000.0,0,1,0,0,0,d73c5c970ee8fad6
+1055,care-postpartum-transactional-general,Claude Haiku 5.5,anthropic/claude-haiku-5.5,2026-12-27,7.3,386,391,금액,원,2290000.0,0,1,1,0,0,8cb1841a1d362ea0
+1056,care-postpartum-transactional-general,Claude Haiku 5.5,anthropic/claude-haiku-5.5,2026-12-27,7.3,396,401,금액,원,1890000.0,0,1,1,0,0,8cb1841a1d362ea0
+1057,care-postpartum-transactional-general,Claude Haiku 5.5,anthropic/claude-haiku-5.5,2026-12-27,7.3,406,411,금액,원,1820000.0,0,1,1,0,0,8cb1841a1d362ea0
+1058,care-postpartum-transactional-general,Claude Haiku 5.5,anthropic/claude-haiku-5.5,2026-12-27,7.3,419,424,금액,원,1800000.0,0,1,1,0,0,8cb1841a1d362ea0
+1059,care-postpartum-transactional-general,Claude Haiku 5.5,anthropic/claude-haiku-5.5,2026-12-27,7.3,429,434,금액,원,1760000.0,0,1,1,0,0,8cb1841a1d362ea0
+1060,care-postpartum-transactional-general,Claude Haiku 5.5,anthropic/claude-haiku-5.5,2026-12-27,7.3,439,444,금액,원,1680000.0,0,1,1,0,0,8cb1841a1d362ea0
+1061,care-postpartum-transactional-general,Claude Haiku 5.5,anthropic/claude-haiku-5.5,2026-12-27,7.3,551,555,수량,곳,490.0,0,1,0,0,0,98c959586ba27f3c
+1062,care-postpartum-transactional-general,Claude Haiku 5.5,anthropic/claude-haiku-5.5,2026-12-27,7.3,612,618,금액,원,1000000.0,0,1,0,0,0,b59e4541a12a7266
+1063,care-postpartum-transactional-general,Claude Haiku 5.5,anthropic/claude-haiku-5.5,2026-12-27,7.3,711,716,금액,원,2000000.0,0,0,0,0,0,cd027c008e696310
+1064,care-postpartum-transactional-general,Claude Haiku 5.5,anthropic/claude-haiku-5.5,2026-12-27,7.3,725,730,금액,원,3000000.0,0,0,0,0,0,cd027c008e696310
+1065,care-postpartum-transactional-general,Claude Haiku 5.5,anthropic/claude-haiku-5.5,2026-12-27,7.3,782,787,금액,원,1000000.0,0,1,0,0,0,06dec0c98e18aa91
+1066,care-postpartum-transactional-general,Claude Haiku 5.5,anthropic/claude-haiku-5.5,2026-12-27,7.3,791,796,금액,원,1200000.0,0,1,0,0,0,06dec0c98e18aa91
+1067,care-postpartum-transactional-general,Claude Haiku 5.5,anthropic/claude-haiku-5.5,2026-12-27,7.3,803,808,금액,원,1500000.0,0,1,0,0,0,06dec0c98e18aa91
+1068,care-postpartum-transactional-general,Claude Haiku 5.5,anthropic/claude-haiku-5.5,2026-12-27,7.3,937,939,수량,회,1.0,0,0,0,0,0,9f193e0844fcb6ed
+1069,care-postpartum-transactional-general,Claude Haiku 5.5,anthropic/claude-haiku-5.5,2026-12-27,7.3,941,947,금액,원,2000000.0,0,0,0,0,0,9f193e0844fcb6ed
+1070,care-postpartum-transactional-general,Claude Haiku 5.5,anthropic/claude-haiku-5.5,2026-12-27,7.3,1045,1051,금액,원,4300000.0,0,0,1,0,0,9a61922bcc1dd03b
+1071,care-postpartum-transactional-general,Claude Haiku 5.5,anthropic/claude-haiku-5.5,2026-12-27,7.3,1057,1059,수량,회,2.0,0,0,1,0,0,9a61922bcc1dd03b
+1072,care-postpartum-transactional-general,Gemini 3.5 Flash-Lite,google/gemini-3.5-flash-lite,2026-12-27,7.3,264,270,금액,원,2500000.0,0,1,1,0,0,0623d59cf1a83d30
+1073,care-postpartum-transactional-general,Gemini 3.5 Flash-Lite,google/gemini-3.5-flash-lite,2026-12-27,7.3,396,402,금액,원,1900000.0,0,1,1,0,0,295c23d1d7a99f5d
+1074,care-postpartum-transactional-general,Gemini 3.5 Flash-Lite,google/gemini-3.5-flash-lite,2026-12-27,7.3,545,551,금액,원,1680000.0,0,1,0,0,0,fa2b6a84860bc1c8
+1075,care-postpartum-transactional-general,Gemini 3.5 Flash-Lite,google/gemini-3.5-flash-lite,2026-12-27,7.3,802,808,금액,원,2000000.0,0,1,1,0,0,9e37c0283acdc527
+1076,care-postpartum-transactional-general,Gemini 3.5 Flash-Lite,google/gemini-3.5-flash-lite,2026-12-27,7.3,813,819,금액,원,3000000.0,0,1,1,0,0,9e37c0283acdc527
+1077,care-postpartum-transactional-general,Gemini 3.5 Flash-Lite,google/gemini-3.5-flash-lite,2026-12-27,7.3,1011,1017,금액,원,4000000.0,0,1,0,0,0,5e9b8de58f8394e8
+1078,care-postpartum-transactional-general,Gemini 3.5 Flash-Lite,google/gemini-3.5-flash-lite,2026-12-27,7.3,1059,1065,금액,원,4000000.0,0,1,1,0,0,4a4083b164c90687
+1079,care-postpartum-transactional-general,Gemini 3.5 Flash-Lite,google/gemini-3.5-flash-lite,2026-12-27,7.3,1123,1129,금액,원,3000000.0,0,1,1,0,0,4a4083b164c90687
+1080,care-postpartum-transactional-general,GPT-6 Luna,openai/gpt-6-luna,2026-12-27,7.3,105,111,금액,원,4360000.0,0,1,1,0,0,60a1dccd1b9d4e6b
+1081,care-postpartum-transactional-general,GPT-6 Luna,openai/gpt-6-luna,2026-12-27,7.3,118,124,금액,원,1790000.0,0,1,1,0,0,60a1dccd1b9d4e6b
+1082,care-postpartum-transactional-general,Google AI Overviews,serpapi/google-ai-overview,2026-12-27,7.3,46,52,금액,원,1790000.0,0,1,1,0,0,a8a00704bc6318f9
+1083,care-postpartum-transactional-general,Google AI Overviews,serpapi/google-ai-overview,2026-12-27,7.3,85,91,금액,원,4710000.0,0,1,1,0,0,a8a00704bc6318f9
+1084,care-postpartum-transactional-general,Google AI Overviews,serpapi/google-ai-overview,2026-12-27,7.3,98,104,금액,원,3540000.0,0,1,1,0,0,a8a00704bc6318f9
+1085,care-postpartum-transactional-general,Google AI Overviews,serpapi/google-ai-overview,2026-12-27,7.3,285,291,금액,원,1790000.0,0,1,0,0,0,2666b182fabf24a3
+1086,care-postpartum-transactional-general,Google AI Overviews,serpapi/google-ai-overview,2026-12-27,7.3,327,333,금액,원,1000000.0,0,1,0,0,0,2666b182fabf24a3
+1087,care-postpartum-transactional-general,Google AI Overviews,serpapi/google-ai-overview,2026-12-27,7.3,400,406,금액,원,4500000.0,0,1,1,0,0,a435974e11e5869b
+1088,care-postpartum-transactional-general,Google AI Overviews,serpapi/google-ai-overview,2026-12-27,7.3,514,520,금액,원,4360000.0,0,1,1,0,0,284b860fe1149bc1
+1089,care-postpartum-transactional-general,Google AI Overviews,serpapi/google-ai-overview,2026-12-27,7.3,525,533,금액,원,29000000.0,0,1,1,0,0,284b860fe1149bc1
+1090,care-postpartum-transactional-general,Google AI Overviews,serpapi/google-ai-overview,2026-12-27,7.3,678,684,금액,원,1900000.0,0,1,0,0,0,4ff1dfda35b73691
+1091,care-postpartum-transactional-general,Google AI Overviews,serpapi/google-ai-overview,2026-12-27,7.3,696,702,금액,원,1680000.0,0,1,0,0,0,4ff1dfda35b73691
+1092,care-postpartum-transactional-general,Google AI Overviews,serpapi/google-ai-overview,2026-12-27,7.3,1068,1074,금액,원,1010000.0,0,0,1,0,0,d5bddd713d5f0e0e
+1093,care-postpartum-transactional-general,Naver AI Briefing,serpapi/naver-ai-overview,2026-12-27,7.3,208,214,금액,원,3710000.0,0,1,0,0,0,7578131abff1ea39
+1094,care-postpartum-transactional-general,Naver AI Briefing,serpapi/naver-ai-overview,2026-12-27,7.3,217,223,금액,원,4780000.0,0,1,0,0,0,7578131abff1ea39
+1095,care-postpartum-transactional-general,Naver AI Briefing,serpapi/naver-ai-overview,2026-12-27,7.3,281,287,금액,원,1000000.0,0,0,1,0,0,8bcfd2e3e5728022
+1096,care-postpartum-transactional-general,Naver AI Briefing,serpapi/naver-ai-overview,2026-12-27,7.3,291,299,금액,원,17000000.0,0,0,1,0,0,8bcfd2e3e5728022
+1097,care-postpartum-transactional-general,Naver AI Briefing,serpapi/naver-ai-overview,2026-12-27,7.3,590,596,금액,원,6000000.0,0,1,1,0,0,cdbeb11a35180583
+1098,home-remodeling-best-apartment-2,Claude Haiku 5.5,anthropic/claude-haiku-5.5,2026-12-27,7.3,653,656,면적,평,25.0,0,1,0,0,0,b91bef06a29a0e51
+1099,home-remodeling-best-apartment-2,Claude Haiku 5.5,anthropic/claude-haiku-5.5,2026-12-27,7.3,674,682,금액,원,70000000.0,0,1,0,0,0,b91bef06a29a0e51
+1100,home-remodeling-best-apartment-2,Claude Haiku 5.5,anthropic/claude-haiku-5.5,2026-12-27,7.3,754,762,금액,원,15000000.0,0,0,0,0,0,e702539f5c33436d
+1101,home-remodeling-best-apartment-2,Claude Haiku 5.5,anthropic/claude-haiku-5.5,2026-12-27,7.3,1137,1139,수량,곳,3.0,0,0,1,0,0,1a2d4c529ec34ff2
+1102,home-remodeling-best-apartment-2,Gemini 3.5 Flash-Lite,google/gemini-3.5-flash-lite,2026-12-27,7.3,932,940,금액,원,15000000.0,0,0,0,0,0,a2a28733dcd72bce
+1103,home-remodeling-best-apartment-2,Gemini 3.5 Flash-Lite,google/gemini-3.5-flash-lite,2026-12-27,7.3,1449,1451,수량,곳,3.0,0,1,1,0,0,1986fc29bd6a2e4a
+1104,home-remodeling-best-apartment-2,Google AI Overviews,serpapi/google-ai-overview,2026-12-27,7.3,1260,1268,금액,원,15000000.0,0,1,0,0,0,3ea09c0626528b5a
+1105,home-remodeling-best-apartment-2,Google AI Overviews,serpapi/google-ai-overview,2026-12-27,7.3,1369,1371,수량,곳,3.0,0,1,1,0,0,ce5337b88618dbae
+1106,home-remodeling-best-apartment-2,Google AI Overviews,serpapi/google-ai-overview,2026-12-27,7.3,1656,1659,면적,평,32.0,0,1,0,0,0,543c6beeb1fca3c1
+1107,home-remodeling-transactional-apartment,Claude Haiku 5.5,anthropic/claude-haiku-5.5,2026-12-27,7.3,198,203,금액,원,800000.0,0,1,0,0,0,6a547b5cd36c7e1a
+1108,home-remodeling-transactional-apartment,Claude Haiku 5.5,anthropic/claude-haiku-5.5,2026-12-27,7.3,212,218,금액,원,1200000.0,0,1,0,0,0,6a547b5cd36c7e1a
+1109,home-remodeling-transactional-apartment,Claude Haiku 5.5,anthropic/claude-haiku-5.5,2026-12-27,7.3,228,234,금액,원,1800000.0,0,1,0,0,0,6a547b5cd36c7e1a
+1110,home-remodeling-transactional-apartment,Claude Haiku 5.5,anthropic/claude-haiku-5.5,2026-12-27,7.3,241,247,금액,원,1800000.0,0,1,0,0,0,6a547b5cd36c7e1a
+1111,home-remodeling-transactional-apartment,Claude Haiku 5.5,anthropic/claude-haiku-5.5,2026-12-27,7.3,330,336,금액,원,2500000.0,0,1,1,0,0,3fbc0aeb25bd106d
+1112,home-remodeling-transactional-apartment,Claude Haiku 5.5,anthropic/claude-haiku-5.5,2026-12-27,7.3,507,509,수량,곳,3.0,0,0,1,0,0,0cd1ebe518431655
+1113,home-remodeling-transactional-apartment,Gemini 3.5 Flash-Lite,google/gemini-3.5-flash-lite,2026-12-27,7.3,391,397,금액,원,1500000.0,0,1,0,0,0,ea3a6ea8dbb01706
+1114,home-remodeling-transactional-apartment,Gemini 3.5 Flash-Lite,google/gemini-3.5-flash-lite,2026-12-27,7.3,448,450,수량,개,2.0,0,0,0,0,0,847ea3e2a5b5a68c
+1115,home-remodeling-transactional-apartment,Gemini 3.5 Flash-Lite,google/gemini-3.5-flash-lite,2026-12-27,7.3,547,553,금액,원,2000000.0,0,1,0,0,0,d367a1e2fcffb83f
+1116,home-remodeling-transactional-apartment,Gemini 3.5 Flash-Lite,google/gemini-3.5-flash-lite,2026-12-27,7.3,706,712,금액,원,2500000.0,0,1,0,0,0,573d37a6b8a96741
+1117,home-remodeling-transactional-apartment,Gemini 3.5 Flash-Lite,google/gemini-3.5-flash-lite,2026-12-27,7.3,958,960,수량,곳,3.0,0,0,1,0,0,f566bbfd464b1511
+1118,home-remodeling-transactional-apartment,GPT-6 Luna,openai/gpt-6-luna,2026-12-27,7.3,706,709,면적,평,32.0,0,1,1,0,0,4959beee93b2b345
+1119,home-remodeling-transactional-apartment,GPT-6 Luna,openai/gpt-6-luna,2026-12-27,7.3,720,726,금액,원,1000000.0,0,1,1,0,0,4959beee93b2b345
+1120,home-remodeling-transactional-apartment,GPT-6 Luna,openai/gpt-6-luna,2026-12-27,7.3,790,796,금액,원,2000000.0,0,1,0,0,0,f41be09a394d0f3b
+1121,home-remodeling-transactional-apartment,GPT-6 Luna,openai/gpt-6-luna,2026-12-27,7.3,937,939,수량,곳,3.0,0,0,1,0,0,da21be864355d196
+1122,home-remodeling-transactional-apartment,Google AI Overviews,serpapi/google-ai-overview,2026-12-27,7.3,65,67,수량,곳,3.0,0,1,1,0,0,96ca1ef2a14d0d77
+1123,home-remodeling-transactional-apartment,Google AI Overviews,serpapi/google-ai-overview,2026-12-27,7.3,707,710,면적,평,30.0,0,1,1,0,0,dd0d6b50cbb59c61
+1124,home-remodeling-transactional-apartment,Google AI Overviews,serpapi/google-ai-overview,2026-12-27,7.3,734,740,금액,원,1200000.0,0,0,0,0,0,031401c94e61adb8
+1125,home-remodeling-transactional-apartment,Google AI Overviews,serpapi/google-ai-overview,2026-12-27,7.3,799,805,금액,원,2000000.0,0,1,0,0,0,37140c5d94e7ef89
+1126,home-remodeling-transactional-apartment,Google AI Overviews,serpapi/google-ai-overview,2026-12-27,7.3,867,873,금액,원,2500000.0,0,0,1,0,0,5beefb78d7728e85
+1127,home-remodeling-transactional-apartment,Google AI Overviews,serpapi/google-ai-overview,2026-12-27,7.3,962,970,금액,원,15000000.0,0,0,0,0,0,46255a2dd6c23787
+1128,home-remodeling-transactional-apartment,Google AI Overviews,serpapi/google-ai-overview,2026-12-27,7.3,1227,1230,비율,%,10.0,1,0,0,0,0,d0e9b3d9b8b8d43b
+1129,home-remodeling-transactional-apartment,Naver AI Briefing,serpapi/naver-ai-overview,2026-12-27,7.3,467,469,수량,곳,3.0,0,0,1,0,0,be11fb77bcd60478
+1130,home-remodeling-transactional-apartment,Naver AI Briefing,serpapi/naver-ai-overview,2026-12-27,7.3,596,599,면적,평,20.0,0,1,0,0,0,a50db5b893bfeb48
+1131,home-remodeling-transactional-apartment,Naver AI Briefing,serpapi/naver-ai-overview,2026-12-27,7.3,613,621,금액,원,30000000.0,0,1,0,0,0,a50db5b893bfeb48
+1132,home-remodeling-transactional-apartment,Naver AI Briefing,serpapi/naver-ai-overview,2026-12-27,7.3,623,626,면적,평,30.0,0,1,0,0,0,a50db5b893bfeb48
+1133,home-remodeling-transactional-apartment,Naver AI Briefing,serpapi/naver-ai-overview,2026-12-27,7.3,640,648,금액,원,50000000.0,0,1,0,0,0,a50db5b893bfeb48
+1134,professional-staffing-best-experienced,Claude Haiku 5.5,anthropic/claude-haiku-5.5,2026-12-27,7.3,276,280,수량,명,109.0,1,0,0,0,0,4d14ffa5bb2bca3c
+1135,professional-staffing-best-experienced,Claude Haiku 5.5,anthropic/claude-haiku-5.5,2026-12-27,7.3,285,288,비율,%,60.0,0,0,0,0,0,9b3b07267117bb51
+1136,professional-staffing-best-experienced,Claude Haiku 5.5,anthropic/claude-haiku-5.5,2026-12-27,7.3,890,895,수량,명,3400.0,0,1,0,0,0,e968e030e2d233b8
+1137,professional-staffing-best-experienced,Claude Haiku 5.5,anthropic/claude-haiku-5.5,2026-12-27,7.3,905,909,수량,곳,500.0,0,1,0,0,0,e968e030e2d233b8
+1138,professional-staffing-best-experienced,Claude Haiku 5.5,anthropic/claude-haiku-5.5,2026-12-27,7.3,978,981,비율,%,17.0,1,0,0,0,0,ef2fea08d8d58700
+1139,professional-staffing-best-experienced,Claude Haiku 5.5,anthropic/claude-haiku-5.5,2026-12-27,7.3,995,998,비율,%,39.0,1,0,0,0,0,ef2fea08d8d58700
+1140,professional-staffing-best-experienced,Claude Haiku 5.5,anthropic/claude-haiku-5.5,2026-12-27,7.3,1031,1034,비율,%,52.0,0,0,0,0,0,ad9d3afa56f94ce2
+1141,professional-staffing-best-experienced,Gemini 3.5 Flash-Lite,google/gemini-3.5-flash-lite,2026-12-27,7.3,1462,1464,수량,곳,3.0,0,0,0,0,0,02d2afa1efda6ef6
+1142,professional-staffing-best-it-tech,Claude Haiku 5.5,anthropic/claude-haiku-5.5,2026-12-27,7.3,576,578,수량,명,3.0,1,0,1,0,1,c972dd32e4574a75
+1143,professional-staffing-best-it-tech,Claude Haiku 5.5,anthropic/claude-haiku-5.5,2026-12-27,7.3,1112,1114,수량,곳,3.0,0,0,0,0,0,cba1db74541cfacb
+1144,professional-staffing-best-it-tech,Gemini 3.5 Flash-Lite,google/gemini-3.5-flash-lite,2026-12-27,7.3,1414,1416,수량,곳,1.0,0,0,0,0,0,187a56257e6ffbf8
+1145,professional-staffing-best-it-tech,Gemini 3.5 Flash-Lite,google/gemini-3.5-flash-lite,2026-12-27,7.3,1434,1436,수량,곳,2.0,0,0,0,0,0,187a56257e6ffbf8
+1146,professional-staffing-best-it-tech,GPT-6 Luna,openai/gpt-6-luna,2026-12-27,7.3,1410,1412,수량,곳,3.0,0,0,0,0,0,7329ff5694a3895f
+1147,professional-staffing-best-it-tech,Naver AI Tab,serpapi/naver-ai-mode,2026-12-27,7.3,242,245,순위,위,13.0,1,0,1,0,0,c25cb436dca7dca0
+1148,professional-staffing-best-it-tech,Naver AI Tab,serpapi/naver-ai-mode,2026-12-27,7.3,374,376,순위,위,1.0,0,0,0,0,0,36052d730d30c755
+1149,professional-staffing-best-it-tech,Naver AI Tab,serpapi/naver-ai-mode,2026-12-27,7.3,515,519,순위,위,127.0,1,0,1,0,0,9eed16fc75517768
+1150,professional-staffing-best-it-tech,Naver AI Tab,serpapi/naver-ai-mode,2026-12-27,7.3,1721,1724,비율,%,86.0,0,0,0,0,0,0a320143ee3b9995
+1151,professional-staffing-best-it-tech,Naver AI Tab,serpapi/naver-ai-mode,2026-12-27,7.3,1724,1727,비율,%,94.0,0,0,0,0,0,0a320143ee3b9995
+1152,professional-staffing-best-it-tech,Naver AI Tab,serpapi/naver-ai-mode,2026-12-27,7.3,1731,1733,비율,%,0.0,0,0,0,0,0,0a320143ee3b9995
+1153,professional-staffing-best-it-tech,Naver AI Tab,serpapi/naver-ai-mode,2026-12-27,7.3,1807,1809,비율,%,4.0,0,0,0,0,0,71bca3e74e99d058
+1154,professional-staffing-best-it-tech,Naver AI Tab,serpapi/naver-ai-mode,2026-12-27,7.3,1813,1815,비율,%,6.0,0,0,0,0,0,71bca3e74e99d058
+1155,professional-staffing-best-it-tech,Naver AI Tab,serpapi/naver-ai-mode,2026-12-27,7.3,1821,1824,비율,%,96.0,0,0,0,0,0,71bca3e74e99d058
+1156,professional-staffing-best-it-tech,Naver AI Tab,serpapi/naver-ai-mode,2026-12-27,7.3,1825,1827,비율,%,4.0,0,0,0,0,0,71bca3e74e99d058
+1157,professional-staffing-best-it-tech,Naver AI Tab,serpapi/naver-ai-mode,2026-12-27,7.3,1830,1833,비율,%,85.0,0,0,0,0,0,71bca3e74e99d058
+1158,professional-staffing-best-it-tech,Naver AI Tab,serpapi/naver-ai-mode,2026-12-27,7.3,1834,1836,비율,%,8.0,0,0,0,0,0,71bca3e74e99d058
+1159,professional-staffing-best-it-tech,Naver AI Briefing,serpapi/naver-ai-overview,2026-12-27,7.3,375,378,순위,위,14.0,0,0,0,0,0,64bc199c51ae8205
+1160,tires-offer-value-price-ko,Claude Haiku 5.5,anthropic/claude-haiku-5.5,2026-12-27,7.3,768,772,금액,원,130000.0,0,1,1,0,1,1883da291f1e988f
+1161,tires-offer-value-price-ko,Claude Haiku 5.5,anthropic/claude-haiku-5.5,2026-12-27,7.3,796,800,금액,원,110000.0,0,1,1,0,1,1883da291f1e988f
+1162,tires-offer-value-price-ko,Google AI Overviews,serpapi/google-ai-overview,2026-12-27,7.3,186,189,거리,km,0.0,1,0,1,0,0,07df59bd5ef3e83c
+1163,tires-offer-value-price-ko,Google AI Overviews,serpapi/google-ai-overview,2026-12-27,7.3,286,293,금액,원,31000.0,0,1,1,0,0,14c06d94751cce16
+1164,tires-offer-value-price-ko,Google AI Overviews,serpapi/google-ai-overview,2026-12-27,7.3,402,409,금액,원,28000.0,0,0,1,0,0,178b83ed0bd452e4
+1165,tires-offer-value-price-ko,Google AI Overviews,serpapi/google-ai-overview,2026-12-27,7.3,489,496,금액,원,38000.0,0,0,1,0,0,8e9efc31e51e160a
+1166,tires-offer-value-price-ko,Google AI Overviews,serpapi/google-ai-overview,2026-12-27,7.3,718,725,금액,원,15000.0,0,0,0,0,0,a9e01b7cc47780e0
+1167,tires-offer-value-price-ko,Google AI Overviews,serpapi/google-ai-overview,2026-12-27,7.3,740,746,크기,mm,8.68,0,0,0,0,0,a9e01b7cc47780e0
+1168,tires-offer-value-price-ko,Naver AI Tab,serpapi/naver-ai-mode,2026-12-27,7.3,91,95,금액,원,55000.0,0,1,1,0,0,9485622051d4381f
+1169,tires-offer-value-price-ko,Naver AI Tab,serpapi/naver-ai-mode,2026-12-27,7.3,100,106,금액,원,61800.0,0,1,1,0,0,9485622051d4381f
+1170,tires-offer-value-price-ko,Naver AI Tab,serpapi/naver-ai-mode,2026-12-27,7.3,111,115,금액,원,80460.0,0,1,1,0,0,9485622051d4381f
+1171,tires-offer-value-price-ko,Naver AI Tab,serpapi/naver-ai-mode,2026-12-27,7.3,252,259,금액,원,55000.0,0,0,0,0,0,1e9d9b681739b03c
+1172,tires-offer-value-price-ko,Naver AI Tab,serpapi/naver-ai-mode,2026-12-27,7.3,290,297,금액,원,61800.0,0,0,0,0,0,b1507f8fa4c5172f
+1173,tires-offer-value-price-ko,Naver AI Tab,serpapi/naver-ai-mode,2026-12-27,7.3,331,338,금액,원,80460.0,0,0,0,0,0,eb6fd0f327eb7078
+1174,tires-offer-value-price-ko,Naver AI Tab,serpapi/naver-ai-mode,2026-12-27,7.3,372,376,크기,인치,16.0,0,1,0,0,0,8cfcd324150942ab
+1175,tires-offer-value-price-ko,Naver AI Tab,serpapi/naver-ai-mode,2026-12-27,7.3,413,417,크기,인치,17.0,0,1,0,0,0,2b94941430b356d2
+1176,tires-offer-value-price-ko,Naver AI Briefing,serpapi/naver-ai-overview,2026-12-27,7.3,207,214,금액,원,94000.0,0,0,0,0,0,7d293f84aa3d466a
+1177,tires-offer-value-price-ko,Naver AI Briefing,serpapi/naver-ai-overview,2026-12-27,7.3,342,350,금액,원,112300.0,0,0,0,0,0,a2406fb718c5ecfb
+1178,tires-offer-value-price-ko,Naver AI Briefing,serpapi/naver-ai-overview,2026-12-27,7.3,354,362,금액,원,130000.0,0,0,0,0,0,a2406fb718c5ecfb
+1179,tires-winter-driving-ko,Gemini 3.5 Flash-Lite,google/gemini-3.5-flash-lite,2026-12-27,7.3,215,217,온도,℃,7.0,0,0,0,0,0,364ad45cdc578475
+1180,tires-winter-driving-ko,Gemini 3.5 Flash-Lite,google/gemini-3.5-flash-lite,2026-12-27,7.3,1255,1257,온도,℃,7.0,1,0,0,0,0,fd81a731fda836c9
+1181,tires-winter-driving-ko,Google AI Overviews,serpapi/google-ai-overview,2026-12-27,7.3,157,159,온도,℃,7.0,0,0,0,0,0,a1a9dd5957d76c9e
+1182,tires-winter-driving-ko,Google AI Overviews,serpapi/google-ai-overview,2026-12-27,7.3,233,237,거리,km,40.0,0,0,1,0,0,72e908db1c0f6ade
+1183,tires-winter-driving-ko,Naver AI Tab,serpapi/naver-ai-mode,2026-12-27,7.3,1473,1476,크기,cm,0.0,0,0,0,0,0,35107d5db5f5cec9
+1184,tires-winter-driving-ko,Naver AI Tab,serpapi/naver-ai-mode,2026-12-27,7.3,1908,1910,영양,g,9.0,0,0,0,0,0,f48df9171903ff2f
+1185,events-wedding-transactional-sdme-package,Claude Haiku 5.5,anthropic/claude-haiku-5.5,2026-12-27,7.3,181,186,금액,원,2980000.0,1,1,1,1,1,17f3a67acbeaa5eb
+1186,events-wedding-transactional-sdme-package,Claude Haiku 5.5,anthropic/claude-haiku-5.5,2026-12-27,7.3,218,223,금액,원,3170000.0,1,1,1,1,1,650d0fbc2eef8b99
+1187,events-wedding-transactional-sdme-package,Claude Haiku 5.5,anthropic/claude-haiku-5.5,2026-12-27,7.3,229,234,금액,원,2970000.0,1,1,1,1,1,650d0fbc2eef8b99
+1188,events-wedding-transactional-sdme-package,Claude Haiku 5.5,anthropic/claude-haiku-5.5,2026-12-27,7.3,268,273,금액,원,3300000.0,0,1,1,0,1,3619c67e961d6f32
+1189,events-wedding-transactional-sdme-package,Claude Haiku 5.5,anthropic/claude-haiku-5.5,2026-12-27,7.3,281,286,금액,원,2840000.0,0,1,1,0,1,3619c67e961d6f32
+1190,events-wedding-transactional-sdme-package,Claude Haiku 5.5,anthropic/claude-haiku-5.5,2026-12-27,7.3,461,466,금액,원,3460000.0,0,0,1,0,0,f97fa5a25e96dd20
+1191,events-wedding-transactional-sdme-package,Claude Haiku 5.5,anthropic/claude-haiku-5.5,2026-12-27,7.3,476,481,금액,원,1740000.0,0,0,1,0,0,f97fa5a25e96dd20
+1192,events-wedding-transactional-sdme-package,Claude Haiku 5.5,anthropic/claude-haiku-5.5,2026-12-27,7.3,586,590,금액,원,500000.0,0,0,1,0,0,910dc62f33094904
+1193,events-wedding-transactional-sdme-package,Claude Haiku 5.5,anthropic/claude-haiku-5.5,2026-12-27,7.3,648,651,비율,%,30.0,0,0,0,0,0,b483f76266a969eb
+1194,events-wedding-transactional-sdme-package,Claude Haiku 5.5,anthropic/claude-haiku-5.5,2026-12-27,7.3,802,804,수량,곳,3.0,0,0,1,0,0,9341b5e9b5558c8b
+1195,events-wedding-transactional-sdme-package,Claude Haiku 5.5,anthropic/claude-haiku-5.5,2026-12-27,7.3,922,925,비율,%,40.0,0,0,1,0,0,31d8e0905cb5467f
+1196,events-wedding-transactional-sdme-package,Gemini 3.5 Flash-Lite,google/gemini-3.5-flash-lite,2026-12-27,7.3,357,359,금액,원,0.0,0,0,1,0,0,ee305bb7a745bc90
+1197,events-wedding-transactional-sdme-package,Gemini 3.5 Flash-Lite,google/gemini-3.5-flash-lite,2026-12-27,7.3,592,598,금액,원,2000000.0,0,0,0,0,0,182afdbdbbe46a9d
+1198,events-wedding-transactional-sdme-package,Gemini 3.5 Flash-Lite,google/gemini-3.5-flash-lite,2026-12-27,7.3,855,861,금액,원,1000000.0,0,0,1,0,0,ebbc041124d87699
+1199,events-wedding-transactional-sdme-package,GPT-6 Luna,openai/gpt-6-luna,2026-12-27,7.3,250,256,금액,원,1600000.0,0,0,0,0,0,ee2589f2a46a3af0
+1200,events-wedding-transactional-sdme-package,GPT-6 Luna,openai/gpt-6-luna,2026-12-27,7.3,317,323,금액,원,2130000.0,0,0,0,0,0,c58843722b7ef8bd
+1201,events-wedding-transactional-sdme-package,GPT-6 Luna,openai/gpt-6-luna,2026-12-27,7.3,699,705,금액,원,3000000.0,1,1,1,1,1,f733be17f7115da0
+1202,events-wedding-transactional-sdme-package,GPT-6 Luna,openai/gpt-6-luna,2026-12-27,7.3,779,785,금액,원,1600000.0,0,0,1,0,1,ec8f25e1c78d9051
+1203,events-wedding-transactional-sdme-package,GPT-6 Luna,openai/gpt-6-luna,2026-12-27,7.3,930,936,금액,원,1600000.0,0,0,1,0,0,af30978ca1408a1e
+1204,events-wedding-transactional-sdme-package,GPT-6 Luna,openai/gpt-6-luna,2026-12-27,7.3,939,945,금액,원,2130000.0,0,0,1,0,0,af30978ca1408a1e
+1205,events-wedding-transactional-sdme-package,Google AI Overviews,serpapi/google-ai-overview,2026-12-27,7.3,216,218,수량,곳,4.0,0,0,0,0,0,4fb3d557d4fa1f26
+1206,events-wedding-transactional-sdme-package,Google AI Overviews,serpapi/google-ai-overview,2026-12-27,7.3,866,872,금액,원,3000000.0,1,1,1,1,1,f229e64e8a0d5860
+1207,events-wedding-transactional-sdme-package,Google AI Overviews,serpapi/google-ai-overview,2026-12-27,7.3,974,979,금액,원,500000.0,0,0,1,0,0,878a5f866a4b400f
+1208,events-wedding-transactional-sdme-package,Google AI Overviews,serpapi/google-ai-overview,2026-12-27,7.3,1027,1029,수량,회,1.0,0,0,1,0,0,bed07059ab95fddc
+1209,events-wedding-transactional-sdme-package,Google AI Overviews,serpapi/google-ai-overview,2026-12-27,7.3,1035,1037,수량,회,1.0,0,0,1,0,0,bed07059ab95fddc
+1210,events-wedding-transactional-sdme-package,Google AI Overviews,serpapi/google-ai-overview,2026-12-27,7.3,1046,1051,금액,원,250000.0,0,0,1,0,0,bed07059ab95fddc
+1211,events-wedding-transactional-sdme-package,Google AI Overviews,serpapi/google-ai-overview,2026-12-27,7.3,1115,1119,금액,원,50000.0,0,0,0,0,0,6ce9a92579b5f4b6
+1212,events-wedding-transactional-sdme-package,Google AI Overviews,serpapi/google-ai-overview,2026-12-27,7.3,1222,1227,금액,원,100000.0,0,0,0,0,0,4f9da19460cb5386
+1213,events-wedding-transactional-sdme-package,Google AI Overviews,serpapi/google-ai-overview,2026-12-27,7.3,1331,1337,금액,원,2000000.0,0,0,1,0,0,afbd4b1ea654694d
+1214,events-wedding-transactional-sdme-package,Google AI Overviews,serpapi/google-ai-overview,2026-12-27,7.3,1340,1346,금액,원,3000000.0,0,0,1,0,0,afbd4b1ea654694d
+1215,events-wedding-transactional-sdme-package,Naver AI Tab,serpapi/naver-ai-mode,2026-12-27,7.3,54,60,금액,원,3180000.0,0,1,1,0,0,f203b5cf09f7cc1c
+1216,events-wedding-transactional-sdme-package,Naver AI Tab,serpapi/naver-ai-mode,2026-12-27,7.3,221,227,금액,원,2230000.0,0,1,0,0,0,042d6fca045f9858
+1217,events-wedding-transactional-sdme-package,Naver AI Tab,serpapi/naver-ai-mode,2026-12-27,7.3,237,243,금액,원,2490000.0,0,1,0,0,0,042d6fca045f9858
+1218,events-wedding-transactional-sdme-package,Naver AI Tab,serpapi/naver-ai-mode,2026-12-27,7.3,253,259,금액,원,2540000.0,0,1,0,0,0,d90632ebbdfd7b5f
+1219,events-wedding-transactional-sdme-package,Naver AI Tab,serpapi/naver-ai-mode,2026-12-27,7.3,269,275,금액,원,2750000.0,0,1,0,0,0,d90632ebbdfd7b5f
+1220,events-wedding-transactional-sdme-package,Naver AI Tab,serpapi/naver-ai-mode,2026-12-27,7.3,288,294,금액,원,3860000.0,0,1,0,0,0,3b0732ec912e6382
+1221,events-wedding-transactional-sdme-package,Naver AI Tab,serpapi/naver-ai-mode,2026-12-27,7.3,304,310,금액,원,4500000.0,0,1,0,0,0,3b0732ec912e6382
+1222,events-wedding-transactional-sdme-package,Naver AI Tab,serpapi/naver-ai-mode,2026-12-27,7.3,547,553,금액,원,3730000.0,1,0,1,0,0,8095e92191eaa350
+1223,events-wedding-transactional-sdme-package,Naver AI Tab,serpapi/naver-ai-mode,2026-12-27,7.3,564,569,금액,원,300000.0,1,0,1,0,0,8095e92191eaa350
+1224,events-wedding-transactional-sdme-package,Naver AI Tab,serpapi/naver-ai-mode,2026-12-27,7.3,623,625,수량,회,1.0,0,0,1,0,0,c3a6659ca7f80e5a
+1225,events-wedding-transactional-sdme-package,Naver AI Tab,serpapi/naver-ai-mode,2026-12-27,7.3,1369,1371,비율,%,4.0,0,1,1,0,0,4adb9ce054197f7a
+1226,events-wedding-transactional-sdme-package,Naver AI Tab,serpapi/naver-ai-mode,2026-12-27,7.3,1374,1377,비율,%,93.0,0,1,1,0,0,4adb9ce054197f7a
+1227,events-wedding-transactional-sdme-package,Naver AI Tab,serpapi/naver-ai-mode,2026-12-27,7.3,1384,1386,비율,%,9.0,0,1,1,0,0,4adb9ce054197f7a
+1228,events-wedding-transactional-sdme-package,Naver AI Tab,serpapi/naver-ai-mode,2026-12-27,7.3,1414,1419,금액,원,1350000.0,0,0,0,0,0,4a0ee85693296e76
+1229,events-wedding-transactional-sdme-package,Naver AI Briefing,serpapi/naver-ai-overview,2026-12-27,7.3,354,360,금액,원,1130000.0,1,0,1,0,0,16cc9caef1a9370f
+1230,events-wedding-transactional-sdme-package,Naver AI Briefing,serpapi/naver-ai-overview,2026-12-27,7.3,363,369,금액,원,1670000.0,1,0,1,0,0,16cc9caef1a9370f
+1231,events-wedding-transactional-sdme-package,Naver AI Briefing,serpapi/naver-ai-overview,2026-12-27,7.3,391,396,금액,원,870000.0,1,0,1,0,0,16cc9caef1a9370f
+1232,events-wedding-transactional-sdme-package,Naver AI Briefing,serpapi/naver-ai-overview,2026-12-27,7.3,399,405,금액,원,1420000.0,1,0,1,0,0,16cc9caef1a9370f
+1233,events-wedding-transactional-sdme-package,Naver AI Briefing,serpapi/naver-ai-overview,2026-12-27,7.3,447,453,금액,원,2420000.0,0,0,1,0,0,0d653dbc22397d34
+1234,events-wedding-transactional-sdme-package,Naver AI Briefing,serpapi/naver-ai-overview,2026-12-27,7.3,456,462,금액,원,2780000.0,0,0,1,0,0,0d653dbc22397d34
+1235,events-wedding-transactional-sdme-package,Naver AI Briefing,serpapi/naver-ai-overview,2026-12-27,7.3,480,486,금액,원,2110000.0,0,0,1,0,0,0d653dbc22397d34
+1236,events-wedding-transactional-sdme-package,Naver AI Briefing,serpapi/naver-ai-overview,2026-12-27,7.3,489,495,금액,원,2470000.0,0,0,1,0,0,0d653dbc22397d34
+1237,events-wedding-transactional-sdme-package,Naver AI Briefing,serpapi/naver-ai-overview,2026-12-27,7.3,542,548,금액,원,1350000.0,1,0,1,0,0,00c54afc8ae51126
+1238,events-wedding-transactional-sdme-package,Naver AI Briefing,serpapi/naver-ai-overview,2026-12-27,7.3,551,557,금액,원,3730000.0,1,0,1,0,0,00c54afc8ae51126
+1239,wedding-venues-offer-value-money-ko,Claude Haiku 5.5,anthropic/claude-haiku-5.5,2026-12-27,7.3,179,184,금액,원,4000000.0,0,0,0,0,0,52b6b61509fd9ed1
+1240,wedding-venues-offer-value-money-ko,Claude Haiku 5.5,anthropic/claude-haiku-5.5,2026-12-27,7.3,304,309,금액,원,200000.0,0,1,0,0,0,6d615836832a081b
+1241,wedding-venues-offer-value-money-ko,Claude Haiku 5.5,anthropic/claude-haiku-5.5,2026-12-27,7.3,377,381,금액,원,70000.0,0,1,0,0,0,31d9a4c59cbb0dd2
+1242,wedding-venues-offer-value-money-ko,Claude Haiku 5.5,anthropic/claude-haiku-5.5,2026-12-27,7.3,586,590,금액,원,90000.0,0,1,0,0,0,e4baf5a54d52d310
+1243,wedding-venues-offer-value-money-ko,Claude Haiku 5.5,anthropic/claude-haiku-5.5,2026-12-27,7.3,689,692,비율,%,50.0,0,0,1,0,0,b7467fff9d3b005d
+1244,wedding-venues-offer-value-money-ko,Claude Haiku 5.5,anthropic/claude-haiku-5.5,2026-12-27,7.3,783,787,수량,명,250.0,0,0,1,0,0,6c4692a92c7b8998
+1245,wedding-venues-offer-value-money-ko,Gemini 3.5 Flash-Lite,google/gemini-3.5-flash-lite,2026-12-27,7.3,1012,1017,금액,원,500000.0,0,1,0,0,0,9c4597388ce8b142
+1246,wedding-venues-offer-value-money-ko,Gemini 3.5 Flash-Lite,google/gemini-3.5-flash-lite,2026-12-27,7.3,1183,1185,금액,원,0.0,0,0,0,0,0,a106d25f9c14dec5
+1247,wedding-venues-offer-value-money-ko,Gemini 3.5 Flash-Lite,google/gemini-3.5-flash-lite,2026-12-27,7.3,1252,1255,비율,%,10.0,0,0,1,0,0,c9df58d033c7ced8
+1248,wedding-venues-offer-value-money-ko,Google AI Overviews,serpapi/google-ai-overview,2026-12-27,7.3,125,131,금액,원,3500000.0,1,1,1,1,1,2156a53288c61a78
+1249,wedding-venues-offer-value-money-ko,Google AI Overviews,serpapi/google-ai-overview,2026-12-27,7.3,136,142,금액,원,6100000.0,1,1,1,1,1,2156a53288c61a78
+1250,wedding-venues-offer-value-money-ko,Google AI Overviews,serpapi/google-ai-overview,2026-12-27,7.3,271,275,금액,원,40000.0,0,0,1,0,0,f8094dd189856006
+1251,wedding-venues-offer-value-money-ko,Google AI Overviews,serpapi/google-ai-overview,2026-12-27,7.3,575,579,수량,명,850.0,0,0,0,0,0,dfb63a16de634731
+1252,wedding-venues-offer-value-money-ko,Google AI Overviews,serpapi/google-ai-overview,2026-12-27,7.3,593,597,금액,원,80000.0,0,0,0,0,0,dfb63a16de634731
+1253,wedding-venues-offer-value-money-ko,Naver AI Tab,serpapi/naver-ai-mode,2026-12-27,7.3,779,783,금액,원,70000.0,0,0,0,0,0,7cc53b614776f905
+1254,wedding-venues-offer-value-money-ko,Naver AI Tab,serpapi/naver-ai-mode,2026-12-27,7.3,2515,2517,수량,곳,5.0,0,1,0,0,0,5d7eff1af3897fbc
+1255,wedding-venues-offer-value-money-ko,Naver AI Briefing,serpapi/naver-ai-overview,2026-12-27,7.3,211,216,금액,원,3500000.0,0,0,1,0,0,7514fccaf04c8bac
+1256,wedding-venues-offer-value-money-ko,Naver AI Briefing,serpapi/naver-ai-overview,2026-12-27,7.3,221,228,금액,원,58000.0,0,0,1,0,0,7514fccaf04c8bac

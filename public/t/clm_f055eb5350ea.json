@@ -1,0 +1,203 @@
+{
+  "tagId": "clm_f055eb5350ea",
+  "claimId": "clm_f055eb5350ea",
+  "evidenceId": "c05-q03",
+  "caseId": "case-05-one-room-moving-average",
+  "questionSlug": "logistics-moving-transactional-small-moving",
+  "questionText": "원룸 이사 비용 저렴한 업체 어디야?",
+  "genrankQuestionUrl": "https://www.genrank.com/ko-kr/q/logistics-moving-transactional-small-moving",
+  "aiSurface": "Claude Haiku 5.5",
+  "modelId": "anthropic/claude-haiku-5.5",
+  "measuredAt": "2026-12-27 00:27:13 KST",
+  "measuredWeek": "2026-12-27",
+  "methodologyVersion": "7.3",
+  "responseId": "logistics-moving-transactional-small-moving:anthropic/claude-haiku-5.5:2026-12-27",
+  "responseHash": "061da59d913150cb61526608eabcb581cf959f282a19bc108a22322b7d4d1df0",
+  "target": "원룸 이사 단순 용달",
+  "metric": "단순 용달 가격대(다른 자료)",
+  "rawNumber": "5~8만원",
+  "normalizedValue": null,
+  "min": 50000,
+  "max": 80000,
+  "unit": "원",
+  "unitDenominator": "원/건",
+  "valueKey": "50000~80000|원",
+  "trackingKey": {
+    "questionId": "35d743d6-28fe-4913-842f-015efc4c60f2",
+    "modelId": "anthropic/claude-haiku-5.5",
+    "target": "원룸 이사 단순 용달",
+    "metric": "단순 용달 가격대(다른 자료)",
+    "value": [
+      50000,
+      80000
+    ],
+    "unitDenominator": "원/건"
+  },
+  "trackingKeyCanonical": "35d743d6-28fe-4913-842f-015efc4c60f2|anthropic/claude-haiku-5.5|원룸 이사 단순 용달|단순 용달 가격대(다른 자료)|원/건",
+  "firstSeenWeek": "2026-12-27",
+  "lastSeenWeek": "2026-12-27",
+  "weeks": [
+    {
+      "week": "2026-12-27",
+      "status": "present",
+      "measuredAt": "2026-12-27 00:27:13 KST",
+      "methodologyVersion": "7.3",
+      "evidenceId": "c05-q03",
+      "quoteId": "c05-q03",
+      "valueSpan": {
+        "start": 275,
+        "end": 280
+      },
+      "note": "측정 시점 저장본에서 같은 응답·같은 값·같은 단위를 확인",
+      "evidence": null,
+      "source": "collected",
+      "missingConditions": []
+    }
+  ],
+  "weekCount": 1,
+  "latestStatus": "present",
+  "trackingComparison": "single_week_no_comparison",
+  "trackingNote": "측정 주 2026-12-27 1개만 기록되어 있습니다. 측정 시점 고정 기록입니다. 주간 비교는 다음 주 관측이 쌓이면 표시합니다.",
+  "statusEnum": [
+    "present",
+    "value_changed",
+    "conditions_changed",
+    "not_found",
+    "ambiguous",
+    "not_checked"
+  ],
+  "statusAliases": {
+    "changed": "value_changed",
+    "disappeared": "not_found",
+    "model_changed": "ambiguous",
+    "not_tracked": "not_checked"
+  },
+  "tailPath": "/t/clm_f055eb5350ea/",
+  "note": "숫자가 사라졌다고 틀린 것은 아닙니다 — '이번 주 답변에는 없음'까지만 표시합니다. 상태 6종: present·value_changed·conditions_changed·not_found·ambiguous·not_checked.",
+  "officialSourceCheck": "not_performed",
+  "citationStatus": "answer_level",
+  "visibility": "public_mvp",
+  "claimSnapshot": {
+    "claimId": "clm_f055eb5350ea",
+    "evidenceId": "c05-q03",
+    "quoteId": "c05-q03",
+    "caseId": "case-05-one-room-moving-average",
+    "questionSlug": "logistics-moving-transactional-small-moving",
+    "questionText": "원룸 이사 비용 저렴한 업체 어디야?",
+    "questionId": "35d743d6-28fe-4913-842f-015efc4c60f2",
+    "genrankQuestionUrl": "https://www.genrank.com/ko-kr/q/logistics-moving-transactional-small-moving",
+    "aiSurface": "Claude Haiku 5.5",
+    "modelId": "anthropic/claude-haiku-5.5",
+    "measuredAt": "2026-12-27 00:27:13 KST",
+    "measuredWeek": "2026-12-27",
+    "methodologyVersion": "7.3",
+    "responseId": "logistics-moving-transactional-small-moving:anthropic/claude-haiku-5.5:2026-12-27",
+    "responseHash": "061da59d913150cb61526608eabcb581cf959f282a19bc108a22322b7d4d1df0",
+    "rawNumber": "5~8만원",
+    "normalizedValue": null,
+    "min": 50000,
+    "max": 80000,
+    "unit": "원",
+    "unitDenominator": "원/건",
+    "valueKey": "50000~80000|원",
+    "target": "원룸 이사 단순 용달",
+    "targetAliases": [
+      "단순 용달",
+      "용달"
+    ],
+    "targetGeneric": [
+      "원룸 이사",
+      "이사",
+      "소형 이사"
+    ],
+    "metric": "단순 용달 가격대(다른 자료)",
+    "metricClass": "price_range",
+    "metricKey": "단순 용달 가격대(다른 자료)",
+    "metricAliases": [
+      "가격대",
+      "가격"
+    ],
+    "populationLabel": null,
+    "asOfLabel": null,
+    "spec": null,
+    "publicExcerpt": "다만 자료마다 수치가 다릅니다. 한 자료는 단순 용달(5~8만원) vs 일반이사(15~20만원) vs 반포장(25~35만원) vs 포장이사(50만원 이상)로 정리합니다.",
+    "visibility": "public_mvp",
+    "citationStatus": "answer_level",
+    "officialSourceCheck": "not_performed",
+    "valueSpan": {
+      "start": 275,
+      "end": 280
+    },
+    "quoteSpan": {
+      "start": 245,
+      "end": 339
+    },
+    "sourceConditions": [
+      "대상(target): 원룸 이사 단순 용달",
+      "단위·분모(unit_denominator): 원/건"
+    ],
+    "missingConditions": [
+      {
+        "field": "metric",
+        "label": "지표(metric)",
+        "question": "어떤 지표·통계량인가요?",
+        "curatedValue": "단순 용달 가격대(다른 자료)"
+      },
+      {
+        "field": "as_of",
+        "label": "기준 시점(as_of)",
+        "question": "언제 기준인가요?",
+        "curatedValue": null
+      },
+      {
+        "field": "population",
+        "label": "범위·모집단(population)",
+        "question": "어떤 범위·모집단인가요?",
+        "curatedValue": null
+      }
+    ],
+    "checklist": [
+      "지표",
+      "기준 시점",
+      "범위·모집단"
+    ],
+    "conditionStatus": "condition_missing",
+    "evidenceAnchors": [
+      {
+        "responseId": "logistics-moving-transactional-small-moving:anthropic/claude-haiku-5.5:2026-12-27",
+        "quoteId": "c05-q03",
+        "start": 269,
+        "end": 274,
+        "text": "단순 용달",
+        "role": "target",
+        "relation": "same_sentence",
+        "responseHash": "061da59d913150cb61526608eabcb581cf959f282a19bc108a22322b7d4d1df0"
+      },
+      {
+        "responseId": "logistics-moving-transactional-small-moving:anthropic/claude-haiku-5.5:2026-12-27",
+        "quoteId": "c05-q03",
+        "start": 275,
+        "end": 280,
+        "text": "5~8만원",
+        "role": "unit_denominator",
+        "relation": "same_sentence",
+        "responseHash": "061da59d913150cb61526608eabcb581cf959f282a19bc108a22322b7d4d1df0"
+      }
+    ],
+    "sentenceCore": "Claude Haiku 5.5은 2026-12-27 답변에서 원룸 이사 단순 용달의 '단순 용달 가격대(다른 자료)' 값이 5~8만원라고 적었습니다.",
+    "conditionAbsenceSentence": "",
+    "officialNote": "",
+    "citationSentence": "이 답변의 인용 목록은 있으나 이 숫자의 출처는 문장에 표시되지 않았습니다.",
+    "citationAbsenceScope": "quote",
+    "sourceLine": "출처: GenRank.com · 질문 「원룸 이사 비용 저렴한 업체 어디야?」 · 2026-12-27 주 · 방법론 7.3 · https://www.genrank.com/ko-kr/q/logistics-moving-transactional-small-moving",
+    "tailPath": "/t/clm_f055eb5350ea/",
+    "copySentence": "Claude Haiku 5.5은 2026-12-27 답변에서 원룸 이사 단순 용달의 '단순 용달 가격대(다른 자료)' 값이 5~8만원라고 적었습니다. 이 답변의 인용 목록은 있으나 이 숫자의 출처는 문장에 표시되지 않았습니다. (출처: GenRank.com · 질문 「원룸 이사 비용 저렴한 업체 어디야?」 · 2026-12-27 주 · 방법론 7.3 · https://www.genrank.com/ko-kr/q/logistics-moving-transactional-small-moving · 꼬리표: /t/clm_f055eb5350ea/)",
+    "absenceStatements": [
+      {
+        "text": "이 답변의 인용 목록은 있으나 이 숫자의 출처는 문장에 표시되지 않았습니다.",
+        "scope": "quote"
+      }
+    ],
+    "trackingKeyCanonical": "35d743d6-28fe-4913-842f-015efc4c60f2|anthropic/claude-haiku-5.5|원룸 이사 단순 용달|단순 용달 가격대(다른 자료)|원/건"
+  }
+}

@@ -1,0 +1,205 @@
+{
+  "tagId": "clm_ded319424bb7",
+  "claimId": "clm_ded319424bb7",
+  "evidenceId": "c08-q04",
+  "caseId": "case-08-postpartum-averages",
+  "questionSlug": "care-postpartum-transactional-general",
+  "questionText": "가격 합리적인 산후조리원 어디야?",
+  "genrankQuestionUrl": "https://www.genrank.com/ko-kr/q/care-postpartum-transactional-general",
+  "aiSurface": "Google AI Overviews",
+  "modelId": "serpapi/google-ai-overview",
+  "measuredAt": "2026-12-27 00:13:14 KST",
+  "measuredWeek": "2026-12-27",
+  "methodologyVersion": "7.3",
+  "responseId": "care-postpartum-transactional-general:serpapi/google-ai-overview:2026-12-27",
+  "responseHash": "c832602ebd9769ba0cb2ab6ed9137392f83afe1b19cb6f37ef4572a61b53e249",
+  "target": "산후조리원 민간",
+  "metric": "지역 평균 (민간)",
+  "rawNumber": "수도권 471만 원",
+  "normalizedValue": 4710000,
+  "min": null,
+  "max": null,
+  "unit": "원",
+  "unitDenominator": "원/2주",
+  "valueKey": "4710000|원",
+  "trackingKey": {
+    "questionId": "0f729ddb-79ff-4b28-bcda-b536779cb579",
+    "modelId": "serpapi/google-ai-overview",
+    "target": "산후조리원 민간",
+    "metric": "지역 평균 (민간)",
+    "value": 4710000,
+    "unitDenominator": "원/2주"
+  },
+  "trackingKeyCanonical": "0f729ddb-79ff-4b28-bcda-b536779cb579|serpapi/google-ai-overview|산후조리원 민간|지역 평균 (민간)|원/2주",
+  "firstSeenWeek": "2026-12-27",
+  "lastSeenWeek": "2026-12-27",
+  "weeks": [
+    {
+      "week": "2026-12-27",
+      "status": "present",
+      "measuredAt": "2026-12-27 00:13:14 KST",
+      "methodologyVersion": "7.3",
+      "evidenceId": "c08-q04",
+      "quoteId": "c08-q04",
+      "valueSpan": {
+        "start": 81,
+        "end": 91
+      },
+      "note": "측정 시점 저장본에서 같은 응답·같은 값·같은 단위를 확인",
+      "evidence": null,
+      "source": "collected",
+      "missingConditions": []
+    }
+  ],
+  "weekCount": 1,
+  "latestStatus": "present",
+  "trackingComparison": "single_week_no_comparison",
+  "trackingNote": "측정 주 2026-12-27 1개만 기록되어 있습니다. 측정 시점 고정 기록입니다. 주간 비교는 다음 주 관측이 쌓이면 표시합니다.",
+  "statusEnum": [
+    "present",
+    "value_changed",
+    "conditions_changed",
+    "not_found",
+    "ambiguous",
+    "not_checked"
+  ],
+  "statusAliases": {
+    "changed": "value_changed",
+    "disappeared": "not_found",
+    "model_changed": "ambiguous",
+    "not_tracked": "not_checked"
+  },
+  "tailPath": "/t/clm_ded319424bb7/",
+  "note": "숫자가 사라졌다고 틀린 것은 아닙니다 — '이번 주 답변에는 없음'까지만 표시합니다. 상태 6종: present·value_changed·conditions_changed·not_found·ambiguous·not_checked.",
+  "officialSourceCheck": "not_performed",
+  "citationStatus": "answer_level",
+  "visibility": "public_mvp",
+  "claimSnapshot": {
+    "claimId": "clm_ded319424bb7",
+    "evidenceId": "c08-q04",
+    "quoteId": "c08-q04",
+    "caseId": "case-08-postpartum-averages",
+    "questionSlug": "care-postpartum-transactional-general",
+    "questionText": "가격 합리적인 산후조리원 어디야?",
+    "questionId": "0f729ddb-79ff-4b28-bcda-b536779cb579",
+    "genrankQuestionUrl": "https://www.genrank.com/ko-kr/q/care-postpartum-transactional-general",
+    "aiSurface": "Google AI Overviews",
+    "modelId": "serpapi/google-ai-overview",
+    "measuredAt": "2026-12-27 00:13:14 KST",
+    "measuredWeek": "2026-12-27",
+    "methodologyVersion": "7.3",
+    "responseId": "care-postpartum-transactional-general:serpapi/google-ai-overview:2026-12-27",
+    "responseHash": "c832602ebd9769ba0cb2ab6ed9137392f83afe1b19cb6f37ef4572a61b53e249",
+    "rawNumber": "수도권 471만 원",
+    "normalizedValue": 4710000,
+    "min": null,
+    "max": null,
+    "unit": "원",
+    "unitDenominator": "원/2주",
+    "valueKey": "4710000|원",
+    "target": "산후조리원 민간",
+    "targetAliases": [
+      "산후조리원 민간",
+      "민간",
+      "산후조리원"
+    ],
+    "targetGeneric": [],
+    "metric": "지역 평균 (민간)",
+    "metricClass": "price_avg",
+    "metricKey": "평균",
+    "metricAliases": [
+      "평균",
+      "지역 평균"
+    ],
+    "populationLabel": "수도권",
+    "asOfLabel": null,
+    "spec": null,
+    "publicExcerpt": "가격이 가장 합리적인 산후조리원은 지자체에서 운영하는 공공산후조리원(2주 평균 약 179만 원) 이며, 민간 조리원을 이용해야 한다면 지역 평균(수도권 471만 원, 비수도권 354만 원)",
+    "visibility": "public_mvp",
+    "citationStatus": "answer_level",
+    "officialSourceCheck": "not_performed",
+    "valueSpan": {
+      "start": 81,
+      "end": 91
+    },
+    "quoteSpan": {
+      "start": 0,
+      "end": 138
+    },
+    "sourceConditions": [
+      "대상(target): 산후조리원 민간",
+      "지표(metric): 지역 평균 (민간)",
+      "단위·분모(unit_denominator): 원/2주",
+      "범위·모집단(population): 수도권"
+    ],
+    "missingConditions": [
+      {
+        "field": "as_of",
+        "label": "기준 시점(as_of)",
+        "question": "언제 기준인가요?",
+        "curatedValue": null
+      }
+    ],
+    "checklist": [
+      "기준 시점"
+    ],
+    "conditionStatus": "condition_missing",
+    "evidenceAnchors": [
+      {
+        "responseId": "care-postpartum-transactional-general:serpapi/google-ai-overview:2026-12-27",
+        "quoteId": "c08-q04",
+        "start": 12,
+        "end": 17,
+        "text": "산후조리원",
+        "role": "target",
+        "relation": "same_sentence",
+        "responseHash": "c832602ebd9769ba0cb2ab6ed9137392f83afe1b19cb6f37ef4572a61b53e249"
+      },
+      {
+        "responseId": "care-postpartum-transactional-general:serpapi/google-ai-overview:2026-12-27",
+        "quoteId": "c08-q04",
+        "start": 41,
+        "end": 43,
+        "text": "평균",
+        "role": "metric",
+        "relation": "same_sentence",
+        "responseHash": "c832602ebd9769ba0cb2ab6ed9137392f83afe1b19cb6f37ef4572a61b53e249"
+      },
+      {
+        "responseId": "care-postpartum-transactional-general:serpapi/google-ai-overview:2026-12-27",
+        "quoteId": "c08-q04",
+        "start": 81,
+        "end": 84,
+        "text": "수도권",
+        "role": "population",
+        "relation": "same_sentence",
+        "responseHash": "c832602ebd9769ba0cb2ab6ed9137392f83afe1b19cb6f37ef4572a61b53e249"
+      },
+      {
+        "responseId": "care-postpartum-transactional-general:serpapi/google-ai-overview:2026-12-27",
+        "quoteId": "c08-q04",
+        "start": 81,
+        "end": 91,
+        "text": "수도권 471만 원",
+        "role": "unit_denominator",
+        "relation": "same_sentence",
+        "responseHash": "c832602ebd9769ba0cb2ab6ed9137392f83afe1b19cb6f37ef4572a61b53e249"
+      }
+    ],
+    "sentenceCore": "Google AI Overviews은 2026-12-27 답변에서 산후조리원 민간의 '지역 평균 (민간)' 값이 수도권 471만 원라고 적었습니다.",
+    "conditionAbsenceSentence": "",
+    "officialNote": "",
+    "citationSentence": "이 답변의 인용 목록은 있으나 이 숫자의 출처는 문장에 표시되지 않았습니다.",
+    "citationAbsenceScope": "quote",
+    "sourceLine": "출처: GenRank.com · 질문 「가격 합리적인 산후조리원 어디야?」 · 2026-12-27 주 · 방법론 7.3 · https://www.genrank.com/ko-kr/q/care-postpartum-transactional-general",
+    "tailPath": "/t/clm_ded319424bb7/",
+    "copySentence": "Google AI Overviews은 2026-12-27 답변에서 산후조리원 민간의 '지역 평균 (민간)' 값이 수도권 471만 원라고 적었습니다. 이 답변의 인용 목록은 있으나 이 숫자의 출처는 문장에 표시되지 않았습니다. (출처: GenRank.com · 질문 「가격 합리적인 산후조리원 어디야?」 · 2026-12-27 주 · 방법론 7.3 · https://www.genrank.com/ko-kr/q/care-postpartum-transactional-general · 꼬리표: /t/clm_ded319424bb7/)",
+    "absenceStatements": [
+      {
+        "text": "이 답변의 인용 목록은 있으나 이 숫자의 출처는 문장에 표시되지 않았습니다.",
+        "scope": "quote"
+      }
+    ],
+    "trackingKeyCanonical": "0f729ddb-79ff-4b28-bcda-b536779cb579|serpapi/google-ai-overview|산후조리원 민간|지역 평균 (민간)|원/2주"
+  }
+}

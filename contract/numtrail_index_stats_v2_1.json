@@ -1,0 +1,326 @@
+{
+  "script": "downloads/genrank_2027/measure_index_v2_1.py",
+  "reproduce": "python3 downloads/genrank_2027/measure_index_v2_1.py",
+  "api_calls_this_run": 0,
+  "source": "downloads/genrank_2027/api_scan/results/*.json (최신 주 43개 질문 파일, hist__·x__ 제외) + hist__ 6파일(꼬리표 파일럿)",
+  "csv": {
+    "path": "downloads/genrank_2027/numeric_tokens_v2_1.csv",
+    "columns": [
+      "token_index",
+      "question_slug",
+      "ai_surface",
+      "model_id",
+      "measured_week",
+      "methodology_version",
+      "char_start",
+      "char_end",
+      "unit_category",
+      "unit",
+      "normalized_value",
+      "has_period",
+      "has_scope",
+      "has_basis",
+      "all3_sentence",
+      "all3_block",
+      "sentence_sha256"
+    ],
+    "rows": 1256,
+    "contains_raw_response_text": false,
+    "note": "원문 문장 텍스트는 넣지 않는다. 위치(char_start/char_end)·정규화 값·단위·조건 플래그·문장 해시(16자)만 공개.",
+    "recount_from_csv": {
+      "tokens": 1256,
+      "all3_sentence": 17,
+      "all3_sentence_pct": 1.4,
+      "all3_block": 104,
+      "all3_block_pct": 8.3,
+      "amount_tokens": 345,
+      "amount_all3_sentence": 7,
+      "amount_all3_pct": 2.0
+    }
+  },
+  "scope": {
+    "questions": 43,
+    "questions_with_tokens": 41,
+    "responses": 258,
+    "week_start": "2026-12-27",
+    "methodology_version": "7.3"
+  },
+  "token_rules": {
+    "same_as": "downloads/genrank_2027/measure_conditions_v2.py (NUM_RE·TIME_UNITS·sentences/blocks·조건 3슬롯 동일)",
+    "normalization": "단위 정규화(만 원→원, ％→%), 복합 금액 보정 '5만 5천 원'의 '5천 원'→55000원(앞의 'N만'을 읽어 합산). 토큰 개수·조건 플래그는 measure_conditions_v2.py 와 동일(1,256 / 17 / 104 / 345→7).",
+    "sentence_sha256": "문장 텍스트의 SHA-256 앞 16자 — 원문 미공개 상태에서 같은 문장끼리 묶어 보기 위한 해시."
+  },
+  "index": {
+    "universe_tokens": 1256,
+    "distinct_value_unit_keys": 463,
+    "keys_in_multiple_questions": 125,
+    "keys_in_multiple_questions_pct": 27.0,
+    "keys_in_exactly_one_question": 338,
+    "token_instances_in_multi_question_keys": 788,
+    "token_instances_in_multi_question_keys_pct": 62.7,
+    "watch_examples": [
+      {
+        "key": "94,000원",
+        "value": 94000.0,
+        "unit": "원",
+        "question_count": 1,
+        "questions": [
+          "tires-offer-value-price-ko"
+        ],
+        "token_instances": 1
+      },
+      {
+        "key": "3,000,000원",
+        "value": 3000000.0,
+        "unit": "원",
+        "question_count": 2,
+        "questions": [
+          "care-postpartum-transactional-general",
+          "events-wedding-transactional-sdme-package"
+        ],
+        "token_instances": 6
+      },
+      {
+        "key": "53,000원",
+        "value": 53000.0,
+        "unit": "원",
+        "question_count": 1,
+        "questions": [
+          "logistics-moving-transactional-small-moving"
+        ],
+        "token_instances": 1
+      },
+      {
+        "key": "48㎡",
+        "value": 48.0,
+        "unit": "㎡",
+        "question_count": 1,
+        "questions": [
+          "air-purifiers-offer-value-money-ko"
+        ],
+        "token_instances": 2
+      }
+    ],
+    "top_multi_question_keys": [
+      {
+        "key": "1위",
+        "value": 1.0,
+        "unit": "위",
+        "question_count": 9,
+        "questions": [
+          "airlines-long-haul-international-flights-ko",
+          "cats-best-general-2",
+          "dog-breeds-easiest-train-ko",
+          "dogs-best-general-3",
+          "electric-cars-offer-value-money-ko"
+        ],
+        "token_instances": 39
+      },
+      {
+        "key": "0%",
+        "value": 0.0,
+        "unit": "%",
+        "question_count": 9,
+        "questions": [
+          "cats-best-general-2",
+          "dog-breeds-families-ko",
+          "finance-budgeting-best-general",
+          "free-low-cost-budgeting-apps-ko",
+          "health-mental-best-depression-anxiety"
+        ],
+        "token_instances": 27
+      },
+      {
+        "key": "3곳",
+        "value": 3.0,
+        "unit": "곳",
+        "question_count": 8,
+        "questions": [
+          "events-wedding-transactional-sdme-package",
+          "home-hvac-best-boiler",
+          "home-remodeling-best-apartment-2",
+          "home-remodeling-transactional-apartment",
+          "logistics-moving-transactional-packing-moving"
+        ],
+        "token_instances": 27
+      },
+      {
+        "key": "2위",
+        "value": 2.0,
+        "unit": "위",
+        "question_count": 8,
+        "questions": [
+          "airlines-long-haul-international-flights-ko",
+          "cats-best-general-2",
+          "dog-breeds-apartment-living-ko",
+          "dog-breeds-easiest-train-ko",
+          "dogs-best-general-3"
+        ],
+        "token_instances": 19
+      },
+      {
+        "key": "100,000원",
+        "value": 100000.0,
+        "unit": "원",
+        "question_count": 8,
+        "questions": [
+          "air-purifiers-offer-value-money-ko",
+          "events-wedding-transactional-sdme-package",
+          "health-mental-best-online-counseling",
+          "home-air-best-fan",
+          "home-air-best-heating"
+        ],
+        "token_instances": 18
+      },
+      {
+        "key": "4%",
+        "value": 4.0,
+        "unit": "%",
+        "question_count": 8,
+        "questions": [
+          "cats-best-general-2",
+          "dog-breeds-families-ko",
+          "events-wedding-transactional-sdme-package",
+          "finance-budgeting-best-general",
+          "free-low-cost-budgeting-apps-ko"
+        ],
+        "token_instances": 18
+      },
+      {
+        "key": "20평",
+        "value": 20.0,
+        "unit": "평",
+        "question_count": 7,
+        "questions": [
+          "air-purifiers-offer-value-money-ko",
+          "home-air-best-large-space",
+          "home-air-best-pet",
+          "home-air-transactional-maintenance",
+          "home-hvac-best-boiler"
+        ],
+        "token_instances": 21
+      },
+      {
+        "key": "1회",
+        "value": 1.0,
+        "unit": "회",
+        "question_count": 7,
+        "questions": [
+          "care-postpartum-transactional-general",
+          "cat-breeds-families-ko",
+          "electric-cars-offer-value-money-ko",
+          "events-wedding-transactional-sdme-package",
+          "health-mental-best-depression-anxiety"
+        ],
+        "token_instances": 21
+      }
+    ]
+  },
+  "tail_tracer_pilot": {
+    "questions": [
+      {
+        "question_slug": "home-air-best-heating",
+        "weeks": [
+          {
+            "week_start": "2026-12-06",
+            "methodology_version": "7.0",
+            "tokens": 20
+          },
+          {
+            "week_start": "2026-12-13",
+            "methodology_version": "7.1",
+            "tokens": 12
+          },
+          {
+            "week_start": "2026-12-20",
+            "methodology_version": "7.2",
+            "tokens": 24
+          },
+          {
+            "week_start": "2026-12-27",
+            "methodology_version": "7.3",
+            "tokens": 7
+          }
+        ],
+        "consecutive_comparisons": [
+          {
+            "from_week": "2026-12-06",
+            "to_week": "2026-12-13",
+            "from_tokens": 20,
+            "survived_same_surface_same_value_unit": 5,
+            "survived_pct": 25.0
+          },
+          {
+            "from_week": "2026-12-13",
+            "to_week": "2026-12-20",
+            "from_tokens": 12,
+            "survived_same_surface_same_value_unit": 7,
+            "survived_pct": 58.3
+          },
+          {
+            "from_week": "2026-12-20",
+            "to_week": "2026-12-27",
+            "from_tokens": 24,
+            "survived_same_surface_same_value_unit": 5,
+            "survived_pct": 20.8
+          }
+        ]
+      },
+      {
+        "question_slug": "dog-breeds-apartment-living-ko",
+        "weeks": [
+          {
+            "week_start": "2026-12-06",
+            "methodology_version": "7.0",
+            "tokens": 0
+          },
+          {
+            "week_start": "2026-12-13",
+            "methodology_version": "7.1",
+            "tokens": 0
+          },
+          {
+            "week_start": "2026-12-20",
+            "methodology_version": "7.2",
+            "tokens": 0
+          },
+          {
+            "week_start": "2026-12-27",
+            "methodology_version": "7.3",
+            "tokens": 1
+          }
+        ],
+        "consecutive_comparisons": [
+          {
+            "from_week": "2026-12-06",
+            "to_week": "2026-12-13",
+            "from_tokens": 0,
+            "survived_same_surface_same_value_unit": 0,
+            "survived_pct": null
+          },
+          {
+            "from_week": "2026-12-13",
+            "to_week": "2026-12-20",
+            "from_tokens": 0,
+            "survived_same_surface_same_value_unit": 0,
+            "survived_pct": null
+          },
+          {
+            "from_week": "2026-12-20",
+            "to_week": "2026-12-27",
+            "from_tokens": 0,
+            "survived_same_surface_same_value_unit": 0,
+            "survived_pct": null
+          }
+        ]
+      }
+    ],
+    "available_4week_questions": 1,
+    "caveats": [
+      "4주 연속 캐시가 있는 질문은 1개(공기청정기·난방)뿐이고 12-20 토큰도 24개 — 홍보 수치가 아니라 /t/{id} 꼬리표 개념의 0콜 파일럿이다.",
+      "주마다 방법론 버전이 7.0→7.1→7.2→7.3으로 바뀐 주가 섞여 있다(12-20→12-27은 7.2→7.3).",
+      "같은 질문·같은 AI 표면·같은 정규화 값+단위 기준으로만 '남았다'고 센다.",
+      "숫자가 사라졌다고 틀린 것은 아니다 — '이번 주 답변에는 없습니다'까지만 표시하고, 다른 대상·다른 답변의 숫자를 합치지 않는다."
+    ]
+  }
+}

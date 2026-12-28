@@ -1,0 +1,522 @@
+{
+  "schema_version": "2.7",
+  "generated_for_week": "2026-12-27",
+  "statuses": {
+    "clm_442f6536dfdc": {
+      "latestStatus": "present",
+      "weekCount": 1,
+      "latestWeek": "2026-12-27",
+      "trackingComparison": "single_week_no_comparison"
+    },
+    "clm_72bc10c00c12": {
+      "latestStatus": "present",
+      "weekCount": 1,
+      "latestWeek": "2026-12-27",
+      "trackingComparison": "single_week_no_comparison"
+    },
+    "clm_4885d96a611b": {
+      "latestStatus": "present",
+      "weekCount": 1,
+      "latestWeek": "2026-12-27",
+      "trackingComparison": "single_week_no_comparison"
+    },
+    "clm_b9273b8c145a": {
+      "latestStatus": "present",
+      "weekCount": 1,
+      "latestWeek": "2026-12-27",
+      "trackingComparison": "single_week_no_comparison"
+    },
+    "clm_66af27cdd851": {
+      "latestStatus": "present",
+      "weekCount": 1,
+      "latestWeek": "2026-12-27",
+      "trackingComparison": "single_week_no_comparison"
+    },
+    "clm_c525ee6d4181": {
+      "latestStatus": "present",
+      "weekCount": 1,
+      "latestWeek": "2026-12-27",
+      "trackingComparison": "single_week_no_comparison"
+    },
+    "clm_576aeec84773": {
+      "latestStatus": "present",
+      "weekCount": 1,
+      "latestWeek": "2026-12-27",
+      "trackingComparison": "single_week_no_comparison"
+    },
+    "clm_0dcea6658f7a": {
+      "latestStatus": "present",
+      "weekCount": 1,
+      "latestWeek": "2026-12-27",
+      "trackingComparison": "single_week_no_comparison"
+    },
+    "clm_69aee47de08e": {
+      "latestStatus": "present",
+      "weekCount": 1,
+      "latestWeek": "2026-12-27",
+      "trackingComparison": "single_week_no_comparison"
+    },
+    "clm_f5bfd51b68db": {
+      "latestStatus": "present",
+      "weekCount": 1,
+      "latestWeek": "2026-12-27",
+      "trackingComparison": "single_week_no_comparison"
+    },
+    "clm_3a6c3c1605c5": {
+      "latestStatus": "present",
+      "weekCount": 1,
+      "latestWeek": "2026-12-27",
+      "trackingComparison": "single_week_no_comparison"
+    },
+    "clm_f055eb5350ea": {
+      "latestStatus": "present",
+      "weekCount": 1,
+      "latestWeek": "2026-12-27",
+      "trackingComparison": "single_week_no_comparison"
+    },
+    "clm_0278d9e63308": {
+      "latestStatus": "present",
+      "weekCount": 1,
+      "latestWeek": "2026-12-27",
+      "trackingComparison": "single_week_no_comparison"
+    },
+    "clm_963d1193c348": {
+      "latestStatus": "present",
+      "weekCount": 1,
+      "latestWeek": "2026-12-27",
+      "trackingComparison": "single_week_no_comparison"
+    },
+    "clm_ba66c5469215": {
+      "latestStatus": "present",
+      "weekCount": 1,
+      "latestWeek": "2026-12-27",
+      "trackingComparison": "single_week_no_comparison"
+    },
+    "clm_4475c7dc47cb": {
+      "latestStatus": "present",
+      "weekCount": 1,
+      "latestWeek": "2026-12-27",
+      "trackingComparison": "single_week_no_comparison"
+    },
+    "clm_e721ac3c45ef": {
+      "latestStatus": "present",
+      "weekCount": 1,
+      "latestWeek": "2026-12-27",
+      "trackingComparison": "single_week_no_comparison"
+    },
+    "clm_1589ff581443": {
+      "latestStatus": "present",
+      "weekCount": 1,
+      "latestWeek": "2026-12-27",
+      "trackingComparison": "single_week_no_comparison"
+    },
+    "clm_3a27b6ecc7a0": {
+      "latestStatus": "present",
+      "weekCount": 1,
+      "latestWeek": "2026-12-27",
+      "trackingComparison": "single_week_no_comparison"
+    },
+    "clm_f8deb7e70e1c": {
+      "latestStatus": "present",
+      "weekCount": 1,
+      "latestWeek": "2026-12-27",
+      "trackingComparison": "single_week_no_comparison"
+    },
+    "clm_78863e04d7a0": {
+      "latestStatus": "present",
+      "weekCount": 1,
+      "latestWeek": "2026-12-27",
+      "trackingComparison": "single_week_no_comparison"
+    },
+    "clm_b400b525f7a5": {
+      "latestStatus": "present",
+      "weekCount": 1,
+      "latestWeek": "2026-12-27",
+      "trackingComparison": "single_week_no_comparison"
+    },
+    "clm_9c30f19fad6a": {
+      "latestStatus": "present",
+      "weekCount": 1,
+      "latestWeek": "2026-12-27",
+      "trackingComparison": "single_week_no_comparison"
+    },
+    "clm_c56b513034a4": {
+      "latestStatus": "present",
+      "weekCount": 1,
+      "latestWeek": "2026-12-27",
+      "trackingComparison": "single_week_no_comparison"
+    },
+    "clm_4c7bff52889c": {
+      "latestStatus": "present",
+      "weekCount": 1,
+      "latestWeek": "2026-12-27",
+      "trackingComparison": "single_week_no_comparison"
+    },
+    "clm_6538d54f57d8": {
+      "latestStatus": "present",
+      "weekCount": 1,
+      "latestWeek": "2026-12-27",
+      "trackingComparison": "single_week_no_comparison"
+    },
+    "clm_2985300d49e7": {
+      "latestStatus": "present",
+      "weekCount": 1,
+      "latestWeek": "2026-12-27",
+      "trackingComparison": "single_week_no_comparison"
+    },
+    "clm_8c302055c97f": {
+      "latestStatus": "present",
+      "weekCount": 1,
+      "latestWeek": "2026-12-27",
+      "trackingComparison": "single_week_no_comparison"
+    },
+    "clm_5bae38abd62a": {
+      "latestStatus": "present",
+      "weekCount": 1,
+      "latestWeek": "2026-12-27",
+      "trackingComparison": "single_week_no_comparison"
+    },
+    "clm_99d412a0045f": {
+      "latestStatus": "present",
+      "weekCount": 1,
+      "latestWeek": "2026-12-27",
+      "trackingComparison": "single_week_no_comparison"
+    },
+    "clm_6ecf45bffb70": {
+      "latestStatus": "present",
+      "weekCount": 1,
+      "latestWeek": "2026-12-27",
+      "trackingComparison": "single_week_no_comparison"
+    },
+    "clm_06a27ceab38d": {
+      "latestStatus": "present",
+      "weekCount": 1,
+      "latestWeek": "2026-12-27",
+      "trackingComparison": "single_week_no_comparison"
+    },
+    "clm_096be62cbc8f": {
+      "latestStatus": "present",
+      "weekCount": 1,
+      "latestWeek": "2026-12-27",
+      "trackingComparison": "single_week_no_comparison"
+    },
+    "clm_d96e99fcef49": {
+      "latestStatus": "present",
+      "weekCount": 1,
+      "latestWeek": "2026-12-27",
+      "trackingComparison": "single_week_no_comparison"
+    },
+    "clm_f25a49de371c": {
+      "latestStatus": "present",
+      "weekCount": 1,
+      "latestWeek": "2026-12-27",
+      "trackingComparison": "single_week_no_comparison"
+    },
+    "clm_1fae5bc6e4b2": {
+      "latestStatus": "present",
+      "weekCount": 1,
+      "latestWeek": "2026-12-27",
+      "trackingComparison": "single_week_no_comparison"
+    },
+    "clm_1586d8cf3444": {
+      "latestStatus": "present",
+      "weekCount": 1,
+      "latestWeek": "2026-12-27",
+      "trackingComparison": "single_week_no_comparison"
+    },
+    "clm_671f26b16c41": {
+      "latestStatus": "present",
+      "weekCount": 1,
+      "latestWeek": "2026-12-27",
+      "trackingComparison": "single_week_no_comparison"
+    },
+    "clm_da20403f80cc": {
+      "latestStatus": "present",
+      "weekCount": 1,
+      "latestWeek": "2026-12-27",
+      "trackingComparison": "single_week_no_comparison"
+    },
+    "clm_3d404a388ccc": {
+      "latestStatus": "present",
+      "weekCount": 1,
+      "latestWeek": "2026-12-27",
+      "trackingComparison": "single_week_no_comparison"
+    },
+    "clm_8bfefd1140c0": {
+      "latestStatus": "present",
+      "weekCount": 1,
+      "latestWeek": "2026-12-27",
+      "trackingComparison": "single_week_no_comparison"
+    },
+    "clm_d231ddddb2c5": {
+      "latestStatus": "present",
+      "weekCount": 1,
+      "latestWeek": "2026-12-27",
+      "trackingComparison": "single_week_no_comparison"
+    },
+    "clm_944012583564": {
+      "latestStatus": "present",
+      "weekCount": 1,
+      "latestWeek": "2026-12-27",
+      "trackingComparison": "single_week_no_comparison"
+    },
+    "clm_d1c21bccdedb": {
+      "latestStatus": "present",
+      "weekCount": 1,
+      "latestWeek": "2026-12-27",
+      "trackingComparison": "single_week_no_comparison"
+    },
+    "clm_9037a3fa501a": {
+      "latestStatus": "present",
+      "weekCount": 1,
+      "latestWeek": "2026-12-27",
+      "trackingComparison": "single_week_no_comparison"
+    },
+    "clm_a4aa0bcfbf8d": {
+      "latestStatus": "present",
+      "weekCount": 1,
+      "latestWeek": "2026-12-27",
+      "trackingComparison": "single_week_no_comparison"
+    },
+    "clm_5c63539eef45": {
+      "latestStatus": "present",
+      "weekCount": 1,
+      "latestWeek": "2026-12-27",
+      "trackingComparison": "single_week_no_comparison"
+    },
+    "clm_51f823485a97": {
+      "latestStatus": "present",
+      "weekCount": 1,
+      "latestWeek": "2026-12-27",
+      "trackingComparison": "single_week_no_comparison"
+    },
+    "clm_fe428667c2f2": {
+      "latestStatus": "present",
+      "weekCount": 1,
+      "latestWeek": "2026-12-27",
+      "trackingComparison": "single_week_no_comparison"
+    },
+    "clm_201cd88b0da7": {
+      "latestStatus": "present",
+      "weekCount": 1,
+      "latestWeek": "2026-12-27",
+      "trackingComparison": "single_week_no_comparison"
+    },
+    "clm_ded319424bb7": {
+      "latestStatus": "present",
+      "weekCount": 1,
+      "latestWeek": "2026-12-27",
+      "trackingComparison": "single_week_no_comparison"
+    },
+    "clm_dc1cf4cf218f": {
+      "latestStatus": "present",
+      "weekCount": 1,
+      "latestWeek": "2026-12-27",
+      "trackingComparison": "single_week_no_comparison"
+    },
+    "clm_267dc5ac8474": {
+      "latestStatus": "present",
+      "weekCount": 1,
+      "latestWeek": "2026-12-27",
+      "trackingComparison": "single_week_no_comparison"
+    },
+    "clm_d6f514a09a85": {
+      "latestStatus": "present",
+      "weekCount": 1,
+      "latestWeek": "2026-12-27",
+      "trackingComparison": "single_week_no_comparison"
+    },
+    "clm_8f8bb807aeb4": {
+      "latestStatus": "present",
+      "weekCount": 1,
+      "latestWeek": "2026-12-27",
+      "trackingComparison": "single_week_no_comparison"
+    },
+    "clm_91ad62570ffd": {
+      "latestStatus": "present",
+      "weekCount": 1,
+      "latestWeek": "2026-12-27",
+      "trackingComparison": "single_week_no_comparison"
+    },
+    "clm_ed4029b2cba2": {
+      "latestStatus": "present",
+      "weekCount": 1,
+      "latestWeek": "2026-12-27",
+      "trackingComparison": "single_week_no_comparison"
+    },
+    "clm_026c816bb813": {
+      "latestStatus": "present",
+      "weekCount": 1,
+      "latestWeek": "2026-12-27",
+      "trackingComparison": "single_week_no_comparison"
+    },
+    "clm_4a74c8255130": {
+      "latestStatus": "present",
+      "weekCount": 1,
+      "latestWeek": "2026-12-27",
+      "trackingComparison": "single_week_no_comparison"
+    },
+    "clm_e29420b477bc": {
+      "latestStatus": "present",
+      "weekCount": 1,
+      "latestWeek": "2026-12-27",
+      "trackingComparison": "single_week_no_comparison"
+    },
+    "clm_77050a2aeb3f": {
+      "latestStatus": "present",
+      "weekCount": 1,
+      "latestWeek": "2026-12-27",
+      "trackingComparison": "single_week_no_comparison"
+    },
+    "clm_19867aa24974": {
+      "latestStatus": "present",
+      "weekCount": 1,
+      "latestWeek": "2026-12-27",
+      "trackingComparison": "single_week_no_comparison"
+    },
+    "clm_1b4b39a80b58": {
+      "latestStatus": "present",
+      "weekCount": 1,
+      "latestWeek": "2026-12-27",
+      "trackingComparison": "single_week_no_comparison"
+    },
+    "clm_e7be9f7d080d": {
+      "latestStatus": "present",
+      "weekCount": 1,
+      "latestWeek": "2026-12-27",
+      "trackingComparison": "single_week_no_comparison"
+    },
+    "clm_4760427b61f9": {
+      "latestStatus": "present",
+      "weekCount": 1,
+      "latestWeek": "2026-12-27",
+      "trackingComparison": "single_week_no_comparison"
+    },
+    "clm_bd765f71b85a": {
+      "latestStatus": "present",
+      "weekCount": 1,
+      "latestWeek": "2026-12-27",
+      "trackingComparison": "single_week_no_comparison"
+    },
+    "clm_37bd80de818f": {
+      "latestStatus": "present",
+      "weekCount": 1,
+      "latestWeek": "2026-12-27",
+      "trackingComparison": "single_week_no_comparison"
+    },
+    "clm_876d6046bc8d": {
+      "latestStatus": "present",
+      "weekCount": 1,
+      "latestWeek": "2026-12-27",
+      "trackingComparison": "single_week_no_comparison"
+    },
+    "clm_ebf577ff1b0e": {
+      "latestStatus": "present",
+      "weekCount": 1,
+      "latestWeek": "2026-12-27",
+      "trackingComparison": "single_week_no_comparison"
+    },
+    "clm_b53f57911806": {
+      "latestStatus": "present",
+      "weekCount": 1,
+      "latestWeek": "2026-12-27",
+      "trackingComparison": "single_week_no_comparison"
+    },
+    "clm_d23491c55fa9": {
+      "latestStatus": "present",
+      "weekCount": 1,
+      "latestWeek": "2026-12-27",
+      "trackingComparison": "single_week_no_comparison"
+    },
+    "clm_273178802647": {
+      "latestStatus": "present",
+      "weekCount": 1,
+      "latestWeek": "2026-12-27",
+      "trackingComparison": "single_week_no_comparison"
+    },
+    "clm_3f6efe799aee": {
+      "latestStatus": "present",
+      "weekCount": 1,
+      "latestWeek": "2026-12-27",
+      "trackingComparison": "single_week_no_comparison"
+    },
+    "clm_550924f05e55": {
+      "latestStatus": "present",
+      "weekCount": 1,
+      "latestWeek": "2026-12-27",
+      "trackingComparison": "single_week_no_comparison"
+    },
+    "clm_f42f4b9c7bf9": {
+      "latestStatus": "present",
+      "weekCount": 1,
+      "latestWeek": "2026-12-27",
+      "trackingComparison": "single_week_no_comparison"
+    },
+    "clm_80f84bd9e472": {
+      "latestStatus": "present",
+      "weekCount": 1,
+      "latestWeek": "2026-12-27",
+      "trackingComparison": "single_week_no_comparison"
+    },
+    "clm_5908070e7657": {
+      "latestStatus": "present",
+      "weekCount": 1,
+      "latestWeek": "2026-12-27",
+      "trackingComparison": "single_week_no_comparison"
+    },
+    "clm_57b7297f5292": {
+      "latestStatus": "present",
+      "weekCount": 1,
+      "latestWeek": "2026-12-27",
+      "trackingComparison": "single_week_no_comparison"
+    },
+    "clm_b33caf3809c7": {
+      "latestStatus": "present",
+      "weekCount": 1,
+      "latestWeek": "2026-12-27",
+      "trackingComparison": "single_week_no_comparison"
+    },
+    "clm_f713a068a8c0": {
+      "latestStatus": "present",
+      "weekCount": 1,
+      "latestWeek": "2026-12-27",
+      "trackingComparison": "single_week_no_comparison"
+    },
+    "clm_234664ff08fc": {
+      "latestStatus": "present",
+      "weekCount": 1,
+      "latestWeek": "2026-12-27",
+      "trackingComparison": "single_week_no_comparison"
+    },
+    "clm_e637afecf383": {
+      "latestStatus": "present",
+      "weekCount": 1,
+      "latestWeek": "2026-12-27",
+      "trackingComparison": "single_week_no_comparison"
+    },
+    "clm_72ce45a1bec8": {
+      "latestStatus": "present",
+      "weekCount": 1,
+      "latestWeek": "2026-12-27",
+      "trackingComparison": "single_week_no_comparison"
+    },
+    "clm_a79fd67295b8": {
+      "latestStatus": "present",
+      "weekCount": 1,
+      "latestWeek": "2026-12-27",
+      "trackingComparison": "single_week_no_comparison"
+    },
+    "clm_c641d4c36b5d": {
+      "latestStatus": "present",
+      "weekCount": 1,
+      "latestWeek": "2026-12-27",
+      "trackingComparison": "single_week_no_comparison"
+    },
+    "clm_643fe72d41be": {
+      "latestStatus": "present",
+      "weekCount": 1,
+      "latestWeek": "2026-12-27",
+      "trackingComparison": "single_week_no_comparison"
+    }
+  }
+}

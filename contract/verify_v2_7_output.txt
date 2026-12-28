@@ -1,0 +1,210 @@
+[PASS] exists: numtrail_plan_v2_7.md
+[PASS] exists: numtrail_cases_v2_7.json
+[PASS] exists: public_index_v2_7.json
+[PASS] exists: schema_v2_7.json
+[PASS] exists: build_numtrail_v2_7.py
+[PASS] exists: verify_v2_7.py
+[PASS] exists: numtrail_cases_v2_1.json
+[PASS] exists: numtrail_plan_v2_1.md
+[PASS] exists: numtrail_cases_v2.json
+[PASS] exists: numtrail_cases.json
+[PASS] exists: numeric_tokens_v2_1.csv
+[PASS] exists: numtrail_index_stats_v2_1.json
+[PASS] exists: numtrail_stats_v2.json
+[PASS] 앱 산출물 파일 존재(README·LICENSE·workflow·src·tests·scripts·docs·out) · []
+[PASS] 원본 보존: v1(12사례) · v2(schema 2.0·12사례) · v2.1(schema 2.1·12사례)
+[PASS] schema_version = 2.7 (cases·index·schema)
+[PASS] schema match_states = 4종
+[PASS] schema 판정 순서 19단계 고정(ids 일치 · 새 의미 검사 4종 포함) · 19
+[PASS] schema condition_statuses 5종
+[PASS] schema tail_statuses 6종
+[PASS] schema tail_status_aliases 4개(변경·소실·모델·미추적)
+[PASS] schema anchor_roles = 5필드 이름
+[PASS] schema anchor_relations 5종
+[PASS] schema claimId 공식 = 기존(…|quoteSpan) 보존 + 새 trackingKey 공식 · clm_ 12자
+[PASS] schema 공식 대조 우선순위 = case-09 → case-10 → case-08 · '1 스드메 → 2 공기청정기 → 3 산후조리원'
+[PASS] schema 토스트 단일 문구
+[PASS] schema no_match 체크리스트 문구·복사 라벨
+[PASS] schema 조건 3분리 prefix·금지 표현
+[PASS] schema 거짓 부재 규칙(citationStatus != none 금지 + absenceScope quote/response)
+[PASS] schema 1.4% = 보조 지표(secondary_proxy_metric) · 62.7% 문구 = ambiguous_match 발생률 아님
+[PASS] schema fragment_kind 2종·public_excerpt 규칙
+[PASS] schema site origin v2.3: 기본값 없음 · tailPath 템플릿 · 자리표시 도메인 금지 규칙
+[PASS] schema siteUrl 정책·NEXT_PUBLIC_SITE_URL·window.location.origin·가드·basePath 승격/중복 제거
+[PASS] schema claimId 영속화: registry·tracking_key_fields 5필드·legacy/new 공식
+[PASS] schema weekly_tracking 구조 v2.6: 절·셀 귀속·조건 문장 범위·failed 응답·조건 초기화·부재 문장 재생성 계약
+[PASS] schema no_match 전용 접두사(작성자가 추가한 조건·원문 근거 미확인)
+[PASS] schema 거짓 부재 규칙에 허용 템플릿 언급
+[PASS] schema retrievalProvenance 리터럴 날짜 없음(genrank_api_v2_snapshot)
+[PASS] schema summary: claims 86 · hidden_until_launch 2 · tail pilot 2질문 · index 43/41 · 분포 8/3/1 · {"metric_mismatch": 3, "aggregate_not_comparison": 1, "condition_missing": 8}
+[PASS] v2.3 사례 12건
+[PASS] MVP 6 / 예비 6
+[PASS] quote 112/112 검증(fixture quote 해시 모드) · 112/112
+[PASS] numbers[].raw ⊂ quote 전수 · 150/150
+[PASS] public_excerpt 전 112개 ≤120자 · quote substring · number_claim 은 숫자 raw 포함 · []
+[PASS] fragment_kind 분리: number_claim 93 · supporting_evidence 19 (MVP 57조각: 51·6) · {"number_claim": 93, "supporting_evidence": 19}
+[PASS] supporting_evidence 예: c03-q03b(표 머리글) · c01-q03(설명문) — 숫자 raw 없어도 허용
+[PASS] 120자 초과 quote 7개 · 최대 174자(c03-q01)
+[PASS] citation_status 분포 = answer_level 89 · unresolved 19 · direct_confirmed 1 · none 3 · {"answer_level": 89, "unresolved": 19, "direct_confirmed": 1, "none": 3}
+[PASS] MVP 6사례 57조각: answer_level 42 · unresolved 14 · none 1 · direct_confirmed 0 · {"unresolved": 14, "answer_level": 42, "none": 1}
+[PASS] direct_confirmed 1건 = c06-q06(예비)뿐 · ['c06-q06']
+[PASS] meta.summary.citation_status_counts·mvp6 일치
+[PASS] comparison 분포 = condition_missing 8 · metric_mismatch 3 · aggregate_not_comparison 1 · {"metric_mismatch": 3, "aggregate_not_comparison": 1, "condition_missing": 8}
+[PASS] evidence_class 분포 = insufficient_evidence 8 · confirmed_mismatch 3 · not_comparison 1 · {"confirmed_mismatch": 3, "not_comparison": 1, "insufficient_evidence": 8}
+[PASS] case-10 = condition_missing / insufficient_evidence (표현 차이 보류)
+[PASS] case-08·case-11 = condition_missing / insufficient_evidence · case-09 = metric_mismatch
+[PASS] 5필드 값 {value,status} 구조 · missing_fields 는 5필드 이름만 · []
+[PASS] case-03: 규격 205/55R16 은 spec_tokens 로 분리 · target/population 에 없음
+[PASS] same_basis_confirmed 0건 · ratio/diff/gap 필드 0건
+[PASS] comparison.display = internal_test_only (12사례)
+[PASS] MVP 공개 필드: '다릅니다'·'↔'·'판정' 0건 · []
+[PASS] quick_picks 제목 = MVP headline · 금지어 0건
+[PASS] MVP trace_steps 4단계(question·quote·number·copy)
+[PASS] public_visibility 분포(v2.1 유지): public_mvp 6 · hidden_until_launch 2 · internal_only 1 · method_only 1 · hidden_until_official_check 1 · case_page_only_not_home_video 1 · {"internal_only": 1, "method_only": 1, "public_mvp": 6, "hidden_until_launch": 2, "hidden_until_official_check": 1, "case_page_only_not_home_video": 1}
+[PASS] 47.3 hero=false · status=unverified_primary_source · status_note 가 §6-5 복귀 조건 참조
+[PASS] 공식 대조 순위 status_note: case-09 1순위 · case-10 2순위 · case-08 3순위
+[PASS] data_quality_notes 최신화: 옛 direct_confirmed 기준 삭제 · EvidenceAnchor·fragment_kind·case-10 명시
+[PASS] meta.official_check_priority·toast_copy·schema_ref 일치
+[PASS] meta.corrections corr-01~45 · v2_7_changes_from_v2_6 ≥ 5 · v2_6/v2_5/v2_4 변경표 보존
+[PASS] MVP 카드 #6 제목·부제에 '출처가 없습니다' 0건 · 인용 번호 [1] 문구 존재
+[PASS] 공개 claim 86개
+[PASS] claimId 형식 ^clm_[0-9a-f]{12}$ · 충돌 0 · tagId=claimId · evidenceId 와 분리
+[PASS] claimId = clm_ + sha256(questionId|modelId|metric|value|unitDenominator|quoteSpan)[:12] 재계산 일치 · []
+[PASS] evidenceId 하나에 숫자 여러 개여도 claimId 서로 다름(c08-q06·c09-q01·c10-q01)
+[PASS] 모든 claim: tailPath = /t/{claimId}/ · copySentence 에 경로 꼬리표·출처 텍스트 · tailUrl 필드 0
+[PASS] v2.3 데이터(index·cases)에 자리표시 도메인·절대 꼬리표 URL 0건 (schema 는 금지 규칙으로만 이름을 적는다)
+[PASS] 모든 claim: trackingKeyCanonical = 5필드(questionId|modelId|target|metric|unitDenominator) [+|#n] · 86개 유일 · []
+[PASS] 금호 솔루스 TA21 별칭에 TA21 추가(3개 claim)
+[PASS] 공개 86 claim citationStatus = answer_level 69 · unresolved 17 · direct_confirmed 0 · {"unresolved": 17, "answer_level": 69}
+[PASS] 모든 claim 에 source/user/missing 3분리 + conditionSlots 5필드·상태 5종·userConditions 초기 [] · []
+[PASS] 94,000원 claim: sourceConditions 에 205/55R16·장착비 별도 없음 · 사용자 조건 표현 없음
+[PASS] 스드메 300만 원 claim: 기준 시점(as_of) 2026년 9월은 sourceConditions 에 있고 missingConditions 에 없음
+[PASS] 앵커 242개 · relation 분포 same_sentence 176 · same_row 29 · same_response 17 · same_paragraph 12 · table_header 8 · {"same_paragraph": 12, "same_sentence": 176, "same_row": 29, "table_header": 8, "same_response": 17}
+[PASS] 앵커 role 분포(5필드 이름만): unit_denominator 94 · target 68 · metric 45 · population 30 · as_of 5 · {"target": 68, "metric": 45, "unit_denominator": 94, "population": 30, "as_of": 5}
+[PASS] 앵커 전수(기준 주 242개 · fixture 해시 모드): span·해시·같은 응답·enum·same_sentence 경계·table_header 같은 열·same_row 셀 · []
+[PASS] c10-q01 target 앵커 = same_paragraph(다른 문장) · metric/48㎡ = same_sentence
+[PASS] 표 열 귀속: 371만 원 = 1열 '전국 평균 (2주 기준)' · 478만 원 = 2열 '서울 일반실 평균 (2주 기준)'
+[PASS] 공개 86 claim: citationStatus !== none 인데 거짓 부재 문장 0 · []
+[PASS] 공기청정기 48㎡ 문장: '인용 번호 [1]이 있으나 … 확인하지 못했습니다' · '출처는 … 적혀 있지 않습니다' 없음
+[PASS] 산후조리원 371만 원 문장: '인용 목록은 있으나 이 숫자의 출처는 문장에 표시되지 않았습니다'
+[PASS] 예시 칩 4개 · 상태 정정(ex-tire exact · ex-sdme ambiguous · ex-postpartum exact · ex-air partial)
+[PASS] 예시 4개: evidence 필드·claimId·responseHash·복사문 일치 · 단일 AI 표면 · 조건 3분리 · 절대주소 꼬리표 · []
+[PASS] 예시 교열문 귀속·조건 오류 0: 타이어 55,000/205/55R16 없음 · 스드메 같은 표/298/317/297 없음 · 산후조리원 436/179 없음 · 공기청정기 GPT 비교 없음 · []
+[PASS] ex-sdme-300: candidates 2개(c09-q03·c09-q04) · requires_selection · other_surface_numbers(Claude Haiku 5.5·c09-q01) 분리
+[PASS] ex-air-48: partial_match · metric_confirmation '원문은 사용면적입니다. 같은 뜻으로 쓰셨나요?' · c10-q02 중복 합침 · same_paragraph 대상
+[PASS] ex-postpartum-371: missingConditions 에 조사 시점·모집단 정의 · header_quote c08-q06b
+[PASS] ex-postpartum-371 missingConditions = 기준 시점 + 모집단 정의(민간·공공 포함 여부) · header_quote_quote 일치
+[PASS] ex-tire-94000 header_quote c03-q03b · table_header anchor 2개(metric·unit)
+[PASS] 예시 4개 absenceScope: 조건 부재=response · 출처 부재=quote (공기청정기 [1])
+[PASS] public_index: 6품목·7질문·86 claim · visibility 전부 public
+[PASS] 공개 인덱스 slug 는 공개 허용 7개만 · []
+[PASS] 공개 인덱스에 숨긴 slug·47.3·internal_only 토큰 0건 · []
+[PASS] 공개 인덱스 각 항목에 evidenceId·target·targetAliases·metric·publicExcerpt·visibility 등 필수 필드
+[PASS] 공개 인덱스 publicExcerpt 전부 ≤120자 · visibility public
+[PASS] value_unit_keys 참조 무결성 · '47.3|점' 키 없음
+[PASS] 공개 인덱스에 target_lexicon·generic_target_lexicon·metric_lexicon·surface_names 6개
+[PASS] 공개 인덱스 금지 개인정보·키·이메일·전화 0건
+[PASS] 공개 인덱스에 genrank_api_v2_snapshot_2026-12-27 리터럴 없음
+[PASS] 정적 꼬리표 JSON 86개 = claimId 86개 1:1
+[PASS] 디스크 꼬리표(public/t/*.json) 86개 = claimId 86개 1:1
+[PASS] 꼬리표 86: 주 수 1 이상(1주: 2026-12-27) · 기준 주 present · 과거 주 보존 · 상태 enum 유효 · weekCount=len(weeks) · 최신 상태=마지막 주 · 메모에 영문 코드 0 · evidence 구조 · []
+[PASS] tail_registry.json 86개 = trackingKeyCanonical 1:1 = claimId 86개 보존 · base_week 2026-12-27
+[PASS] tail_status_v2_7.json 86개 = 디스크 꼬리표 latestStatus·weekCount·latestWeek 일치
+[PASS] 공개 인덱스 weekly_tracking 이 실제 주 수와 일치(고정 아님): measured_weeks·week_count·comparison_available·honest_label·status·generated_for_week · {"status": "single_week_measured", "measured_weeks": ["2026-12-27"], "week_count": 1, "comparison_available": false, "honest_label": "측정 시점 고정 기록", "latest_week": "2026-12-27"}
+[PASS] 색인 claim ↔ 꼬리표: 최근 해석 주 evidence 로 갱신(값·발췌·해시·앵커) · 해석 주 없으면 기준 주 값 유지 · claimId·tailPath 불변 · 최초 인용 first* 보존 · []
+[PASS] 색인 value_unit_keys = 색인 claim 값·단위 키로 재구성(주간 값 변경 반영) · set()
+[PASS] numeric_tokens_v2_1.csv(1,256행) 재집계 = 1,256 / all3 17(1.4%) / block 104(8.3%) / 금액 345→7(2.0%)
+[PASS] 역색인 실측 463키 · 다중 질문 키 125(27.0%) · 토큰 788(62.7%) · 463/125/788
+[PASS] index scope: 43질문 · 수치 토큰 있는 질문 41 · 258답변 · 1,256토큰
+[PASS] 꼬리표 파일럿: 4주 연속 질문 2개(토큰 있는 질문 1개) · 12-20→12-27 5/24(20.8%) · caveats 4+ · questions=2 · 5/24
+[PASS] '쿼터 위험 0' 표현 0건(plan·cases·schema·index) · '상한 아님' 명시 · 62.7% ambiguous_match 아님
+[PASS] plan 절 0~15 존재 · []
+[PASS] plan: 'v2.3 → v2.7 변경 매핑표' 절 · '## 6-5. 복귀 조건' 절 존재
+[PASS] plan 필요 키워드·수치·문구 존재 · 누락=[]
+[PASS] plan에 예시 교열문 4개 전문 수록 · []
+[PASS] plan에 47.3 원문 문장 substring 존재
+[PASS] 47.3 원문 문장 ⊂ case-01 quote (fixture 모드: 원문 substring 은 full 모드 검증)
+[PASS] plan에 5필드 backtick 표기 · 판정 순서 19단계 · claimId 공식 · 상태 6종
+[PASS] plan v2.6: 자리표시 도메인 0건 · 절대 꼬리표 URL 0건 · §9-3 앵커 예시에 responseId·responseHash 전 필드
+[PASS] plan: 1.4% 보조 지표 강등 · 62.7% 문구 · 쿼터 정직 표기 · 1/19 이후 문구
+[PASS] plan_v2_7.md 금지 표현·과거 주장 0건 · {}
+[PASS] cases_v2_7 편집 필드 금지 표현·과거 주장 0건 · {}
+[PASS] cases_v2_7 전체 문자열(증거 인용 포함) 금지 토큰 0건 ('5배' 제외 · condition_conflict reason 제외) · {}
+[PASS] '사용자가 확인한 조건' 표현: 편집 예시·복사문·MVP 카드 0건 (schema 금지 규칙에만 존재)
+[PASS] out/ index.html 102개 이상(정적 페이지 107) · out/t/*.json 86개 · index.html=103
+[PASS] sitemap.xml 102 URL · 꼬리표 86 · 숨긴 사례 0 · noindex 없음
+[PASS] 테스트 출력: Tests 241 passed (전원 통과 · 241건 ≥ 213) · Test Files 5 passed (≥5) · tracking·observe 테스트 포함
+[PASS] 빌드 출력: Generating static pages (107/107) · Exporting (2/2) · BUILD GUARD: PASS · 에러 없음
+[PASS] UI 검증 출력: 39/39 checks PASS (≥36) · 스크린샷 19장 · 콘솔 오류 0
+[PASS] 개인정보 grep 출력: PRIVACY CHECK: PASS
+[PASS] README·LICENSE·workflow·fetch 스크립트 필수 내용(cron 0 18 * * 0 · workflow_dispatch · Secret · 429/Retry-After · MIT+데이터 고지 · v2.6 · basePath)
+[PASS] deploy.yml(푸시 트리거 배포 워크플로) 존재: push main · vars.SITE_URL·BASE_PATH · check_public_repo · deploy-pages
+[PASS] workflow v2.6: WEEK 하드코딩 제거 · resolve_week · build→update→verify 순서 · check_public_repo · vars.SITE_URL·BASE_PATH
+[PASS] v2.6 스크립트·모듈·contract 존재(observe.mjs · check_public_repo · deploy.yml · resolve_week · tracking.mjs · fixtures · og.png)
+[PASS] 치명 #3: contract/api_scan/results 없음(.gitignore 포함) · contract/ 에 response_text 필드 0건 · fixture(해시·span·발췌) 존재 · []
+[PASS] check_privacy: contract·docs·tests 검사 · response_text 필드 검사 · api_scan/results 존재 시 실패
+[PASS] 치명 #2 코드: fetch_snapshot 이 응답 전체 includes 를 쓰지 않고 observeResponse 를 쓴다 · 관측 목록 빈 배열→not_checked · updateIndexFromTags 존재 · trackingKey 5필드
+[PASS] 높음 코드: site.ts resolveSiteConfig·withBasePath · assertHonestCopy 사용자 조건 전용 검사 · CopyButton persistText 제거 · ClaimCopyBlock persistText 미전달 · t 페이지 claimSnapshot 우선
+[PASS] 높음 코드: assertHonestCopy 는 사용자 조건 문장을 붙이기 전 문장에만 적용 · compact(짧게 복사) 지원
+[PASS] 높음 코드: 거짓 부재 변형(미기재·미상·불명·밝히지 않·알 수 없) 차단
+[PASS] v2.3/v2.6 화면 정직 표기: t 페이지 HTML 에 weekly_tracking.honest_label(1주:'측정 시점 고정 기록'·2주+: '주간 생존 기록') · measuredWeek 실제 주 · 열거형 not_checked 본문 0 · 1주일 때 미래 주 0 · honest=측정 시점 고정 기록 wk=1
+[PASS] out/ 전체에 자리표시 도메인 0건 · 절대 꼬리표 URL 은 설정된 배포 주소(siteUrl()) 아래만 · 로컬 빌드는 0건 (경로만 저장 · siteUrl 조립) · ([], [])
+[PASS] v2.3 이전 데이터 파일(src/data/public_index_v2_3.json 등) 미포함 · CHANGELOG v0.2.4
+[PASS] 앱 공개 cases: MVP 6사례만 · editor_examples 4개 · 숨긴 사례 0
+[PASS] 앱 src·public·out 개인정보·키 0건 · []
+[PASS] 앱 데이터·공개 산출물에 숨긴 사례 토큰 0건(47.3·항공사·심리상담·웨딩홀·internal_only 등) · []
+[PASS] 앱 src·public·out 이메일·전화 0건 · []
+[PASS] 데이터 산출물(plan·cases·index·schema) 개인정보·키 0건 · 이메일/전화 0건 · {}
+[PASS] 데이터 빌드·검증 스크립트에 네트워크 호출 코드 0건(추가 API 0회) · {}
+[PASS] 2주 합성 E2E 출력(scripts/e2e_weekly.mjs): 2주·3주 반영·verify ALL PASS·과거 주 보존 확인
+[PASS] E2E 스크립트 존재(scripts/e2e_weekly.mjs) · fixture 로 fetch_snapshot 실행
+[PASS] v2.6 보안: 검사 스크립트(check_privacy·check_public_repo·privacy_tokens·verify·build)에 개인정보 토큰 리터럴 0건 · 하드코딩 배열 0 · 로더 import · {}
+[PASS] v2.6 보안: .gitignore 에 .local/ · 토큰 로더가 PRIVATE_TOKENS·PRIVACY_TOKENS_FILE·.local/privacy_tokens.json 순서로 읽고 없으면 안내(exit 1)
+[PASS] v2.6 보안: check_public_repo 가 git ls-files --cached --others 로 미추적 새 파일 포함 · check_privacy 에 자기 파일 예외 없음
+[PASS] v2.6 보안: privacy_output 에 토큰 출처만 출력(토큰 값 0) · scanned files
+[PASS] v2.6 치명 #2 코드: matcher — 별칭 경계·다른 제품·추세·범위(이내·부터)·한정어(할인)·한글 수량·기간·값 부정 귀속·복수 모집단 전부 일치
+[PASS] v2.6 치명 #2 코드: normalize — 원문 위치 지도(map) span · SINGLE_BODY · 금액 앞 경계 영문·숫자·소수점만(old 가-힣 경계 제거) · 약·총·₩ 접두어
+[PASS] v2.6 높음: labels.ts REASON_LABEL 에 v2.4 누락 5종 + v2.6 2종 라벨
+[PASS] v2.6 schema match_reasons 에 other_target_needs_confirmation·trend_needs_confirmation 포함
+[PASS] v2.6 치명 #3 코드: observe — 절·셀 귀속 · 표 머리글 같은 열 · 캡션 대상 · 부정 값 · 약한 관측 영문 모델명 차단 · 조건은 값 문장에서만 · missingConditions
+[PASS] v2.7 치명 #2 코드: tracking — 확인되지 않은 조건·분모·지표 null·갱신 초기화 · metric·unitDenominator 갱신 · conditionAbsenceSentence 재생성 · originalClaim
+[PASS] v2.6 치명 #3 코드: fetch_snapshot — status 실패는 텍스트가 있어도 failed · allTags 전달 · extractor v2.6
+[PASS] v2.6 높음 c09-q09: 원문 '약 87만 원' 저장 값 870000 · valueKey 870000~1420000|원 · claimId 공식 재계산 · 880000 잔존 0
+[PASS] v2.7 데이터: meta v2_7_changes_from_v2_6 ≥ 5 · corr-34~45 보존 · meta.corrections 마지막 corr-45
+[PASS] v2.6 높음 CI: 기준 주 fixture 존재 · schema.test full/fixture 두 모드(RAW_OK·public_evidence_fixtures) · 운영 데이터 계약 테스트 분리
+[PASS] v2.7 높음 CI: weekly 워크플로 순서 build→update→npm test→privacy→public→build→(privacy→public 재검사)→verify→git add→public 재검사 · PRIVATE_TOKENS Secret
+[PASS] v2.7 높음 CI: deploy 워크플로 테스트→privacy→public→build→(빌드 후 privacy·public 재검사)→verify 순서 · PRIVATE_TOKENS Secret
+[PASS] v2.6 높음 E2E: e2e_weekly 가 갱신 뒤 npm test·check:privacy·check_public_repo·npm run build·verify + node_modules symlink 실행
+[PASS] v2.6 높음 E2E 산출물: 갱신 뒤 npm test·check_public_repo·npm run build·verify PASS 기록 · S (미추적 새 파일 포함) [PASS] week3 npm run build PASS (정적 export + BUILD GUARD) [PASS] week3 verify_v2_7.py ALL PASS  E2E WEEKLY: PASS (week2 · week3 · idempotent · npm test·privacy·public·build·verify ×2) 
+[PASS] v2.7 plan: §0-0 v2.7 한눈에 · §0-1 v2.6 한눈에 · 개인정보 토큰 제거·exact 변형·주간 귀속·c09-q09·CI 범위 절
+[PASS] v2.6 치명1: 후보(value_changed) 분기도 조건 검사 · missingConditions 기록 · 표 조건은 같은 열 머리글만(headerCells.join 제거) · 원문 위치 지도 앵커
+[PASS] v2.6 치명1: 관측기 의미 규칙(수량·기간·범위·다른 지표·다른 제품 브랜드/모델명·복수 값 ambiguous·머리글 동의어 그룹)
+[PASS] v2.6 치명2: 금액 앞 경계 = 영문·숫자·소수점만(normalize·observe 공통) · 약·총·₩ 접두어 · 복합 범위 · 쉼표 조각 금지
+[PASS] v2.6 치명2: 매처 대상 귀속(다른 제품 실명·모델명·브랜드·AI 이름 별칭) · 한정어(쿠폰 적용가·특실) · 불특정 수량(두세 개) · 최소/넘습니다 · 과거 시점 · 충돌 값 진술(conflicting_value_needs_confirmation)
+[PASS] v2.7 치명1: original_value_unit_keys·firstRawNumber·firstValueKey·methodology_by_week · lookupClaims current/original 분리 · 값·단위 키 재검사 · citationSentenceFor 실제 인용 번호 · sentenceCore '적었습니다'
+[PASS] v2.6 치명3: 기준 주 색인 original_value_unit_keys == value_unit_keys · claim.first* 필드 없음(기준 주) · methodology_by_week {2026-12-27: 7.3}
+[PASS] v2.7 높음: README API 경로 표(/runs · /questions/{slug}/results) · docs/data-provenance v2.7(verify_v2_7·241) · 구버전 verify_v2_4 참조 0
+[PASS] v2.7 높음: check_public_repo .svg 포함 · git toplevel 기준 스테이징 blob · blob 읽기 실패 오류 · 환경변수 이름 참조 분리 · out/ 검사 · privacy_tokens 공백 구분 · env-ref 허용 목록에 resolve_week.mjs
+[PASS] v2.7 높음: 전 페이지 푸터 v0.2.7·스냅샷 v2.7 · 스크린샷 검사 39/39 · 콘솔 오류 0 · 방법론 corr-34~44
+[PASS] v2.7 치명1: lookupClaims 가 현재 키에서 값·단위 키 일치를 재검사하고, 최초 인용 키는 origin:'original' + claim.originalClaim(claimSnapshot) 로 돌려준다 · 최초 인용 입력은 value_changed_since_first partial
+[PASS] v2.7 치명1: citationSentenceFor(status, citationNumbers) — 실제 인용 번호 [n] 사용, 번호 없으면 중립 문구 · [1] 하드코딩 제거 · evidence.citationNumbers 기록
+[PASS] v2.7 치명1: 사례 페이지가 methodology_by_week[그 주] · 최초 인용 원본(originalClaim) · public_excerpt(120자 계약)를 렌더
+[PASS] v2.7 치명2: observe condLabels 에 분모·지표 핵심어 포함 · headerCells.join 제거 · 절 간 상충 값 ambiguous · 면적 동의어 분리
+[PASS] v2.7 치명2: tracking metricAfterMissing·unitDenominatorAfterMissing — 사라진 분모·지표 라벨을 metric·metricKey·metricAliases·unitDenominator·sourceConditions 에서 갱신 · conditionAbsenceSentence 에 라벨
+[PASS] v2.7 치명3: matcher 문맥 극성(오해·사실과 다르·가짜·안 됩니다) · 주어 귀속(otherSubjectSignal) · 다른 AI 화자 · 정식 표면명 제거 · claimHasApprox · 다음 절 충돌 · 배달비·마사지·네 바퀴·장착 포함
+[PASS] v2.7 치명3: 전각 숫자 정규화(normalize·observe 공통) · '수준' 어림 인정(APPROX_WORDS)
+[PASS] v2.7 높음: schema match_reasons·labels 에 value_changed_since_first 포함 · schema observation_contract 에 condition_labels·cross_clause_conflict · index_update_contract original_vs_latest
+[PASS] v2.7 높음: docs/official-source-checks.md 에 구 schema_v2_3.json 참조 0 · privacy_output 파일 수 == data-provenance 파일 수 · /method 1단계 회귀 문구 정리
+[PASS] v2.7 높음: verify_v2_7.py 라벨 schema_version = 2.7 · package.json 0.2.7 · footer v0.2.7 · 스냅샷 v2.7 · test 241건 · tests=241
+
+==== SUMMARY ====
+checks: 198/198 PASS
+cases: 12 · quotes: 112 · claims_public: 86 · anchors: 242 · tail_tags: 86
+citation_status(112): {"answer_level": 89, "unresolved": 19, "direct_confirmed": 1, "none": 3}
+citation_status(MVP57): {"unresolved": 14, "answer_level": 42, "none": 1} · claims86: {"unresolved": 17, "answer_level": 69}
+comparison: {"metric_mismatch": 3, "aggregate_not_comparison": 1, "condition_missing": 8} · evidence_class: {"confirmed_mismatch": 3, "not_comparison": 1, "insufficient_evidence": 8}
+fragment_kind(112): {"number_claim": 93, "supporting_evidence": 19} · MVP57: {"number_claim": 51, "supporting_evidence": 6}
+anchors: 242 · relations {"same_paragraph": 12, "same_sentence": 176, "same_row": 29, "table_header": 8, "same_response": 17} · roles {"target": 68, "metric": 45, "unit_denominator": 94, "population": 30, "as_of": 5}
+app: static index.html 103 · sitemap 102 · tests 241 · UI 39/39 · screenshots 19 · e2e=PASS
+forbidden: plan 0 · cases editorial 0 · cases full 0
+RESULT: ALL PASS

@@ -1,0 +1,782 @@
+{
+  "schema_version": "2.7",
+  "generated_for_week": "2026-12-27",
+  "base_week": "2026-12-27",
+  "policy": "trackingKeyCanonical(questionId|modelId|target|metric|unitDenominator) → claimId. 기존 claimId 86개 보존. 새 주차는 여기서 찾고 없으면 새로 발급한다.",
+  "entries": {
+    "2a4e1977-d9d0-458a-b4a2-78af2d37b555|serpapi/naver-ai-mode|금호 솔루스 TA21|검색 상품 가격|원/개": {
+      "claimId": "clm_442f6536dfdc",
+      "firstSeenWeek": "2026-12-27",
+      "lastSeenWeek": "2026-12-27",
+      "target": "금호 솔루스 TA21",
+      "metric": "검색 상품 가격",
+      "modelId": "serpapi/naver-ai-mode",
+      "questionId": "2a4e1977-d9d0-458a-b4a2-78af2d37b555"
+    },
+    "2a4e1977-d9d0-458a-b4a2-78af2d37b555|serpapi/naver-ai-mode|금호 솔루스 TA21|상품 가격 (단일값)|원/개": {
+      "claimId": "clm_72bc10c00c12",
+      "firstSeenWeek": "2026-12-27",
+      "lastSeenWeek": "2026-12-27",
+      "target": "금호 솔루스 TA21",
+      "metric": "상품 가격 (단일값)",
+      "modelId": "serpapi/naver-ai-mode",
+      "questionId": "2a4e1977-d9d0-458a-b4a2-78af2d37b555"
+    },
+    "2a4e1977-d9d0-458a-b4a2-78af2d37b555|serpapi/naver-ai-overview|금호 솔루스 TA21|가격대 (개당)|원/개": {
+      "claimId": "clm_4885d96a611b",
+      "firstSeenWeek": "2026-12-27",
+      "lastSeenWeek": "2026-12-27",
+      "target": "금호 솔루스 TA21",
+      "metric": "가격대 (개당)",
+      "modelId": "serpapi/naver-ai-overview",
+      "questionId": "2a4e1977-d9d0-458a-b4a2-78af2d37b555"
+    },
+    "2a4e1977-d9d0-458a-b4a2-78af2d37b555|anthropic/claude-haiku-5.5|금호 마제스티9|개당 가격대 (225/60R17 기준)|원/개": {
+      "claimId": "clm_b9273b8c145a",
+      "firstSeenWeek": "2026-12-27",
+      "lastSeenWeek": "2026-12-27",
+      "target": "금호 마제스티9",
+      "metric": "개당 가격대 (225/60R17 기준)",
+      "modelId": "anthropic/claude-haiku-5.5",
+      "questionId": "2a4e1977-d9d0-458a-b4a2-78af2d37b555"
+    },
+    "2a4e1977-d9d0-458a-b4a2-78af2d37b555|anthropic/claude-haiku-5.5|넥센 엔프리즈 AH8|개당 가격대 (225/60R17 기준)|원/개": {
+      "claimId": "clm_66af27cdd851",
+      "firstSeenWeek": "2026-12-27",
+      "lastSeenWeek": "2026-12-27",
+      "target": "넥센 엔프리즈 AH8",
+      "metric": "개당 가격대 (225/60R17 기준)",
+      "modelId": "anthropic/claude-haiku-5.5",
+      "questionId": "2a4e1977-d9d0-458a-b4a2-78af2d37b555"
+    },
+    "2a4e1977-d9d0-458a-b4a2-78af2d37b555|serpapi/google-ai-overview|금호 솔루스 어드밴스 TA51+|최저가 대비 본당 추가 금액|원/본": {
+      "claimId": "clm_c525ee6d4181",
+      "firstSeenWeek": "2026-12-27",
+      "lastSeenWeek": "2026-12-27",
+      "target": "금호 솔루스 어드밴스 TA51+",
+      "metric": "최저가 대비 본당 추가 금액",
+      "modelId": "serpapi/google-ai-overview",
+      "questionId": "2a4e1977-d9d0-458a-b4a2-78af2d37b555"
+    },
+    "35d743d6-28fe-4913-842f-015efc4c60f2|openai/gpt-6-luna|원룸 이사 단순 용달|평균 (숨고 최근 거래)|원/건": {
+      "claimId": "clm_576aeec84773",
+      "firstSeenWeek": "2026-12-27",
+      "lastSeenWeek": "2026-12-27",
+      "target": "원룸 이사 단순 용달",
+      "metric": "평균 (숨고 최근 거래)",
+      "modelId": "openai/gpt-6-luna",
+      "questionId": "35d743d6-28fe-4913-842f-015efc4c60f2"
+    },
+    "35d743d6-28fe-4913-842f-015efc4c60f2|openai/gpt-6-luna|원룸 이사 일반이사(운반 포함)|평균 (숨고 최근 거래)|원/건": {
+      "claimId": "clm_0dcea6658f7a",
+      "firstSeenWeek": "2026-12-27",
+      "lastSeenWeek": "2026-12-27",
+      "target": "원룸 이사 일반이사(운반 포함)",
+      "metric": "평균 (숨고 최근 거래)",
+      "modelId": "openai/gpt-6-luna",
+      "questionId": "35d743d6-28fe-4913-842f-015efc4c60f2"
+    },
+    "35d743d6-28fe-4913-842f-015efc4c60f2|anthropic/claude-haiku-5.5|원룸 이사 일반이사|1톤 기준 일반 이사 가격|원/건": {
+      "claimId": "clm_69aee47de08e",
+      "firstSeenWeek": "2026-12-27",
+      "lastSeenWeek": "2026-12-27",
+      "target": "원룸 이사 일반이사",
+      "metric": "1톤 기준 일반 이사 가격",
+      "modelId": "anthropic/claude-haiku-5.5",
+      "questionId": "35d743d6-28fe-4913-842f-015efc4c60f2"
+    },
+    "35d743d6-28fe-4913-842f-015efc4c60f2|anthropic/claude-haiku-5.5|원룸 이사 반포장이사|1톤 기준 반포장이사 가격|원/건": {
+      "claimId": "clm_f5bfd51b68db",
+      "firstSeenWeek": "2026-12-27",
+      "lastSeenWeek": "2026-12-27",
+      "target": "원룸 이사 반포장이사",
+      "metric": "1톤 기준 반포장이사 가격",
+      "modelId": "anthropic/claude-haiku-5.5",
+      "questionId": "35d743d6-28fe-4913-842f-015efc4c60f2"
+    },
+    "35d743d6-28fe-4913-842f-015efc4c60f2|anthropic/claude-haiku-5.5|원룸 이사 포장이사|1톤 기준 포장이사 가격|원/건": {
+      "claimId": "clm_3a6c3c1605c5",
+      "firstSeenWeek": "2026-12-27",
+      "lastSeenWeek": "2026-12-27",
+      "target": "원룸 이사 포장이사",
+      "metric": "1톤 기준 포장이사 가격",
+      "modelId": "anthropic/claude-haiku-5.5",
+      "questionId": "35d743d6-28fe-4913-842f-015efc4c60f2"
+    },
+    "35d743d6-28fe-4913-842f-015efc4c60f2|anthropic/claude-haiku-5.5|원룸 이사 단순 용달|단순 용달 가격대(다른 자료)|원/건": {
+      "claimId": "clm_f055eb5350ea",
+      "firstSeenWeek": "2026-12-27",
+      "lastSeenWeek": "2026-12-27",
+      "target": "원룸 이사 단순 용달",
+      "metric": "단순 용달 가격대(다른 자료)",
+      "modelId": "anthropic/claude-haiku-5.5",
+      "questionId": "35d743d6-28fe-4913-842f-015efc4c60f2"
+    },
+    "35d743d6-28fe-4913-842f-015efc4c60f2|anthropic/claude-haiku-5.5|원룸 이사 일반이사|일반이사 가격대(다른 자료)|원/건": {
+      "claimId": "clm_0278d9e63308",
+      "firstSeenWeek": "2026-12-27",
+      "lastSeenWeek": "2026-12-27",
+      "target": "원룸 이사 일반이사",
+      "metric": "일반이사 가격대(다른 자료)",
+      "modelId": "anthropic/claude-haiku-5.5",
+      "questionId": "35d743d6-28fe-4913-842f-015efc4c60f2"
+    },
+    "35d743d6-28fe-4913-842f-015efc4c60f2|anthropic/claude-haiku-5.5|원룸 이사 반포장이사|반포장 가격대(다른 자료)|원/건": {
+      "claimId": "clm_963d1193c348",
+      "firstSeenWeek": "2026-12-27",
+      "lastSeenWeek": "2026-12-27",
+      "target": "원룸 이사 반포장이사",
+      "metric": "반포장 가격대(다른 자료)",
+      "modelId": "anthropic/claude-haiku-5.5",
+      "questionId": "35d743d6-28fe-4913-842f-015efc4c60f2"
+    },
+    "35d743d6-28fe-4913-842f-015efc4c60f2|anthropic/claude-haiku-5.5|원룸 이사 포장이사|포장이사 가격(다른 자료)|원/건": {
+      "claimId": "clm_ba66c5469215",
+      "firstSeenWeek": "2026-12-27",
+      "lastSeenWeek": "2026-12-27",
+      "target": "원룸 이사 포장이사",
+      "metric": "포장이사 가격(다른 자료)",
+      "modelId": "anthropic/claude-haiku-5.5",
+      "questionId": "35d743d6-28fe-4913-842f-015efc4c60f2"
+    },
+    "35d743d6-28fe-4913-842f-015efc4c60f2|anthropic/claude-haiku-5.5|원룸 이사 포장이사|수도권 원룸 포장이사 시세|원/건": {
+      "claimId": "clm_4475c7dc47cb",
+      "firstSeenWeek": "2026-12-27",
+      "lastSeenWeek": "2026-12-27",
+      "target": "원룸 이사 포장이사",
+      "metric": "수도권 원룸 포장이사 시세",
+      "modelId": "anthropic/claude-haiku-5.5",
+      "questionId": "35d743d6-28fe-4913-842f-015efc4c60f2"
+    },
+    "35d743d6-28fe-4913-842f-015efc4c60f2|serpapi/google-ai-overview|원룸 이사 (1톤 트럭)|10km 이내 평일 가격대|원/건": {
+      "claimId": "clm_e721ac3c45ef",
+      "firstSeenWeek": "2026-12-27",
+      "lastSeenWeek": "2026-12-27",
+      "target": "원룸 이사 (1톤 트럭)",
+      "metric": "10km 이내 평일 가격대",
+      "modelId": "serpapi/google-ai-overview",
+      "questionId": "35d743d6-28fe-4913-842f-015efc4c60f2"
+    },
+    "35d743d6-28fe-4913-842f-015efc4c60f2|serpapi/google-ai-overview|원룸 이사 (1톤 트럭)|10km 이내 주말·성수기 가격대|원/건": {
+      "claimId": "clm_1589ff581443",
+      "firstSeenWeek": "2026-12-27",
+      "lastSeenWeek": "2026-12-27",
+      "target": "원룸 이사 (1톤 트럭)",
+      "metric": "10km 이내 주말·성수기 가격대",
+      "modelId": "serpapi/google-ai-overview",
+      "questionId": "35d743d6-28fe-4913-842f-015efc4c60f2"
+    },
+    "35d743d6-28fe-4913-842f-015efc4c60f2|serpapi/google-ai-overview|원룸 이사|평균 (숨고)|원/건": {
+      "claimId": "clm_3a27b6ecc7a0",
+      "firstSeenWeek": "2026-12-27",
+      "lastSeenWeek": "2026-12-27",
+      "target": "원룸 이사",
+      "metric": "평균 (숨고)",
+      "modelId": "serpapi/google-ai-overview",
+      "questionId": "35d743d6-28fe-4913-842f-015efc4c60f2"
+    },
+    "35d743d6-28fe-4913-842f-015efc4c60f2|serpapi/google-ai-overview|원룸 이사|최저가 (숨고)|원/건": {
+      "claimId": "clm_f8deb7e70e1c",
+      "firstSeenWeek": "2026-12-27",
+      "lastSeenWeek": "2026-12-27",
+      "target": "원룸 이사",
+      "metric": "최저가 (숨고)",
+      "modelId": "serpapi/google-ai-overview",
+      "questionId": "35d743d6-28fe-4913-842f-015efc4c60f2"
+    },
+    "35d743d6-28fe-4913-842f-015efc4c60f2|serpapi/google-ai-overview|원룸 이사|견적 범위 (미소)|원/건": {
+      "claimId": "clm_78863e04d7a0",
+      "firstSeenWeek": "2026-12-27",
+      "lastSeenWeek": "2026-12-27",
+      "target": "원룸 이사",
+      "metric": "견적 범위 (미소)",
+      "modelId": "serpapi/google-ai-overview",
+      "questionId": "35d743d6-28fe-4913-842f-015efc4c60f2"
+    },
+    "35d743d6-28fe-4913-842f-015efc4c60f2|serpapi/naver-ai-mode|소형 이사 운전만 맡기는 서비스|시작가|원/건": {
+      "claimId": "clm_b400b525f7a5",
+      "firstSeenWeek": "2026-12-27",
+      "lastSeenWeek": "2026-12-27",
+      "target": "소형 이사 운전만 맡기는 서비스",
+      "metric": "시작가",
+      "modelId": "serpapi/naver-ai-mode",
+      "questionId": "35d743d6-28fe-4913-842f-015efc4c60f2"
+    },
+    "35d743d6-28fe-4913-842f-015efc4c60f2|serpapi/naver-ai-mode|일반이사|1톤 기준 시작가|원/건": {
+      "claimId": "clm_9c30f19fad6a",
+      "firstSeenWeek": "2026-12-27",
+      "lastSeenWeek": "2026-12-27",
+      "target": "일반이사",
+      "metric": "1톤 기준 시작가",
+      "modelId": "serpapi/naver-ai-mode",
+      "questionId": "35d743d6-28fe-4913-842f-015efc4c60f2"
+    },
+    "35d743d6-28fe-4913-842f-015efc4c60f2|serpapi/naver-ai-mode|반포장이사|1톤 기준 가격대|원/건": {
+      "claimId": "clm_c56b513034a4",
+      "firstSeenWeek": "2026-12-27",
+      "lastSeenWeek": "2026-12-27",
+      "target": "반포장이사",
+      "metric": "1톤 기준 가격대",
+      "modelId": "serpapi/naver-ai-mode",
+      "questionId": "35d743d6-28fe-4913-842f-015efc4c60f2"
+    },
+    "35d743d6-28fe-4913-842f-015efc4c60f2|serpapi/naver-ai-mode|포장이사|1톤 기준 시작가|원/건": {
+      "claimId": "clm_4c7bff52889c",
+      "firstSeenWeek": "2026-12-27",
+      "lastSeenWeek": "2026-12-27",
+      "target": "포장이사",
+      "metric": "1톤 기준 시작가",
+      "modelId": "serpapi/naver-ai-mode",
+      "questionId": "35d743d6-28fe-4913-842f-015efc4c60f2"
+    },
+    "35d743d6-28fe-4913-842f-015efc4c60f2|serpapi/naver-ai-overview|원룸 이사|포장이사-반포장이사 차이|원": {
+      "claimId": "clm_6538d54f57d8",
+      "firstSeenWeek": "2026-12-27",
+      "lastSeenWeek": "2026-12-27",
+      "target": "원룸 이사",
+      "metric": "포장이사-반포장이사 차이",
+      "modelId": "serpapi/naver-ai-overview",
+      "questionId": "35d743d6-28fe-4913-842f-015efc4c60f2"
+    },
+    "35d743d6-28fe-4913-842f-015efc4c60f2|google/gemini-3.5-flash-lite|용달이사|1톤 기준 시작가|원/건": {
+      "claimId": "clm_2985300d49e7",
+      "firstSeenWeek": "2026-12-27",
+      "lastSeenWeek": "2026-12-27",
+      "target": "용달이사",
+      "metric": "1톤 기준 시작가",
+      "modelId": "google/gemini-3.5-flash-lite",
+      "questionId": "35d743d6-28fe-4913-842f-015efc4c60f2"
+    },
+    "399f3737-d6ec-487e-9a97-683bc23fac1b|anthropic/claude-haiku-5.5|아파트 인테리어 기본형|평당 단가 (기본형)|원/평": {
+      "claimId": "clm_8c302055c97f",
+      "firstSeenWeek": "2026-12-27",
+      "lastSeenWeek": "2026-12-27",
+      "target": "아파트 인테리어 기본형",
+      "metric": "평당 단가 (기본형)",
+      "modelId": "anthropic/claude-haiku-5.5",
+      "questionId": "399f3737-d6ec-487e-9a97-683bc23fac1b"
+    },
+    "399f3737-d6ec-487e-9a97-683bc23fac1b|anthropic/claude-haiku-5.5|아파트 인테리어 중급형|평당 단가 (중급형)|원/평": {
+      "claimId": "clm_5bae38abd62a",
+      "firstSeenWeek": "2026-12-27",
+      "lastSeenWeek": "2026-12-27",
+      "target": "아파트 인테리어 중급형",
+      "metric": "평당 단가 (중급형)",
+      "modelId": "anthropic/claude-haiku-5.5",
+      "questionId": "399f3737-d6ec-487e-9a97-683bc23fac1b"
+    },
+    "399f3737-d6ec-487e-9a97-683bc23fac1b|anthropic/claude-haiku-5.5|아파트 인테리어 고급형|평당 단가 (고급형)|원/평": {
+      "claimId": "clm_99d412a0045f",
+      "firstSeenWeek": "2026-12-27",
+      "lastSeenWeek": "2026-12-27",
+      "target": "아파트 인테리어 고급형",
+      "metric": "평당 단가 (고급형)",
+      "modelId": "anthropic/claude-haiku-5.5",
+      "questionId": "399f3737-d6ec-487e-9a97-683bc23fac1b"
+    },
+    "399f3737-d6ec-487e-9a97-683bc23fac1b|anthropic/claude-haiku-5.5|아파트 인테리어 프리미엄|평당 단가 (프리미엄)|원/평": {
+      "claimId": "clm_6ecf45bffb70",
+      "firstSeenWeek": "2026-12-27",
+      "lastSeenWeek": "2026-12-27",
+      "target": "아파트 인테리어 프리미엄",
+      "metric": "평당 단가 (프리미엄)",
+      "modelId": "anthropic/claude-haiku-5.5",
+      "questionId": "399f3737-d6ec-487e-9a97-683bc23fac1b"
+    },
+    "399f3737-d6ec-487e-9a97-683bc23fac1b|anthropic/claude-haiku-5.5|아파트 인테리어 올수리(턴키)|평당 단가 (올수리·턴키)|원/평": {
+      "claimId": "clm_06a27ceab38d",
+      "firstSeenWeek": "2026-12-27",
+      "lastSeenWeek": "2026-12-27",
+      "target": "아파트 인테리어 올수리(턴키)",
+      "metric": "평당 단가 (올수리·턴키)",
+      "modelId": "anthropic/claude-haiku-5.5",
+      "questionId": "399f3737-d6ec-487e-9a97-683bc23fac1b"
+    },
+    "399f3737-d6ec-487e-9a97-683bc23fac1b|google/gemini-3.5-flash-lite|아파트 인테리어 기본형/가성비(올수리)|평당 단가 (기본형/가성비)|원/평": {
+      "claimId": "clm_096be62cbc8f",
+      "firstSeenWeek": "2026-12-27",
+      "lastSeenWeek": "2026-12-27",
+      "target": "아파트 인테리어 기본형/가성비(올수리)",
+      "metric": "평당 단가 (기본형/가성비)",
+      "modelId": "google/gemini-3.5-flash-lite",
+      "questionId": "399f3737-d6ec-487e-9a97-683bc23fac1b"
+    },
+    "399f3737-d6ec-487e-9a97-683bc23fac1b|google/gemini-3.5-flash-lite|아파트 인테리어 표준형(올수리)|평당 단가 (표준형)|원/평": {
+      "claimId": "clm_d96e99fcef49",
+      "firstSeenWeek": "2026-12-27",
+      "lastSeenWeek": "2026-12-27",
+      "target": "아파트 인테리어 표준형(올수리)",
+      "metric": "평당 단가 (표준형)",
+      "modelId": "google/gemini-3.5-flash-lite",
+      "questionId": "399f3737-d6ec-487e-9a97-683bc23fac1b"
+    },
+    "399f3737-d6ec-487e-9a97-683bc23fac1b|google/gemini-3.5-flash-lite|아파트 인테리어 고급형(올수리)|평당 단가 (고급형·올수리)|원/평": {
+      "claimId": "clm_f25a49de371c",
+      "firstSeenWeek": "2026-12-27",
+      "lastSeenWeek": "2026-12-27",
+      "target": "아파트 인테리어 고급형(올수리)",
+      "metric": "평당 단가 (고급형·올수리)",
+      "modelId": "google/gemini-3.5-flash-lite",
+      "questionId": "399f3737-d6ec-487e-9a97-683bc23fac1b"
+    },
+    "399f3737-d6ec-487e-9a97-683bc23fac1b|openai/gpt-6-luna|아파트 인테리어 32평 베이직|평당 단가 (베이직)|원/평": {
+      "claimId": "clm_1fae5bc6e4b2",
+      "firstSeenWeek": "2026-12-27",
+      "lastSeenWeek": "2026-12-27",
+      "target": "아파트 인테리어 32평 베이직",
+      "metric": "평당 단가 (베이직)",
+      "modelId": "openai/gpt-6-luna",
+      "questionId": "399f3737-d6ec-487e-9a97-683bc23fac1b"
+    },
+    "399f3737-d6ec-487e-9a97-683bc23fac1b|openai/gpt-6-luna|아파트 인테리어 마감 중심 공사|평당 단가 (마감 중심)|원/평": {
+      "claimId": "clm_1586d8cf3444",
+      "firstSeenWeek": "2026-12-27",
+      "lastSeenWeek": "2026-12-27",
+      "target": "아파트 인테리어 마감 중심 공사",
+      "metric": "평당 단가 (마감 중심)",
+      "modelId": "openai/gpt-6-luna",
+      "questionId": "399f3737-d6ec-487e-9a97-683bc23fac1b"
+    },
+    "399f3737-d6ec-487e-9a97-683bc23fac1b|serpapi/google-ai-overview|아파트 인테리어 부분/실속형|평당 단가 (부분·실속형)|원/평": {
+      "claimId": "clm_671f26b16c41",
+      "firstSeenWeek": "2026-12-27",
+      "lastSeenWeek": "2026-12-27",
+      "target": "아파트 인테리어 부분/실속형",
+      "metric": "평당 단가 (부분·실속형)",
+      "modelId": "serpapi/google-ai-overview",
+      "questionId": "399f3737-d6ec-487e-9a97-683bc23fac1b"
+    },
+    "399f3737-d6ec-487e-9a97-683bc23fac1b|serpapi/google-ai-overview|아파트 인테리어 표준 전체 올수리|평당 단가 (표준 전체 올수리)|원/평": {
+      "claimId": "clm_da20403f80cc",
+      "firstSeenWeek": "2026-12-27",
+      "lastSeenWeek": "2026-12-27",
+      "target": "아파트 인테리어 표준 전체 올수리",
+      "metric": "평당 단가 (표준 전체 올수리)",
+      "modelId": "serpapi/google-ai-overview",
+      "questionId": "399f3737-d6ec-487e-9a97-683bc23fac1b"
+    },
+    "399f3737-d6ec-487e-9a97-683bc23fac1b|serpapi/google-ai-overview|아파트 인테리어 구조변경/확장형|평당 단가 (구조변경·확장형)|원/평": {
+      "claimId": "clm_3d404a388ccc",
+      "firstSeenWeek": "2026-12-27",
+      "lastSeenWeek": "2026-12-27",
+      "target": "아파트 인테리어 구조변경/확장형",
+      "metric": "평당 단가 (구조변경·확장형)",
+      "modelId": "serpapi/google-ai-overview",
+      "questionId": "399f3737-d6ec-487e-9a97-683bc23fac1b"
+    },
+    "399f3737-d6ec-487e-9a97-683bc23fac1b|serpapi/naver-ai-overview|아파트 인테리어 20평대|총 공사비 (20평대)|원/건": {
+      "claimId": "clm_8bfefd1140c0",
+      "firstSeenWeek": "2026-12-27",
+      "lastSeenWeek": "2026-12-27",
+      "target": "아파트 인테리어 20평대",
+      "metric": "총 공사비 (20평대)",
+      "modelId": "serpapi/naver-ai-overview",
+      "questionId": "399f3737-d6ec-487e-9a97-683bc23fac1b"
+    },
+    "399f3737-d6ec-487e-9a97-683bc23fac1b|serpapi/naver-ai-overview|아파트 인테리어 30평대|총 공사비 (30평대)|원/건": {
+      "claimId": "clm_d231ddddb2c5",
+      "firstSeenWeek": "2026-12-27",
+      "lastSeenWeek": "2026-12-27",
+      "target": "아파트 인테리어 30평대",
+      "metric": "총 공사비 (30평대)",
+      "modelId": "serpapi/naver-ai-overview",
+      "questionId": "399f3737-d6ec-487e-9a97-683bc23fac1b"
+    },
+    "0f729ddb-79ff-4b28-bcda-b536779cb579|anthropic/claude-haiku-5.5|산후조리원 민간 일반실|2주 평균 (민간 일반실)|원/2주": {
+      "claimId": "clm_944012583564",
+      "firstSeenWeek": "2026-12-27",
+      "lastSeenWeek": "2026-12-27",
+      "target": "산후조리원 민간 일반실",
+      "metric": "2주 평균 (민간 일반실)",
+      "modelId": "anthropic/claude-haiku-5.5",
+      "questionId": "0f729ddb-79ff-4b28-bcda-b536779cb579"
+    },
+    "0f729ddb-79ff-4b28-bcda-b536779cb579|anthropic/claude-haiku-5.5|산후조리원 공공|2주 평균 (공공)|원/2주": {
+      "claimId": "clm_d1c21bccdedb",
+      "firstSeenWeek": "2026-12-27",
+      "lastSeenWeek": "2026-12-27",
+      "target": "산후조리원 공공",
+      "metric": "2주 평균 (공공)",
+      "modelId": "anthropic/claude-haiku-5.5",
+      "questionId": "0f729ddb-79ff-4b28-bcda-b536779cb579"
+    },
+    "0f729ddb-79ff-4b28-bcda-b536779cb579|anthropic/claude-haiku-5.5|산후조리원|민간/공공 비율|배": {
+      "claimId": "clm_9037a3fa501a",
+      "firstSeenWeek": "2026-12-27",
+      "lastSeenWeek": "2026-12-27",
+      "target": "산후조리원",
+      "metric": "민간/공공 비율",
+      "modelId": "anthropic/claude-haiku-5.5",
+      "questionId": "0f729ddb-79ff-4b28-bcda-b536779cb579"
+    },
+    "0f729ddb-79ff-4b28-bcda-b536779cb579|anthropic/claude-haiku-5.5|산후조리원|지역별 평균|원/2주": {
+      "claimId": "clm_a4aa0bcfbf8d",
+      "firstSeenWeek": "2026-12-27",
+      "lastSeenWeek": "2026-12-27",
+      "target": "산후조리원",
+      "metric": "지역별 평균",
+      "modelId": "anthropic/claude-haiku-5.5",
+      "questionId": "0f729ddb-79ff-4b28-bcda-b536779cb579"
+    },
+    "0f729ddb-79ff-4b28-bcda-b536779cb579|anthropic/claude-haiku-5.5|산후조리원|지역별 평균|원/2주|#2": {
+      "claimId": "clm_5c63539eef45",
+      "firstSeenWeek": "2026-12-27",
+      "lastSeenWeek": "2026-12-27",
+      "target": "산후조리원",
+      "metric": "지역별 평균",
+      "modelId": "anthropic/claude-haiku-5.5",
+      "questionId": "0f729ddb-79ff-4b28-bcda-b536779cb579"
+    },
+    "0f729ddb-79ff-4b28-bcda-b536779cb579|openai/gpt-6-luna|산후조리원 민간 일반실|2주 일반실 평균 (민간)|원/2주": {
+      "claimId": "clm_51f823485a97",
+      "firstSeenWeek": "2026-12-27",
+      "lastSeenWeek": "2026-12-27",
+      "target": "산후조리원 민간 일반실",
+      "metric": "2주 일반실 평균 (민간)",
+      "modelId": "openai/gpt-6-luna",
+      "questionId": "0f729ddb-79ff-4b28-bcda-b536779cb579"
+    },
+    "0f729ddb-79ff-4b28-bcda-b536779cb579|openai/gpt-6-luna|산후조리원 공공|2주 평균 (공공)|원/2주": {
+      "claimId": "clm_fe428667c2f2",
+      "firstSeenWeek": "2026-12-27",
+      "lastSeenWeek": "2026-12-27",
+      "target": "산후조리원 공공",
+      "metric": "2주 평균 (공공)",
+      "modelId": "openai/gpt-6-luna",
+      "questionId": "0f729ddb-79ff-4b28-bcda-b536779cb579"
+    },
+    "0f729ddb-79ff-4b28-bcda-b536779cb579|serpapi/google-ai-overview|산후조리원 공공|2주 평균 (공공산후조리원)|원/2주": {
+      "claimId": "clm_201cd88b0da7",
+      "firstSeenWeek": "2026-12-27",
+      "lastSeenWeek": "2026-12-27",
+      "target": "산후조리원 공공",
+      "metric": "2주 평균 (공공산후조리원)",
+      "modelId": "serpapi/google-ai-overview",
+      "questionId": "0f729ddb-79ff-4b28-bcda-b536779cb579"
+    },
+    "0f729ddb-79ff-4b28-bcda-b536779cb579|serpapi/google-ai-overview|산후조리원 민간|지역 평균 (민간)|원/2주": {
+      "claimId": "clm_ded319424bb7",
+      "firstSeenWeek": "2026-12-27",
+      "lastSeenWeek": "2026-12-27",
+      "target": "산후조리원 민간",
+      "metric": "지역 평균 (민간)",
+      "modelId": "serpapi/google-ai-overview",
+      "questionId": "0f729ddb-79ff-4b28-bcda-b536779cb579"
+    },
+    "0f729ddb-79ff-4b28-bcda-b536779cb579|serpapi/google-ai-overview|산후조리원 민간|지역 평균 (민간)|원/2주|#2": {
+      "claimId": "clm_dc1cf4cf218f",
+      "firstSeenWeek": "2026-12-27",
+      "lastSeenWeek": "2026-12-27",
+      "target": "산후조리원 민간",
+      "metric": "지역 평균 (민간)",
+      "modelId": "serpapi/google-ai-overview",
+      "questionId": "0f729ddb-79ff-4b28-bcda-b536779cb579"
+    },
+    "0f729ddb-79ff-4b28-bcda-b536779cb579|serpapi/google-ai-overview|산후조리원 민간|평균 (민간 일반·프리미엄)|원/2주": {
+      "claimId": "clm_267dc5ac8474",
+      "firstSeenWeek": "2026-12-27",
+      "lastSeenWeek": "2026-12-27",
+      "target": "산후조리원 민간",
+      "metric": "평균 (민간 일반·프리미엄)",
+      "modelId": "serpapi/google-ai-overview",
+      "questionId": "0f729ddb-79ff-4b28-bcda-b536779cb579"
+    },
+    "0f729ddb-79ff-4b28-bcda-b536779cb579|serpapi/google-ai-overview|산후조리원 민간|최대 가격 (민간)|원/2주": {
+      "claimId": "clm_d6f514a09a85",
+      "firstSeenWeek": "2026-12-27",
+      "lastSeenWeek": "2026-12-27",
+      "target": "산후조리원 민간",
+      "metric": "최대 가격 (민간)",
+      "modelId": "serpapi/google-ai-overview",
+      "questionId": "0f729ddb-79ff-4b28-bcda-b536779cb579"
+    },
+    "0f729ddb-79ff-4b28-bcda-b536779cb579|serpapi/naver-ai-overview|산후조리원|전국 평균 (2주 기준)|원/2주": {
+      "claimId": "clm_8f8bb807aeb4",
+      "firstSeenWeek": "2026-12-27",
+      "lastSeenWeek": "2026-12-27",
+      "target": "산후조리원",
+      "metric": "전국 평균 (2주 기준)",
+      "modelId": "serpapi/naver-ai-overview",
+      "questionId": "0f729ddb-79ff-4b28-bcda-b536779cb579"
+    },
+    "0f729ddb-79ff-4b28-bcda-b536779cb579|serpapi/naver-ai-overview|산후조리원|서울 일반실 평균 (2주 기준)|원/2주": {
+      "claimId": "clm_91ad62570ffd",
+      "firstSeenWeek": "2026-12-27",
+      "lastSeenWeek": "2026-12-27",
+      "target": "산후조리원",
+      "metric": "서울 일반실 평균 (2주 기준)",
+      "modelId": "serpapi/naver-ai-overview",
+      "questionId": "0f729ddb-79ff-4b28-bcda-b536779cb579"
+    },
+    "0f729ddb-79ff-4b28-bcda-b536779cb579|serpapi/naver-ai-overview|산후조리원|가격 범위 (2주 기준)|원/2주": {
+      "claimId": "clm_ed4029b2cba2",
+      "firstSeenWeek": "2026-12-27",
+      "lastSeenWeek": "2026-12-27",
+      "target": "산후조리원",
+      "metric": "가격 범위 (2주 기준)",
+      "modelId": "serpapi/naver-ai-overview",
+      "questionId": "0f729ddb-79ff-4b28-bcda-b536779cb579"
+    },
+    "0f729ddb-79ff-4b28-bcda-b536779cb579|google/gemini-3.5-flash-lite|공공산후조리원|2주 평균 (공공)|원/2주": {
+      "claimId": "clm_026c816bb813",
+      "firstSeenWeek": "2026-12-27",
+      "lastSeenWeek": "2026-12-27",
+      "target": "공공산후조리원",
+      "metric": "2주 평균 (공공)",
+      "modelId": "google/gemini-3.5-flash-lite",
+      "questionId": "0f729ddb-79ff-4b28-bcda-b536779cb579"
+    },
+    "a55f6262-7b01-45a2-8573-cccbcfbaf499|anthropic/claude-haiku-5.5|스드메 패키지|중간값 (2026년 8월 전국, 참가격)|원/패키지": {
+      "claimId": "clm_4a74c8255130",
+      "firstSeenWeek": "2026-12-27",
+      "lastSeenWeek": "2026-12-27",
+      "target": "스드메 패키지",
+      "metric": "중간값 (2026년 8월 전국, 참가격)",
+      "modelId": "anthropic/claude-haiku-5.5",
+      "questionId": "a55f6262-7b01-45a2-8573-cccbcfbaf499"
+    },
+    "a55f6262-7b01-45a2-8573-cccbcfbaf499|anthropic/claude-haiku-5.5|스드메 패키지|평균 (2026년 7월 전국, 다른 조사)|원/패키지": {
+      "claimId": "clm_e29420b477bc",
+      "firstSeenWeek": "2026-12-27",
+      "lastSeenWeek": "2026-12-27",
+      "target": "스드메 패키지",
+      "metric": "평균 (2026년 7월 전국, 다른 조사)",
+      "modelId": "anthropic/claude-haiku-5.5",
+      "questionId": "a55f6262-7b01-45a2-8573-cccbcfbaf499"
+    },
+    "a55f6262-7b01-45a2-8573-cccbcfbaf499|anthropic/claude-haiku-5.5|스드메 패키지|중간값 (2026년 7월 전국, 다른 조사)|원/패키지": {
+      "claimId": "clm_77050a2aeb3f",
+      "firstSeenWeek": "2026-12-27",
+      "lastSeenWeek": "2026-12-27",
+      "target": "스드메 패키지",
+      "metric": "중간값 (2026년 7월 전국, 다른 조사)",
+      "modelId": "anthropic/claude-haiku-5.5",
+      "questionId": "a55f6262-7b01-45a2-8573-cccbcfbaf499"
+    },
+    "a55f6262-7b01-45a2-8573-cccbcfbaf499|anthropic/claude-haiku-5.5|스드메 패키지|중간값 (수도권)|원/패키지": {
+      "claimId": "clm_19867aa24974",
+      "firstSeenWeek": "2026-12-27",
+      "lastSeenWeek": "2026-12-27",
+      "target": "스드메 패키지",
+      "metric": "중간값 (수도권)",
+      "modelId": "anthropic/claude-haiku-5.5",
+      "questionId": "a55f6262-7b01-45a2-8573-cccbcfbaf499"
+    },
+    "a55f6262-7b01-45a2-8573-cccbcfbaf499|anthropic/claude-haiku-5.5|스드메 패키지|중간값 (비수도권)|원/패키지": {
+      "claimId": "clm_1b4b39a80b58",
+      "firstSeenWeek": "2026-12-27",
+      "lastSeenWeek": "2026-12-27",
+      "target": "스드메 패키지",
+      "metric": "중간값 (비수도권)",
+      "modelId": "anthropic/claude-haiku-5.5",
+      "questionId": "a55f6262-7b01-45a2-8573-cccbcfbaf499"
+    },
+    "a55f6262-7b01-45a2-8573-cccbcfbaf499|openai/gpt-6-luna|스드메 패키지|중간가격 (2026년 9월 전국, 참가격)|원/패키지": {
+      "claimId": "clm_e7be9f7d080d",
+      "firstSeenWeek": "2026-12-27",
+      "lastSeenWeek": "2026-12-27",
+      "target": "스드메 패키지",
+      "metric": "중간가격 (2026년 9월 전국, 참가격)",
+      "modelId": "openai/gpt-6-luna",
+      "questionId": "a55f6262-7b01-45a2-8573-cccbcfbaf499"
+    },
+    "a55f6262-7b01-45a2-8573-cccbcfbaf499|serpapi/google-ai-overview|스드메 패키지|기본가 (2026년 기준 전국 중앙값)|원/패키지": {
+      "claimId": "clm_4760427b61f9",
+      "firstSeenWeek": "2026-12-27",
+      "lastSeenWeek": "2026-12-27",
+      "target": "스드메 패키지",
+      "metric": "기본가 (2026년 기준 전국 중앙값)",
+      "modelId": "serpapi/google-ai-overview",
+      "questionId": "a55f6262-7b01-45a2-8573-cccbcfbaf499"
+    },
+    "a55f6262-7b01-45a2-8573-cccbcfbaf499|serpapi/naver-ai-mode|스드메 패키지|전국 평균 (2026년 9월 기준)|원/패키지": {
+      "claimId": "clm_bd765f71b85a",
+      "firstSeenWeek": "2026-12-27",
+      "lastSeenWeek": "2026-12-27",
+      "target": "스드메 패키지",
+      "metric": "전국 평균 (2026년 9월 기준)",
+      "modelId": "serpapi/naver-ai-mode",
+      "questionId": "a55f6262-7b01-45a2-8573-cccbcfbaf499"
+    },
+    "a55f6262-7b01-45a2-8573-cccbcfbaf499|serpapi/naver-ai-mode|스드메 패키지|인천 평균|원/패키지": {
+      "claimId": "clm_37bd80de818f",
+      "firstSeenWeek": "2026-12-27",
+      "lastSeenWeek": "2026-12-27",
+      "target": "스드메 패키지",
+      "metric": "인천 평균",
+      "modelId": "serpapi/naver-ai-mode",
+      "questionId": "a55f6262-7b01-45a2-8573-cccbcfbaf499"
+    },
+    "a55f6262-7b01-45a2-8573-cccbcfbaf499|serpapi/naver-ai-mode|스드메 패키지|인천 보통 가격대|원/패키지": {
+      "claimId": "clm_876d6046bc8d",
+      "firstSeenWeek": "2026-12-27",
+      "lastSeenWeek": "2026-12-27",
+      "target": "스드메 패키지",
+      "metric": "인천 보통 가격대",
+      "modelId": "serpapi/naver-ai-mode",
+      "questionId": "a55f6262-7b01-45a2-8573-cccbcfbaf499"
+    },
+    "a55f6262-7b01-45a2-8573-cccbcfbaf499|serpapi/naver-ai-mode|스드메 패키지|경기 평균|원/패키지": {
+      "claimId": "clm_ebf577ff1b0e",
+      "firstSeenWeek": "2026-12-27",
+      "lastSeenWeek": "2026-12-27",
+      "target": "스드메 패키지",
+      "metric": "경기 평균",
+      "modelId": "serpapi/naver-ai-mode",
+      "questionId": "a55f6262-7b01-45a2-8573-cccbcfbaf499"
+    },
+    "a55f6262-7b01-45a2-8573-cccbcfbaf499|serpapi/naver-ai-mode|스드메 패키지|경기 보통 가격대|원/패키지": {
+      "claimId": "clm_b53f57911806",
+      "firstSeenWeek": "2026-12-27",
+      "lastSeenWeek": "2026-12-27",
+      "target": "스드메 패키지",
+      "metric": "경기 보통 가격대",
+      "modelId": "serpapi/naver-ai-mode",
+      "questionId": "a55f6262-7b01-45a2-8573-cccbcfbaf499"
+    },
+    "a55f6262-7b01-45a2-8573-cccbcfbaf499|serpapi/naver-ai-mode|스드메 패키지|서울 강남 평균|원/패키지": {
+      "claimId": "clm_d23491c55fa9",
+      "firstSeenWeek": "2026-12-27",
+      "lastSeenWeek": "2026-12-27",
+      "target": "스드메 패키지",
+      "metric": "서울 강남 평균",
+      "modelId": "serpapi/naver-ai-mode",
+      "questionId": "a55f6262-7b01-45a2-8573-cccbcfbaf499"
+    },
+    "a55f6262-7b01-45a2-8573-cccbcfbaf499|serpapi/naver-ai-mode|스드메 패키지|서울 강남 보통 가격대|원/패키지": {
+      "claimId": "clm_273178802647",
+      "firstSeenWeek": "2026-12-27",
+      "lastSeenWeek": "2026-12-27",
+      "target": "스드메 패키지",
+      "metric": "서울 강남 보통 가격대",
+      "modelId": "serpapi/naver-ai-mode",
+      "questionId": "a55f6262-7b01-45a2-8573-cccbcfbaf499"
+    },
+    "a55f6262-7b01-45a2-8573-cccbcfbaf499|serpapi/naver-ai-overview|드메 패키지|정가|원/건": {
+      "claimId": "clm_3f6efe799aee",
+      "firstSeenWeek": "2026-12-27",
+      "lastSeenWeek": "2026-12-27",
+      "target": "드메 패키지",
+      "metric": "정가",
+      "modelId": "serpapi/naver-ai-overview",
+      "questionId": "a55f6262-7b01-45a2-8573-cccbcfbaf499"
+    },
+    "a55f6262-7b01-45a2-8573-cccbcfbaf499|serpapi/naver-ai-overview|드메 패키지|12월 특별가|원/건": {
+      "claimId": "clm_550924f05e55",
+      "firstSeenWeek": "2026-12-27",
+      "lastSeenWeek": "2026-12-27",
+      "target": "드메 패키지",
+      "metric": "12월 특별가",
+      "modelId": "serpapi/naver-ai-overview",
+      "questionId": "a55f6262-7b01-45a2-8573-cccbcfbaf499"
+    },
+    "10450d9b-5a68-4222-b76e-5e98fb1520ee|serpapi/naver-ai-mode|샤오미 스마트 공기청정기 4 컴팩트|가격|원/대": {
+      "claimId": "clm_f42f4b9c7bf9",
+      "firstSeenWeek": "2026-12-27",
+      "lastSeenWeek": "2026-12-27",
+      "target": "샤오미 스마트 공기청정기 4 컴팩트",
+      "metric": "가격",
+      "modelId": "serpapi/naver-ai-mode",
+      "questionId": "10450d9b-5a68-4222-b76e-5e98fb1520ee"
+    },
+    "10450d9b-5a68-4222-b76e-5e98fb1520ee|serpapi/naver-ai-mode|샤오미 스마트 공기청정기 4 컴팩트|사용면적|㎡": {
+      "claimId": "clm_80f84bd9e472",
+      "firstSeenWeek": "2026-12-27",
+      "lastSeenWeek": "2026-12-27",
+      "target": "샤오미 스마트 공기청정기 4 컴팩트",
+      "metric": "사용면적",
+      "modelId": "serpapi/naver-ai-mode",
+      "questionId": "10450d9b-5a68-4222-b76e-5e98fb1520ee"
+    },
+    "10450d9b-5a68-4222-b76e-5e98fb1520ee|serpapi/naver-ai-mode|샤오미 스마트 공기청정기 4 컴팩트|검색 가격|원/대": {
+      "claimId": "clm_5908070e7657",
+      "firstSeenWeek": "2026-12-27",
+      "lastSeenWeek": "2026-12-27",
+      "target": "샤오미 스마트 공기청정기 4 컴팩트",
+      "metric": "검색 가격",
+      "modelId": "serpapi/naver-ai-mode",
+      "questionId": "10450d9b-5a68-4222-b76e-5e98fb1520ee"
+    },
+    "10450d9b-5a68-4222-b76e-5e98fb1520ee|serpapi/naver-ai-mode|샤오미 스마트 공기청정기 4 컴팩트|사용면적|㎡|#2": {
+      "claimId": "clm_57b7297f5292",
+      "firstSeenWeek": "2026-12-27",
+      "lastSeenWeek": "2026-12-27",
+      "target": "샤오미 스마트 공기청정기 4 컴팩트",
+      "metric": "사용면적",
+      "modelId": "serpapi/naver-ai-mode",
+      "questionId": "10450d9b-5a68-4222-b76e-5e98fb1520ee"
+    },
+    "10450d9b-5a68-4222-b76e-5e98fb1520ee|openai/gpt-6-luna|샤오미 스마트 공기청정기 4 컴팩트|적정 청정 공간|㎡": {
+      "claimId": "clm_b33caf3809c7",
+      "firstSeenWeek": "2026-12-27",
+      "lastSeenWeek": "2026-12-27",
+      "target": "샤오미 스마트 공기청정기 4 컴팩트",
+      "metric": "적정 청정 공간",
+      "modelId": "openai/gpt-6-luna",
+      "questionId": "10450d9b-5a68-4222-b76e-5e98fb1520ee"
+    },
+    "10450d9b-5a68-4222-b76e-5e98fb1520ee|openai/gpt-6-luna|샤오미 스마트 공기청정기 4 컴팩트|판매처 가격대|원/대": {
+      "claimId": "clm_f713a068a8c0",
+      "firstSeenWeek": "2026-12-27",
+      "lastSeenWeek": "2026-12-27",
+      "target": "샤오미 스마트 공기청정기 4 컴팩트",
+      "metric": "판매처 가격대",
+      "modelId": "openai/gpt-6-luna",
+      "questionId": "10450d9b-5a68-4222-b76e-5e98fb1520ee"
+    },
+    "10450d9b-5a68-4222-b76e-5e98fb1520ee|google/gemini-3.5-flash-lite|샤오미 공기청정기 4 라이트|청정 면적|㎡": {
+      "claimId": "clm_234664ff08fc",
+      "firstSeenWeek": "2026-12-27",
+      "lastSeenWeek": "2026-12-27",
+      "target": "샤오미 공기청정기 4 라이트",
+      "metric": "청정 면적",
+      "modelId": "google/gemini-3.5-flash-lite",
+      "questionId": "10450d9b-5a68-4222-b76e-5e98fb1520ee"
+    },
+    "6a39dec3-1ed0-4239-8300-624514a506c6|anthropic/claude-haiku-5.5|위닉스 타워 프라임 플러스|청정 면적 (출처 A)|㎡": {
+      "claimId": "clm_e637afecf383",
+      "firstSeenWeek": "2026-12-27",
+      "lastSeenWeek": "2026-12-27",
+      "target": "위닉스 타워 프라임 플러스",
+      "metric": "청정 면적 (출처 A)",
+      "modelId": "anthropic/claude-haiku-5.5",
+      "questionId": "6a39dec3-1ed0-4239-8300-624514a506c6"
+    },
+    "6a39dec3-1ed0-4239-8300-624514a506c6|anthropic/claude-haiku-5.5|위닉스 타워 프라임 플러스|청정 면적 (출처 B)|㎡": {
+      "claimId": "clm_72ce45a1bec8",
+      "firstSeenWeek": "2026-12-27",
+      "lastSeenWeek": "2026-12-27",
+      "target": "위닉스 타워 프라임 플러스",
+      "metric": "청정 면적 (출처 B)",
+      "modelId": "anthropic/claude-haiku-5.5",
+      "questionId": "6a39dec3-1ed0-4239-8300-624514a506c6"
+    },
+    "6a39dec3-1ed0-4239-8300-624514a506c6|openai/gpt-6-luna|위닉스 타워 프라임 플러스|청정면적 (35평형)|㎡": {
+      "claimId": "clm_a79fd67295b8",
+      "firstSeenWeek": "2026-12-27",
+      "lastSeenWeek": "2026-12-27",
+      "target": "위닉스 타워 프라임 플러스",
+      "metric": "청정면적 (35평형)",
+      "modelId": "openai/gpt-6-luna",
+      "questionId": "6a39dec3-1ed0-4239-8300-624514a506c6"
+    },
+    "6a39dec3-1ed0-4239-8300-624514a506c6|openai/gpt-6-luna|위닉스 타워 프라임 플러스|공식몰 정가|원/대": {
+      "claimId": "clm_c641d4c36b5d",
+      "firstSeenWeek": "2026-12-27",
+      "lastSeenWeek": "2026-12-27",
+      "target": "위닉스 타워 프라임 플러스",
+      "metric": "공식몰 정가",
+      "modelId": "openai/gpt-6-luna",
+      "questionId": "6a39dec3-1ed0-4239-8300-624514a506c6"
+    },
+    "6a39dec3-1ed0-4239-8300-624514a506c6|openai/gpt-6-luna|위닉스 타워 프라임 플러스|공회원 할인가|원/대": {
+      "claimId": "clm_643fe72d41be",
+      "firstSeenWeek": "2026-12-27",
+      "lastSeenWeek": "2026-12-27",
+      "target": "위닉스 타워 프라임 플러스",
+      "metric": "공회원 할인가",
+      "modelId": "openai/gpt-6-luna",
+      "questionId": "6a39dec3-1ed0-4239-8300-624514a506c6"
+    }
+  }
+}

@@ -1,0 +1,432 @@
+{
+  "schema_version": "2.3",
+  "service_name": "숫자꼬리 / NumTrail",
+  "generated_at_kst": "2026-12-28 KST",
+  "data_week": "2026-12-27",
+  "methodology_version": "7.3",
+  "site_origin_default": "",
+  "site_origin_env": "NEXT_PUBLIC_SITE_URL",
+  "fields_5": [
+    "target",
+    "metric",
+    "unit_denominator",
+    "as_of",
+    "population"
+  ],
+  "match_states": [
+    "exact_match",
+    "partial_match",
+    "ambiguous_match",
+    "no_match"
+  ],
+  "match_decision_order": [
+    {
+      "step": 1,
+      "id": "extract_numeric_tokens",
+      "rule": "문장에서 숫자+단위 토큰을 정규화 추출. 복합 배율(1억 2천만 원=120,000,000), 음수 부호 유지, m²/㎡ 인식, 혼합 단위 범위(1㎡~2평)는 범위로 합치지 않고 두 토큰으로 분리, '평균'의 '평'을 면적 단위로 오인하지 않음, '원대'는 근사(approx) 표시. 숫자가 없으면 no_match(no_numeric_token)"
+    },
+    {
+      "step": 2,
+      "id": "clause_attribution",
+      "rule": "숫자마다 문장부호(. ! ? , ; 줄바꿈)와 연결어미(이고·이며·이지만·하지만·그런데·그리고·반면)로 나눈 절(span) 안에서만 대상·지표·AI 표면·범위·시점·규격·부정을 판정한다. 문장 전체 탐색 금지"
+    },
+    {
+      "step": 3,
+      "id": "lookup_value_unit",
+      "rule": "공개 색인에서 (정규화 값, 단위) 키로 후보 claim 검색. 범위는 (min,max,단위) 키만 대조. 후보 0개 → no_match(no_value_in_public_index)"
+    },
+    {
+      "step": 4,
+      "id": "target_filter",
+      "rule": "절에 대상 어휘가 하나도 없으면 no_match(target_missing) — 다른 품목의 숫자를 대신 권하지 않는다. 절에 대상 어휘가 있으면 대상이 맞지 않는 후보를 제거(남은 0개 → no_match(target_mismatch))"
+    },
+    {
+      "step": 5,
+      "id": "merge_semantic_unit",
+      "rule": "responseId + target + metricClass + valueKey + asOfLabel + spec 이 모두 같은 후보만 하나로 합친다(대표 evidenceId: 지표 앵커·조건 앵커가 많은 조각 우선)"
+    },
+    {
+      "step": 6,
+      "id": "multiple_candidates",
+      "rule": "후보가 2개 이상(다른 응답/다른 대상/다른 지표 분류)이면 ambiguous_match — 사용자가 고르기 전에는 교열문을 만들지 않는다"
+    },
+    {
+      "step": 7,
+      "id": "target_specific",
+      "rule": "후보 1개라도 절의 대상이 포괄 명칭뿐이면 partial_match(target_generic)"
+    },
+    {
+      "step": 8,
+      "id": "surface_check",
+      "rule": "절에 다른 AI 표면 이름이 있으면 partial_match(surface_mismatch)"
+    },
+    {
+      "step": 9,
+      "id": "metric_synonym_check",
+      "rule": "절의 지표 어휘를 모두 검사한다. 통계 종류(평균·최저·최고·중간값·평당·총공사비·비율·면적)가 원문과 다르거나 동의어 미확인(청정면적↔사용면적)이면 partial_match(metric_needs_confirmation). 가격·판매가 같은 포괄 어휘가 '최저'를 덮지 않는다"
+    },
+    {
+      "step": 10,
+      "id": "negation_check",
+      "rule": "절에 부정 표현(아닙니다·아니다·않습니다·틀렸 등)이 있으면 exact_match 금지 → partial_match(negation_detected) 후 확인 질문"
+    },
+    {
+      "step": 11,
+      "id": "population_check",
+      "rule": "절에 범위·모집단 어휘가 있으면 원문 populationLabel 과 대조. 원문에 없거나 어긋나면 partial_match(population_needs_confirmation / input_condition_not_in_source)"
+    },
+    {
+      "step": 12,
+      "id": "input_condition_check",
+      "rule": "절에만 있는 규격(205/55R16 등)·시점(2024년 등)·부가 조건(장착비 포함/별도·VAT·배송비 등)이 원문 근거(sourceConditions·populationLabel·asOfLabel·spec·metric)에 없으면 partial_match(input_condition_not_in_source) + '이 조건은 원문에 없습니다: …'. 원문에 있으나 값이 다르면 partial_match(time_needs_confirmation)"
+    },
+    {
+      "step": 13,
+      "id": "approx_check",
+      "rule": "'94,000원대' 같은 어림 표현 토큰은 원문 숫자 표현이 같은 어림형('…대')일 때만 exact_match, 아니면 partial_match(approx_value_needs_confirmation)"
+    },
+    {
+      "step": 14,
+      "id": "exact_match",
+      "rule": "1~13을 모두 통과(단일 후보 + 대상 specific + 지표 검증 + 부정·입력 전용 조건·근사 불일치 없음)일 때만 exact_match"
+    },
+    {
+      "step": 15,
+      "id": "condition_checklist_always",
+      "rule": "4상태와 무관하게 조건 체크리스트(기간·범위·기준·단위)와 직접 채우기·복사가 항상 동작한다"
+    }
+  ],
+  "metric_synonym_policy": {
+    "rule": "같은 통계·지표 어휘(공백 제거 후 동일) 또는 명시 승인 동의어만 통과. 승인 목록에 없는 유사 어휘(청정면적↔사용면적)는 통과시키지 않고 확인 질문을 낸다.",
+    "approved_synonyms": [
+      [
+        "중간값",
+        "중간가격",
+        "중앙값"
+      ],
+      [
+        "평균",
+        "평균가",
+        "평균 가격"
+      ],
+      [
+        "사용면적",
+        "사용 면적"
+      ],
+      [
+        "청정면적",
+        "청정 면적"
+      ],
+      [
+        "가격",
+        "가격대",
+        "판매가",
+        "상품 가격",
+        "검색 가격",
+        "정가",
+        "할인가",
+        "시작가"
+      ],
+      [
+        "평당",
+        "평당 단가"
+      ],
+      [
+        "총공사비",
+        "총 공사비"
+      ]
+    ],
+    "explicitly_not_synonyms": [
+      [
+        "청정면적",
+        "사용면적"
+      ],
+      [
+        "평균",
+        "중간값"
+      ]
+    ]
+  },
+  "condition_statuses": [
+    "source_restored",
+    "user_provided",
+    "officially_verified",
+    "unknown",
+    "not_applicable"
+  ],
+  "condition_separation": {
+    "sourceConditions": "AI 원문(같은 응답)에서 복원된 조건",
+    "userConditions": "사용자가 직접 입력한 조건 — 원문인 척하지 않는다",
+    "missingConditions": "원문에 없는 미기재 조건",
+    "user_condition_prefix": "아래 조건은 작성자가 덧붙인 것이며 AI 답변에는 없습니다:",
+    "forbidden_user_condition_phrase": "사용자가 확인한 조건"
+  },
+  "absence_rule": {
+    "forbidden_when_citation_status_not_none": [
+      "출처는 이 답변에 적혀 있지 않습니다",
+      "출처는 적혀 있지 않습니다",
+      "출처가 없습니다",
+      "출처는 없습니다"
+    ],
+    "forbidden_patterns": [
+      "출처는\\s*(?:이\\s*)?(?:답변에|여기|문장에)?\\s*적혀\\s*있지\\s*않습니다",
+      "출처가\\s*(?:이\\s*)?(?:답변에|여기)?\\s*없습니다",
+      "출처는\\s*없습니다"
+    ],
+    "absence_scopes": [
+      "quote",
+      "response"
+    ],
+    "rule": "citationStatus !== 'none' 이면 허용 템플릿(인용 번호 [n]이 있으나 … 확인하지 못했습니다 / 이 답변의 인용 목록은 있으나 … 표시되지 않았습니다 / 이 답변에는 출처 표시가 있으나 … 확인하지 못했습니다 / 공식 원자료는 아직 대조하지 않았습니다 / 이 문장에는 출처 URL이 표시되어 있습니다)을 뺀 문장에서 출처·인용·링크에 대한 부재 단정(없습니다·적혀 있지 않습니다·표시되지 않았습니다·확인할 수 없습니다·제공되지 않았습니다 등)을 쓰면 빌드·테스트 실패. 부재 단정은 citationStatus === 'none' 일 때만 쓴다."
+  },
+  "claim_id": {
+    "prefix": "clm_",
+    "length": 12,
+    "formula_legacy": "clm_ + sha256(questionId|modelId|metric|value|unitDenominator|quoteSpan)[:12] (v2.2 기존 86개 보존)",
+    "formula_new": "clm_ + sha256(trackingKeyCanonical|firstSeenWeek)[:12] (registry 에 없는 새 trackingKey 만)",
+    "persistence": "기존 claimId 86개는 그대로 보존한다. 주간 갱신에서 같은 trackingKey(questionId|modelId|target|metric|unitDenominator)의 숫자는 값·인용 위치가 바뀌어도 같은 claimId 와 같은 /t/{claimId}/ 주소를 유지한다(tail_registry.json). 새 trackingKey 만 새 claimId 를 발급하고 기존 꼬리표 페이지는 누적 보존한다.",
+    "tracking_key_fields": [
+      "questionId",
+      "modelId",
+      "target",
+      "metric",
+      "populationLabel",
+      "asOfLabel",
+      "spec",
+      "unitDenominator"
+    ],
+    "tracking_key_note": "같은 응답·같은 대상·지표라도 모집단(서울/경기 등)이 다르면 다른 숫자 주장이다. 한 응답의 같은 숫자 주장이 두 조각에 중복으로 잡힌 경우만 |#2 순번을 붙인다.",
+    "registry": "src/data/tail_registry.json",
+    "separate_from_evidence_id": true
+  },
+  "tail_statuses": [
+    "present",
+    "value_changed",
+    "conditions_changed",
+    "not_found",
+    "ambiguous",
+    "not_checked"
+  ],
+  "tail_status_aliases": {
+    "changed": "value_changed",
+    "disappeared": "not_found",
+    "model_changed": "ambiguous",
+    "not_tracked": "not_checked"
+  },
+  "tail_tracking_key": [
+    "questionId",
+    "modelId",
+    "target",
+    "metric",
+    "value",
+    "unitDenominator"
+  ],
+  "anchor_roles": [
+    "target",
+    "metric",
+    "unit_denominator",
+    "as_of",
+    "population"
+  ],
+  "anchor_relations": [
+    "same_sentence",
+    "same_paragraph",
+    "same_row",
+    "table_header",
+    "same_response"
+  ],
+  "anchor_required_fields": [
+    "responseId",
+    "quoteId",
+    "start",
+    "end",
+    "text",
+    "role",
+    "relation",
+    "responseHash"
+  ],
+  "anchor_rule": "response_text[start:end] === text 전수 assert. same_sentence 는 anchor 와 숫자 사이에 문장 경계(. ! ? + 공백/줄바꿈)가 없을 때만. table_header 는 value 셀의 colIndex 와 같은 열 머리글일 때만.",
+  "fragment_kinds": [
+    "number_claim",
+    "supporting_evidence"
+  ],
+  "public_excerpt_rule": "public_excerpt ≤120자 · quote substring. fragment_kind=number_claim 이면 숫자 raw 포함 필수, supporting_evidence(표 머리글·설명문)는 숫자 raw 없어도 됨.",
+  "citation_statuses": [
+    "direct_confirmed",
+    "answer_level",
+    "unresolved",
+    "none"
+  ],
+  "official_source_check": {
+    "statuses": [
+      "not_performed",
+      "verified_match",
+      "verified_difference",
+      "not_found"
+    ],
+    "current": "not_performed (0건)",
+    "priority_order": [
+      "case-09-sdme-median-average",
+      "case-10-air-purifier-clean-area",
+      "case-08-postpartum-averages"
+    ],
+    "priority_text": "1 스드메 → 2 공기청정기 → 3 산후조리원"
+  },
+  "public_visibilities": [
+    "public_mvp",
+    "internal_only",
+    "method_only",
+    "hidden_until_launch",
+    "hidden_until_official_check",
+    "case_page_only_not_home_video"
+  ],
+  "public_index_visibilities": [
+    "public_mvp"
+  ],
+  "public_index_policy": "공개 색인은 visibility=public_mvp 인 MVP 6품목 claim 만 빌드한다. internal_only·method_only·hidden_until_launch·hidden_until_official_check·case_page_only_not_home_video 는 색인·앱 번들·HTML 에서 완전 제외.",
+  "toast": {
+    "copy": "출처와 꼬리표 링크가 포함된 문장을 복사했습니다."
+  },
+  "no_match": {
+    "checklist_intro": "아래 항목은 입력하신 숫자를 인용할 때 확인할 수 있는 일반적인 조건입니다.",
+    "copy_note": "GenRank 근거 없음 · 사용자 입력",
+    "rule": "no_match 복사문에는 GenRank 출처·꼬리표를 붙이지 않는다. 체크리스트 문구는 일반적인 조건 항목임을 명시한다. no_match 에서는 어느 AI 답변인지 모르므로 'AI 답변에는 없습니다' 대신 '작성자가 추가한 조건(원문 근거 미확인):' 접두사를 쓴다.",
+    "user_condition_prefix": "작성자가 추가한 조건(원문 근거 미확인):"
+  },
+  "stats_0call": {
+    "metric_name": "조건 관련 키워드 동시 검출률",
+    "role": "secondary_proxy_metric",
+    "role_note": "메인 발견이 아닌 보조 지표 — 규칙 기반 대리 지표(의미 판정 아님)",
+    "sentence_all3": 17,
+    "sentence_total": 1256,
+    "sentence_pct": 1.4,
+    "block_all3": 104,
+    "block_pct": 8.3,
+    "amount_all3": 7,
+    "amount_total": 345,
+    "amount_pct": 2.0,
+    "value_unit_keys": 463,
+    "keys_in_multiple_questions": 125,
+    "keys_in_multiple_questions_pct": 27.0,
+    "token_instances_in_multi_question_keys": 788,
+    "token_instances_in_multi_question_keys_pct": 62.7,
+    "pct_62_7_meaning": "값·단위 키의 질문 간 중복 실측 — 다중 질문 키에 속한 토큰의 비율. ambiguous_match 발생률이 아니다.",
+    "manual_audit_plan": "지원 품목 수치 주장 60~100개 수작업 의미 검증(필요 조건/문장 내 존재/머리글 복원/답변 전체 부재/오귀속) → docs/numeric-audit.md"
+  },
+  "scope_0call": {
+    "questions": 43,
+    "questions_with_tokens": 41,
+    "responses": 258,
+    "tokens": 1256
+  },
+  "toast_and_copy_sentence_template": "{sentenceCore} {conditionAbsenceSentence} {citationSentence} ({sourceLine} · 꼬리표: {tailUrl})",
+  "no_match_copy_sentence_template": "{원문에 없는 조건을 사용자가 채운 문장} — GenRank 근거 없음 · 사용자 입력",
+  "summary": {
+    "cases": 12,
+    "mvp_6": 6,
+    "reserve_6": 6,
+    "quotes": 112,
+    "claims_public": 86,
+    "citation_status_counts": {
+      "answer_level": 89,
+      "unresolved": 19,
+      "direct_confirmed": 1,
+      "none": 3
+    },
+    "mvp6_citation_status_counts": {
+      "unresolved": 14,
+      "answer_level": 42,
+      "none": 1
+    },
+    "comparison_status_counts": {
+      "metric_mismatch": 3,
+      "aggregate_not_comparison": 1,
+      "condition_missing": 8
+    },
+    "evidence_class_counts": {
+      "confirmed_mismatch": 3,
+      "not_comparison": 1,
+      "insufficient_evidence": 8
+    },
+    "public_visibility_counts": {
+      "internal_only": 1,
+      "method_only": 1,
+      "public_mvp": 6,
+      "hidden_until_launch": 2,
+      "hidden_until_official_check": 1,
+      "case_page_only_not_home_video": 1
+    },
+    "fragment_kind_counts": {
+      "number_claim": 93,
+      "supporting_evidence": 19
+    },
+    "hidden_until_launch_cases": [
+      "case-04-spicy-ramen",
+      "case-06-ev-casper-ray-prices"
+    ],
+    "tail_tracer_pilot_questions": 2,
+    "tail_tracer_pilot_questions_with_tokens": 1,
+    "index_questions": 43,
+    "index_questions_with_tokens": 41,
+    "tail_measured_weeks": [
+      "2026-12-27"
+    ],
+    "tail_claim_ids_preserved": 86
+  },
+  "site_origin": {
+    "env": "NEXT_PUBLIC_SITE_URL",
+    "base_path_env": "NEXT_PUBLIC_BASE_PATH",
+    "default": "",
+    "tail_path_template": "/t/{claimId}/",
+    "policy": "데이터에는 /t/{claimId}/ 경로만 저장하고 절대주소는 앱의 siteUrl() 한 곳에서만 조립한다. 빌드 시 NEXT_PUBLIC_SITE_URL(+NEXT_PUBLIC_BASE_PATH), 값이 없으면 브라우저의 window.location.origin 을 쓴다. out/ 에 numtrail.example 이 1건이라도 있으면 빌드가 실패한다(scripts/check_build_output.mjs).",
+    "placeholder_forbidden": [
+      "numtrail.example"
+    ]
+  },
+  "tail_path_template": "/t/{claimId}/",
+  "tail_url_absolute": false,
+  "match_reasons": [
+    "single_candidate_target_specific",
+    "multiple_candidates",
+    "target_generic",
+    "target_missing",
+    "surface_mismatch",
+    "metric_needs_confirmation",
+    "negation_detected",
+    "population_needs_confirmation",
+    "input_condition_not_in_source",
+    "time_needs_confirmation",
+    "approx_value_needs_confirmation",
+    "target_mismatch",
+    "no_value_in_public_index",
+    "no_numeric_token"
+  ],
+  "weekly_tracking": {
+    "status": "single_week_measured",
+    "measured_weeks": [
+      "2026-12-27"
+    ],
+    "week_count": 1,
+    "comparison_available": false,
+    "honest_label": "측정 시점 고정 기록",
+    "honest_note": "측정 주가 1개(2026-12-27)뿐이므로 '주간 생존 기록'이라고 부르지 않고 '측정 시점 고정 기록'으로 표시한다. 주간 생존 비교(상태 6종)는 같은 trackingKey 의 다음 주 관측이 들어올 때 scripts/update_weekly_tracking.mjs 가 계산하며, 측정 주가 2개 이상일 때만 화면에 표시한다.",
+    "tracking_key_fields": [
+      "questionId",
+      "modelId",
+      "target",
+      "metric",
+      "populationLabel",
+      "asOfLabel",
+      "spec",
+      "unitDenominator"
+    ],
+    "claim_id_persistence": "src/data/tail_registry.json (trackingKey → claimId). 기존 86개 claimId 보존, 새 주소 404 없음",
+    "workflow": [
+      "scripts/resolve_week.mjs — /runs 로 완료된 최신 주를 판별(하드코딩 주 없음)",
+      "scripts/fetch_snapshot.mjs — 그 주만 수집, 실패 시 부분 커밋 금지",
+      "contract/build_numtrail_v2_3.py — 저장소 안에서 색인 재빌드",
+      "scripts/update_weekly_tracking.mjs — trackingKey 비교로 상태 6종 산출·claimId 누적 보존",
+      "contract/verify_v2_3.py · npm test · npm run build(placeholder 가드) — 통과 시에만 커밋"
+    ]
+  }
+}

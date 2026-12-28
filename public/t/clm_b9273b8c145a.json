@@ -1,0 +1,206 @@
+{
+  "tagId": "clm_b9273b8c145a",
+  "claimId": "clm_b9273b8c145a",
+  "evidenceId": "c03-q04",
+  "caseId": "case-03-tire-ta21",
+  "questionSlug": "tires-offer-value-price-ko",
+  "questionText": "가성비 좋은 타이어는?",
+  "genrankQuestionUrl": "https://www.genrank.com/ko-kr/q/tires-offer-value-price-ko",
+  "aiSurface": "Claude Haiku 5.5",
+  "modelId": "anthropic/claude-haiku-5.5",
+  "measuredAt": "2026-12-27 00:23:48 KST",
+  "measuredWeek": "2026-12-27",
+  "methodologyVersion": "7.3",
+  "responseId": "tires-offer-value-price-ko:anthropic/claude-haiku-5.5:2026-12-27",
+  "responseHash": "cddf78be0c51a49bb6534cc99c0f43054d7eed4ea44472183ba575e5543037f6",
+  "target": "금호 마제스티9",
+  "metric": "개당 가격대 (225/60R17 기준)",
+  "rawNumber": "11~13만원",
+  "normalizedValue": null,
+  "min": 110000,
+  "max": 130000,
+  "unit": "원",
+  "unitDenominator": "원/개",
+  "valueKey": "110000~130000|원",
+  "trackingKey": {
+    "questionId": "2a4e1977-d9d0-458a-b4a2-78af2d37b555",
+    "modelId": "anthropic/claude-haiku-5.5",
+    "target": "금호 마제스티9",
+    "metric": "개당 가격대 (225/60R17 기준)",
+    "value": [
+      110000,
+      130000
+    ],
+    "unitDenominator": "원/개"
+  },
+  "trackingKeyCanonical": "2a4e1977-d9d0-458a-b4a2-78af2d37b555|anthropic/claude-haiku-5.5|금호 마제스티9|개당 가격대 (225/60R17 기준)|원/개",
+  "firstSeenWeek": "2026-12-27",
+  "lastSeenWeek": "2026-12-27",
+  "weeks": [
+    {
+      "week": "2026-12-27",
+      "status": "present",
+      "measuredAt": "2026-12-27 00:23:48 KST",
+      "methodologyVersion": "7.3",
+      "evidenceId": "c03-q04",
+      "quoteId": "c03-q04",
+      "valueSpan": {
+        "start": 765,
+        "end": 772
+      },
+      "note": "측정 시점 저장본에서 같은 응답·같은 값·같은 단위를 확인",
+      "evidence": null,
+      "source": "collected",
+      "missingConditions": []
+    }
+  ],
+  "weekCount": 1,
+  "latestStatus": "present",
+  "trackingComparison": "single_week_no_comparison",
+  "trackingNote": "측정 주 2026-12-27 1개만 기록되어 있습니다. 측정 시점 고정 기록입니다. 주간 비교는 다음 주 관측이 쌓이면 표시합니다.",
+  "statusEnum": [
+    "present",
+    "value_changed",
+    "conditions_changed",
+    "not_found",
+    "ambiguous",
+    "not_checked"
+  ],
+  "statusAliases": {
+    "changed": "value_changed",
+    "disappeared": "not_found",
+    "model_changed": "ambiguous",
+    "not_tracked": "not_checked"
+  },
+  "tailPath": "/t/clm_b9273b8c145a/",
+  "note": "숫자가 사라졌다고 틀린 것은 아닙니다 — '이번 주 답변에는 없음'까지만 표시합니다. 상태 6종: present·value_changed·conditions_changed·not_found·ambiguous·not_checked.",
+  "officialSourceCheck": "not_performed",
+  "citationStatus": "answer_level",
+  "visibility": "public_mvp",
+  "claimSnapshot": {
+    "claimId": "clm_b9273b8c145a",
+    "evidenceId": "c03-q04",
+    "quoteId": "c03-q04",
+    "caseId": "case-03-tire-ta21",
+    "questionSlug": "tires-offer-value-price-ko",
+    "questionText": "가성비 좋은 타이어는?",
+    "questionId": "2a4e1977-d9d0-458a-b4a2-78af2d37b555",
+    "genrankQuestionUrl": "https://www.genrank.com/ko-kr/q/tires-offer-value-price-ko",
+    "aiSurface": "Claude Haiku 5.5",
+    "modelId": "anthropic/claude-haiku-5.5",
+    "measuredAt": "2026-12-27 00:23:48 KST",
+    "measuredWeek": "2026-12-27",
+    "methodologyVersion": "7.3",
+    "responseId": "tires-offer-value-price-ko:anthropic/claude-haiku-5.5:2026-12-27",
+    "responseHash": "cddf78be0c51a49bb6534cc99c0f43054d7eed4ea44472183ba575e5543037f6",
+    "rawNumber": "11~13만원",
+    "normalizedValue": null,
+    "min": 110000,
+    "max": 130000,
+    "unit": "원",
+    "unitDenominator": "원/개",
+    "valueKey": "110000~130000|원",
+    "target": "금호 마제스티9",
+    "targetAliases": [
+      "금호 마제스티9",
+      "마제스티9"
+    ],
+    "targetGeneric": [
+      "타이어"
+    ],
+    "metric": "개당 가격대 (225/60R17 기준)",
+    "metricClass": "price_range",
+    "metricKey": "개당 가격대",
+    "metricAliases": [
+      "가격대",
+      "개당 가격대",
+      "가격"
+    ],
+    "populationLabel": "225/60R17 기준",
+    "asOfLabel": null,
+    "spec": null,
+    "publicExcerpt": "가격대 감을 잡으면, 중형차 225/60R17 기준으로 금호 마제스티9 시리즈는 개당 11~13만원 선, 넥센 N'Priz AH8은 개당 8~11만원 수준, 수입 중급 제품은 대체로 더 비싸게 형성되어 있습니다.",
+    "visibility": "public_mvp",
+    "citationStatus": "answer_level",
+    "officialSourceCheck": "not_performed",
+    "valueSpan": {
+      "start": 765,
+      "end": 772
+    },
+    "quoteSpan": {
+      "start": 717,
+      "end": 835
+    },
+    "sourceConditions": [
+      "대상(target): 금호 마제스티9",
+      "단위·분모(unit_denominator): 원/개",
+      "범위·모집단(population): 225/60R17 기준"
+    ],
+    "missingConditions": [
+      {
+        "field": "metric",
+        "label": "지표(metric)",
+        "question": "어떤 지표·통계량인가요?",
+        "curatedValue": "개당 가격대 (225/60R17 기준)"
+      },
+      {
+        "field": "as_of",
+        "label": "기준 시점(as_of)",
+        "question": "언제 기준인가요?",
+        "curatedValue": null
+      }
+    ],
+    "checklist": [
+      "지표",
+      "기준 시점"
+    ],
+    "conditionStatus": "condition_missing",
+    "evidenceAnchors": [
+      {
+        "responseId": "tires-offer-value-price-ko:anthropic/claude-haiku-5.5:2026-12-27",
+        "quoteId": "c03-q04",
+        "start": 748,
+        "end": 756,
+        "text": "금호 마제스티9",
+        "role": "target",
+        "relation": "same_sentence",
+        "responseHash": "cddf78be0c51a49bb6534cc99c0f43054d7eed4ea44472183ba575e5543037f6"
+      },
+      {
+        "responseId": "tires-offer-value-price-ko:anthropic/claude-haiku-5.5:2026-12-27",
+        "quoteId": "c03-q04",
+        "start": 733,
+        "end": 745,
+        "text": "225/60R17 기준",
+        "role": "population",
+        "relation": "same_sentence",
+        "responseHash": "cddf78be0c51a49bb6534cc99c0f43054d7eed4ea44472183ba575e5543037f6"
+      },
+      {
+        "responseId": "tires-offer-value-price-ko:anthropic/claude-haiku-5.5:2026-12-27",
+        "quoteId": "c03-q04",
+        "start": 765,
+        "end": 772,
+        "text": "11~13만원",
+        "role": "unit_denominator",
+        "relation": "same_sentence",
+        "responseHash": "cddf78be0c51a49bb6534cc99c0f43054d7eed4ea44472183ba575e5543037f6"
+      }
+    ],
+    "sentenceCore": "Claude Haiku 5.5은 2026-12-27 답변에서 금호 마제스티9의 '개당 가격대 (225/60R17 기준)' 값이 11~13만원라고 적었습니다.",
+    "conditionAbsenceSentence": "",
+    "officialNote": "",
+    "citationSentence": "이 답변의 인용 목록은 있으나 이 숫자의 출처는 문장에 표시되지 않았습니다.",
+    "citationAbsenceScope": "quote",
+    "sourceLine": "출처: GenRank.com · 질문 「가성비 좋은 타이어는?」 · 2026-12-27 주 · 방법론 7.3 · https://www.genrank.com/ko-kr/q/tires-offer-value-price-ko",
+    "tailPath": "/t/clm_b9273b8c145a/",
+    "copySentence": "Claude Haiku 5.5은 2026-12-27 답변에서 금호 마제스티9의 '개당 가격대 (225/60R17 기준)' 값이 11~13만원라고 적었습니다. 이 답변의 인용 목록은 있으나 이 숫자의 출처는 문장에 표시되지 않았습니다. (출처: GenRank.com · 질문 「가성비 좋은 타이어는?」 · 2026-12-27 주 · 방법론 7.3 · https://www.genrank.com/ko-kr/q/tires-offer-value-price-ko · 꼬리표: /t/clm_b9273b8c145a/)",
+    "absenceStatements": [
+      {
+        "text": "이 답변의 인용 목록은 있으나 이 숫자의 출처는 문장에 표시되지 않았습니다.",
+        "scope": "quote"
+      }
+    ],
+    "trackingKeyCanonical": "2a4e1977-d9d0-458a-b4a2-78af2d37b555|anthropic/claude-haiku-5.5|금호 마제스티9|개당 가격대 (225/60R17 기준)|원/개"
+  }
+}

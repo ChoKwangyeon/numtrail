@@ -1,0 +1,18 @@
+
+> numtrail@0.2.7 test
+> vitest run
+
+
+ RUN  v3.2.7 /workspace/downloads/genrank_2027/numtrail_app
+
+ ✓ tests/matcher.test.ts (127 tests) 137ms
+ ✓ tests/schema.test.ts (21 tests) 153ms
+ ✓ tests/tracking.test.ts (19 tests) 222ms
+ ✓ tests/editor.test.ts (31 tests) 65ms
+ ✓ tests/observe.test.ts (43 tests) 55ms
+
+ Test Files  5 passed (5)
+      Tests  241 passed (241)
+   Start at  16:32:24
+   Duration  1.06s (transform 633ms, setup 0ms, collect 1.07s, tests 632ms, environment 1ms, prepare 434ms)
+

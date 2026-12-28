@@ -1,0 +1,204 @@
+{
+  "tagId": "clm_6ecf45bffb70",
+  "claimId": "clm_6ecf45bffb70",
+  "evidenceId": "c07-q01",
+  "caseId": "case-07-remodeling-per-pyeong",
+  "questionSlug": "home-remodeling-transactional-apartment",
+  "questionText": "아파트 인테리어 평당 단가 합리적인 업체 추천해 줘",
+  "genrankQuestionUrl": "https://www.genrank.com/ko-kr/q/home-remodeling-transactional-apartment",
+  "aiSurface": "Claude Haiku 5.5",
+  "modelId": "anthropic/claude-haiku-5.5",
+  "measuredAt": "2026-12-27 00:26:43 KST",
+  "measuredWeek": "2026-12-27",
+  "methodologyVersion": "7.3",
+  "responseId": "home-remodeling-transactional-apartment:anthropic/claude-haiku-5.5:2026-12-27",
+  "responseHash": "091ed5bcce7e7e359056485b46d43019942b90acb53cce45c08145002bc3b005",
+  "target": "아파트 인테리어 프리미엄",
+  "metric": "평당 단가 (프리미엄)",
+  "rawNumber": "180만 원 이상",
+  "normalizedValue": 1800000,
+  "min": null,
+  "max": null,
+  "unit": "원",
+  "unitDenominator": "원/평",
+  "valueKey": "1800000|원",
+  "trackingKey": {
+    "questionId": "399f3737-d6ec-487e-9a97-683bc23fac1b",
+    "modelId": "anthropic/claude-haiku-5.5",
+    "target": "아파트 인테리어 프리미엄",
+    "metric": "평당 단가 (프리미엄)",
+    "value": 1800000,
+    "unitDenominator": "원/평"
+  },
+  "trackingKeyCanonical": "399f3737-d6ec-487e-9a97-683bc23fac1b|anthropic/claude-haiku-5.5|아파트 인테리어 프리미엄|평당 단가 (프리미엄)|원/평",
+  "firstSeenWeek": "2026-12-27",
+  "lastSeenWeek": "2026-12-27",
+  "weeks": [
+    {
+      "week": "2026-12-27",
+      "status": "present",
+      "measuredAt": "2026-12-27 00:26:43 KST",
+      "methodologyVersion": "7.3",
+      "evidenceId": "c07-q01",
+      "quoteId": "c07-q01",
+      "valueSpan": {
+        "start": 241,
+        "end": 250
+      },
+      "note": "측정 시점 저장본에서 같은 응답·같은 값·같은 단위를 확인",
+      "evidence": null,
+      "source": "collected",
+      "missingConditions": []
+    }
+  ],
+  "weekCount": 1,
+  "latestStatus": "present",
+  "trackingComparison": "single_week_no_comparison",
+  "trackingNote": "측정 주 2026-12-27 1개만 기록되어 있습니다. 측정 시점 고정 기록입니다. 주간 비교는 다음 주 관측이 쌓이면 표시합니다.",
+  "statusEnum": [
+    "present",
+    "value_changed",
+    "conditions_changed",
+    "not_found",
+    "ambiguous",
+    "not_checked"
+  ],
+  "statusAliases": {
+    "changed": "value_changed",
+    "disappeared": "not_found",
+    "model_changed": "ambiguous",
+    "not_tracked": "not_checked"
+  },
+  "tailPath": "/t/clm_6ecf45bffb70/",
+  "note": "숫자가 사라졌다고 틀린 것은 아닙니다 — '이번 주 답변에는 없음'까지만 표시합니다. 상태 6종: present·value_changed·conditions_changed·not_found·ambiguous·not_checked.",
+  "officialSourceCheck": "not_performed",
+  "citationStatus": "answer_level",
+  "visibility": "public_mvp",
+  "claimSnapshot": {
+    "claimId": "clm_6ecf45bffb70",
+    "evidenceId": "c07-q01",
+    "quoteId": "c07-q01",
+    "caseId": "case-07-remodeling-per-pyeong",
+    "questionSlug": "home-remodeling-transactional-apartment",
+    "questionText": "아파트 인테리어 평당 단가 합리적인 업체 추천해 줘",
+    "questionId": "399f3737-d6ec-487e-9a97-683bc23fac1b",
+    "genrankQuestionUrl": "https://www.genrank.com/ko-kr/q/home-remodeling-transactional-apartment",
+    "aiSurface": "Claude Haiku 5.5",
+    "modelId": "anthropic/claude-haiku-5.5",
+    "measuredAt": "2026-12-27 00:26:43 KST",
+    "measuredWeek": "2026-12-27",
+    "methodologyVersion": "7.3",
+    "responseId": "home-remodeling-transactional-apartment:anthropic/claude-haiku-5.5:2026-12-27",
+    "responseHash": "091ed5bcce7e7e359056485b46d43019942b90acb53cce45c08145002bc3b005",
+    "rawNumber": "180만 원 이상",
+    "normalizedValue": 1800000,
+    "min": null,
+    "max": null,
+    "unit": "원",
+    "unitDenominator": "원/평",
+    "valueKey": "1800000|원",
+    "target": "아파트 인테리어 프리미엄",
+    "targetAliases": [
+      "아파트 인테리어 프리미엄",
+      "프리미엄"
+    ],
+    "targetGeneric": [
+      "아파트 인테리어",
+      "인테리어"
+    ],
+    "metric": "평당 단가 (프리미엄)",
+    "metricClass": "per_pyeong",
+    "metricKey": "평당",
+    "metricAliases": [
+      "평당",
+      "평당 단가",
+      "프리미엄"
+    ],
+    "populationLabel": null,
+    "asOfLabel": null,
+    "spec": null,
+    "publicExcerpt": "등급별로 보면 기본형 50~80만 원, 중급형 80~120만 원, 고급형 120~180만 원, 프리미엄 180만 원 이상으로 나뉘는 자료가 있습니다.",
+    "visibility": "public_mvp",
+    "citationStatus": "answer_level",
+    "officialSourceCheck": "not_performed",
+    "valueSpan": {
+      "start": 241,
+      "end": 250
+    },
+    "quoteSpan": {
+      "start": 183,
+      "end": 266
+    },
+    "sourceConditions": [
+      "대상(target): 아파트 인테리어 프리미엄",
+      "지표(metric): 평당 단가 (프리미엄)",
+      "단위·분모(unit_denominator): 원/평"
+    ],
+    "missingConditions": [
+      {
+        "field": "as_of",
+        "label": "기준 시점(as_of)",
+        "question": "언제 기준인가요?",
+        "curatedValue": null
+      },
+      {
+        "field": "population",
+        "label": "범위·모집단(population)",
+        "question": "어떤 범위·모집단인가요?",
+        "curatedValue": null
+      }
+    ],
+    "checklist": [
+      "기준 시점",
+      "범위·모집단"
+    ],
+    "conditionStatus": "condition_missing",
+    "evidenceAnchors": [
+      {
+        "responseId": "home-remodeling-transactional-apartment:anthropic/claude-haiku-5.5:2026-12-27",
+        "quoteId": "c07-q01",
+        "start": 236,
+        "end": 240,
+        "text": "프리미엄",
+        "role": "target",
+        "relation": "same_sentence",
+        "responseHash": "091ed5bcce7e7e359056485b46d43019942b90acb53cce45c08145002bc3b005"
+      },
+      {
+        "responseId": "home-remodeling-transactional-apartment:anthropic/claude-haiku-5.5:2026-12-27",
+        "quoteId": "c07-q02",
+        "start": 323,
+        "end": 325,
+        "text": "평당",
+        "role": "metric",
+        "relation": "same_response",
+        "responseHash": "091ed5bcce7e7e359056485b46d43019942b90acb53cce45c08145002bc3b005"
+      },
+      {
+        "responseId": "home-remodeling-transactional-apartment:anthropic/claude-haiku-5.5:2026-12-27",
+        "quoteId": "c07-q01",
+        "start": 241,
+        "end": 250,
+        "text": "180만 원 이상",
+        "role": "unit_denominator",
+        "relation": "same_sentence",
+        "responseHash": "091ed5bcce7e7e359056485b46d43019942b90acb53cce45c08145002bc3b005"
+      }
+    ],
+    "sentenceCore": "Claude Haiku 5.5은 2026-12-27 답변에서 아파트 인테리어 프리미엄의 '평당 단가 (프리미엄)' 값이 180만 원 이상라고 적었습니다.",
+    "conditionAbsenceSentence": "",
+    "officialNote": "",
+    "citationSentence": "이 답변의 인용 목록은 있으나 이 숫자의 출처는 문장에 표시되지 않았습니다.",
+    "citationAbsenceScope": "quote",
+    "sourceLine": "출처: GenRank.com · 질문 「아파트 인테리어 평당 단가 합리적인 업체 추천해 줘」 · 2026-12-27 주 · 방법론 7.3 · https://www.genrank.com/ko-kr/q/home-remodeling-transactional-apartment",
+    "tailPath": "/t/clm_6ecf45bffb70/",
+    "copySentence": "Claude Haiku 5.5은 2026-12-27 답변에서 아파트 인테리어 프리미엄의 '평당 단가 (프리미엄)' 값이 180만 원 이상라고 적었습니다. 이 답변의 인용 목록은 있으나 이 숫자의 출처는 문장에 표시되지 않았습니다. (출처: GenRank.com · 질문 「아파트 인테리어 평당 단가 합리적인 업체 추천해 줘」 · 2026-12-27 주 · 방법론 7.3 · https://www.genrank.com/ko-kr/q/home-remodeling-transactional-apartment · 꼬리표: /t/clm_6ecf45bffb70/)",
+    "absenceStatements": [
+      {
+        "text": "이 답변의 인용 목록은 있으나 이 숫자의 출처는 문장에 표시되지 않았습니다.",
+        "scope": "quote"
+      }
+    ],
+    "trackingKeyCanonical": "399f3737-d6ec-487e-9a97-683bc23fac1b|anthropic/claude-haiku-5.5|아파트 인테리어 프리미엄|평당 단가 (프리미엄)|원/평"
+  }
+}

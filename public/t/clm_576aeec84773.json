@@ -1,0 +1,227 @@
+{
+  "tagId": "clm_576aeec84773",
+  "claimId": "clm_576aeec84773",
+  "evidenceId": "c05-q01",
+  "caseId": "case-05-one-room-moving-average",
+  "questionSlug": "logistics-moving-transactional-small-moving",
+  "questionText": "원룸 이사 비용 저렴한 업체 어디야?",
+  "genrankQuestionUrl": "https://www.genrank.com/ko-kr/q/logistics-moving-transactional-small-moving",
+  "aiSurface": "GPT-6 Luna",
+  "modelId": "openai/gpt-6-luna",
+  "measuredAt": "2026-12-27 00:27:00 KST",
+  "measuredWeek": "2026-12-27",
+  "methodologyVersion": "7.3",
+  "responseId": "logistics-moving-transactional-small-moving:openai/gpt-6-luna:2026-12-27",
+  "responseHash": "cfc57d031343b145e664f9418c0e4b2af84b6f71deee77e17c6b9562817c4187",
+  "target": "원룸 이사 단순 용달",
+  "metric": "평균 (숨고 최근 거래)",
+  "rawNumber": "5만 3천 원",
+  "normalizedValue": 53000,
+  "min": null,
+  "max": null,
+  "unit": "원",
+  "unitDenominator": "원/건",
+  "valueKey": "53000|원",
+  "trackingKey": {
+    "questionId": "35d743d6-28fe-4913-842f-015efc4c60f2",
+    "modelId": "openai/gpt-6-luna",
+    "target": "원룸 이사 단순 용달",
+    "metric": "평균 (숨고 최근 거래)",
+    "value": 53000,
+    "unitDenominator": "원/건"
+  },
+  "trackingKeyCanonical": "35d743d6-28fe-4913-842f-015efc4c60f2|openai/gpt-6-luna|원룸 이사 단순 용달|평균 (숨고 최근 거래)|원/건",
+  "firstSeenWeek": "2026-12-27",
+  "lastSeenWeek": "2026-12-27",
+  "weeks": [
+    {
+      "week": "2026-12-27",
+      "status": "present",
+      "measuredAt": "2026-12-27 00:27:00 KST",
+      "methodologyVersion": "7.3",
+      "evidenceId": "c05-q01",
+      "quoteId": "c05-q01",
+      "valueSpan": {
+        "start": 382,
+        "end": 389
+      },
+      "note": "측정 시점 저장본에서 같은 응답·같은 값·같은 단위를 확인",
+      "evidence": null,
+      "source": "collected",
+      "missingConditions": []
+    }
+  ],
+  "weekCount": 1,
+  "latestStatus": "present",
+  "trackingComparison": "single_week_no_comparison",
+  "trackingNote": "측정 주 2026-12-27 1개만 기록되어 있습니다. 측정 시점 고정 기록입니다. 주간 비교는 다음 주 관측이 쌓이면 표시합니다.",
+  "statusEnum": [
+    "present",
+    "value_changed",
+    "conditions_changed",
+    "not_found",
+    "ambiguous",
+    "not_checked"
+  ],
+  "statusAliases": {
+    "changed": "value_changed",
+    "disappeared": "not_found",
+    "model_changed": "ambiguous",
+    "not_tracked": "not_checked"
+  },
+  "tailPath": "/t/clm_576aeec84773/",
+  "note": "숫자가 사라졌다고 틀린 것은 아닙니다 — '이번 주 답변에는 없음'까지만 표시합니다. 상태 6종: present·value_changed·conditions_changed·not_found·ambiguous·not_checked.",
+  "officialSourceCheck": "not_performed",
+  "citationStatus": "answer_level",
+  "visibility": "public_mvp",
+  "claimSnapshot": {
+    "claimId": "clm_576aeec84773",
+    "evidenceId": "c05-q01",
+    "quoteId": "c05-q01",
+    "caseId": "case-05-one-room-moving-average",
+    "questionSlug": "logistics-moving-transactional-small-moving",
+    "questionText": "원룸 이사 비용 저렴한 업체 어디야?",
+    "questionId": "35d743d6-28fe-4913-842f-015efc4c60f2",
+    "genrankQuestionUrl": "https://www.genrank.com/ko-kr/q/logistics-moving-transactional-small-moving",
+    "aiSurface": "GPT-6 Luna",
+    "modelId": "openai/gpt-6-luna",
+    "measuredAt": "2026-12-27 00:27:00 KST",
+    "measuredWeek": "2026-12-27",
+    "methodologyVersion": "7.3",
+    "responseId": "logistics-moving-transactional-small-moving:openai/gpt-6-luna:2026-12-27",
+    "responseHash": "cfc57d031343b145e664f9418c0e4b2af84b6f71deee77e17c6b9562817c4187",
+    "rawNumber": "5만 3천 원",
+    "normalizedValue": 53000,
+    "min": null,
+    "max": null,
+    "unit": "원",
+    "unitDenominator": "원/건",
+    "valueKey": "53000|원",
+    "target": "원룸 이사 단순 용달",
+    "targetAliases": [
+      "단순 용달",
+      "원룸 이사 단순 용달",
+      "용달"
+    ],
+    "targetGeneric": [
+      "원룸 이사",
+      "이사",
+      "소형 이사"
+    ],
+    "metric": "평균 (숨고 최근 거래)",
+    "metricClass": "price_avg",
+    "metricKey": "평균",
+    "metricAliases": [
+      "평균",
+      "평균 가격",
+      "평균 비용"
+    ],
+    "populationLabel": "같은 시·군·구 내",
+    "asOfLabel": null,
+    "spec": null,
+    "publicExcerpt": "**대략적인 시세 참고:** 숨고의 최근 거래 기준으로 같은 시·군·구 내 단순 용달은 평균 약 **5만 3천 원**, 운반 포함 일반이사는 평균 약 **10만 원**이었어요.",
+    "visibility": "public_mvp",
+    "citationStatus": "answer_level",
+    "officialSourceCheck": "not_performed",
+    "valueSpan": {
+      "start": 382,
+      "end": 389
+    },
+    "quoteSpan": {
+      "start": 326,
+      "end": 424
+    },
+    "sourceConditions": [
+      "대상(target): 원룸 이사 단순 용달",
+      "지표(metric): 평균 (숨고 최근 거래)",
+      "단위·분모(unit_denominator): 원/건",
+      "범위·모집단(population): 같은 시·군·구 내"
+    ],
+    "missingConditions": [
+      {
+        "field": "as_of",
+        "label": "기준 시점(as_of)",
+        "question": "언제 기준인가요?",
+        "curatedValue": null
+      }
+    ],
+    "checklist": [
+      "작업 범위(운전만·운반 포함 등)",
+      "요일",
+      "이동 거리",
+      "조회 시점"
+    ],
+    "conditionStatus": "condition_missing",
+    "evidenceAnchors": [
+      {
+        "responseId": "logistics-moving-transactional-small-moving:openai/gpt-6-luna:2026-12-27",
+        "quoteId": "c05-q01",
+        "start": 368,
+        "end": 373,
+        "text": "단순 용달",
+        "role": "target",
+        "relation": "same_sentence",
+        "responseHash": "cfc57d031343b145e664f9418c0e4b2af84b6f71deee77e17c6b9562817c4187"
+      },
+      {
+        "responseId": "logistics-moving-transactional-small-moving:openai/gpt-6-luna:2026-12-27",
+        "quoteId": "c05-q01",
+        "start": 375,
+        "end": 377,
+        "text": "평균",
+        "role": "metric",
+        "relation": "same_sentence",
+        "responseHash": "cfc57d031343b145e664f9418c0e4b2af84b6f71deee77e17c6b9562817c4187"
+      },
+      {
+        "responseId": "logistics-moving-transactional-small-moving:openai/gpt-6-luna:2026-12-27",
+        "quoteId": "c05-q01",
+        "start": 357,
+        "end": 367,
+        "text": "같은 시·군·구 내",
+        "role": "population",
+        "relation": "same_sentence",
+        "responseHash": "cfc57d031343b145e664f9418c0e4b2af84b6f71deee77e17c6b9562817c4187"
+      },
+      {
+        "responseId": "logistics-moving-transactional-small-moving:openai/gpt-6-luna:2026-12-27",
+        "quoteId": "c05-q01",
+        "start": 382,
+        "end": 389,
+        "text": "5만 3천 원",
+        "role": "unit_denominator",
+        "relation": "same_sentence",
+        "responseHash": "cfc57d031343b145e664f9418c0e4b2af84b6f71deee77e17c6b9562817c4187"
+      },
+      {
+        "responseId": "logistics-moving-transactional-small-moving:openai/gpt-6-luna:2026-12-27",
+        "quoteId": "c05-q01",
+        "start": 388,
+        "end": 389,
+        "text": "원",
+        "role": "unit_denominator",
+        "relation": "same_sentence",
+        "responseHash": "cfc57d031343b145e664f9418c0e4b2af84b6f71deee77e17c6b9562817c4187"
+      }
+    ],
+    "sentenceCore": "GPT-6 Luna는 2026-12-27 답변에서 숨고의 최근 거래 기준 같은 시·군·구 내 '단순 용달' 평균을 5만 3천 원으로 적었습니다.",
+    "conditionAbsenceSentence": "작업 범위·요일·이동 거리·조회 시점은 이 숫자에 적혀 있지 않습니다.",
+    "officialNote": "",
+    "citationSentence": "이 답변의 인용 목록은 있으나 이 숫자의 출처는 문장에 표시되지 않았습니다.",
+    "citationAbsenceScope": "quote",
+    "sourceLine": "출처: GenRank.com · 질문 「원룸 이사 비용 저렴한 업체 어디야?」 · 2026-12-27 주 · 방법론 7.3 · https://www.genrank.com/ko-kr/q/logistics-moving-transactional-small-moving",
+    "tailPath": "/t/clm_576aeec84773/",
+    "copySentence": "GPT-6 Luna는 2026-12-27 답변에서 숨고의 최근 거래 기준 같은 시·군·구 내 '단순 용달' 평균을 5만 3천 원으로 적었습니다. 작업 범위·요일·이동 거리·조회 시점은 이 숫자에 적혀 있지 않습니다. 이 답변의 인용 목록은 있으나 이 숫자의 출처는 문장에 표시되지 않았습니다. (출처: GenRank.com · 질문 「원룸 이사 비용 저렴한 업체 어디야?」 · 2026-12-27 주 · 방법론 7.3 · https://www.genrank.com/ko-kr/q/logistics-moving-transactional-small-moving · 꼬리표: /t/clm_576aeec84773/)",
+    "absenceStatements": [
+      {
+        "text": "작업 범위·요일·이동 거리·조회 시점은 이 숫자에 적혀 있지 않습니다.",
+        "scope": "response"
+      },
+      {
+        "text": "이 답변의 인용 목록은 있으나 이 숫자의 출처는 문장에 표시되지 않았습니다.",
+        "scope": "quote"
+      }
+    ],
+    "trackingKeyCanonical": "35d743d6-28fe-4913-842f-015efc4c60f2|openai/gpt-6-luna|원룸 이사 단순 용달|평균 (숨고 최근 거래)|원/건"
+  }
+}

@@ -1,0 +1,201 @@
+{
+  "tagId": "clm_d231ddddb2c5",
+  "claimId": "clm_d231ddddb2c5",
+  "evidenceId": "c07-q10",
+  "caseId": "case-07-remodeling-per-pyeong",
+  "questionSlug": "home-remodeling-transactional-apartment",
+  "questionText": "아파트 인테리어 평당 단가 합리적인 업체 추천해 줘",
+  "genrankQuestionUrl": "https://www.genrank.com/ko-kr/q/home-remodeling-transactional-apartment",
+  "aiSurface": "Naver AI Briefing",
+  "modelId": "serpapi/naver-ai-overview",
+  "measuredAt": "2026-12-27 00:26:39 KST",
+  "measuredWeek": "2026-12-27",
+  "methodologyVersion": "7.3",
+  "responseId": "home-remodeling-transactional-apartment:serpapi/naver-ai-overview:2026-12-27",
+  "responseHash": "fd79ad4743c9a498b384f251830ad83e4f94e4b01ecfeb1c8dd2e868a45a774e",
+  "target": "아파트 인테리어 30평대",
+  "metric": "총 공사비 (30평대)",
+  "rawNumber": "30평대 약 2,500만 \\~ 5,000만 원",
+  "normalizedValue": null,
+  "min": 25000000,
+  "max": 50000000,
+  "unit": "원",
+  "unitDenominator": "원/건",
+  "valueKey": "25000000~50000000|원",
+  "trackingKey": {
+    "questionId": "399f3737-d6ec-487e-9a97-683bc23fac1b",
+    "modelId": "serpapi/naver-ai-overview",
+    "target": "아파트 인테리어 30평대",
+    "metric": "총 공사비 (30평대)",
+    "value": [
+      25000000,
+      50000000
+    ],
+    "unitDenominator": "원/건"
+  },
+  "trackingKeyCanonical": "399f3737-d6ec-487e-9a97-683bc23fac1b|serpapi/naver-ai-overview|아파트 인테리어 30평대|총 공사비 (30평대)|원/건",
+  "firstSeenWeek": "2026-12-27",
+  "lastSeenWeek": "2026-12-27",
+  "weeks": [
+    {
+      "week": "2026-12-27",
+      "status": "present",
+      "measuredAt": "2026-12-27 00:26:39 KST",
+      "methodologyVersion": "7.3",
+      "evidenceId": "c07-q10",
+      "quoteId": "c07-q10",
+      "valueSpan": {
+        "start": 623,
+        "end": 648
+      },
+      "note": "측정 시점 저장본에서 같은 응답·같은 값·같은 단위를 확인",
+      "evidence": null,
+      "source": "collected",
+      "missingConditions": []
+    }
+  ],
+  "weekCount": 1,
+  "latestStatus": "present",
+  "trackingComparison": "single_week_no_comparison",
+  "trackingNote": "측정 주 2026-12-27 1개만 기록되어 있습니다. 측정 시점 고정 기록입니다. 주간 비교는 다음 주 관측이 쌓이면 표시합니다.",
+  "statusEnum": [
+    "present",
+    "value_changed",
+    "conditions_changed",
+    "not_found",
+    "ambiguous",
+    "not_checked"
+  ],
+  "statusAliases": {
+    "changed": "value_changed",
+    "disappeared": "not_found",
+    "model_changed": "ambiguous",
+    "not_tracked": "not_checked"
+  },
+  "tailPath": "/t/clm_d231ddddb2c5/",
+  "note": "숫자가 사라졌다고 틀린 것은 아닙니다 — '이번 주 답변에는 없음'까지만 표시합니다. 상태 6종: present·value_changed·conditions_changed·not_found·ambiguous·not_checked.",
+  "officialSourceCheck": "not_performed",
+  "citationStatus": "answer_level",
+  "visibility": "public_mvp",
+  "claimSnapshot": {
+    "claimId": "clm_d231ddddb2c5",
+    "evidenceId": "c07-q10",
+    "quoteId": "c07-q10",
+    "caseId": "case-07-remodeling-per-pyeong",
+    "questionSlug": "home-remodeling-transactional-apartment",
+    "questionText": "아파트 인테리어 평당 단가 합리적인 업체 추천해 줘",
+    "questionId": "399f3737-d6ec-487e-9a97-683bc23fac1b",
+    "genrankQuestionUrl": "https://www.genrank.com/ko-kr/q/home-remodeling-transactional-apartment",
+    "aiSurface": "Naver AI Briefing",
+    "modelId": "serpapi/naver-ai-overview",
+    "measuredAt": "2026-12-27 00:26:39 KST",
+    "measuredWeek": "2026-12-27",
+    "methodologyVersion": "7.3",
+    "responseId": "home-remodeling-transactional-apartment:serpapi/naver-ai-overview:2026-12-27",
+    "responseHash": "fd79ad4743c9a498b384f251830ad83e4f94e4b01ecfeb1c8dd2e868a45a774e",
+    "rawNumber": "30평대 약 2,500만 \\~ 5,000만 원",
+    "normalizedValue": null,
+    "min": 25000000,
+    "max": 50000000,
+    "unit": "원",
+    "unitDenominator": "원/건",
+    "valueKey": "25000000~50000000|원",
+    "target": "아파트 인테리어 30평대",
+    "targetAliases": [
+      "30평대"
+    ],
+    "targetGeneric": [
+      "아파트 인테리어",
+      "인테리어"
+    ],
+    "metric": "총 공사비 (30평대)",
+    "metricClass": "total_cost",
+    "metricKey": "총공사비",
+    "metricAliases": [
+      "총공사비",
+      "총 공사비"
+    ],
+    "populationLabel": null,
+    "asOfLabel": null,
+    "spec": null,
+    "publicExcerpt": "평형별 대략적인 비용 수준은 20평대 약 1,500만 \\~ 3,000만 원, 30평대 약 2,500만 \\~ 5,000만 원 수준에서 형성될 수 있습니다.[6]",
+    "visibility": "public_mvp",
+    "citationStatus": "answer_level",
+    "officialSourceCheck": "not_performed",
+    "valueSpan": {
+      "start": 623,
+      "end": 648
+    },
+    "quoteSpan": {
+      "start": 580,
+      "end": 668
+    },
+    "sourceConditions": [
+      "대상(target): 아파트 인테리어 30평대",
+      "단위·분모(unit_denominator): 원/건"
+    ],
+    "missingConditions": [
+      {
+        "field": "metric",
+        "label": "지표(metric)",
+        "question": "어떤 지표·통계량인가요?",
+        "curatedValue": "총 공사비 (30평대)"
+      },
+      {
+        "field": "as_of",
+        "label": "기준 시점(as_of)",
+        "question": "언제 기준인가요?",
+        "curatedValue": null
+      },
+      {
+        "field": "population",
+        "label": "범위·모집단(population)",
+        "question": "어떤 범위·모집단인가요?",
+        "curatedValue": null
+      }
+    ],
+    "checklist": [
+      "지표",
+      "기준 시점",
+      "범위·모집단"
+    ],
+    "conditionStatus": "condition_missing",
+    "evidenceAnchors": [
+      {
+        "responseId": "home-remodeling-transactional-apartment:serpapi/naver-ai-overview:2026-12-27",
+        "quoteId": "c07-q10",
+        "start": 623,
+        "end": 627,
+        "text": "30평대",
+        "role": "target",
+        "relation": "same_sentence",
+        "responseHash": "fd79ad4743c9a498b384f251830ad83e4f94e4b01ecfeb1c8dd2e868a45a774e"
+      },
+      {
+        "responseId": "home-remodeling-transactional-apartment:serpapi/naver-ai-overview:2026-12-27",
+        "quoteId": "c07-q10",
+        "start": 623,
+        "end": 648,
+        "text": "30평대 약 2,500만 \\~ 5,000만 원",
+        "role": "unit_denominator",
+        "relation": "same_sentence",
+        "responseHash": "fd79ad4743c9a498b384f251830ad83e4f94e4b01ecfeb1c8dd2e868a45a774e"
+      }
+    ],
+    "sentenceCore": "Naver AI Briefing은 2026-12-27 답변에서 아파트 인테리어 30평대의 '총 공사비 (30평대)' 값이 30평대 약 2,500만 \\~ 5,000만 원라고 적었습니다.",
+    "conditionAbsenceSentence": "",
+    "officialNote": "",
+    "citationSentence": "이 답변의 인용 목록은 있으나 이 숫자의 출처는 문장에 표시되지 않았습니다.",
+    "citationAbsenceScope": "quote",
+    "sourceLine": "출처: GenRank.com · 질문 「아파트 인테리어 평당 단가 합리적인 업체 추천해 줘」 · 2026-12-27 주 · 방법론 7.3 · https://www.genrank.com/ko-kr/q/home-remodeling-transactional-apartment",
+    "tailPath": "/t/clm_d231ddddb2c5/",
+    "copySentence": "Naver AI Briefing은 2026-12-27 답변에서 아파트 인테리어 30평대의 '총 공사비 (30평대)' 값이 30평대 약 2,500만 \\~ 5,000만 원라고 적었습니다. 이 답변의 인용 목록은 있으나 이 숫자의 출처는 문장에 표시되지 않았습니다. (출처: GenRank.com · 질문 「아파트 인테리어 평당 단가 합리적인 업체 추천해 줘」 · 2026-12-27 주 · 방법론 7.3 · https://www.genrank.com/ko-kr/q/home-remodeling-transactional-apartment · 꼬리표: /t/clm_d231ddddb2c5/)",
+    "absenceStatements": [
+      {
+        "text": "이 답변의 인용 목록은 있으나 이 숫자의 출처는 문장에 표시되지 않았습니다.",
+        "scope": "quote"
+      }
+    ],
+    "trackingKeyCanonical": "399f3737-d6ec-487e-9a97-683bc23fac1b|serpapi/naver-ai-overview|아파트 인테리어 30평대|총 공사비 (30평대)|원/건"
+  }
+}

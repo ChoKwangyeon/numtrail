@@ -1,0 +1,12 @@
+node_modules/
+.next/
+out/
+*.tsbuildinfo
+next-env.d.ts
+.DS_Store
+
+# v2.4: 응답 원문 대조 입력(api_scan/results)은 공개 저장소에 넣지 않는다 — 해시 fixture 로만 검증
+contract/api_scan/
+
+# v2.5: 개인정보·키 점검 토큰 목록은 저장소에 넣지 않는다 — 미추적 로컬 파일(또는 Actions Secret/환경변수 PRIVATE_TOKENS)에서 읽는다
+.local/

@@ -1,0 +1,78 @@
+# CHANGELOG — 숫자꼬리 NumTrail (공개 화면 변경 기록)
+
+배포 이후 화면의 값·해석이 바뀐 기록만 남깁니다. 초안 단계 정정(audit)은 `../numtrail_cases_v2_7.json > meta.corrections` (corr-01~45)에 보존됩니다.
+
+## v0.2.7 — 2026-12-28 (8차 실구현 QA 핵심 5건 수정)
+
+- **최초 인용 ↔ 최신 인용 분리(치명 1)**: 최초 인용 키로 찾은 값이 최신 claim(410만 원)을 `exact_match` 로 돌려주던 버그를 고쳤습니다. 현재 키(값·단위 키 일치 재검사)와 최초 인용 원본(`originalClaim` = 꼬리표 `claimSnapshot`)을 분리하고, 최초 인용 값 입력은 `partial_match(value_changed_since_first)` 로 최초 인용 기준 문장만 만듭니다. 인용 문장은 응답의 실제 인용 번호(`[2, 3]` 등)를 쓰고 번호를 모르면 `[1]` 을 단정하지 않습니다. 사례 페이지 방법론은 그 주의 `methodology_by_week` 를 따릅니다.
+- **분모·지표 승계 차단(치명 2)**: 관측기 조건 라벨에 분모(2주·개당·평당·본당)와 지표 핵심어(평균·최저·최대·범위·평당·비율·시작가·총공사비·차이)를 포함해 분모가 사라진 문장이 `missingConditions []` 로 통과하지 않게 했습니다. 새 주에서 사라진 분모·지표는 `claim.metric`·`metricKey`·`metricAliases`·`unitDenominator` 에서 갱신해 표에 구 `(2주 기준)` 이 남지 않습니다. 표 머리글 전 열 합침을 제거하고, 절 간 상충 값은 `ambiguous` 로 둡니다. 면적 동의어(사용면적·청정면적·적정 청정 공간)를 분리했습니다.
+- **자유 입력 귀속·표면명·어림(치명 3)**: `'…라고 오해했습니다'`·`'사실과 다릅니다'`·`'가짜입니다'`·`'안 됩니다'` 같은 반박·부정, `'쿠퍼 타이어는 94,000원'`·`'A와 B 중 B가 94,000원'` 같은 다른 주어, `'뤼튼·딥시크·네이버는'` 같은 다른 AI 화자, 다른 브랜드(벤투스·쿠퍼·블루스카이)·지표(마사지 비용·배달비)·조건(네 바퀴·장착 포함)·다음 절 충돌(`'94,000원이지만 실제 가격은 110,000원'`)을 `partial_match` 로 내립니다. 정식 표면명 `Naver AI Briefing` 오판, `약 94,000원`↔`94,000원 수준` 어림 역전, 전각 숫자 미인식을 고쳤습니다.
+- **보안·배포·공개 발췌(높음 1)**: 배포·주간 워크플로가 빌드 뒤 `out/` 을 다시 검사합니다. 공개 검사 EXT 에 `.svg` 추가, `git rev-parse --show-toplevel` 기준 스테이징 blob 검사·읽기 실패 오류, 환경변수 이름 참조 분리(README 오탐 제거). 사례 페이지 발췌는 `public_excerpt`(120자 계약)로 렌더합니다.
+- **버전·문서·증빙(높음 2)**: `verify_v2_7.py`·`build_numtrail_v2_7.py`·`schema_v2_7.json`·v2.7 데이터, 푸터 `NumTrail v0.2.7 · 스냅샷 v2.7`, README·`docs/data-provenance.md`·`docs/official-source-checks.md`·`/method`(corr-40~44)·`docs/privacy_output.txt` 파일 수 동기화.
+- **배포 (2026-12-28)**: 공개 저장소 **github.com/chokwangyeon/numtrail** · GitHub Pages **https://chokwangyeon.github.io/numtrail/** 로 배포했습니다. `deploy.yml` 이 main 푸시·수동 실행마다 테스트 → 개인정보·공개 저장소 점검 → 빌드 → 빌드 후 `out/` 재점검 → 계약 검증 → Pages 게시까지 수행합니다. `weekly-snapshot.yml` 의 자동 `schedule` cron 은 첫 실제 자동 수집 검증 전까지 주석 처리(수동 `workflow_dispatch` 만 활성)입니다. `PRIVATE_TOKENS` 환경변수는 쉼표·줄바꿈으로 구분하면 항목 안 공백을 보존합니다(공백만으로 구분한 목록도 지원).
+- 테스트: vitest **241 PASS**(matcher 127 · editor 31 · schema 21 · tracking 19 · observe 43) · 스크린샷 19장 · `e2e_weekly` PASS · `BUILD GUARD: PASS`.
+
+## v0.2.6 — 2026-12-28 (7차 실구현 QA 치명 3건·높음 2건 수정)
+
+- **주간 관측기(치명 1)**: 값이 바뀐 후보(`value_changed`) 분기에서도 조건 검사를 수행해 사라진 조건(예: `전국`)이 최신 claim 에 승계되지 않습니다. 표 조건은 값 셀과 같은 열 머리글만 보고(머리글 전 열 합치기 금지), 문장은 값이 있는 절만 봅니다. `4개에`·`이상`·`공임`·다른 제품 실명(한국 키너지·금호 KU50)·같은 절 복수 값·다른 절 `전국 기준`·`가격대`↔`가격` 머리글 차이·대상 앵커 span(`'  TA'`) 오판을 고쳤습니다.
+- **자유 입력 매칭(치명 2)**: 다른 제품 실명·모델명 토큰(넥센 AU5·금호 KU50·한국 키너지), 다른 AI 이름(ChatGPT·제미나이·클로드…), `쿠폰 적용가`, `두세 개`, `최소/적어도/넘습니다`, `공임/렌탈료`, `예전/작년`, `특실`, 다음 문장의 `실제 가격은 110,000원입니다` 가 `exact_match` 로 남던 문제를 고쳤습니다. 금액 앞 경계는 영문·숫자·소수점만 막아 `가격은94,000원`·`약94,000원` 이 0원으로 잘리지 않으며, `약`·`총`·`₩` 접두어와 복합 금액 범위(`9만 4천 원에서 11만 원`)를 인식합니다. 앞뒤 무관한 문장은 조건으로 끌어오지 않습니다.
+- **새 주 진입 시 첫 화면(치명 3)**: 값이 바뀐 숫자도 `original_value_unit_keys`(최초 인용 키)로 계속 검색되고, 화면 결과에 `최초(2026-12-27): 약 371만 원 → 이번 주: 410만 원` 처럼 함께 표시합니다. `citationSentenceFor` 가 `unresolved`·`direct_confirmed` 를 구분하고, 생성 문장은 `…라고 적었습니다` 로 쓰며 `약`을 보존합니다. `methodology_by_week` 를 기록하고 최신 주 방법론 버전을 색인에 반영합니다.
+- **버전·문서·스크린샷(높음)**: 전 페이지 푸터 `숫자꼬리 / NumTrail v0.2.6 · 스냅샷 v2.6` 동기화, 스크린샷 19장·흐름 GIF 전수 재생성(콘솔 오류 0), README API 경로 표(`/runs` · `/questions/{slug}/results` 등) 정리, `docs/data-provenance.md` v2.6 갱신.
+- **공개 검사·토큰(높음)**: `check_public_repo.mjs` 가 스테이징 blob(`git show :path`)과 정적 빌드 `out/` 도 검사, `privacy_tokens.mjs` 공백 구분(`[\s,]+`), 환경변수 이름 참조 허용 목록에 `resolve_week.mjs` 포함.
+- 테스트: vitest **213 PASS**(matcher 109 · editor 31 · schema 21 · tracking 15 · observe 37) · 스크린샷 19장 · `e2e_weekly` PASS · `BUILD GUARD: PASS`.
+
+## v0.2.5 — 2026-12-28 (6차 실구현 QA 치명·높음 수정)
+
+- **개인정보 토큰 하드코딩 제거**: `scripts/check_privacy.mjs` · `scripts/check_public_repo.mjs` · `contract/verify_v2_5.py` 에 있던 실제 개인정보 목록을 코드에서 전부 제거. 환경변수 `PRIVATE_TOKENS`(Actions Secret) 또는 gitignore 된 `.local/privacy_tokens.json` 에서만 읽고, 없으면 안내 후 종료합니다. 검사 스크립트의 자기 파일 예외를 없앴고 이메일·전화 패턴 검사를 전체 파일로 확장했습니다. `check_public_repo.mjs` 는 미추적 새 파일까지 봅니다.
+- **자유 입력 매칭(v2.5)**: 대상 별칭 경계(TA21≠TA210) · 다른 제품/비교(`other_target_needs_confirmation`) · 앞뒤 숫자 없는 문장 문맥 · 값 부정만 부정 처리(재고 부정문 통과) · 추세(`trend_needs_confirmation`) · 범위(이내·부터) · 한정어(할인) · 한글 수량·기간(네 개·4짝·한 세트·일주일·한 달) · 복수 모집단 전체 일치 · 기준 시점 정규화 일치 · 날짜·낱말 경계 · 금액 앞 경계와 `9만 4,000원`·`9만 4천원`·`9.4만 원`=94,000원 · `11\~13만원` 원문 span 일치.
+- **주간 관측(v2.5)**: 절·표 셀 단위 귀속, 표 머리글 같은 열+캡션 대상, 조건은 값이 있는 문장·표 열에서만 확인, 실패 응답은 텍스트가 있어도 `failed`→`not_checked`. `conditions_changed` 뒤 확인되지 않은 조건은 승계하지 않고 비우며(`populationLabel` null·sourceConditions 제거·`conditionStatus=condition_missing`) `sentenceCore` 에서 라벨을 빼고 `conditionAbsenceSentence` 를 다시 만듭니다.
+- **데이터**: c09-q09 스드메 12월 특별가 저장 값 880000 → **870000** (`valueKey 870000~1420000|원`, claimId `clm_550924f05e55` 로 재발급). 86개 전부 `rawNumber` ↔ `valueKey` 일치.
+- **CI·E2E**: 워크플로 순서를 테스트 → 개인정보·공개 저장소 → 빌드 → 계약 검증으로 변경, `PRIVATE_TOKENS` Secret 연동, `git add` 후 공개 저장소 재검사. 단위 테스트는 기준 주 fixture(`tests/fixtures/base_*`)를 읽고, 원문 없는 저장소에서는 fixture 모드로 돕니다. 주간 E2E 가 갱신 뒤 npm test·privacy·public·build·verify 까지 실행합니다.
+- **정직 표기**: 측정 주 1개(2026-12-27) · 실제 새 주 수집 0회(합성 2주+3주 E2E 만) · 공식 원출처 대조 0건.
+
+## v0.2.4 — 2026-12-28 (5차 실구현 QA 치명 3건·높음 수정)
+
+- **매칭 의미 귀속(치명 1)**: 문맥 절(숫자 없는 앞뒤 절) 붙이기 · 앞 문장 대상 이어받기 · 범위·비교(미만·이상·보다)/수량·기간 분모(4개에·1주)/가격·상태 한정어(정가·중고)/제외(제외한) 검사 → `partial_match` + 확인 질문. `groupSemantic` 키에 metricKey·populationLabel·unitDenominator 추가 · 후보 선택 뒤 재검사(`evaluatePicked`) · `9만4000원`·`TA21 - 94,000원`·`-1~2㎡`·`10.001㎡`·`1,2원` 정규화 수정 · `sourceHasExtra` 반대 옵션 conflict. 판정 순서 19단계.
+- **주간 추적(치명 2)**: 응답 전체 문자열 검사 → 문장·표 행 단위 관측(`scripts/lib/observe.mjs`). 기간 분모·수량·한정어와 무관하게 `not_checked`(관측 없음·응답 누락)와 `not_found` 구분. trackingKey 5필드 · 새 주 evidence(발췌·span·앵커·해시) 누적 · `updateIndexFromTags` 로 색인 claim 재구성 · 꼬리표 페이지 기준 인용을 최초 인용(`claimSnapshot`)으로 고정 · `verify` 1주 고정 해제 · 2주+3주 합성 E2E(`scripts/e2e_weekly.mjs`).
+- **공개 원문 경계(치명 3)**: `contract/api_scan/results` 삭제·`.gitignore` · `contract/public_evidence_fixtures.json`(해시·길이)으로 저장소 안 검증 · `check_privacy` 에 `contract/`·`response_text` 검사 · `check_public_repo.mjs` 추가.
+- **높음**: `resolveSiteConfig`(SITE_URL 경로 승격·`/repo/repo` 중복 제거·불일치 빌드 실패) · `withBasePath` 정적 링크 · `/my` 복사 버튼 · `deploy.yml`(push 배포) · 거짓 부재 검사는 사용자 조건 문장 전용(정상 조건에서 예외 없음) + `출처 미기재/불명/미상/밝히지 않았습니다` 차단 · `persistText` 저장 경로 삭제(꼬리표 ID만) · 배지 중복 제거·확인 뒤 `확인한 숫자 · 교열 문장` · 선반 중복 항목 숨김 · `word-break: keep-all` · **짧게 복사**(질문 URL 제외)/전체 문장 복사 · 꼬리표 상단 내부 ID 접기 · 사례 페이지 영문 enum 제거 · 질문 title 중복 제거 · 페이지별 canonical·`og.png`.
+- 테스트: vitest **151 PASS**(matcher 83 · editor 31 · schema 18 · tracking 9 · observe 10) · 정적 export 107 페이지 · 로컬 실화면 스크린샷 19장(UI 검증 **36/36 PASS**) · `e2e_weekly` PASS · `BUILD GUARD: PASS`.
+
+### 아직 하지 않은 것 (정직 표기)
+
+- 공식 원출처 대조 0건(not_performed).
+- 공개 저장소 push · 정적 배포 · 시연 영상 — 0건(다음 단계).
+- 측정 주 1개뿐이라 실제 주간 생존 비교 결과는 아직 없음(파이프라인은 합성 2주+3주 E2E 로만 검증).
+- 실기기 촬영 — 0건(로컬 390px·1280px 에뮬레이션 스크린샷만).
+
+## v0.2.3 — 2026-12-28 (4차 실구현 QA 치명 3건·높음 수정)
+
+- **꼬리표 절대주소 분리(치명 1)**: 데이터에는 `/t/{claimId}/` 경로(`tailPath`)만. 절대주소는 `siteUrl()` 한 곳에서 조립(빌드 env 또는 브라우저 `window.location.origin`). `npm run build` 에 `scripts/check_build_output.mjs` 가드 추가 — `out/`·데이터에 자리표시 도메인·절대 꼬리표 1건이면 빌드 실패.
+- **매칭 오판·정규화 수정(치명 2)**: 숫자별 절(span) 귀속 · 의미 단위 병합 · 지표 전체 검사 · 부정문/입력 전용 조건/어림 표현(`…원대`)은 `exact_match` 금지 후 확인 질문 · 절에 대상 어휘가 없으면 `no_match`. `1억 2천만 원`=120,000,000 · 음수 유지 · `m²` 인식 · `1㎡~2평` 분리 · `'평균'`의 `'평'` 오인 금지. 판정 순서 15단계.
+- **주간 생존 판정 정직 하향·영속 ID(치명 3)**: 화면 문구 「측정 시점 고정 기록」(측정 주 1개) · 미수집 미래 주 하드코딩 행 제거 · `tail_registry.json` 으로 claimId 영속화 · `/t/[claimId]` 누적 생성 · 워크플로 `/runs` 최신 주 판별·저장소 안 `contract/` 재빌드·`update_weekly_tracking.mjs` trackingKey 비교.
+- **모바일·토스트·조건 슬롯·거짓 부재**: 390px 제목 nowrap · 주간 표 세로 카드 · placeholder 축약 · 결과 자동 스크롤 · 인라인 토스트(상태 전환 시 제거) · `CopyButton` 타이머 · 파란 왼쪽 띠 제거 · 원문 복원 슬롯 덮어쓰기 금지 · 허용 템플릿 제외 일반 거짓 부재 검사 · no_match 전용 접두사 · 영문 enum 을 상세로 이동.
+- 테스트: vitest **103 PASS**(matcher 56 · editor 24 · schema 18 · tracking 5) · 정적 export 107 페이지 · 로컬 실화면 스크린샷 19장(UI 검증 **24/24 PASS**) · `check_build_output` PASS.
+
+### 아직 하지 않은 것 (정직 표기)
+
+- 공식 원출처 대조 0건(not_performed).
+- 공개 저장소 push · 정적 배포 · 시연 영상 — 0건(다음 단계).
+- 측정 주 1개뿐이라 주간 생존 비교 결과는 아직 없음(비교 코드·테스트만 준비).
+
+## v0.2.2 — 2026-12-27 (초기 공개 후보)
+
+- 첫 화면 「꼬리까지 복사」 인용 교열기 구현: 빈 입력칸 + 예시 칩 4개 · 판정 순서 11단계 · 4상태 · 조건 슬롯 5필드 · 근거 원문(접힘).
+- 조건 3분리(sourceConditions / userConditions / missingConditions) + 상태 5종. 사용자 입력 조건은 “아래 조건은 작성자가 덧붙인 것이며 AI 답변에는 없습니다: …” 별도 문장으로만 붙임.
+- 꼬리표 `/t/{claimId}` · `/t/{claimId}.json` 86개 — claimId 를 숫자 주장 단위로 분리(evidenceId 와 별개), 상태 6종(present·value_changed·conditions_changed·not_found·ambiguous·not_checked).
+- EvidenceAnchor 원문 위치 검증(response_text[start:end] === text · 같은 문장 경계 · 같은 표 열 머리글) 242개 앵커.
+- 거짓 ‘부재’ 단정 제거: citationStatus !== none 이면 “출처는 … 적혀 있지 않습니다” 금지(빌드 실패).
+- 공개 전용 색인(public_mvp 6품목 86 claim) — 비공개·보류 사례는 색인·번들·sitemap·HTML 0건.
+- 정합성 12건 수정: 공식 대조 순위 1 스드메 → 2 공기청정기 → 3 산후조리원, 5필드 {value,status}, `fragment_kind`, `retrievalProvenance = genrank_api_v2_snapshot`, case-10 condition_missing 등.
+- 1.4% 보조 지표 강등 · 62.7% 문구 정정(“값·단위 키의 질문 간 중복 실측”) · “쿼터 위험 0” 삭제.
+- 테스트: vitest 65 PASS · 정적 export 107 페이지 · 로컬 실화면 스크린샷 19장(UI 검증 19/19 PASS).
+
+### 아직 하지 않은 것 (정직 표기)
+
+- 공식 원출처 대조 0건(not_performed) — 12/28~29 예정.
+- 공개 저장소 push · 정적 배포 · 시연 영상 — 0건(다음 단계).
+- 수작업 의미 검증 60~100건 — 계획 단계.

@@ -1,0 +1,206 @@
+{
+  "tagId": "clm_3f6efe799aee",
+  "claimId": "clm_3f6efe799aee",
+  "evidenceId": "c09-q09",
+  "caseId": "case-09-sdme-median-average",
+  "questionSlug": "events-wedding-transactional-sdme-package",
+  "questionText": "스드메 패키지 가격 합리적인 업체 추천해 줘",
+  "genrankQuestionUrl": "https://www.genrank.com/ko-kr/q/events-wedding-transactional-sdme-package",
+  "aiSurface": "Naver AI Briefing",
+  "modelId": "serpapi/naver-ai-overview",
+  "measuredAt": "2026-12-27 00:58:23 KST",
+  "measuredWeek": "2026-12-27",
+  "methodologyVersion": "7.3",
+  "responseId": "events-wedding-transactional-sdme-package:serpapi/naver-ai-overview:2026-12-27",
+  "responseHash": "c6ca920af03b879e8f435ac7b969c4065c386d54c4ceef2da0b286396dfacd83",
+  "target": "드메 패키지",
+  "metric": "정가",
+  "rawNumber": "약 113만 원에서 167만 원",
+  "normalizedValue": null,
+  "min": 1130000,
+  "max": 1670000,
+  "unit": "원",
+  "unitDenominator": "원/건",
+  "valueKey": "1130000~1670000|원",
+  "trackingKey": {
+    "questionId": "a55f6262-7b01-45a2-8573-cccbcfbaf499",
+    "modelId": "serpapi/naver-ai-overview",
+    "target": "드메 패키지",
+    "metric": "정가",
+    "value": [
+      1130000,
+      1670000
+    ],
+    "unitDenominator": "원/건"
+  },
+  "trackingKeyCanonical": "a55f6262-7b01-45a2-8573-cccbcfbaf499|serpapi/naver-ai-overview|드메 패키지|정가|원/건",
+  "firstSeenWeek": "2026-12-27",
+  "lastSeenWeek": "2026-12-27",
+  "weeks": [
+    {
+      "week": "2026-12-27",
+      "status": "present",
+      "measuredAt": "2026-12-27 00:58:23 KST",
+      "methodologyVersion": "7.3",
+      "evidenceId": "c09-q09",
+      "quoteId": "c09-q09",
+      "valueSpan": {
+        "start": 352,
+        "end": 369
+      },
+      "note": "측정 시점 저장본에서 같은 응답·같은 값·같은 단위를 확인",
+      "evidence": null,
+      "source": "collected",
+      "missingConditions": []
+    }
+  ],
+  "weekCount": 1,
+  "latestStatus": "present",
+  "trackingComparison": "single_week_no_comparison",
+  "trackingNote": "측정 주 2026-12-27 1개만 기록되어 있습니다. 측정 시점 고정 기록입니다. 주간 비교는 다음 주 관측이 쌓이면 표시합니다.",
+  "statusEnum": [
+    "present",
+    "value_changed",
+    "conditions_changed",
+    "not_found",
+    "ambiguous",
+    "not_checked"
+  ],
+  "statusAliases": {
+    "changed": "value_changed",
+    "disappeared": "not_found",
+    "model_changed": "ambiguous",
+    "not_tracked": "not_checked"
+  },
+  "tailPath": "/t/clm_3f6efe799aee/",
+  "note": "숫자가 사라졌다고 틀린 것은 아닙니다 — '이번 주 답변에는 없음'까지만 표시합니다. 상태 6종: present·value_changed·conditions_changed·not_found·ambiguous·not_checked.",
+  "officialSourceCheck": "not_performed",
+  "citationStatus": "answer_level",
+  "visibility": "public_mvp",
+  "claimSnapshot": {
+    "claimId": "clm_3f6efe799aee",
+    "evidenceId": "c09-q09",
+    "quoteId": "c09-q09",
+    "caseId": "case-09-sdme-median-average",
+    "questionSlug": "events-wedding-transactional-sdme-package",
+    "questionText": "스드메 패키지 가격 합리적인 업체 추천해 줘",
+    "questionId": "a55f6262-7b01-45a2-8573-cccbcfbaf499",
+    "genrankQuestionUrl": "https://www.genrank.com/ko-kr/q/events-wedding-transactional-sdme-package",
+    "aiSurface": "Naver AI Briefing",
+    "modelId": "serpapi/naver-ai-overview",
+    "measuredAt": "2026-12-27 00:58:23 KST",
+    "measuredWeek": "2026-12-27",
+    "methodologyVersion": "7.3",
+    "responseId": "events-wedding-transactional-sdme-package:serpapi/naver-ai-overview:2026-12-27",
+    "responseHash": "c6ca920af03b879e8f435ac7b969c4065c386d54c4ceef2da0b286396dfacd83",
+    "rawNumber": "약 113만 원에서 167만 원",
+    "normalizedValue": null,
+    "min": 1130000,
+    "max": 1670000,
+    "unit": "원",
+    "unitDenominator": "원/건",
+    "valueKey": "1130000~1670000|원",
+    "target": "드메 패키지",
+    "targetAliases": [
+      "드메 패키지",
+      "드레스·메이크업"
+    ],
+    "targetGeneric": [
+      "스드메",
+      "스드메 패키지"
+    ],
+    "metric": "정가",
+    "metricClass": "price_range",
+    "metricKey": "정가",
+    "metricAliases": [
+      "정가",
+      "가격대"
+    ],
+    "populationLabel": null,
+    "asOfLabel": null,
+    "spec": null,
+    "publicExcerpt": "인기 드메 패키지는 정가 기준 약 113만 원에서 167만 원 선이며, 12월 특별가 기준으로는 약 87만 원에서 142만 원 선입니다.[2]",
+    "visibility": "public_mvp",
+    "citationStatus": "answer_level",
+    "officialSourceCheck": "not_performed",
+    "valueSpan": {
+      "start": 352,
+      "end": 369
+    },
+    "quoteSpan": {
+      "start": 335,
+      "end": 414
+    },
+    "sourceConditions": [
+      "대상(target): 드메 패키지",
+      "지표(metric): 정가",
+      "단위·분모(unit_denominator): 원/건"
+    ],
+    "missingConditions": [
+      {
+        "field": "as_of",
+        "label": "기준 시점(as_of)",
+        "question": "언제 기준인가요?",
+        "curatedValue": null
+      },
+      {
+        "field": "population",
+        "label": "범위·모집단(population)",
+        "question": "어떤 범위·모집단인가요?",
+        "curatedValue": null
+      }
+    ],
+    "checklist": [
+      "기준 시점",
+      "범위·모집단"
+    ],
+    "conditionStatus": "condition_missing",
+    "evidenceAnchors": [
+      {
+        "responseId": "events-wedding-transactional-sdme-package:serpapi/naver-ai-overview:2026-12-27",
+        "quoteId": "c09-q09",
+        "start": 338,
+        "end": 344,
+        "text": "드메 패키지",
+        "role": "target",
+        "relation": "same_sentence",
+        "responseHash": "c6ca920af03b879e8f435ac7b969c4065c386d54c4ceef2da0b286396dfacd83"
+      },
+      {
+        "responseId": "events-wedding-transactional-sdme-package:serpapi/naver-ai-overview:2026-12-27",
+        "quoteId": "c09-q09",
+        "start": 346,
+        "end": 348,
+        "text": "정가",
+        "role": "metric",
+        "relation": "same_sentence",
+        "responseHash": "c6ca920af03b879e8f435ac7b969c4065c386d54c4ceef2da0b286396dfacd83"
+      },
+      {
+        "responseId": "events-wedding-transactional-sdme-package:serpapi/naver-ai-overview:2026-12-27",
+        "quoteId": "c09-q09",
+        "start": 352,
+        "end": 369,
+        "text": "약 113만 원에서 167만 원",
+        "role": "unit_denominator",
+        "relation": "same_sentence",
+        "responseHash": "c6ca920af03b879e8f435ac7b969c4065c386d54c4ceef2da0b286396dfacd83"
+      }
+    ],
+    "sentenceCore": "Naver AI Briefing은 2026-12-27 답변에서 드메 패키지의 '정가' 값이 약 113만 원에서 167만 원라고 적었습니다.",
+    "conditionAbsenceSentence": "",
+    "officialNote": "",
+    "citationSentence": "이 답변의 인용 목록은 있으나 이 숫자의 출처는 문장에 표시되지 않았습니다.",
+    "citationAbsenceScope": "quote",
+    "sourceLine": "출처: GenRank.com · 질문 「스드메 패키지 가격 합리적인 업체 추천해 줘」 · 2026-12-27 주 · 방법론 7.3 · https://www.genrank.com/ko-kr/q/events-wedding-transactional-sdme-package",
+    "tailPath": "/t/clm_3f6efe799aee/",
+    "copySentence": "Naver AI Briefing은 2026-12-27 답변에서 드메 패키지의 '정가' 값이 약 113만 원에서 167만 원라고 적었습니다. 이 답변의 인용 목록은 있으나 이 숫자의 출처는 문장에 표시되지 않았습니다. (출처: GenRank.com · 질문 「스드메 패키지 가격 합리적인 업체 추천해 줘」 · 2026-12-27 주 · 방법론 7.3 · https://www.genrank.com/ko-kr/q/events-wedding-transactional-sdme-package · 꼬리표: /t/clm_3f6efe799aee/)",
+    "absenceStatements": [
+      {
+        "text": "이 답변의 인용 목록은 있으나 이 숫자의 출처는 문장에 표시되지 않았습니다.",
+        "scope": "quote"
+      }
+    ],
+    "trackingKeyCanonical": "a55f6262-7b01-45a2-8573-cccbcfbaf499|serpapi/naver-ai-overview|드메 패키지|정가|원/건"
+  }
+}

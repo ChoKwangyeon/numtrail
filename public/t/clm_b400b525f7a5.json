@@ -1,0 +1,199 @@
+{
+  "tagId": "clm_b400b525f7a5",
+  "claimId": "clm_b400b525f7a5",
+  "evidenceId": "c05-q08",
+  "caseId": "case-05-one-room-moving-average",
+  "questionSlug": "logistics-moving-transactional-small-moving",
+  "questionText": "원룸 이사 비용 저렴한 업체 어디야?",
+  "genrankQuestionUrl": "https://www.genrank.com/ko-kr/q/logistics-moving-transactional-small-moving",
+  "aiSurface": "Naver AI Tab",
+  "modelId": "serpapi/naver-ai-mode",
+  "measuredAt": "2026-12-27 00:27:08 KST",
+  "measuredWeek": "2026-12-27",
+  "methodologyVersion": "7.3",
+  "responseId": "logistics-moving-transactional-small-moving:serpapi/naver-ai-mode:2026-12-27",
+  "responseHash": "81c09b87cda55b18fffd4d075465fd096b226da1b0a0a0bb7b52cd2cc5f8de67",
+  "target": "소형 이사 운전만 맡기는 서비스",
+  "metric": "시작가",
+  "rawNumber": "5만 원부터",
+  "normalizedValue": 50000,
+  "min": null,
+  "max": null,
+  "unit": "원",
+  "unitDenominator": "원/건",
+  "valueKey": "50000|원",
+  "trackingKey": {
+    "questionId": "35d743d6-28fe-4913-842f-015efc4c60f2",
+    "modelId": "serpapi/naver-ai-mode",
+    "target": "소형 이사 운전만 맡기는 서비스",
+    "metric": "시작가",
+    "value": 50000,
+    "unitDenominator": "원/건"
+  },
+  "trackingKeyCanonical": "35d743d6-28fe-4913-842f-015efc4c60f2|serpapi/naver-ai-mode|소형 이사 운전만 맡기는 서비스|시작가|원/건",
+  "firstSeenWeek": "2026-12-27",
+  "lastSeenWeek": "2026-12-27",
+  "weeks": [
+    {
+      "week": "2026-12-27",
+      "status": "present",
+      "measuredAt": "2026-12-27 00:27:08 KST",
+      "methodologyVersion": "7.3",
+      "evidenceId": "c05-q08",
+      "quoteId": "c05-q08",
+      "valueSpan": {
+        "start": 222,
+        "end": 228
+      },
+      "note": "측정 시점 저장본에서 같은 응답·같은 값·같은 단위를 확인",
+      "evidence": null,
+      "source": "collected",
+      "missingConditions": []
+    }
+  ],
+  "weekCount": 1,
+  "latestStatus": "present",
+  "trackingComparison": "single_week_no_comparison",
+  "trackingNote": "측정 주 2026-12-27 1개만 기록되어 있습니다. 측정 시점 고정 기록입니다. 주간 비교는 다음 주 관측이 쌓이면 표시합니다.",
+  "statusEnum": [
+    "present",
+    "value_changed",
+    "conditions_changed",
+    "not_found",
+    "ambiguous",
+    "not_checked"
+  ],
+  "statusAliases": {
+    "changed": "value_changed",
+    "disappeared": "not_found",
+    "model_changed": "ambiguous",
+    "not_tracked": "not_checked"
+  },
+  "tailPath": "/t/clm_b400b525f7a5/",
+  "note": "숫자가 사라졌다고 틀린 것은 아닙니다 — '이번 주 답변에는 없음'까지만 표시합니다. 상태 6종: present·value_changed·conditions_changed·not_found·ambiguous·not_checked.",
+  "officialSourceCheck": "not_performed",
+  "citationStatus": "unresolved",
+  "visibility": "public_mvp",
+  "claimSnapshot": {
+    "claimId": "clm_b400b525f7a5",
+    "evidenceId": "c05-q08",
+    "quoteId": "c05-q08",
+    "caseId": "case-05-one-room-moving-average",
+    "questionSlug": "logistics-moving-transactional-small-moving",
+    "questionText": "원룸 이사 비용 저렴한 업체 어디야?",
+    "questionId": "35d743d6-28fe-4913-842f-015efc4c60f2",
+    "genrankQuestionUrl": "https://www.genrank.com/ko-kr/q/logistics-moving-transactional-small-moving",
+    "aiSurface": "Naver AI Tab",
+    "modelId": "serpapi/naver-ai-mode",
+    "measuredAt": "2026-12-27 00:27:08 KST",
+    "measuredWeek": "2026-12-27",
+    "methodologyVersion": "7.3",
+    "responseId": "logistics-moving-transactional-small-moving:serpapi/naver-ai-mode:2026-12-27",
+    "responseHash": "81c09b87cda55b18fffd4d075465fd096b226da1b0a0a0bb7b52cd2cc5f8de67",
+    "rawNumber": "5만 원부터",
+    "normalizedValue": 50000,
+    "min": null,
+    "max": null,
+    "unit": "원",
+    "unitDenominator": "원/건",
+    "valueKey": "50000|원",
+    "target": "소형 이사 운전만 맡기는 서비스",
+    "targetAliases": [
+      "운전만 맡기는 서비스",
+      "운전만"
+    ],
+    "targetGeneric": [
+      "소형 이사",
+      "이사"
+    ],
+    "metric": "시작가",
+    "metricClass": "price_start",
+    "metricKey": "시작가",
+    "metricAliases": [
+      "시작가",
+      "가격"
+    ],
+    "populationLabel": null,
+    "asOfLabel": null,
+    "spec": null,
+    "publicExcerpt": "소형 이사를 전문으로 하며, **운전만 맡기는 서비스는 5만 원부터** 안내합니다.",
+    "visibility": "public_mvp",
+    "citationStatus": "unresolved",
+    "officialSourceCheck": "not_performed",
+    "valueSpan": {
+      "start": 222,
+      "end": 228
+    },
+    "quoteSpan": {
+      "start": 191,
+      "end": 237
+    },
+    "sourceConditions": [
+      "대상(target): 소형 이사 운전만 맡기는 서비스",
+      "단위·분모(unit_denominator): 원/건"
+    ],
+    "missingConditions": [
+      {
+        "field": "metric",
+        "label": "지표(metric)",
+        "question": "어떤 지표·통계량인가요?",
+        "curatedValue": "시작가"
+      },
+      {
+        "field": "as_of",
+        "label": "기준 시점(as_of)",
+        "question": "언제 기준인가요?",
+        "curatedValue": null
+      },
+      {
+        "field": "population",
+        "label": "범위·모집단(population)",
+        "question": "어떤 범위·모집단인가요?",
+        "curatedValue": null
+      }
+    ],
+    "checklist": [
+      "지표",
+      "기준 시점",
+      "범위·모집단"
+    ],
+    "conditionStatus": "condition_missing",
+    "evidenceAnchors": [
+      {
+        "responseId": "logistics-moving-transactional-small-moving:serpapi/naver-ai-mode:2026-12-27",
+        "quoteId": "c05-q08",
+        "start": 209,
+        "end": 220,
+        "text": "운전만 맡기는 서비스",
+        "role": "target",
+        "relation": "same_sentence",
+        "responseHash": "81c09b87cda55b18fffd4d075465fd096b226da1b0a0a0bb7b52cd2cc5f8de67"
+      },
+      {
+        "responseId": "logistics-moving-transactional-small-moving:serpapi/naver-ai-mode:2026-12-27",
+        "quoteId": "c05-q08",
+        "start": 222,
+        "end": 228,
+        "text": "5만 원부터",
+        "role": "unit_denominator",
+        "relation": "same_sentence",
+        "responseHash": "81c09b87cda55b18fffd4d075465fd096b226da1b0a0a0bb7b52cd2cc5f8de67"
+      }
+    ],
+    "sentenceCore": "Naver AI Tab은 2026-12-27 답변에서 소형 이사 운전만 맡기는 서비스의 '시작가' 값이 5만 원부터라고 적었습니다.",
+    "conditionAbsenceSentence": "",
+    "officialNote": "",
+    "citationSentence": "이 답변에는 출처 표시가 있으나, 이 숫자와 연결된 출처인지는 확인하지 못했습니다.",
+    "citationAbsenceScope": "quote",
+    "sourceLine": "출처: GenRank.com · 질문 「원룸 이사 비용 저렴한 업체 어디야?」 · 2026-12-27 주 · 방법론 7.3 · https://www.genrank.com/ko-kr/q/logistics-moving-transactional-small-moving",
+    "tailPath": "/t/clm_b400b525f7a5/",
+    "copySentence": "Naver AI Tab은 2026-12-27 답변에서 소형 이사 운전만 맡기는 서비스의 '시작가' 값이 5만 원부터라고 적었습니다. 이 답변에는 출처 표시가 있으나, 이 숫자와 연결된 출처인지는 확인하지 못했습니다. (출처: GenRank.com · 질문 「원룸 이사 비용 저렴한 업체 어디야?」 · 2026-12-27 주 · 방법론 7.3 · https://www.genrank.com/ko-kr/q/logistics-moving-transactional-small-moving · 꼬리표: /t/clm_b400b525f7a5/)",
+    "absenceStatements": [
+      {
+        "text": "이 답변에는 출처 표시가 있으나, 이 숫자와 연결된 출처인지는 확인하지 못했습니다.",
+        "scope": "quote"
+      }
+    ],
+    "trackingKeyCanonical": "35d743d6-28fe-4913-842f-015efc4c60f2|serpapi/naver-ai-mode|소형 이사 운전만 맡기는 서비스|시작가|원/건"
+  }
+}

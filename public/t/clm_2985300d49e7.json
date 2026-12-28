@@ -1,0 +1,195 @@
+{
+  "tagId": "clm_2985300d49e7",
+  "claimId": "clm_2985300d49e7",
+  "evidenceId": "c05-q13",
+  "caseId": "case-05-one-room-moving-average",
+  "questionSlug": "logistics-moving-transactional-small-moving",
+  "questionText": "원룸 이사 비용 저렴한 업체 어디야?",
+  "genrankQuestionUrl": "https://www.genrank.com/ko-kr/q/logistics-moving-transactional-small-moving",
+  "aiSurface": "Gemini 3.5 Flash-Lite",
+  "modelId": "google/gemini-3.5-flash-lite",
+  "measuredAt": "2026-12-27 00:26:58 KST",
+  "measuredWeek": "2026-12-27",
+  "methodologyVersion": "7.3",
+  "responseId": "logistics-moving-transactional-small-moving:google/gemini-3.5-flash-lite:2026-12-27",
+  "responseHash": "719e6f90793e6e967e63e9e6dd2e20e3d9e0030a067a3b0339ad3696a31c5053",
+  "target": "용달이사",
+  "metric": "1톤 기준 시작가",
+  "rawNumber": "15만 원~",
+  "normalizedValue": 150000,
+  "min": null,
+  "max": null,
+  "unit": "원",
+  "unitDenominator": "원/건",
+  "valueKey": "150000|원",
+  "trackingKey": {
+    "questionId": "35d743d6-28fe-4913-842f-015efc4c60f2",
+    "modelId": "google/gemini-3.5-flash-lite",
+    "target": "용달이사",
+    "metric": "1톤 기준 시작가",
+    "value": 150000,
+    "unitDenominator": "원/건"
+  },
+  "trackingKeyCanonical": "35d743d6-28fe-4913-842f-015efc4c60f2|google/gemini-3.5-flash-lite|용달이사|1톤 기준 시작가|원/건",
+  "firstSeenWeek": "2026-12-27",
+  "lastSeenWeek": "2026-12-27",
+  "weeks": [
+    {
+      "week": "2026-12-27",
+      "status": "present",
+      "measuredAt": "2026-12-27 00:26:58 KST",
+      "methodologyVersion": "7.3",
+      "evidenceId": "c05-q13",
+      "quoteId": "c05-q13",
+      "valueSpan": {
+        "start": 718,
+        "end": 724
+      },
+      "note": "측정 시점 저장본에서 같은 응답·같은 값·같은 단위를 확인",
+      "evidence": null,
+      "source": "collected",
+      "missingConditions": []
+    }
+  ],
+  "weekCount": 1,
+  "latestStatus": "present",
+  "trackingComparison": "single_week_no_comparison",
+  "trackingNote": "측정 주 2026-12-27 1개만 기록되어 있습니다. 측정 시점 고정 기록입니다. 주간 비교는 다음 주 관측이 쌓이면 표시합니다.",
+  "statusEnum": [
+    "present",
+    "value_changed",
+    "conditions_changed",
+    "not_found",
+    "ambiguous",
+    "not_checked"
+  ],
+  "statusAliases": {
+    "changed": "value_changed",
+    "disappeared": "not_found",
+    "model_changed": "ambiguous",
+    "not_tracked": "not_checked"
+  },
+  "tailPath": "/t/clm_2985300d49e7/",
+  "note": "숫자가 사라졌다고 틀린 것은 아닙니다 — '이번 주 답변에는 없음'까지만 표시합니다. 상태 6종: present·value_changed·conditions_changed·not_found·ambiguous·not_checked.",
+  "officialSourceCheck": "not_performed",
+  "citationStatus": "answer_level",
+  "visibility": "public_mvp",
+  "claimSnapshot": {
+    "claimId": "clm_2985300d49e7",
+    "evidenceId": "c05-q13",
+    "quoteId": "c05-q13",
+    "caseId": "case-05-one-room-moving-average",
+    "questionSlug": "logistics-moving-transactional-small-moving",
+    "questionText": "원룸 이사 비용 저렴한 업체 어디야?",
+    "questionId": "35d743d6-28fe-4913-842f-015efc4c60f2",
+    "genrankQuestionUrl": "https://www.genrank.com/ko-kr/q/logistics-moving-transactional-small-moving",
+    "aiSurface": "Gemini 3.5 Flash-Lite",
+    "modelId": "google/gemini-3.5-flash-lite",
+    "measuredAt": "2026-12-27 00:26:58 KST",
+    "measuredWeek": "2026-12-27",
+    "methodologyVersion": "7.3",
+    "responseId": "logistics-moving-transactional-small-moving:google/gemini-3.5-flash-lite:2026-12-27",
+    "responseHash": "719e6f90793e6e967e63e9e6dd2e20e3d9e0030a067a3b0339ad3696a31c5053",
+    "rawNumber": "15만 원~",
+    "normalizedValue": 150000,
+    "min": null,
+    "max": null,
+    "unit": "원",
+    "unitDenominator": "원/건",
+    "valueKey": "150000|원",
+    "target": "용달이사",
+    "targetAliases": [
+      "용달이사",
+      "용달 이사",
+      "용달"
+    ],
+    "targetGeneric": [
+      "이사"
+    ],
+    "metric": "1톤 기준 시작가",
+    "metricClass": "price_start",
+    "metricKey": "1톤 기준 시작가",
+    "metricAliases": [
+      "시작가",
+      "가격"
+    ],
+    "populationLabel": null,
+    "asOfLabel": null,
+    "spec": null,
+    "publicExcerpt": "(거리와 조건에 따라 대략 15만 원~)",
+    "visibility": "public_mvp",
+    "citationStatus": "answer_level",
+    "officialSourceCheck": "not_performed",
+    "valueSpan": {
+      "start": 718,
+      "end": 724
+    },
+    "quoteSpan": {
+      "start": 703,
+      "end": 725
+    },
+    "sourceConditions": [
+      "단위·분모(unit_denominator): 원/건"
+    ],
+    "missingConditions": [
+      {
+        "field": "target",
+        "label": "대상(target)",
+        "question": "무엇의 숫자인가요?",
+        "curatedValue": "용달이사"
+      },
+      {
+        "field": "metric",
+        "label": "지표(metric)",
+        "question": "어떤 지표·통계량인가요?",
+        "curatedValue": "1톤 기준 시작가"
+      },
+      {
+        "field": "as_of",
+        "label": "기준 시점(as_of)",
+        "question": "언제 기준인가요?",
+        "curatedValue": null
+      },
+      {
+        "field": "population",
+        "label": "범위·모집단(population)",
+        "question": "어떤 범위·모집단인가요?",
+        "curatedValue": null
+      }
+    ],
+    "checklist": [
+      "대상",
+      "지표",
+      "기준 시점",
+      "범위·모집단"
+    ],
+    "conditionStatus": "condition_missing",
+    "evidenceAnchors": [
+      {
+        "responseId": "logistics-moving-transactional-small-moving:google/gemini-3.5-flash-lite:2026-12-27",
+        "quoteId": "c05-q13",
+        "start": 718,
+        "end": 724,
+        "text": "15만 원~",
+        "role": "unit_denominator",
+        "relation": "same_sentence",
+        "responseHash": "719e6f90793e6e967e63e9e6dd2e20e3d9e0030a067a3b0339ad3696a31c5053"
+      }
+    ],
+    "sentenceCore": "Gemini 3.5 Flash-Lite은 2026-12-27 답변에서 용달이사의 '1톤 기준 시작가' 값이 15만 원~라고 적었습니다.",
+    "conditionAbsenceSentence": "",
+    "officialNote": "",
+    "citationSentence": "이 답변의 인용 목록은 있으나 이 숫자의 출처는 문장에 표시되지 않았습니다.",
+    "citationAbsenceScope": "quote",
+    "sourceLine": "출처: GenRank.com · 질문 「원룸 이사 비용 저렴한 업체 어디야?」 · 2026-12-27 주 · 방법론 7.3 · https://www.genrank.com/ko-kr/q/logistics-moving-transactional-small-moving",
+    "tailPath": "/t/clm_2985300d49e7/",
+    "copySentence": "Gemini 3.5 Flash-Lite은 2026-12-27 답변에서 용달이사의 '1톤 기준 시작가' 값이 15만 원~라고 적었습니다. 이 답변의 인용 목록은 있으나 이 숫자의 출처는 문장에 표시되지 않았습니다. (출처: GenRank.com · 질문 「원룸 이사 비용 저렴한 업체 어디야?」 · 2026-12-27 주 · 방법론 7.3 · https://www.genrank.com/ko-kr/q/logistics-moving-transactional-small-moving · 꼬리표: /t/clm_2985300d49e7/)",
+    "absenceStatements": [
+      {
+        "text": "이 답변의 인용 목록은 있으나 이 숫자의 출처는 문장에 표시되지 않았습니다.",
+        "scope": "quote"
+      }
+    ],
+    "trackingKeyCanonical": "35d743d6-28fe-4913-842f-015efc4c60f2|google/gemini-3.5-flash-lite|용달이사|1톤 기준 시작가|원/건"
+  }
+}

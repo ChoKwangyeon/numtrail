@@ -1,0 +1,215 @@
+{
+  "tagId": "clm_273178802647",
+  "claimId": "clm_273178802647",
+  "evidenceId": "c09-q08",
+  "caseId": "case-09-sdme-median-average",
+  "questionSlug": "events-wedding-transactional-sdme-package",
+  "questionText": "스드메 패키지 가격 합리적인 업체 추천해 줘",
+  "genrankQuestionUrl": "https://www.genrank.com/ko-kr/q/events-wedding-transactional-sdme-package",
+  "aiSurface": "Naver AI Tab",
+  "modelId": "serpapi/naver-ai-mode",
+  "measuredAt": "2026-12-27 00:58:22 KST",
+  "measuredWeek": "2026-12-27",
+  "methodologyVersion": "7.3",
+  "responseId": "events-wedding-transactional-sdme-package:serpapi/naver-ai-mode:2026-12-27",
+  "responseHash": "2a0f413f1f4095dc1f019190c92c908c5938fb0a21690b542fd8c020a7514607",
+  "target": "스드메 패키지",
+  "metric": "서울 강남 보통 가격대",
+  "rawNumber": "270만 ~ 450만 원",
+  "normalizedValue": null,
+  "min": 2700000,
+  "max": 4500000,
+  "unit": "원",
+  "unitDenominator": "원/패키지",
+  "valueKey": "2700000~4500000|원",
+  "trackingKey": {
+    "questionId": "a55f6262-7b01-45a2-8573-cccbcfbaf499",
+    "modelId": "serpapi/naver-ai-mode",
+    "target": "스드메 패키지",
+    "metric": "서울 강남 보통 가격대",
+    "value": [
+      2700000,
+      4500000
+    ],
+    "unitDenominator": "원/패키지"
+  },
+  "trackingKeyCanonical": "a55f6262-7b01-45a2-8573-cccbcfbaf499|serpapi/naver-ai-mode|스드메 패키지|서울 강남 보통 가격대|원/패키지",
+  "firstSeenWeek": "2026-12-27",
+  "lastSeenWeek": "2026-12-27",
+  "weeks": [
+    {
+      "week": "2026-12-27",
+      "status": "present",
+      "measuredAt": "2026-12-27 00:58:22 KST",
+      "methodologyVersion": "7.3",
+      "evidenceId": "c09-q08",
+      "quoteId": "c09-q08",
+      "valueSpan": {
+        "start": 297,
+        "end": 310
+      },
+      "note": "측정 시점 저장본에서 같은 응답·같은 값·같은 단위를 확인",
+      "evidence": null,
+      "source": "collected",
+      "missingConditions": []
+    }
+  ],
+  "weekCount": 1,
+  "latestStatus": "present",
+  "trackingComparison": "single_week_no_comparison",
+  "trackingNote": "측정 주 2026-12-27 1개만 기록되어 있습니다. 측정 시점 고정 기록입니다. 주간 비교는 다음 주 관측이 쌓이면 표시합니다.",
+  "statusEnum": [
+    "present",
+    "value_changed",
+    "conditions_changed",
+    "not_found",
+    "ambiguous",
+    "not_checked"
+  ],
+  "statusAliases": {
+    "changed": "value_changed",
+    "disappeared": "not_found",
+    "model_changed": "ambiguous",
+    "not_tracked": "not_checked"
+  },
+  "tailPath": "/t/clm_273178802647/",
+  "note": "숫자가 사라졌다고 틀린 것은 아닙니다 — '이번 주 답변에는 없음'까지만 표시합니다. 상태 6종: present·value_changed·conditions_changed·not_found·ambiguous·not_checked.",
+  "officialSourceCheck": "not_performed",
+  "citationStatus": "unresolved",
+  "visibility": "public_mvp",
+  "claimSnapshot": {
+    "claimId": "clm_273178802647",
+    "evidenceId": "c09-q08",
+    "quoteId": "c09-q08",
+    "caseId": "case-09-sdme-median-average",
+    "questionSlug": "events-wedding-transactional-sdme-package",
+    "questionText": "스드메 패키지 가격 합리적인 업체 추천해 줘",
+    "questionId": "a55f6262-7b01-45a2-8573-cccbcfbaf499",
+    "genrankQuestionUrl": "https://www.genrank.com/ko-kr/q/events-wedding-transactional-sdme-package",
+    "aiSurface": "Naver AI Tab",
+    "modelId": "serpapi/naver-ai-mode",
+    "measuredAt": "2026-12-27 00:58:22 KST",
+    "measuredWeek": "2026-12-27",
+    "methodologyVersion": "7.3",
+    "responseId": "events-wedding-transactional-sdme-package:serpapi/naver-ai-mode:2026-12-27",
+    "responseHash": "2a0f413f1f4095dc1f019190c92c908c5938fb0a21690b542fd8c020a7514607",
+    "rawNumber": "270만 ~ 450만 원",
+    "normalizedValue": null,
+    "min": 2700000,
+    "max": 4500000,
+    "unit": "원",
+    "unitDenominator": "원/패키지",
+    "valueKey": "2700000~4500000|원",
+    "target": "스드메 패키지",
+    "targetAliases": [
+      "스드메 패키지",
+      "스드메",
+      "스튜디오·드레스·메이크업"
+    ],
+    "targetGeneric": [],
+    "metric": "서울 강남 보통 가격대",
+    "metricClass": "price_range",
+    "metricKey": "가격대",
+    "metricAliases": [
+      "가격대",
+      "범위"
+    ],
+    "populationLabel": "서울 강남",
+    "asOfLabel": null,
+    "spec": null,
+    "publicExcerpt": "| 서울 강남 | 386만 원 | 270만 ~ 450만 원 |",
+    "visibility": "public_mvp",
+    "citationStatus": "unresolved",
+    "officialSourceCheck": "not_performed",
+    "valueSpan": {
+      "start": 297,
+      "end": 310
+    },
+    "quoteSpan": {
+      "start": 278,
+      "end": 312
+    },
+    "sourceConditions": [
+      "대상(target): 스드메 패키지",
+      "단위·분모(unit_denominator): 원/패키지",
+      "범위·모집단(population): 서울 강남"
+    ],
+    "missingConditions": [
+      {
+        "field": "metric",
+        "label": "지표(metric)",
+        "question": "어떤 지표·통계량인가요?",
+        "curatedValue": "서울 강남 보통 가격대"
+      },
+      {
+        "field": "as_of",
+        "label": "기준 시점(as_of)",
+        "question": "언제 기준인가요?",
+        "curatedValue": null
+      }
+    ],
+    "checklist": [
+      "지표",
+      "기준 시점"
+    ],
+    "conditionStatus": "condition_missing",
+    "evidenceAnchors": [
+      {
+        "responseId": "events-wedding-transactional-sdme-package:serpapi/naver-ai-mode:2026-12-27",
+        "quoteId": "c09-q08",
+        "start": 280,
+        "end": 285,
+        "text": "서울 강남",
+        "role": "population",
+        "relation": "same_row",
+        "responseHash": "2a0f413f1f4095dc1f019190c92c908c5938fb0a21690b542fd8c020a7514607",
+        "table": {
+          "tableId": "tbl_c09-q08",
+          "headerQuoteId": null,
+          "rowIndex": 0,
+          "colIndex": 2,
+          "colHeader": null,
+          "rowFirstCell": "서울 강남"
+        }
+      },
+      {
+        "responseId": "events-wedding-transactional-sdme-package:serpapi/naver-ai-mode:2026-12-27",
+        "quoteId": "c09-q08",
+        "start": 297,
+        "end": 310,
+        "text": "270만 ~ 450만 원",
+        "role": "unit_denominator",
+        "relation": "same_row",
+        "responseHash": "2a0f413f1f4095dc1f019190c92c908c5938fb0a21690b542fd8c020a7514607",
+        "table": {
+          "tableId": "tbl_c09-q08",
+          "headerQuoteId": null,
+          "rowIndex": 0,
+          "colIndex": 2,
+          "colHeader": null,
+          "rowFirstCell": "서울 강남"
+        }
+      }
+    ],
+    "sentenceCore": "Naver AI Tab은 2026-12-27 답변에서 스드메 패키지의 '서울 강남 보통 가격대' 값이 270만 ~ 450만 원라고 적었습니다.",
+    "conditionAbsenceSentence": "",
+    "officialNote": "",
+    "citationSentence": "이 답변에는 출처 표시가 있으나, 이 숫자와 연결된 출처인지는 확인하지 못했습니다.",
+    "citationAbsenceScope": "quote",
+    "sourceLine": "출처: GenRank.com · 질문 「스드메 패키지 가격 합리적인 업체 추천해 줘」 · 2026-12-27 주 · 방법론 7.3 · https://www.genrank.com/ko-kr/q/events-wedding-transactional-sdme-package",
+    "tailPath": "/t/clm_273178802647/",
+    "copySentence": "Naver AI Tab은 2026-12-27 답변에서 스드메 패키지의 '서울 강남 보통 가격대' 값이 270만 ~ 450만 원라고 적었습니다. 이 답변에는 출처 표시가 있으나, 이 숫자와 연결된 출처인지는 확인하지 못했습니다. (출처: GenRank.com · 질문 「스드메 패키지 가격 합리적인 업체 추천해 줘」 · 2026-12-27 주 · 방법론 7.3 · https://www.genrank.com/ko-kr/q/events-wedding-transactional-sdme-package · 꼬리표: /t/clm_273178802647/)",
+    "absenceStatements": [
+      {
+        "text": "이 답변에는 출처 표시가 있으나, 이 숫자와 연결된 출처인지는 확인하지 못했습니다.",
+        "scope": "quote"
+      }
+    ],
+    "targetEvidence": {
+      "kind": "question_text",
+      "text": "스드메 패키지",
+      "questionId": "a55f6262-7b01-45a2-8573-cccbcfbaf499"
+    },
+    "trackingKeyCanonical": "a55f6262-7b01-45a2-8573-cccbcfbaf499|serpapi/naver-ai-mode|스드메 패키지|서울 강남 보통 가격대|원/패키지"
+  }
+}

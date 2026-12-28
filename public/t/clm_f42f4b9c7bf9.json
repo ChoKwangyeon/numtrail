@@ -1,0 +1,200 @@
+{
+  "tagId": "clm_f42f4b9c7bf9",
+  "claimId": "clm_f42f4b9c7bf9",
+  "evidenceId": "c10-q01",
+  "caseId": "case-10-air-purifier-clean-area",
+  "questionSlug": "air-purifiers-offer-value-money-ko",
+  "questionText": "가성비 좋은 공기청정기는?",
+  "genrankQuestionUrl": "https://www.genrank.com/ko-kr/q/air-purifiers-offer-value-money-ko",
+  "aiSurface": "Naver AI Tab",
+  "modelId": "serpapi/naver-ai-mode",
+  "measuredAt": "2026-12-27 00:10:52 KST",
+  "measuredWeek": "2026-12-27",
+  "methodologyVersion": "7.3",
+  "responseId": "air-purifiers-offer-value-money-ko:serpapi/naver-ai-mode:2026-12-27",
+  "responseHash": "0febfd805c10752c26eefb93dea26ddc59d44ca69eb8ec524661cf6fa14ad63f",
+  "target": "샤오미 스마트 공기청정기 4 컴팩트",
+  "metric": "가격",
+  "rawNumber": "11만 8천 원",
+  "normalizedValue": 118000,
+  "min": null,
+  "max": null,
+  "unit": "원",
+  "unitDenominator": "원/대",
+  "valueKey": "118000|원",
+  "trackingKey": {
+    "questionId": "10450d9b-5a68-4222-b76e-5e98fb1520ee",
+    "modelId": "serpapi/naver-ai-mode",
+    "target": "샤오미 스마트 공기청정기 4 컴팩트",
+    "metric": "가격",
+    "value": 118000,
+    "unitDenominator": "원/대"
+  },
+  "trackingKeyCanonical": "10450d9b-5a68-4222-b76e-5e98fb1520ee|serpapi/naver-ai-mode|샤오미 스마트 공기청정기 4 컴팩트|가격|원/대",
+  "firstSeenWeek": "2026-12-27",
+  "lastSeenWeek": "2026-12-27",
+  "weeks": [
+    {
+      "week": "2026-12-27",
+      "status": "present",
+      "measuredAt": "2026-12-27 00:10:52 KST",
+      "methodologyVersion": "7.3",
+      "evidenceId": "c10-q01",
+      "quoteId": "c10-q01",
+      "valueSpan": {
+        "start": 40,
+        "end": 48
+      },
+      "note": "측정 시점 저장본에서 같은 응답·같은 값·같은 단위를 확인",
+      "evidence": null,
+      "source": "collected",
+      "missingConditions": []
+    }
+  ],
+  "weekCount": 1,
+  "latestStatus": "present",
+  "trackingComparison": "single_week_no_comparison",
+  "trackingNote": "측정 주 2026-12-27 1개만 기록되어 있습니다. 측정 시점 고정 기록입니다. 주간 비교는 다음 주 관측이 쌓이면 표시합니다.",
+  "statusEnum": [
+    "present",
+    "value_changed",
+    "conditions_changed",
+    "not_found",
+    "ambiguous",
+    "not_checked"
+  ],
+  "statusAliases": {
+    "changed": "value_changed",
+    "disappeared": "not_found",
+    "model_changed": "ambiguous",
+    "not_tracked": "not_checked"
+  },
+  "tailPath": "/t/clm_f42f4b9c7bf9/",
+  "note": "숫자가 사라졌다고 틀린 것은 아닙니다 — '이번 주 답변에는 없음'까지만 표시합니다. 상태 6종: present·value_changed·conditions_changed·not_found·ambiguous·not_checked.",
+  "officialSourceCheck": "not_performed",
+  "citationStatus": "unresolved",
+  "visibility": "public_mvp",
+  "claimSnapshot": {
+    "claimId": "clm_f42f4b9c7bf9",
+    "evidenceId": "c10-q01",
+    "quoteId": "c10-q01",
+    "caseId": "case-10-air-purifier-clean-area",
+    "questionSlug": "air-purifiers-offer-value-money-ko",
+    "questionText": "가성비 좋은 공기청정기는?",
+    "questionId": "10450d9b-5a68-4222-b76e-5e98fb1520ee",
+    "genrankQuestionUrl": "https://www.genrank.com/ko-kr/q/air-purifiers-offer-value-money-ko",
+    "aiSurface": "Naver AI Tab",
+    "modelId": "serpapi/naver-ai-mode",
+    "measuredAt": "2026-12-27 00:10:52 KST",
+    "measuredWeek": "2026-12-27",
+    "methodologyVersion": "7.3",
+    "responseId": "air-purifiers-offer-value-money-ko:serpapi/naver-ai-mode:2026-12-27",
+    "responseHash": "0febfd805c10752c26eefb93dea26ddc59d44ca69eb8ec524661cf6fa14ad63f",
+    "rawNumber": "11만 8천 원",
+    "normalizedValue": 118000,
+    "min": null,
+    "max": null,
+    "unit": "원",
+    "unitDenominator": "원/대",
+    "valueKey": "118000|원",
+    "target": "샤오미 스마트 공기청정기 4 컴팩트",
+    "targetAliases": [
+      "샤오미 스마트 공기청정기 4 컴팩트",
+      "샤오미 공기청정기 4 컴팩트",
+      "샤오미 4 컴팩트",
+      "샤오미 스마트 공기청정기 4"
+    ],
+    "targetGeneric": [
+      "공기청정기"
+    ],
+    "metric": "가격",
+    "metricClass": "price_point",
+    "metricKey": "가격",
+    "metricAliases": [
+      "가격",
+      "판매가"
+    ],
+    "populationLabel": null,
+    "asOfLabel": null,
+    "spec": null,
+    "publicExcerpt": "가성비 모델로는 **샤오미 스마트 공기청정기 4 컴팩트**를 추천해요. 11만 8천 원에 H13 등급 헤파필터를 갖췄고, 사용면적은 48㎡로 안내돼 있습니다. [1]",
+    "visibility": "public_mvp",
+    "citationStatus": "unresolved",
+    "officialSourceCheck": "not_performed",
+    "valueSpan": {
+      "start": 40,
+      "end": 48
+    },
+    "quoteSpan": {
+      "start": 0,
+      "end": 92
+    },
+    "sourceConditions": [
+      "대상(target): 샤오미 스마트 공기청정기 4 컴팩트",
+      "단위·분모(unit_denominator): 원/대"
+    ],
+    "missingConditions": [
+      {
+        "field": "metric",
+        "label": "지표(metric)",
+        "question": "어떤 지표·통계량인가요?",
+        "curatedValue": "가격"
+      },
+      {
+        "field": "as_of",
+        "label": "기준 시점(as_of)",
+        "question": "언제 기준인가요?",
+        "curatedValue": null
+      },
+      {
+        "field": "population",
+        "label": "범위·모집단(population)",
+        "question": "어떤 범위·모집단인가요?",
+        "curatedValue": null
+      }
+    ],
+    "checklist": [
+      "지표",
+      "기준 시점",
+      "범위·모집단"
+    ],
+    "conditionStatus": "condition_missing",
+    "evidenceAnchors": [
+      {
+        "responseId": "air-purifiers-offer-value-money-ko:serpapi/naver-ai-mode:2026-12-27",
+        "quoteId": "c10-q01",
+        "start": 11,
+        "end": 30,
+        "text": "샤오미 스마트 공기청정기 4 컴팩트",
+        "role": "target",
+        "relation": "same_paragraph",
+        "responseHash": "0febfd805c10752c26eefb93dea26ddc59d44ca69eb8ec524661cf6fa14ad63f"
+      },
+      {
+        "responseId": "air-purifiers-offer-value-money-ko:serpapi/naver-ai-mode:2026-12-27",
+        "quoteId": "c10-q01",
+        "start": 40,
+        "end": 48,
+        "text": "11만 8천 원",
+        "role": "unit_denominator",
+        "relation": "same_sentence",
+        "responseHash": "0febfd805c10752c26eefb93dea26ddc59d44ca69eb8ec524661cf6fa14ad63f"
+      }
+    ],
+    "sentenceCore": "Naver AI Tab은 2026-12-27 답변에서 샤오미 스마트 공기청정기 4 컴팩트의 '가격' 값이 11만 8천 원라고 적었습니다.",
+    "conditionAbsenceSentence": "",
+    "officialNote": "",
+    "citationSentence": "이 답변에는 인용 번호 [1]이 있으나, 이 숫자와 연결된 출처인지는 확인하지 못했습니다.",
+    "citationAbsenceScope": "quote",
+    "sourceLine": "출처: GenRank.com · 질문 「가성비 좋은 공기청정기는?」 · 2026-12-27 주 · 방법론 7.3 · https://www.genrank.com/ko-kr/q/air-purifiers-offer-value-money-ko",
+    "tailPath": "/t/clm_f42f4b9c7bf9/",
+    "copySentence": "Naver AI Tab은 2026-12-27 답변에서 샤오미 스마트 공기청정기 4 컴팩트의 '가격' 값이 11만 8천 원라고 적었습니다. 이 답변에는 인용 번호 [1]이 있으나, 이 숫자와 연결된 출처인지는 확인하지 못했습니다. (출처: GenRank.com · 질문 「가성비 좋은 공기청정기는?」 · 2026-12-27 주 · 방법론 7.3 · https://www.genrank.com/ko-kr/q/air-purifiers-offer-value-money-ko · 꼬리표: /t/clm_f42f4b9c7bf9/)",
+    "absenceStatements": [
+      {
+        "text": "이 답변에는 인용 번호 [1]이 있으나, 이 숫자와 연결된 출처인지는 확인하지 못했습니다.",
+        "scope": "quote"
+      }
+    ],
+    "trackingKeyCanonical": "10450d9b-5a68-4222-b76e-5e98fb1520ee|serpapi/naver-ai-mode|샤오미 스마트 공기청정기 4 컴팩트|가격|원/대"
+  }
+}

@@ -1,0 +1,205 @@
+{
+  "tagId": "clm_19867aa24974",
+  "claimId": "clm_19867aa24974",
+  "evidenceId": "c09-q02",
+  "caseId": "case-09-sdme-median-average",
+  "questionSlug": "events-wedding-transactional-sdme-package",
+  "questionText": "스드메 패키지 가격 합리적인 업체 추천해 줘",
+  "genrankQuestionUrl": "https://www.genrank.com/ko-kr/q/events-wedding-transactional-sdme-package",
+  "aiSurface": "Claude Haiku 5.5",
+  "modelId": "anthropic/claude-haiku-5.5",
+  "measuredAt": "2026-12-27 00:58:43 KST",
+  "measuredWeek": "2026-12-27",
+  "methodologyVersion": "7.3",
+  "responseId": "events-wedding-transactional-sdme-package:anthropic/claude-haiku-5.5:2026-12-27",
+  "responseHash": "bff8bb798d7b2111fe5d1068bd2f01ed8b990acd3383212539b7248c0f1be99a",
+  "target": "스드메 패키지",
+  "metric": "중간값 (수도권)",
+  "rawNumber": "330만원",
+  "normalizedValue": 3300000,
+  "min": null,
+  "max": null,
+  "unit": "원",
+  "unitDenominator": "원/패키지",
+  "valueKey": "3300000|원",
+  "trackingKey": {
+    "questionId": "a55f6262-7b01-45a2-8573-cccbcfbaf499",
+    "modelId": "anthropic/claude-haiku-5.5",
+    "target": "스드메 패키지",
+    "metric": "중간값 (수도권)",
+    "value": 3300000,
+    "unitDenominator": "원/패키지"
+  },
+  "trackingKeyCanonical": "a55f6262-7b01-45a2-8573-cccbcfbaf499|anthropic/claude-haiku-5.5|스드메 패키지|중간값 (수도권)|원/패키지",
+  "firstSeenWeek": "2026-12-27",
+  "lastSeenWeek": "2026-12-27",
+  "weeks": [
+    {
+      "week": "2026-12-27",
+      "status": "present",
+      "measuredAt": "2026-12-27 00:58:43 KST",
+      "methodologyVersion": "7.3",
+      "evidenceId": "c09-q02",
+      "quoteId": "c09-q02",
+      "valueSpan": {
+        "start": 268,
+        "end": 273
+      },
+      "note": "측정 시점 저장본에서 같은 응답·같은 값·같은 단위를 확인",
+      "evidence": null,
+      "source": "collected",
+      "missingConditions": []
+    }
+  ],
+  "weekCount": 1,
+  "latestStatus": "present",
+  "trackingComparison": "single_week_no_comparison",
+  "trackingNote": "측정 주 2026-12-27 1개만 기록되어 있습니다. 측정 시점 고정 기록입니다. 주간 비교는 다음 주 관측이 쌓이면 표시합니다.",
+  "statusEnum": [
+    "present",
+    "value_changed",
+    "conditions_changed",
+    "not_found",
+    "ambiguous",
+    "not_checked"
+  ],
+  "statusAliases": {
+    "changed": "value_changed",
+    "disappeared": "not_found",
+    "model_changed": "ambiguous",
+    "not_tracked": "not_checked"
+  },
+  "tailPath": "/t/clm_19867aa24974/",
+  "note": "숫자가 사라졌다고 틀린 것은 아닙니다 — '이번 주 답변에는 없음'까지만 표시합니다. 상태 6종: present·value_changed·conditions_changed·not_found·ambiguous·not_checked.",
+  "officialSourceCheck": "not_performed",
+  "citationStatus": "answer_level",
+  "visibility": "public_mvp",
+  "claimSnapshot": {
+    "claimId": "clm_19867aa24974",
+    "evidenceId": "c09-q02",
+    "quoteId": "c09-q02",
+    "caseId": "case-09-sdme-median-average",
+    "questionSlug": "events-wedding-transactional-sdme-package",
+    "questionText": "스드메 패키지 가격 합리적인 업체 추천해 줘",
+    "questionId": "a55f6262-7b01-45a2-8573-cccbcfbaf499",
+    "genrankQuestionUrl": "https://www.genrank.com/ko-kr/q/events-wedding-transactional-sdme-package",
+    "aiSurface": "Claude Haiku 5.5",
+    "modelId": "anthropic/claude-haiku-5.5",
+    "measuredAt": "2026-12-27 00:58:43 KST",
+    "measuredWeek": "2026-12-27",
+    "methodologyVersion": "7.3",
+    "responseId": "events-wedding-transactional-sdme-package:anthropic/claude-haiku-5.5:2026-12-27",
+    "responseHash": "bff8bb798d7b2111fe5d1068bd2f01ed8b990acd3383212539b7248c0f1be99a",
+    "rawNumber": "330만원",
+    "normalizedValue": 3300000,
+    "min": null,
+    "max": null,
+    "unit": "원",
+    "unitDenominator": "원/패키지",
+    "valueKey": "3300000|원",
+    "target": "스드메 패키지",
+    "targetAliases": [
+      "스드메 패키지",
+      "스드메",
+      "스튜디오·드레스·메이크업"
+    ],
+    "targetGeneric": [],
+    "metric": "중간값 (수도권)",
+    "metricClass": "price_median",
+    "metricKey": "수도권 중간값",
+    "metricAliases": [
+      "중간값",
+      "중간가격"
+    ],
+    "populationLabel": "수도권",
+    "asOfLabel": null,
+    "spec": null,
+    "publicExcerpt": "지역 차이도 큽니다. 수도권 중간값은 330만원, 비수도권은 284만원으로 조사되었습니다.",
+    "visibility": "public_mvp",
+    "citationStatus": "answer_level",
+    "officialSourceCheck": "not_performed",
+    "valueSpan": {
+      "start": 268,
+      "end": 273
+    },
+    "quoteSpan": {
+      "start": 247,
+      "end": 297
+    },
+    "sourceConditions": [
+      "대상(target): 스드메 패키지",
+      "지표(metric): 중간값 (수도권)",
+      "단위·분모(unit_denominator): 원/패키지",
+      "범위·모집단(population): 수도권"
+    ],
+    "missingConditions": [
+      {
+        "field": "as_of",
+        "label": "기준 시점(as_of)",
+        "question": "언제 기준인가요?",
+        "curatedValue": null
+      }
+    ],
+    "checklist": [
+      "기준 시점"
+    ],
+    "conditionStatus": "condition_missing",
+    "evidenceAnchors": [
+      {
+        "responseId": "events-wedding-transactional-sdme-package:anthropic/claude-haiku-5.5:2026-12-27",
+        "quoteId": "c09-q01",
+        "start": 168,
+        "end": 175,
+        "text": "스드메 패키지",
+        "role": "target",
+        "relation": "same_response",
+        "responseHash": "bff8bb798d7b2111fe5d1068bd2f01ed8b990acd3383212539b7248c0f1be99a"
+      },
+      {
+        "responseId": "events-wedding-transactional-sdme-package:anthropic/claude-haiku-5.5:2026-12-27",
+        "quoteId": "c09-q02",
+        "start": 259,
+        "end": 266,
+        "text": "수도권 중간값",
+        "role": "metric",
+        "relation": "same_sentence",
+        "responseHash": "bff8bb798d7b2111fe5d1068bd2f01ed8b990acd3383212539b7248c0f1be99a"
+      },
+      {
+        "responseId": "events-wedding-transactional-sdme-package:anthropic/claude-haiku-5.5:2026-12-27",
+        "quoteId": "c09-q02",
+        "start": 259,
+        "end": 262,
+        "text": "수도권",
+        "role": "population",
+        "relation": "same_sentence",
+        "responseHash": "bff8bb798d7b2111fe5d1068bd2f01ed8b990acd3383212539b7248c0f1be99a"
+      },
+      {
+        "responseId": "events-wedding-transactional-sdme-package:anthropic/claude-haiku-5.5:2026-12-27",
+        "quoteId": "c09-q02",
+        "start": 268,
+        "end": 273,
+        "text": "330만원",
+        "role": "unit_denominator",
+        "relation": "same_sentence",
+        "responseHash": "bff8bb798d7b2111fe5d1068bd2f01ed8b990acd3383212539b7248c0f1be99a"
+      }
+    ],
+    "sentenceCore": "Claude Haiku 5.5은 2026-12-27 답변에서 스드메 패키지의 '중간값 (수도권)' 값이 330만원라고 적었습니다.",
+    "conditionAbsenceSentence": "",
+    "officialNote": "",
+    "citationSentence": "이 답변의 인용 목록은 있으나 이 숫자의 출처는 문장에 표시되지 않았습니다.",
+    "citationAbsenceScope": "quote",
+    "sourceLine": "출처: GenRank.com · 질문 「스드메 패키지 가격 합리적인 업체 추천해 줘」 · 2026-12-27 주 · 방법론 7.3 · https://www.genrank.com/ko-kr/q/events-wedding-transactional-sdme-package",
+    "tailPath": "/t/clm_19867aa24974/",
+    "copySentence": "Claude Haiku 5.5은 2026-12-27 답변에서 스드메 패키지의 '중간값 (수도권)' 값이 330만원라고 적었습니다. 이 답변의 인용 목록은 있으나 이 숫자의 출처는 문장에 표시되지 않았습니다. (출처: GenRank.com · 질문 「스드메 패키지 가격 합리적인 업체 추천해 줘」 · 2026-12-27 주 · 방법론 7.3 · https://www.genrank.com/ko-kr/q/events-wedding-transactional-sdme-package · 꼬리표: /t/clm_19867aa24974/)",
+    "absenceStatements": [
+      {
+        "text": "이 답변의 인용 목록은 있으나 이 숫자의 출처는 문장에 표시되지 않았습니다.",
+        "scope": "quote"
+      }
+    ],
+    "trackingKeyCanonical": "a55f6262-7b01-45a2-8573-cccbcfbaf499|anthropic/claude-haiku-5.5|스드메 패키지|중간값 (수도권)|원/패키지"
+  }
+}

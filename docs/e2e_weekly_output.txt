@@ -1,0 +1,60 @@
+E2E workdir: ../_scratch/e2e_work
+[PASS] week2 fetch_snapshot --fixture 성공
+[PASS] week2 관측 86건(꼬리표 86개 이상) · 응답 누락 모델 관측 포함
+[PASS] week2 응답이 없는 모델은 responseStatus=missing 으로 남는다
+[PASS] week2 기준 주 색인 재빌드(build_numtrail_v2_7.py)
+[PASS] week2 update_weekly_tracking 실행
+   WEEKLY TRACKING 2027-01-03: checked=86 present=79 value_changed=1 conditions_changed=2 not_found=1 ambiguous=0 not_checked=3 new_claims=0
+   INDEX: updated claims 82 · generated_for_week 2027-01-03 · evaluated weeks ["2026-12-27","2027-01-03"]
+   WROTE 86 tags · registry 86 · public_index_v2_7.json
+[PASS] week2 clm_8f8bb807aeb4: present → value_changed
+[PASS] week2 value_changed evidence(410만 원·발췌 ≤120) 저장
+[PASS] week2 최초 인용(claimSnapshot) 불변 · 371만 원
+[PASS] week2 조건 라벨이 사라진 2개 꼬리표: conditions_changed
+[PASS] week2 clm_576aeec84773: not_found
+[PASS] week2 응답 누락 모델 꼬리표 3개: not_checked(response_missing)
+[PASS] week2 나머지 79개 꼬리표: present (아닌 것: )
+[PASS] week2 꼬리표 메모에 영문 상태 코드 0
+[PASS] week2 색인 claim 이 410만 원·주 2 로 갱신 · claimId·tailPath·firstMeasuredWeek 유지
+[PASS] week2 갱신 claim copySentence(새 값·출처·꼬리표)
+[PASS] week2 value_unit_keys 재구성(4100000 키에 포함·3710000 키에서 제외)
+[PASS] week2 값+조건 동시 변화: missingConditions ['전국'] 기록 (실제 ["전국","2주"])
+[PASS] week2 분모 소실: missingConditions 에 '2주' 기록 (실제 ["전국","2주"])
+[PASS] week2 분모·지표 라벨 갱신: metric='평균' · unitDenominator='원' · sentenceCore='Naver AI Briefing의 2027-01-03 답변에서 산후조리원의 '평균' 값을 410만 원이라고 적었습니다.'
+[PASS] week2 최초 인용 원본(originalClaim) 분리 보존 — 최신 claim(410만 원)과 별도 객체
+[PASS] week2 최초 인용 키(3710000)는 original_value_unit_keys 에만 · 현재 키(4100000)에는 최신 claim
+[PASS] week2 사라진 조건 '전국' 을 최신 claim 에 승계하지 않는다 (populationLabel=null)
+[PASS] week2 최초 인용 값·키 보존(firstRawNumber·firstValueKey)
+[PASS] week2 original_value_unit_keys 3710000 키로 최초 인용 검색 유지
+[PASS] week2 weekly_tracking: 주 2개 · 비교 가능 · '주간 생존 기록'
+[PASS] week2 not_found 꼬리표는 색인 값을 바꾸지 않는다
+[PASS] week2 npm test PASS (기준 주 fixture 로 주간 갱신 뒤에도 통과)
+[PASS] week2 check_privacy PASS (토큰 목록은 .local 또는 PRIVATE_TOKENS 에서)
+[PASS] week2 check_public_repo PASS (미추적 새 파일 포함)
+[PASS] week2 npm run build PASS (정적 export + BUILD GUARD)
+[PASS] week2 verify_v2_7.py ALL PASS
+[PASS] week2 update 재실행 멱등(같은 결과)
+[PASS] week3 fetch_snapshot --fixture 성공
+[PASS] week3 기준 주 색인 재빌드
+[PASS] week3 update_weekly_tracking 실행(관측 스냅샷 전부 주 순서 재적용)
+   WEEKLY TRACKING 2027-01-03: checked=86 present=79 value_changed=1 conditions_changed=2 not_found=1 ambiguous=0 not_checked=3 new_claims=0
+   WEEKLY TRACKING 2027-01-10: checked=86 present=84 value_changed=0 conditions_changed=2 not_found=0 ambiguous=0 not_checked=0 new_claims=0
+   INDEX: updated claims 86 · generated_for_week 2027-01-10 · evaluated weeks ["2026-12-27","2027-01-03","2027-01-10"]
+   WROTE 86 tags · registry 86 · public_index_v2_7.json
+[PASS] week3 과거 주 기록 보존: weeks 3개
+[PASS] week3 clm_8f8bb807aeb4: present → value_changed → present(약 371만 원 복귀)
+[PASS] week3 clm_576aeec84773: present → not_found → present(복귀)
+[PASS] week3 조건 라벨 없는 2개 꼬리표: conditions_changed 유지
+[PASS] week3 응답 누락 모델: present → not_checked → present (실제 present>not_checked>present · present>not_checked>present · present>not_checked>present)
+[PASS] week3 색인 claim 이 약 371만 원·주 3 으로 갱신 · 최초 인용 주 보존 (실제 약 371만 원 · 2027-01-10 · first 2026-12-27)
+[PASS] week3 value_unit_keys 복귀(3710000 키)
+[PASS] week3 조건 '전국'·분모 '2주' 복귀 · metric '전국 평균 (2주 기준)' · '약 371만 원' 보존 · 인용 문장 유지 (Naver AI Briefing의 2027-01-10 답변에서 산후조리원의 '전국 평균 (2주 기준)' 값을 약 371만 원이라고 적었습니다.)
+[PASS] week3 original_value_unit_keys·methodology_by_week 정합성
+[PASS] week3 weekly_tracking.measured_weeks 3주
+[PASS] week3 npm test PASS (기준 주 fixture 로 주간 갱신 뒤에도 통과)
+[PASS] week3 check_privacy PASS (토큰 목록은 .local 또는 PRIVATE_TOKENS 에서)
+[PASS] week3 check_public_repo PASS (미추적 새 파일 포함)
+[PASS] week3 npm run build PASS (정적 export + BUILD GUARD)
+[PASS] week3 verify_v2_7.py ALL PASS
+
+E2E WEEKLY: PASS (week2 · week3 · idempotent · npm test·privacy·public·build·verify ×2)

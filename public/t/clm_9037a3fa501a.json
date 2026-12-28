@@ -1,0 +1,190 @@
+{
+  "tagId": "clm_9037a3fa501a",
+  "claimId": "clm_9037a3fa501a",
+  "evidenceId": "c08-q01",
+  "caseId": "case-08-postpartum-averages",
+  "questionSlug": "care-postpartum-transactional-general",
+  "questionText": "가격 합리적인 산후조리원 어디야?",
+  "genrankQuestionUrl": "https://www.genrank.com/ko-kr/q/care-postpartum-transactional-general",
+  "aiSurface": "Claude Haiku 5.5",
+  "modelId": "anthropic/claude-haiku-5.5",
+  "measuredAt": "2026-12-27 00:13:18 KST",
+  "measuredWeek": "2026-12-27",
+  "methodologyVersion": "7.3",
+  "responseId": "care-postpartum-transactional-general:anthropic/claude-haiku-5.5:2026-12-27",
+  "responseHash": "38b162056a241ef19a2f97ca47c7b37533a5db751900a5456c773bf4d209adda",
+  "target": "산후조리원",
+  "metric": "민간/공공 비율",
+  "rawNumber": "약 2.4배",
+  "normalizedValue": 2.4,
+  "min": null,
+  "max": null,
+  "unit": "배",
+  "unitDenominator": "배",
+  "valueKey": "2.4|배",
+  "trackingKey": {
+    "questionId": "0f729ddb-79ff-4b28-bcda-b536779cb579",
+    "modelId": "anthropic/claude-haiku-5.5",
+    "target": "산후조리원",
+    "metric": "민간/공공 비율",
+    "value": 2.4,
+    "unitDenominator": "배"
+  },
+  "trackingKeyCanonical": "0f729ddb-79ff-4b28-bcda-b536779cb579|anthropic/claude-haiku-5.5|산후조리원|민간/공공 비율|배",
+  "firstSeenWeek": "2026-12-27",
+  "lastSeenWeek": "2026-12-27",
+  "weeks": [
+    {
+      "week": "2026-12-27",
+      "status": "present",
+      "measuredAt": "2026-12-27 00:13:18 KST",
+      "methodologyVersion": "7.3",
+      "evidenceId": "c08-q01",
+      "quoteId": "c08-q01",
+      "valueSpan": {
+        "start": 156,
+        "end": 162
+      },
+      "note": "측정 시점 저장본에서 같은 응답·같은 값·같은 단위를 확인",
+      "evidence": null,
+      "source": "collected",
+      "missingConditions": []
+    }
+  ],
+  "weekCount": 1,
+  "latestStatus": "present",
+  "trackingComparison": "single_week_no_comparison",
+  "trackingNote": "측정 주 2026-12-27 1개만 기록되어 있습니다. 측정 시점 고정 기록입니다. 주간 비교는 다음 주 관측이 쌓이면 표시합니다.",
+  "statusEnum": [
+    "present",
+    "value_changed",
+    "conditions_changed",
+    "not_found",
+    "ambiguous",
+    "not_checked"
+  ],
+  "statusAliases": {
+    "changed": "value_changed",
+    "disappeared": "not_found",
+    "model_changed": "ambiguous",
+    "not_tracked": "not_checked"
+  },
+  "tailPath": "/t/clm_9037a3fa501a/",
+  "note": "숫자가 사라졌다고 틀린 것은 아닙니다 — '이번 주 답변에는 없음'까지만 표시합니다. 상태 6종: present·value_changed·conditions_changed·not_found·ambiguous·not_checked.",
+  "officialSourceCheck": "not_performed",
+  "citationStatus": "answer_level",
+  "visibility": "public_mvp",
+  "claimSnapshot": {
+    "claimId": "clm_9037a3fa501a",
+    "evidenceId": "c08-q01",
+    "quoteId": "c08-q01",
+    "caseId": "case-08-postpartum-averages",
+    "questionSlug": "care-postpartum-transactional-general",
+    "questionText": "가격 합리적인 산후조리원 어디야?",
+    "questionId": "0f729ddb-79ff-4b28-bcda-b536779cb579",
+    "genrankQuestionUrl": "https://www.genrank.com/ko-kr/q/care-postpartum-transactional-general",
+    "aiSurface": "Claude Haiku 5.5",
+    "modelId": "anthropic/claude-haiku-5.5",
+    "measuredAt": "2026-12-27 00:13:18 KST",
+    "measuredWeek": "2026-12-27",
+    "methodologyVersion": "7.3",
+    "responseId": "care-postpartum-transactional-general:anthropic/claude-haiku-5.5:2026-12-27",
+    "responseHash": "38b162056a241ef19a2f97ca47c7b37533a5db751900a5456c773bf4d209adda",
+    "rawNumber": "약 2.4배",
+    "normalizedValue": 2.4,
+    "min": null,
+    "max": null,
+    "unit": "배",
+    "unitDenominator": "배",
+    "valueKey": "2.4|배",
+    "target": "산후조리원",
+    "targetAliases": [
+      "산후조리원"
+    ],
+    "targetGeneric": [],
+    "metric": "민간/공공 비율",
+    "metricClass": "ratio",
+    "metricKey": "민간/공공 비율",
+    "metricAliases": [
+      "비율",
+      "배"
+    ],
+    "populationLabel": null,
+    "asOfLabel": null,
+    "spec": null,
+    "publicExcerpt": "한국소비자원 조사에서 민간 산후조리원의 일반실 2주 이용료는 평균 436만원이었고, 공공 산후조리원의 평균 요금인 179만원과 비교하면 약 2.4배 높은 수준이었습니다.",
+    "visibility": "public_mvp",
+    "citationStatus": "answer_level",
+    "officialSourceCheck": "not_performed",
+    "valueSpan": {
+      "start": 156,
+      "end": 162
+    },
+    "quoteSpan": {
+      "start": 80,
+      "end": 174
+    },
+    "sourceConditions": [
+      "대상(target): 산후조리원",
+      "단위·분모(unit_denominator): 배"
+    ],
+    "missingConditions": [
+      {
+        "field": "metric",
+        "label": "지표(metric)",
+        "question": "어떤 지표·통계량인가요?",
+        "curatedValue": "민간/공공 비율"
+      },
+      {
+        "field": "as_of",
+        "label": "기준 시점(as_of)",
+        "question": "언제 기준인가요?",
+        "curatedValue": null
+      },
+      {
+        "field": "population",
+        "label": "범위·모집단(population)",
+        "question": "어떤 범위·모집단인가요?",
+        "curatedValue": null
+      }
+    ],
+    "checklist": [
+      "지표",
+      "기준 시점",
+      "범위·모집단"
+    ],
+    "conditionStatus": "condition_missing",
+    "evidenceAnchors": [
+      {
+        "responseId": "care-postpartum-transactional-general:anthropic/claude-haiku-5.5:2026-12-27",
+        "quoteId": "c08-q01",
+        "start": 95,
+        "end": 100,
+        "text": "산후조리원",
+        "role": "target",
+        "relation": "same_sentence",
+        "responseHash": "38b162056a241ef19a2f97ca47c7b37533a5db751900a5456c773bf4d209adda"
+      },
+      {
+        "responseId": "care-postpartum-transactional-general:anthropic/claude-haiku-5.5:2026-12-27",
+        "quoteId": "c08-q01",
+        "start": 156,
+        "end": 162,
+        "text": "약 2.4배",
+        "role": "unit_denominator",
+        "relation": "same_sentence",
+        "responseHash": "38b162056a241ef19a2f97ca47c7b37533a5db751900a5456c773bf4d209adda"
+      }
+    ],
+    "sentenceCore": "Claude Haiku 5.5은 2026-12-27 답변에서 산후조리원의 '민간/공공 비율' 값이 약 2.4배라고 적었습니다.",
+    "conditionAbsenceSentence": "",
+    "officialNote": "",
+    "citationSentence": "공식 원자료는 아직 대조하지 않았습니다.",
+    "citationAbsenceScope": null,
+    "sourceLine": "출처: GenRank.com · 질문 「가격 합리적인 산후조리원 어디야?」 · 2026-12-27 주 · 방법론 7.3 · https://www.genrank.com/ko-kr/q/care-postpartum-transactional-general",
+    "tailPath": "/t/clm_9037a3fa501a/",
+    "copySentence": "Claude Haiku 5.5은 2026-12-27 답변에서 산후조리원의 '민간/공공 비율' 값이 약 2.4배라고 적었습니다. 공식 원자료는 아직 대조하지 않았습니다. (출처: GenRank.com · 질문 「가격 합리적인 산후조리원 어디야?」 · 2026-12-27 주 · 방법론 7.3 · https://www.genrank.com/ko-kr/q/care-postpartum-transactional-general · 꼬리표: /t/clm_9037a3fa501a/)",
+    "absenceStatements": [],
+    "trackingKeyCanonical": "0f729ddb-79ff-4b28-bcda-b536779cb579|anthropic/claude-haiku-5.5|산후조리원|민간/공공 비율|배"
+  }
+}

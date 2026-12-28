@@ -1,0 +1,207 @@
+{
+  "tagId": "clm_06a27ceab38d",
+  "claimId": "clm_06a27ceab38d",
+  "evidenceId": "c07-q02",
+  "caseId": "case-07-remodeling-per-pyeong",
+  "questionSlug": "home-remodeling-transactional-apartment",
+  "questionText": "아파트 인테리어 평당 단가 합리적인 업체 추천해 줘",
+  "genrankQuestionUrl": "https://www.genrank.com/ko-kr/q/home-remodeling-transactional-apartment",
+  "aiSurface": "Claude Haiku 5.5",
+  "modelId": "anthropic/claude-haiku-5.5",
+  "measuredAt": "2026-12-27 00:26:43 KST",
+  "measuredWeek": "2026-12-27",
+  "methodologyVersion": "7.3",
+  "responseId": "home-remodeling-transactional-apartment:anthropic/claude-haiku-5.5:2026-12-27",
+  "responseHash": "091ed5bcce7e7e359056485b46d43019942b90acb53cce45c08145002bc3b005",
+  "target": "아파트 인테리어 올수리(턴키)",
+  "metric": "평당 단가 (올수리·턴키)",
+  "rawNumber": "200~250만 원",
+  "normalizedValue": null,
+  "min": 2000000,
+  "max": 2500000,
+  "unit": "원",
+  "unitDenominator": "원/평",
+  "valueKey": "2000000~2500000|원",
+  "trackingKey": {
+    "questionId": "399f3737-d6ec-487e-9a97-683bc23fac1b",
+    "modelId": "anthropic/claude-haiku-5.5",
+    "target": "아파트 인테리어 올수리(턴키)",
+    "metric": "평당 단가 (올수리·턴키)",
+    "value": [
+      2000000,
+      2500000
+    ],
+    "unitDenominator": "원/평"
+  },
+  "trackingKeyCanonical": "399f3737-d6ec-487e-9a97-683bc23fac1b|anthropic/claude-haiku-5.5|아파트 인테리어 올수리(턴키)|평당 단가 (올수리·턴키)|원/평",
+  "firstSeenWeek": "2026-12-27",
+  "lastSeenWeek": "2026-12-27",
+  "weeks": [
+    {
+      "week": "2026-12-27",
+      "status": "present",
+      "measuredAt": "2026-12-27 00:26:43 KST",
+      "methodologyVersion": "7.3",
+      "evidenceId": "c07-q02",
+      "quoteId": "c07-q02",
+      "valueSpan": {
+        "start": 326,
+        "end": 336
+      },
+      "note": "측정 시점 저장본에서 같은 응답·같은 값·같은 단위를 확인",
+      "evidence": null,
+      "source": "collected",
+      "missingConditions": []
+    }
+  ],
+  "weekCount": 1,
+  "latestStatus": "present",
+  "trackingComparison": "single_week_no_comparison",
+  "trackingNote": "측정 주 2026-12-27 1개만 기록되어 있습니다. 측정 시점 고정 기록입니다. 주간 비교는 다음 주 관측이 쌓이면 표시합니다.",
+  "statusEnum": [
+    "present",
+    "value_changed",
+    "conditions_changed",
+    "not_found",
+    "ambiguous",
+    "not_checked"
+  ],
+  "statusAliases": {
+    "changed": "value_changed",
+    "disappeared": "not_found",
+    "model_changed": "ambiguous",
+    "not_tracked": "not_checked"
+  },
+  "tailPath": "/t/clm_06a27ceab38d/",
+  "note": "숫자가 사라졌다고 틀린 것은 아닙니다 — '이번 주 답변에는 없음'까지만 표시합니다. 상태 6종: present·value_changed·conditions_changed·not_found·ambiguous·not_checked.",
+  "officialSourceCheck": "not_performed",
+  "citationStatus": "answer_level",
+  "visibility": "public_mvp",
+  "claimSnapshot": {
+    "claimId": "clm_06a27ceab38d",
+    "evidenceId": "c07-q02",
+    "quoteId": "c07-q02",
+    "caseId": "case-07-remodeling-per-pyeong",
+    "questionSlug": "home-remodeling-transactional-apartment",
+    "questionText": "아파트 인테리어 평당 단가 합리적인 업체 추천해 줘",
+    "questionId": "399f3737-d6ec-487e-9a97-683bc23fac1b",
+    "genrankQuestionUrl": "https://www.genrank.com/ko-kr/q/home-remodeling-transactional-apartment",
+    "aiSurface": "Claude Haiku 5.5",
+    "modelId": "anthropic/claude-haiku-5.5",
+    "measuredAt": "2026-12-27 00:26:43 KST",
+    "measuredWeek": "2026-12-27",
+    "methodologyVersion": "7.3",
+    "responseId": "home-remodeling-transactional-apartment:anthropic/claude-haiku-5.5:2026-12-27",
+    "responseHash": "091ed5bcce7e7e359056485b46d43019942b90acb53cce45c08145002bc3b005",
+    "rawNumber": "200~250만 원",
+    "normalizedValue": null,
+    "min": 2000000,
+    "max": 2500000,
+    "unit": "원",
+    "unitDenominator": "원/평",
+    "valueKey": "2000000~2500000|원",
+    "target": "아파트 인테리어 올수리(턴키)",
+    "targetAliases": [
+      "올수리",
+      "턴키",
+      "올수리 턴키"
+    ],
+    "targetGeneric": [
+      "아파트 인테리어",
+      "인테리어"
+    ],
+    "metric": "평당 단가 (올수리·턴키)",
+    "metricClass": "per_pyeong",
+    "metricKey": "평당",
+    "metricAliases": [
+      "평당",
+      "올수리"
+    ],
+    "populationLabel": null,
+    "asOfLabel": null,
+    "spec": null,
+    "publicExcerpt": "반면 올수리(턴키) 기준으로는 평당 200~250만 원이 일반적이라는 자료가 많습니다.",
+    "visibility": "public_mvp",
+    "citationStatus": "answer_level",
+    "officialSourceCheck": "not_performed",
+    "valueSpan": {
+      "start": 326,
+      "end": 336
+    },
+    "quoteSpan": {
+      "start": 306,
+      "end": 354
+    },
+    "sourceConditions": [
+      "대상(target): 아파트 인테리어 올수리(턴키)",
+      "지표(metric): 평당 단가 (올수리·턴키)",
+      "단위·분모(unit_denominator): 원/평"
+    ],
+    "missingConditions": [
+      {
+        "field": "as_of",
+        "label": "기준 시점(as_of)",
+        "question": "언제 기준인가요?",
+        "curatedValue": null
+      },
+      {
+        "field": "population",
+        "label": "범위·모집단(population)",
+        "question": "어떤 범위·모집단인가요?",
+        "curatedValue": null
+      }
+    ],
+    "checklist": [
+      "기준 시점",
+      "범위·모집단"
+    ],
+    "conditionStatus": "condition_missing",
+    "evidenceAnchors": [
+      {
+        "responseId": "home-remodeling-transactional-apartment:anthropic/claude-haiku-5.5:2026-12-27",
+        "quoteId": "c07-q02",
+        "start": 309,
+        "end": 312,
+        "text": "올수리",
+        "role": "target",
+        "relation": "same_sentence",
+        "responseHash": "091ed5bcce7e7e359056485b46d43019942b90acb53cce45c08145002bc3b005"
+      },
+      {
+        "responseId": "home-remodeling-transactional-apartment:anthropic/claude-haiku-5.5:2026-12-27",
+        "quoteId": "c07-q02",
+        "start": 323,
+        "end": 325,
+        "text": "평당",
+        "role": "metric",
+        "relation": "same_sentence",
+        "responseHash": "091ed5bcce7e7e359056485b46d43019942b90acb53cce45c08145002bc3b005"
+      },
+      {
+        "responseId": "home-remodeling-transactional-apartment:anthropic/claude-haiku-5.5:2026-12-27",
+        "quoteId": "c07-q02",
+        "start": 326,
+        "end": 336,
+        "text": "200~250만 원",
+        "role": "unit_denominator",
+        "relation": "same_sentence",
+        "responseHash": "091ed5bcce7e7e359056485b46d43019942b90acb53cce45c08145002bc3b005"
+      }
+    ],
+    "sentenceCore": "Claude Haiku 5.5은 2026-12-27 답변에서 아파트 인테리어 올수리(턴키)의 '평당 단가 (올수리·턴키)' 값이 200~250만 원라고 적었습니다.",
+    "conditionAbsenceSentence": "",
+    "officialNote": "",
+    "citationSentence": "이 답변의 인용 목록은 있으나 이 숫자의 출처는 문장에 표시되지 않았습니다.",
+    "citationAbsenceScope": "quote",
+    "sourceLine": "출처: GenRank.com · 질문 「아파트 인테리어 평당 단가 합리적인 업체 추천해 줘」 · 2026-12-27 주 · 방법론 7.3 · https://www.genrank.com/ko-kr/q/home-remodeling-transactional-apartment",
+    "tailPath": "/t/clm_06a27ceab38d/",
+    "copySentence": "Claude Haiku 5.5은 2026-12-27 답변에서 아파트 인테리어 올수리(턴키)의 '평당 단가 (올수리·턴키)' 값이 200~250만 원라고 적었습니다. 이 답변의 인용 목록은 있으나 이 숫자의 출처는 문장에 표시되지 않았습니다. (출처: GenRank.com · 질문 「아파트 인테리어 평당 단가 합리적인 업체 추천해 줘」 · 2026-12-27 주 · 방법론 7.3 · https://www.genrank.com/ko-kr/q/home-remodeling-transactional-apartment · 꼬리표: /t/clm_06a27ceab38d/)",
+    "absenceStatements": [
+      {
+        "text": "이 답변의 인용 목록은 있으나 이 숫자의 출처는 문장에 표시되지 않았습니다.",
+        "scope": "quote"
+      }
+    ],
+    "trackingKeyCanonical": "399f3737-d6ec-487e-9a97-683bc23fac1b|anthropic/claude-haiku-5.5|아파트 인테리어 올수리(턴키)|평당 단가 (올수리·턴키)|원/평"
+  }
+}

@@ -1,0 +1,215 @@
+{
+  "tagId": "clm_9c30f19fad6a",
+  "claimId": "clm_9c30f19fad6a",
+  "evidenceId": "c05-q09",
+  "caseId": "case-05-one-room-moving-average",
+  "questionSlug": "logistics-moving-transactional-small-moving",
+  "questionText": "원룸 이사 비용 저렴한 업체 어디야?",
+  "genrankQuestionUrl": "https://www.genrank.com/ko-kr/q/logistics-moving-transactional-small-moving",
+  "aiSurface": "Naver AI Tab",
+  "modelId": "serpapi/naver-ai-mode",
+  "measuredAt": "2026-12-27 00:27:08 KST",
+  "measuredWeek": "2026-12-27",
+  "methodologyVersion": "7.3",
+  "responseId": "logistics-moving-transactional-small-moving:serpapi/naver-ai-mode:2026-12-27",
+  "responseHash": "81c09b87cda55b18fffd4d075465fd096b226da1b0a0a0bb7b52cd2cc5f8de67",
+  "target": "일반이사",
+  "metric": "1톤 기준 시작가",
+  "rawNumber": "약 4만 원부터",
+  "normalizedValue": 40000,
+  "min": null,
+  "max": null,
+  "unit": "원",
+  "unitDenominator": "원/건",
+  "valueKey": "40000|원",
+  "trackingKey": {
+    "questionId": "35d743d6-28fe-4913-842f-015efc4c60f2",
+    "modelId": "serpapi/naver-ai-mode",
+    "target": "일반이사",
+    "metric": "1톤 기준 시작가",
+    "value": 40000,
+    "unitDenominator": "원/건"
+  },
+  "trackingKeyCanonical": "35d743d6-28fe-4913-842f-015efc4c60f2|serpapi/naver-ai-mode|일반이사|1톤 기준 시작가|원/건",
+  "firstSeenWeek": "2026-12-27",
+  "lastSeenWeek": "2026-12-27",
+  "weeks": [
+    {
+      "week": "2026-12-27",
+      "status": "present",
+      "measuredAt": "2026-12-27 00:27:08 KST",
+      "methodologyVersion": "7.3",
+      "evidenceId": "c05-q09",
+      "quoteId": "c05-q09",
+      "valueSpan": {
+        "start": 597,
+        "end": 605
+      },
+      "note": "측정 시점 저장본에서 같은 응답·같은 값·같은 단위를 확인",
+      "evidence": null,
+      "source": "collected",
+      "missingConditions": []
+    }
+  ],
+  "weekCount": 1,
+  "latestStatus": "present",
+  "trackingComparison": "single_week_no_comparison",
+  "trackingNote": "측정 주 2026-12-27 1개만 기록되어 있습니다. 측정 시점 고정 기록입니다. 주간 비교는 다음 주 관측이 쌓이면 표시합니다.",
+  "statusEnum": [
+    "present",
+    "value_changed",
+    "conditions_changed",
+    "not_found",
+    "ambiguous",
+    "not_checked"
+  ],
+  "statusAliases": {
+    "changed": "value_changed",
+    "disappeared": "not_found",
+    "model_changed": "ambiguous",
+    "not_tracked": "not_checked"
+  },
+  "tailPath": "/t/clm_9c30f19fad6a/",
+  "note": "숫자가 사라졌다고 틀린 것은 아닙니다 — '이번 주 답변에는 없음'까지만 표시합니다. 상태 6종: present·value_changed·conditions_changed·not_found·ambiguous·not_checked.",
+  "officialSourceCheck": "not_performed",
+  "citationStatus": "unresolved",
+  "visibility": "public_mvp",
+  "claimSnapshot": {
+    "claimId": "clm_9c30f19fad6a",
+    "evidenceId": "c05-q09",
+    "quoteId": "c05-q09",
+    "caseId": "case-05-one-room-moving-average",
+    "questionSlug": "logistics-moving-transactional-small-moving",
+    "questionText": "원룸 이사 비용 저렴한 업체 어디야?",
+    "questionId": "35d743d6-28fe-4913-842f-015efc4c60f2",
+    "genrankQuestionUrl": "https://www.genrank.com/ko-kr/q/logistics-moving-transactional-small-moving",
+    "aiSurface": "Naver AI Tab",
+    "modelId": "serpapi/naver-ai-mode",
+    "measuredAt": "2026-12-27 00:27:08 KST",
+    "measuredWeek": "2026-12-27",
+    "methodologyVersion": "7.3",
+    "responseId": "logistics-moving-transactional-small-moving:serpapi/naver-ai-mode:2026-12-27",
+    "responseHash": "81c09b87cda55b18fffd4d075465fd096b226da1b0a0a0bb7b52cd2cc5f8de67",
+    "rawNumber": "약 4만 원부터",
+    "normalizedValue": 40000,
+    "min": null,
+    "max": null,
+    "unit": "원",
+    "unitDenominator": "원/건",
+    "valueKey": "40000|원",
+    "target": "일반이사",
+    "targetAliases": [
+      "일반이사",
+      "일반 이사"
+    ],
+    "targetGeneric": [
+      "원룸 이사",
+      "이사"
+    ],
+    "metric": "1톤 기준 시작가",
+    "metricClass": "price_start",
+    "metricKey": "1톤 기준 시작가",
+    "metricAliases": [
+      "시작가",
+      "가격"
+    ],
+    "populationLabel": null,
+    "asOfLabel": null,
+    "spec": null,
+    "publicExcerpt": "| 일반이사 | 고객이 포장·정리, 업체가 운반 | 1톤 기준 약 4만 원부터 |",
+    "visibility": "public_mvp",
+    "citationStatus": "unresolved",
+    "officialSourceCheck": "not_performed",
+    "valueSpan": {
+      "start": 597,
+      "end": 605
+    },
+    "quoteSpan": {
+      "start": 562,
+      "end": 607
+    },
+    "sourceConditions": [
+      "대상(target): 일반이사",
+      "단위·분모(unit_denominator): 원/건"
+    ],
+    "missingConditions": [
+      {
+        "field": "metric",
+        "label": "지표(metric)",
+        "question": "어떤 지표·통계량인가요?",
+        "curatedValue": "1톤 기준 시작가"
+      },
+      {
+        "field": "as_of",
+        "label": "기준 시점(as_of)",
+        "question": "언제 기준인가요?",
+        "curatedValue": null
+      },
+      {
+        "field": "population",
+        "label": "범위·모집단(population)",
+        "question": "어떤 범위·모집단인가요?",
+        "curatedValue": null
+      }
+    ],
+    "checklist": [
+      "지표",
+      "기준 시점",
+      "범위·모집단"
+    ],
+    "conditionStatus": "condition_missing",
+    "evidenceAnchors": [
+      {
+        "responseId": "logistics-moving-transactional-small-moving:serpapi/naver-ai-mode:2026-12-27",
+        "quoteId": "c05-q09",
+        "start": 564,
+        "end": 568,
+        "text": "일반이사",
+        "role": "target",
+        "relation": "same_row",
+        "responseHash": "81c09b87cda55b18fffd4d075465fd096b226da1b0a0a0bb7b52cd2cc5f8de67",
+        "table": {
+          "tableId": "tbl_c05-q09",
+          "headerQuoteId": null,
+          "rowIndex": 0,
+          "colIndex": 2,
+          "colHeader": null,
+          "rowFirstCell": "일반이사"
+        }
+      },
+      {
+        "responseId": "logistics-moving-transactional-small-moving:serpapi/naver-ai-mode:2026-12-27",
+        "quoteId": "c05-q09",
+        "start": 597,
+        "end": 605,
+        "text": "약 4만 원부터",
+        "role": "unit_denominator",
+        "relation": "same_row",
+        "responseHash": "81c09b87cda55b18fffd4d075465fd096b226da1b0a0a0bb7b52cd2cc5f8de67",
+        "table": {
+          "tableId": "tbl_c05-q09",
+          "headerQuoteId": null,
+          "rowIndex": 0,
+          "colIndex": 2,
+          "colHeader": null,
+          "rowFirstCell": "일반이사"
+        }
+      }
+    ],
+    "sentenceCore": "Naver AI Tab은 2026-12-27 답변에서 일반이사의 '1톤 기준 시작가' 값이 약 4만 원부터라고 적었습니다.",
+    "conditionAbsenceSentence": "",
+    "officialNote": "",
+    "citationSentence": "이 답변에는 출처 표시가 있으나, 이 숫자와 연결된 출처인지는 확인하지 못했습니다.",
+    "citationAbsenceScope": "quote",
+    "sourceLine": "출처: GenRank.com · 질문 「원룸 이사 비용 저렴한 업체 어디야?」 · 2026-12-27 주 · 방법론 7.3 · https://www.genrank.com/ko-kr/q/logistics-moving-transactional-small-moving",
+    "tailPath": "/t/clm_9c30f19fad6a/",
+    "copySentence": "Naver AI Tab은 2026-12-27 답변에서 일반이사의 '1톤 기준 시작가' 값이 약 4만 원부터라고 적었습니다. 이 답변에는 출처 표시가 있으나, 이 숫자와 연결된 출처인지는 확인하지 못했습니다. (출처: GenRank.com · 질문 「원룸 이사 비용 저렴한 업체 어디야?」 · 2026-12-27 주 · 방법론 7.3 · https://www.genrank.com/ko-kr/q/logistics-moving-transactional-small-moving · 꼬리표: /t/clm_9c30f19fad6a/)",
+    "absenceStatements": [
+      {
+        "text": "이 답변에는 출처 표시가 있으나, 이 숫자와 연결된 출처인지는 확인하지 못했습니다.",
+        "scope": "quote"
+      }
+    ],
+    "trackingKeyCanonical": "35d743d6-28fe-4913-842f-015efc4c60f2|serpapi/naver-ai-mode|일반이사|1톤 기준 시작가|원/건"
+  }
+}

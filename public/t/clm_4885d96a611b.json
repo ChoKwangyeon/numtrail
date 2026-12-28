@@ -1,0 +1,253 @@
+{
+  "tagId": "clm_4885d96a611b",
+  "claimId": "clm_4885d96a611b",
+  "evidenceId": "c03-q03",
+  "caseId": "case-03-tire-ta21",
+  "questionSlug": "tires-offer-value-price-ko",
+  "questionText": "가성비 좋은 타이어는?",
+  "genrankQuestionUrl": "https://www.genrank.com/ko-kr/q/tires-offer-value-price-ko",
+  "aiSurface": "Naver AI Briefing",
+  "modelId": "serpapi/naver-ai-overview",
+  "measuredAt": "2026-12-27 00:22:40 KST",
+  "measuredWeek": "2026-12-27",
+  "methodologyVersion": "7.3",
+  "responseId": "tires-offer-value-price-ko:serpapi/naver-ai-overview:2026-12-27",
+  "responseHash": "cbd402e768b73d8be0fbdeff8985042734cf1d13875baf87d3f342100eef6b17",
+  "target": "금호 솔루스 TA21",
+  "metric": "가격대 (개당)",
+  "rawNumber": "94,000원",
+  "normalizedValue": 94000,
+  "min": null,
+  "max": null,
+  "unit": "원",
+  "unitDenominator": "원/개",
+  "valueKey": "94000|원",
+  "trackingKey": {
+    "questionId": "2a4e1977-d9d0-458a-b4a2-78af2d37b555",
+    "modelId": "serpapi/naver-ai-overview",
+    "target": "금호 솔루스 TA21",
+    "metric": "가격대 (개당)",
+    "value": 94000,
+    "unitDenominator": "원/개"
+  },
+  "trackingKeyCanonical": "2a4e1977-d9d0-458a-b4a2-78af2d37b555|serpapi/naver-ai-overview|금호 솔루스 TA21|가격대 (개당)|원/개",
+  "firstSeenWeek": "2026-12-27",
+  "lastSeenWeek": "2026-12-27",
+  "weeks": [
+    {
+      "week": "2026-12-27",
+      "status": "present",
+      "measuredAt": "2026-12-27 00:22:40 KST",
+      "methodologyVersion": "7.3",
+      "evidenceId": "c03-q03",
+      "quoteId": "c03-q03",
+      "valueSpan": {
+        "start": 207,
+        "end": 214
+      },
+      "note": "측정 시점 저장본에서 같은 응답·같은 값·같은 단위를 확인",
+      "evidence": null,
+      "source": "collected",
+      "missingConditions": []
+    }
+  ],
+  "weekCount": 1,
+  "latestStatus": "present",
+  "trackingComparison": "single_week_no_comparison",
+  "trackingNote": "측정 주 2026-12-27 1개만 기록되어 있습니다. 측정 시점 고정 기록입니다. 주간 비교는 다음 주 관측이 쌓이면 표시합니다.",
+  "statusEnum": [
+    "present",
+    "value_changed",
+    "conditions_changed",
+    "not_found",
+    "ambiguous",
+    "not_checked"
+  ],
+  "statusAliases": {
+    "changed": "value_changed",
+    "disappeared": "not_found",
+    "model_changed": "ambiguous",
+    "not_tracked": "not_checked"
+  },
+  "tailPath": "/t/clm_4885d96a611b/",
+  "note": "숫자가 사라졌다고 틀린 것은 아닙니다 — '이번 주 답변에는 없음'까지만 표시합니다. 상태 6종: present·value_changed·conditions_changed·not_found·ambiguous·not_checked.",
+  "officialSourceCheck": "not_performed",
+  "citationStatus": "answer_level",
+  "visibility": "public_mvp",
+  "claimSnapshot": {
+    "claimId": "clm_4885d96a611b",
+    "evidenceId": "c03-q03",
+    "quoteId": "c03-q03",
+    "caseId": "case-03-tire-ta21",
+    "questionSlug": "tires-offer-value-price-ko",
+    "questionText": "가성비 좋은 타이어는?",
+    "questionId": "2a4e1977-d9d0-458a-b4a2-78af2d37b555",
+    "genrankQuestionUrl": "https://www.genrank.com/ko-kr/q/tires-offer-value-price-ko",
+    "aiSurface": "Naver AI Briefing",
+    "modelId": "serpapi/naver-ai-overview",
+    "measuredAt": "2026-12-27 00:22:40 KST",
+    "measuredWeek": "2026-12-27",
+    "methodologyVersion": "7.3",
+    "responseId": "tires-offer-value-price-ko:serpapi/naver-ai-overview:2026-12-27",
+    "responseHash": "cbd402e768b73d8be0fbdeff8985042734cf1d13875baf87d3f342100eef6b17",
+    "rawNumber": "94,000원",
+    "normalizedValue": 94000,
+    "min": null,
+    "max": null,
+    "unit": "원",
+    "unitDenominator": "원/개",
+    "valueKey": "94000|원",
+    "target": "금호 솔루스 TA21",
+    "targetAliases": [
+      "금호타이어 솔루스 TA21",
+      "솔루스 TA21",
+      "금호 TA21",
+      "TA21"
+    ],
+    "targetGeneric": [
+      "타이어"
+    ],
+    "metric": "가격대 (개당)",
+    "metricClass": "price_range",
+    "metricKey": "가격대",
+    "metricAliases": [
+      "가격대",
+      "개당 가격대",
+      "가격대(개당)",
+      "가격대 (개당)"
+    ],
+    "populationLabel": null,
+    "asOfLabel": null,
+    "spec": null,
+    "publicExcerpt": "| 금호타이어 | 솔루스 TA21 | 경제적이며 승차감과 정숙성 고려, 실속형 사계절 타이어 | 94,000원 수준 |",
+    "visibility": "public_mvp",
+    "citationStatus": "answer_level",
+    "officialSourceCheck": "not_performed",
+    "valueSpan": {
+      "start": 207,
+      "end": 214
+    },
+    "quoteSpan": {
+      "start": 153,
+      "end": 219
+    },
+    "sourceConditions": [
+      "대상(target): 금호 솔루스 TA21",
+      "지표(metric): 가격대 (개당)",
+      "단위·분모(unit_denominator): 원/개"
+    ],
+    "missingConditions": [
+      {
+        "field": "as_of",
+        "label": "기준 시점(as_of)",
+        "question": "언제 기준인가요?",
+        "curatedValue": null
+      },
+      {
+        "field": "population",
+        "label": "범위·모집단(population)",
+        "question": "어떤 범위·모집단인가요?",
+        "curatedValue": null
+      }
+    ],
+    "checklist": [
+      "타이어 규격",
+      "장착비 포함 여부",
+      "조회 시점"
+    ],
+    "conditionStatus": "condition_missing",
+    "evidenceAnchors": [
+      {
+        "responseId": "tires-offer-value-price-ko:serpapi/naver-ai-overview:2026-12-27",
+        "quoteId": "c03-q03",
+        "start": 155,
+        "end": 171,
+        "text": "금호타이어 | 솔루스 TA21",
+        "role": "target",
+        "relation": "same_row",
+        "responseHash": "cbd402e768b73d8be0fbdeff8985042734cf1d13875baf87d3f342100eef6b17",
+        "table": {
+          "tableId": "tbl_c03-q03b",
+          "headerQuoteId": "c03-q03b",
+          "rowIndex": 0,
+          "colIndex": 3,
+          "colHeader": "가격대 (개당)",
+          "rowFirstCell": "금호타이어"
+        }
+      },
+      {
+        "responseId": "tires-offer-value-price-ko:serpapi/naver-ai-overview:2026-12-27",
+        "quoteId": "c03-q03b",
+        "start": 124,
+        "end": 132,
+        "text": "가격대 (개당)",
+        "role": "metric",
+        "relation": "table_header",
+        "responseHash": "cbd402e768b73d8be0fbdeff8985042734cf1d13875baf87d3f342100eef6b17",
+        "table": {
+          "tableId": "tbl_c03-q03b",
+          "headerQuoteId": "c03-q03b",
+          "rowIndex": 0,
+          "colIndex": 3,
+          "colHeader": "가격대 (개당)",
+          "rowFirstCell": "금호타이어"
+        }
+      },
+      {
+        "responseId": "tires-offer-value-price-ko:serpapi/naver-ai-overview:2026-12-27",
+        "quoteId": "c03-q03b",
+        "start": 129,
+        "end": 131,
+        "text": "개당",
+        "role": "unit_denominator",
+        "relation": "table_header",
+        "responseHash": "cbd402e768b73d8be0fbdeff8985042734cf1d13875baf87d3f342100eef6b17",
+        "table": {
+          "tableId": "tbl_c03-q03b",
+          "headerQuoteId": "c03-q03b",
+          "rowIndex": 0,
+          "colIndex": 3,
+          "colHeader": "가격대 (개당)",
+          "rowFirstCell": "금호타이어"
+        }
+      },
+      {
+        "responseId": "tires-offer-value-price-ko:serpapi/naver-ai-overview:2026-12-27",
+        "quoteId": "c03-q03",
+        "start": 207,
+        "end": 214,
+        "text": "94,000원",
+        "role": "unit_denominator",
+        "relation": "same_row",
+        "responseHash": "cbd402e768b73d8be0fbdeff8985042734cf1d13875baf87d3f342100eef6b17",
+        "table": {
+          "tableId": "tbl_c03-q03b",
+          "headerQuoteId": "c03-q03b",
+          "rowIndex": 0,
+          "colIndex": 3,
+          "colHeader": "가격대 (개당)",
+          "rowFirstCell": "금호타이어"
+        }
+      }
+    ],
+    "sentenceCore": "Naver AI Briefing은 2026-12-27 답변에서 금호타이어 솔루스 TA21의 '가격대(개당)'를 94,000원 수준으로 적었습니다.",
+    "conditionAbsenceSentence": "타이어 규격·장착비 포함 여부·조회 시점은 이 답변에 적혀 있지 않습니다.",
+    "officialNote": "",
+    "citationSentence": "이 답변의 인용 목록은 있으나 이 숫자의 출처는 문장에 표시되지 않았습니다.",
+    "citationAbsenceScope": "quote",
+    "sourceLine": "출처: GenRank.com · 질문 「가성비 좋은 타이어는?」 · 2026-12-27 주 · 방법론 7.3 · https://www.genrank.com/ko-kr/q/tires-offer-value-price-ko",
+    "tailPath": "/t/clm_4885d96a611b/",
+    "copySentence": "Naver AI Briefing은 2026-12-27 답변에서 금호타이어 솔루스 TA21의 '가격대(개당)'를 94,000원 수준으로 적었습니다. 타이어 규격·장착비 포함 여부·조회 시점은 이 답변에 적혀 있지 않습니다. 이 답변의 인용 목록은 있으나 이 숫자의 출처는 문장에 표시되지 않았습니다. (출처: GenRank.com · 질문 「가성비 좋은 타이어는?」 · 2026-12-27 주 · 방법론 7.3 · https://www.genrank.com/ko-kr/q/tires-offer-value-price-ko · 꼬리표: /t/clm_4885d96a611b/)",
+    "absenceStatements": [
+      {
+        "text": "타이어 규격·장착비 포함 여부·조회 시점은 이 답변에 적혀 있지 않습니다.",
+        "scope": "response"
+      },
+      {
+        "text": "이 답변의 인용 목록은 있으나 이 숫자의 출처는 문장에 표시되지 않았습니다.",
+        "scope": "quote"
+      }
+    ],
+    "trackingKeyCanonical": "2a4e1977-d9d0-458a-b4a2-78af2d37b555|serpapi/naver-ai-overview|금호 솔루스 TA21|가격대 (개당)|원/개"
+  }
+}

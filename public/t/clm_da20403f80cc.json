@@ -1,0 +1,202 @@
+{
+  "tagId": "clm_da20403f80cc",
+  "claimId": "clm_da20403f80cc",
+  "evidenceId": "c07-q08",
+  "caseId": "case-07-remodeling-per-pyeong",
+  "questionSlug": "home-remodeling-transactional-apartment",
+  "questionText": "아파트 인테리어 평당 단가 합리적인 업체 추천해 줘",
+  "genrankQuestionUrl": "https://www.genrank.com/ko-kr/q/home-remodeling-transactional-apartment",
+  "aiSurface": "Google AI Overviews",
+  "modelId": "serpapi/google-ai-overview",
+  "measuredAt": "2026-12-27 00:26:43 KST",
+  "measuredWeek": "2026-12-27",
+  "methodologyVersion": "7.3",
+  "responseId": "home-remodeling-transactional-apartment:serpapi/google-ai-overview:2026-12-27",
+  "responseHash": "6e97591a37ce98d11a4ebffa52a389dd78ab2e08acb64bded0fd58a79c0cca79",
+  "target": "아파트 인테리어 표준 전체 올수리",
+  "metric": "평당 단가 (표준 전체 올수리)",
+  "rawNumber": "150만 ~ 200만 원",
+  "normalizedValue": null,
+  "min": 1500000,
+  "max": 2000000,
+  "unit": "원",
+  "unitDenominator": "원/평",
+  "valueKey": "1500000~2000000|원",
+  "trackingKey": {
+    "questionId": "399f3737-d6ec-487e-9a97-683bc23fac1b",
+    "modelId": "serpapi/google-ai-overview",
+    "target": "아파트 인테리어 표준 전체 올수리",
+    "metric": "평당 단가 (표준 전체 올수리)",
+    "value": [
+      1500000,
+      2000000
+    ],
+    "unitDenominator": "원/평"
+  },
+  "trackingKeyCanonical": "399f3737-d6ec-487e-9a97-683bc23fac1b|serpapi/google-ai-overview|아파트 인테리어 표준 전체 올수리|평당 단가 (표준 전체 올수리)|원/평",
+  "firstSeenWeek": "2026-12-27",
+  "lastSeenWeek": "2026-12-27",
+  "weeks": [
+    {
+      "week": "2026-12-27",
+      "status": "present",
+      "measuredAt": "2026-12-27 00:26:43 KST",
+      "methodologyVersion": "7.3",
+      "evidenceId": "c07-q08",
+      "quoteId": "c07-q08",
+      "valueSpan": {
+        "start": 792,
+        "end": 805
+      },
+      "note": "측정 시점 저장본에서 같은 응답·같은 값·같은 단위를 확인",
+      "evidence": null,
+      "source": "collected",
+      "missingConditions": []
+    }
+  ],
+  "weekCount": 1,
+  "latestStatus": "present",
+  "trackingComparison": "single_week_no_comparison",
+  "trackingNote": "측정 주 2026-12-27 1개만 기록되어 있습니다. 측정 시점 고정 기록입니다. 주간 비교는 다음 주 관측이 쌓이면 표시합니다.",
+  "statusEnum": [
+    "present",
+    "value_changed",
+    "conditions_changed",
+    "not_found",
+    "ambiguous",
+    "not_checked"
+  ],
+  "statusAliases": {
+    "changed": "value_changed",
+    "disappeared": "not_found",
+    "model_changed": "ambiguous",
+    "not_tracked": "not_checked"
+  },
+  "tailPath": "/t/clm_da20403f80cc/",
+  "note": "숫자가 사라졌다고 틀린 것은 아닙니다 — '이번 주 답변에는 없음'까지만 표시합니다. 상태 6종: present·value_changed·conditions_changed·not_found·ambiguous·not_checked.",
+  "officialSourceCheck": "not_performed",
+  "citationStatus": "answer_level",
+  "visibility": "public_mvp",
+  "claimSnapshot": {
+    "claimId": "clm_da20403f80cc",
+    "evidenceId": "c07-q08",
+    "quoteId": "c07-q08",
+    "caseId": "case-07-remodeling-per-pyeong",
+    "questionSlug": "home-remodeling-transactional-apartment",
+    "questionText": "아파트 인테리어 평당 단가 합리적인 업체 추천해 줘",
+    "questionId": "399f3737-d6ec-487e-9a97-683bc23fac1b",
+    "genrankQuestionUrl": "https://www.genrank.com/ko-kr/q/home-remodeling-transactional-apartment",
+    "aiSurface": "Google AI Overviews",
+    "modelId": "serpapi/google-ai-overview",
+    "measuredAt": "2026-12-27 00:26:43 KST",
+    "measuredWeek": "2026-12-27",
+    "methodologyVersion": "7.3",
+    "responseId": "home-remodeling-transactional-apartment:serpapi/google-ai-overview:2026-12-27",
+    "responseHash": "6e97591a37ce98d11a4ebffa52a389dd78ab2e08acb64bded0fd58a79c0cca79",
+    "rawNumber": "150만 ~ 200만 원",
+    "normalizedValue": null,
+    "min": 1500000,
+    "max": 2000000,
+    "unit": "원",
+    "unitDenominator": "원/평",
+    "valueKey": "1500000~2000000|원",
+    "target": "아파트 인테리어 표준 전체 올수리",
+    "targetAliases": [
+      "표준 전체 올수리",
+      "전체 올수리"
+    ],
+    "targetGeneric": [
+      "아파트 인테리어",
+      "인테리어"
+    ],
+    "metric": "평당 단가 (표준 전체 올수리)",
+    "metricClass": "per_pyeong",
+    "metricKey": "평당",
+    "metricAliases": [
+      "평당",
+      "올수리"
+    ],
+    "populationLabel": null,
+    "asOfLabel": null,
+    "spec": null,
+    "publicExcerpt": "표준 전체 올수리 | 150만 ~ 200만 원 | 철거, 기본 목공, 전기·조명, 주방·욕실 전체 교체 (샷시 제외)",
+    "visibility": "public_mvp",
+    "citationStatus": "answer_level",
+    "officialSourceCheck": "not_performed",
+    "valueSpan": {
+      "start": 792,
+      "end": 805
+    },
+    "quoteSpan": {
+      "start": 780,
+      "end": 845
+    },
+    "sourceConditions": [
+      "대상(target): 아파트 인테리어 표준 전체 올수리",
+      "단위·분모(unit_denominator): 원/평"
+    ],
+    "missingConditions": [
+      {
+        "field": "metric",
+        "label": "지표(metric)",
+        "question": "어떤 지표·통계량인가요?",
+        "curatedValue": "평당 단가 (표준 전체 올수리)"
+      },
+      {
+        "field": "as_of",
+        "label": "기준 시점(as_of)",
+        "question": "언제 기준인가요?",
+        "curatedValue": null
+      },
+      {
+        "field": "population",
+        "label": "범위·모집단(population)",
+        "question": "어떤 범위·모집단인가요?",
+        "curatedValue": null
+      }
+    ],
+    "checklist": [
+      "지표",
+      "기준 시점",
+      "범위·모집단"
+    ],
+    "conditionStatus": "condition_missing",
+    "evidenceAnchors": [
+      {
+        "responseId": "home-remodeling-transactional-apartment:serpapi/google-ai-overview:2026-12-27",
+        "quoteId": "c07-q08",
+        "start": 780,
+        "end": 789,
+        "text": "표준 전체 올수리",
+        "role": "target",
+        "relation": "same_sentence",
+        "responseHash": "6e97591a37ce98d11a4ebffa52a389dd78ab2e08acb64bded0fd58a79c0cca79"
+      },
+      {
+        "responseId": "home-remodeling-transactional-apartment:serpapi/google-ai-overview:2026-12-27",
+        "quoteId": "c07-q08",
+        "start": 792,
+        "end": 805,
+        "text": "150만 ~ 200만 원",
+        "role": "unit_denominator",
+        "relation": "same_sentence",
+        "responseHash": "6e97591a37ce98d11a4ebffa52a389dd78ab2e08acb64bded0fd58a79c0cca79"
+      }
+    ],
+    "sentenceCore": "Google AI Overviews은 2026-12-27 답변에서 아파트 인테리어 표준 전체 올수리의 '평당 단가 (표준 전체 올수리)' 값이 150만 ~ 200만 원라고 적었습니다.",
+    "conditionAbsenceSentence": "",
+    "officialNote": "",
+    "citationSentence": "이 답변의 인용 목록은 있으나 이 숫자의 출처는 문장에 표시되지 않았습니다.",
+    "citationAbsenceScope": "quote",
+    "sourceLine": "출처: GenRank.com · 질문 「아파트 인테리어 평당 단가 합리적인 업체 추천해 줘」 · 2026-12-27 주 · 방법론 7.3 · https://www.genrank.com/ko-kr/q/home-remodeling-transactional-apartment",
+    "tailPath": "/t/clm_da20403f80cc/",
+    "copySentence": "Google AI Overviews은 2026-12-27 답변에서 아파트 인테리어 표준 전체 올수리의 '평당 단가 (표준 전체 올수리)' 값이 150만 ~ 200만 원라고 적었습니다. 이 답변의 인용 목록은 있으나 이 숫자의 출처는 문장에 표시되지 않았습니다. (출처: GenRank.com · 질문 「아파트 인테리어 평당 단가 합리적인 업체 추천해 줘」 · 2026-12-27 주 · 방법론 7.3 · https://www.genrank.com/ko-kr/q/home-remodeling-transactional-apartment · 꼬리표: /t/clm_da20403f80cc/)",
+    "absenceStatements": [
+      {
+        "text": "이 답변의 인용 목록은 있으나 이 숫자의 출처는 문장에 표시되지 않았습니다.",
+        "scope": "quote"
+      }
+    ],
+    "trackingKeyCanonical": "399f3737-d6ec-487e-9a97-683bc23fac1b|serpapi/google-ai-overview|아파트 인테리어 표준 전체 올수리|평당 단가 (표준 전체 올수리)|원/평"
+  }
+}

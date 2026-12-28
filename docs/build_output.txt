@@ -1,0 +1,55 @@
+
+> numtrail@0.2.7 build
+> next build && node scripts/check_build_output.mjs
+
+   ▲ Next.js 15.5.31
+
+   Creating an optimized production build ...
+ ✓ Compiled successfully in 2.5s
+   Linting and checking validity of types ...
+   Collecting page data ...
+   Generating static pages (0/107) ...
+ ⚠ metadataBase property in metadata export is not set for resolving social open graph or twitter images, using "http://localhost:3000". See https://nextjs.org/docs/app/api-reference/functions/generate-metadata#metadatabase
+ ⚠ metadataBase property in metadata export is not set for resolving social open graph or twitter images, using "http://localhost:3000". See https://nextjs.org/docs/app/api-reference/functions/generate-metadata#metadatabase
+ ⚠ metadataBase property in metadata export is not set for resolving social open graph or twitter images, using "http://localhost:3000". See https://nextjs.org/docs/app/api-reference/functions/generate-metadata#metadatabase
+   Generating static pages (26/107) 
+   Generating static pages (53/107) 
+   Generating static pages (80/107) 
+ ✓ Generating static pages (107/107)
+   Finalizing page optimization ...
+   Collecting build traces ...
+   Exporting (0/2) ...
+ ✓ Exporting (2/2)
+
+Route (app)                                                   Size  First Load JS
+┌ ○ /                                                      34.7 kB         175 kB
+├ ○ /_not-found                                              995 B         104 kB
+├ ○ /method                                                  164 B         106 kB
+├ ○ /my                                                       3 kB         143 kB
+├ ● /q/[slug]                                                164 B         106 kB
+├   ├ /q/tires-offer-value-price-ko
+├   ├ /q/logistics-moving-transactional-small-moving
+├   ├ /q/home-remodeling-transactional-apartment
+├   └ [+4 more paths]
+├ ○ /robots.txt                                              127 B         103 kB
+├ ○ /sitemap.xml                                             127 B         103 kB
+├ ● /t/[claimId]                                           1.07 kB         111 kB
+├   ├ /t/clm_442f6536dfdc
+├   ├ /t/clm_72bc10c00c12
+├   ├ /t/clm_4885d96a611b
+├   └ [+83 more paths]
+└ ● /w/[week]/cases/[caseId]                               1.07 kB         111 kB
+    ├ /w/2026-12-27/cases/case-03-tire-ta21
+    ├ /w/2026-12-27/cases/case-05-one-room-moving-average
+    ├ /w/2026-12-27/cases/case-07-remodeling-per-pyeong
+    └ [+3 more paths]
++ First Load JS shared by all                               103 kB
+  ├ chunks/255-10e97c251ad6d290.js                         46.7 kB
+  ├ chunks/4bd1b696-c023c6e3521b1417.js                    54.2 kB
+  └ other shared chunks (total)                            1.92 kB
+
+
+○  (Static)  prerendered as static content
+●  (SSG)     prerendered as static HTML (uses generateStaticParams)
+
+BUILD GUARD: PASS (out 319 files · data 90 files · placeholder 0 · absolute tail URL 0 · basePath dup 0 · site=(unset → window.location.origin))

@@ -1,0 +1,199 @@
+{
+  "tagId": "clm_a79fd67295b8",
+  "claimId": "clm_a79fd67295b8",
+  "evidenceId": "c10-q06",
+  "caseId": "case-10-air-purifier-clean-area",
+  "questionSlug": "home-air-best-large-space",
+  "questionText": "거실용 대형 공기청정기 추천해 줘",
+  "genrankQuestionUrl": "https://www.genrank.com/ko-kr/q/home-air-best-large-space",
+  "aiSurface": "GPT-6 Luna",
+  "modelId": "openai/gpt-6-luna",
+  "measuredAt": "2026-12-27 00:42:36 KST",
+  "measuredWeek": "2026-12-27",
+  "methodologyVersion": "7.3",
+  "responseId": "home-air-best-large-space:openai/gpt-6-luna:2026-12-27",
+  "responseHash": "e9f19126ad34573af3f5b70fc5d9e4811e8afcee112d23d1b049676956f119ec",
+  "target": "위닉스 타워 프라임 플러스",
+  "metric": "청정면적 (35평형)",
+  "rawNumber": "116.3㎡",
+  "normalizedValue": 116.3,
+  "min": null,
+  "max": null,
+  "unit": "㎡",
+  "unitDenominator": "㎡",
+  "valueKey": "116.3|㎡",
+  "trackingKey": {
+    "questionId": "6a39dec3-1ed0-4239-8300-624514a506c6",
+    "modelId": "openai/gpt-6-luna",
+    "target": "위닉스 타워 프라임 플러스",
+    "metric": "청정면적 (35평형)",
+    "value": 116.3,
+    "unitDenominator": "㎡"
+  },
+  "trackingKeyCanonical": "6a39dec3-1ed0-4239-8300-624514a506c6|openai/gpt-6-luna|위닉스 타워 프라임 플러스|청정면적 (35평형)|㎡",
+  "firstSeenWeek": "2026-12-27",
+  "lastSeenWeek": "2026-12-27",
+  "weeks": [
+    {
+      "week": "2026-12-27",
+      "status": "present",
+      "measuredAt": "2026-12-27 00:42:36 KST",
+      "methodologyVersion": "7.3",
+      "evidenceId": "c10-q06",
+      "quoteId": "c10-q06",
+      "valueSpan": {
+        "start": 65,
+        "end": 71
+      },
+      "note": "측정 시점 저장본에서 같은 응답·같은 값·같은 단위를 확인",
+      "evidence": null,
+      "source": "collected",
+      "missingConditions": []
+    }
+  ],
+  "weekCount": 1,
+  "latestStatus": "present",
+  "trackingComparison": "single_week_no_comparison",
+  "trackingNote": "측정 주 2026-12-27 1개만 기록되어 있습니다. 측정 시점 고정 기록입니다. 주간 비교는 다음 주 관측이 쌓이면 표시합니다.",
+  "statusEnum": [
+    "present",
+    "value_changed",
+    "conditions_changed",
+    "not_found",
+    "ambiguous",
+    "not_checked"
+  ],
+  "statusAliases": {
+    "changed": "value_changed",
+    "disappeared": "not_found",
+    "model_changed": "ambiguous",
+    "not_tracked": "not_checked"
+  },
+  "tailPath": "/t/clm_a79fd67295b8/",
+  "note": "숫자가 사라졌다고 틀린 것은 아닙니다 — '이번 주 답변에는 없음'까지만 표시합니다. 상태 6종: present·value_changed·conditions_changed·not_found·ambiguous·not_checked.",
+  "officialSourceCheck": "not_performed",
+  "citationStatus": "answer_level",
+  "visibility": "public_mvp",
+  "claimSnapshot": {
+    "claimId": "clm_a79fd67295b8",
+    "evidenceId": "c10-q06",
+    "quoteId": "c10-q06",
+    "caseId": "case-10-air-purifier-clean-area",
+    "questionSlug": "home-air-best-large-space",
+    "questionText": "거실용 대형 공기청정기 추천해 줘",
+    "questionId": "6a39dec3-1ed0-4239-8300-624514a506c6",
+    "genrankQuestionUrl": "https://www.genrank.com/ko-kr/q/home-air-best-large-space",
+    "aiSurface": "GPT-6 Luna",
+    "modelId": "openai/gpt-6-luna",
+    "measuredAt": "2026-12-27 00:42:36 KST",
+    "measuredWeek": "2026-12-27",
+    "methodologyVersion": "7.3",
+    "responseId": "home-air-best-large-space:openai/gpt-6-luna:2026-12-27",
+    "responseHash": "e9f19126ad34573af3f5b70fc5d9e4811e8afcee112d23d1b049676956f119ec",
+    "rawNumber": "116.3㎡",
+    "normalizedValue": 116.3,
+    "min": null,
+    "max": null,
+    "unit": "㎡",
+    "unitDenominator": "㎡",
+    "valueKey": "116.3|㎡",
+    "target": "위닉스 타워 프라임 플러스",
+    "targetAliases": [
+      "위닉스 타워 프라임 플러스",
+      "위닉스 타워프라임 플러스",
+      "타워 프라임 플러스"
+    ],
+    "targetGeneric": [
+      "공기청정기"
+    ],
+    "metric": "청정면적 (35평형)",
+    "metricClass": "area_clean",
+    "metricKey": "청정면적",
+    "metricAliases": [
+      "청정면적",
+      "청정 면적"
+    ],
+    "populationLabel": null,
+    "asOfLabel": null,
+    "spec": null,
+    "publicExcerpt": "**청정면적 116.3㎡(35평형)**에 에너지효율 1등급이고, 공식몰 표시가는 정가 55만9천 원·회원 할인가 49만9천 원입니다.",
+    "visibility": "public_mvp",
+    "citationStatus": "answer_level",
+    "officialSourceCheck": "not_performed",
+    "valueSpan": {
+      "start": 65,
+      "end": 71
+    },
+    "quoteSpan": {
+      "start": 58,
+      "end": 132
+    },
+    "sourceConditions": [
+      "지표(metric): 청정면적 (35평형)",
+      "단위·분모(unit_denominator): ㎡"
+    ],
+    "missingConditions": [
+      {
+        "field": "target",
+        "label": "대상(target)",
+        "question": "무엇의 숫자인가요?",
+        "curatedValue": "위닉스 타워 프라임 플러스"
+      },
+      {
+        "field": "as_of",
+        "label": "기준 시점(as_of)",
+        "question": "언제 기준인가요?",
+        "curatedValue": null
+      },
+      {
+        "field": "population",
+        "label": "범위·모집단(population)",
+        "question": "어떤 범위·모집단인가요?",
+        "curatedValue": null
+      }
+    ],
+    "checklist": [
+      "대상",
+      "기준 시점",
+      "범위·모집단"
+    ],
+    "conditionStatus": "condition_missing",
+    "evidenceAnchors": [
+      {
+        "responseId": "home-air-best-large-space:openai/gpt-6-luna:2026-12-27",
+        "quoteId": "c10-q06",
+        "start": 60,
+        "end": 64,
+        "text": "청정면적",
+        "role": "metric",
+        "relation": "same_sentence",
+        "responseHash": "e9f19126ad34573af3f5b70fc5d9e4811e8afcee112d23d1b049676956f119ec"
+      },
+      {
+        "responseId": "home-air-best-large-space:openai/gpt-6-luna:2026-12-27",
+        "quoteId": "c10-q06",
+        "start": 65,
+        "end": 71,
+        "text": "116.3㎡",
+        "role": "unit_denominator",
+        "relation": "same_sentence",
+        "responseHash": "e9f19126ad34573af3f5b70fc5d9e4811e8afcee112d23d1b049676956f119ec"
+      }
+    ],
+    "sentenceCore": "GPT-6 Luna은 2026-12-27 답변에서 위닉스 타워 프라임 플러스의 '청정면적 (35평형)' 값이 116.3㎡라고 적었습니다.",
+    "conditionAbsenceSentence": "",
+    "officialNote": "",
+    "citationSentence": "이 답변의 인용 목록은 있으나 이 숫자의 출처는 문장에 표시되지 않았습니다.",
+    "citationAbsenceScope": "quote",
+    "sourceLine": "출처: GenRank.com · 질문 「거실용 대형 공기청정기 추천해 줘」 · 2026-12-27 주 · 방법론 7.3 · https://www.genrank.com/ko-kr/q/home-air-best-large-space",
+    "tailPath": "/t/clm_a79fd67295b8/",
+    "copySentence": "GPT-6 Luna은 2026-12-27 답변에서 위닉스 타워 프라임 플러스의 '청정면적 (35평형)' 값이 116.3㎡라고 적었습니다. 이 답변의 인용 목록은 있으나 이 숫자의 출처는 문장에 표시되지 않았습니다. (출처: GenRank.com · 질문 「거실용 대형 공기청정기 추천해 줘」 · 2026-12-27 주 · 방법론 7.3 · https://www.genrank.com/ko-kr/q/home-air-best-large-space · 꼬리표: /t/clm_a79fd67295b8/)",
+    "absenceStatements": [
+      {
+        "text": "이 답변의 인용 목록은 있으나 이 숫자의 출처는 문장에 표시되지 않았습니다.",
+        "scope": "quote"
+      }
+    ],
+    "trackingKeyCanonical": "6a39dec3-1ed0-4239-8300-624514a506c6|openai/gpt-6-luna|위닉스 타워 프라임 플러스|청정면적 (35평형)|㎡"
+  }
+}

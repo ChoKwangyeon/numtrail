@@ -1,0 +1,858 @@
+{
+  "schema": "public-evidence-fixture/1",
+  "note": "공개 저장소용 증거 fixture — 응답 원문은 포함하지 않는다. 응답·인용의 SHA-256, 길이, 질문 slug만 담는다. 원문 대조 검증(앵커 span==원문, quote⊂원문)은 응답 원문을 보관한 출품자 작업 폴더의 verify_v2_5.py(full 모드)에서 수행하고, 저장소 안 검증은 이 fixture 로 해시·길이·구조만 확인한다.",
+  "responses": {
+    "api_scan/results/al__travel-airlines-best-general.json|serpapi/naver-ai-overview": {
+      "response_sha256": "cb6b4bda95dcb6065b1cb9ff801571d53564f2026f0b6c7dfc0798c389144a00",
+      "question_slug": "travel-airlines-best-general",
+      "response_chars": 450
+    },
+    "api_scan/results/al__travel-airlines-best-general.json|anthropic/claude-haiku-5.5": {
+      "response_sha256": "43d9dfd0d936d07452fad450ed2a99ca052e7105458ce469ecb57465241781f1",
+      "question_slug": "travel-airlines-best-general",
+      "response_chars": 916
+    },
+    "api_scan/results/al__travel-airlines-best-general.json|openai/gpt-6-luna": {
+      "response_sha256": "f9d796366d4cfb57c72ad90a9dc86d75d0ca8f5cc059e1395bcb48c7938bd320",
+      "question_slug": "travel-airlines-best-general",
+      "response_chars": 601
+    },
+    "api_scan/results/al__travel-airlines-best-general.json|serpapi/google-ai-overview": {
+      "response_sha256": "b081a3580fd41fc34cd97098ebe6d0051f6490c30ecf75ced9181b1cfa9a3edd",
+      "question_slug": "travel-airlines-best-general",
+      "response_chars": 619
+    },
+    "api_scan/results/al__travel-airlines-best-general.json|serpapi/naver-ai-mode": {
+      "response_sha256": "fab414a59dbd488eda957ff19153f5db50ac99f259ec42b58f8345bae95bc53d",
+      "question_slug": "travel-airlines-best-general",
+      "response_chars": 1123
+    },
+    "api_scan/results/al__travel-airlines-best-general.json|google/gemini-3.5-flash-lite": {
+      "response_sha256": "98c88a878901184d5e94b3a15055d1af516f6330d2c32c60c1e2241dd78b20c7",
+      "question_slug": "travel-airlines-best-general",
+      "response_chars": 1154
+    },
+    "api_scan/results/fd__food-instant-best-spicy-ramen.json|serpapi/naver-ai-overview": {
+      "response_sha256": "b21009a2efe617f7374df52ab8bb30a2707880ad32a75ad0b9e51db0126984e9",
+      "question_slug": "food-instant-best-spicy-ramen",
+      "response_chars": 599
+    },
+    "api_scan/results/st__professional-staffing-best-it-tech.json|serpapi/naver-ai-mode": {
+      "response_sha256": "03806e0e4bcabb55d53fb693c33723ce266c3f669b24652a588e6982f76832a8",
+      "question_slug": "professional-staffing-best-it-tech",
+      "response_chars": 1877
+    },
+    "api_scan/results/st__professional-staffing-best-it-tech.json|serpapi/naver-ai-overview": {
+      "response_sha256": "ecaf1bc5d0c7e94c6979a7c18e523faf6cddc37ab541d08d486909c7eb02f2c3",
+      "question_slug": "professional-staffing-best-it-tech",
+      "response_chars": 537
+    },
+    "api_scan/results/bg__finance-budgeting-best-general.json|serpapi/naver-ai-overview": {
+      "response_sha256": "46d1dce6d3baa82a1c2e3c491eed05c01377b2602817fbd5a88daac23b10f0d5",
+      "question_slug": "finance-budgeting-best-general",
+      "response_chars": 1037
+    },
+    "api_scan/results/rm__home-remodeling-transactional-apartment.json|serpapi/naver-ai-overview": {
+      "response_sha256": "fd79ad4743c9a498b384f251830ad83e4f94e4b01ecfeb1c8dd2e868a45a774e",
+      "question_slug": "home-remodeling-transactional-apartment",
+      "response_chars": 668
+    },
+    "api_scan/results/tr__tires-offer-value-price-ko.json|serpapi/naver-ai-mode": {
+      "response_sha256": "25c6d2642dc9cf1b21313457a0a3265f039de4d39451da8e0d0e92e485ea39ea",
+      "question_slug": "tires-offer-value-price-ko",
+      "response_chars": 1207
+    },
+    "api_scan/results/tr__tires-offer-value-price-ko.json|serpapi/naver-ai-overview": {
+      "response_sha256": "cbd402e768b73d8be0fbdeff8985042734cf1d13875baf87d3f342100eef6b17",
+      "question_slug": "tires-offer-value-price-ko",
+      "response_chars": 739
+    },
+    "api_scan/results/tr__tires-offer-value-price-ko.json|anthropic/claude-haiku-5.5": {
+      "response_sha256": "cddf78be0c51a49bb6534cc99c0f43054d7eed4ea44472183ba575e5543037f6",
+      "question_slug": "tires-offer-value-price-ko",
+      "response_chars": 1088
+    },
+    "api_scan/results/tr__tires-offer-value-price-ko.json|serpapi/google-ai-overview": {
+      "response_sha256": "c6c883a443989560326ba1db002c3c19c1d2559794e4c82fbe043c5a83346427",
+      "question_slug": "tires-offer-value-price-ko",
+      "response_chars": 1137
+    },
+    "api_scan/results/fd__food-instant-best-spicy-ramen.json|google/gemini-3.5-flash-lite": {
+      "response_sha256": "38b4b27cbb408e8ee80e7a939dee38d46adbe215d04f96c743f41d250445c380",
+      "question_slug": "food-instant-best-spicy-ramen",
+      "response_chars": 1265
+    },
+    "api_scan/results/fd__food-instant-best-spicy-ramen.json|anthropic/claude-haiku-5.5": {
+      "response_sha256": "92676e85b76d8feb84c6fb7f7c994d72d07a8453076cdfaf0ec37e18ba451591",
+      "question_slug": "food-instant-best-spicy-ramen",
+      "response_chars": 868
+    },
+    "api_scan/results/fd__food-instant-best-spicy-ramen.json|serpapi/naver-ai-mode": {
+      "response_sha256": "0a8e05b025fa62fd1eebca0ffb11fe05697f6458bf8d1219fa063ccda4ff1417",
+      "question_slug": "food-instant-best-spicy-ramen",
+      "response_chars": 2346
+    },
+    "api_scan/results/fd__food-instant-best-spicy-ramen.json|openai/gpt-6-luna": {
+      "response_sha256": "a15876d103b74381fc635d51f6978fc9b5a962642c18e37b8d6fc6f873a7329e",
+      "question_slug": "food-instant-best-spicy-ramen",
+      "response_chars": 460
+    },
+    "api_scan/results/fd__food-instant-best-spicy-ramen.json|serpapi/google-ai-overview": {
+      "response_sha256": "9bab441c61d9963def7615c9e20b03a1e6dc2512f35cad5f1150636602d28350",
+      "question_slug": "food-instant-best-spicy-ramen",
+      "response_chars": 1010
+    },
+    "api_scan/results/mv__logistics-moving-transactional-small-moving.json|openai/gpt-6-luna": {
+      "response_sha256": "cfc57d031343b145e664f9418c0e4b2af84b6f71deee77e17c6b9562817c4187",
+      "question_slug": "logistics-moving-transactional-small-moving",
+      "response_chars": 724
+    },
+    "api_scan/results/mv__logistics-moving-transactional-small-moving.json|anthropic/claude-haiku-5.5": {
+      "response_sha256": "061da59d913150cb61526608eabcb581cf959f282a19bc108a22322b7d4d1df0",
+      "question_slug": "logistics-moving-transactional-small-moving",
+      "response_chars": 1166
+    },
+    "api_scan/results/mv__logistics-moving-transactional-small-moving.json|serpapi/google-ai-overview": {
+      "response_sha256": "6bd3e58c9e8a5dfc53c1443a6ddc827ef157345b4c4e54db5ead3a30bbee6c6e",
+      "question_slug": "logistics-moving-transactional-small-moving",
+      "response_chars": 1018
+    },
+    "api_scan/results/mv__logistics-moving-transactional-small-moving.json|serpapi/naver-ai-mode": {
+      "response_sha256": "81c09b87cda55b18fffd4d075465fd096b226da1b0a0a0bb7b52cd2cc5f8de67",
+      "question_slug": "logistics-moving-transactional-small-moving",
+      "response_chars": 2030
+    },
+    "api_scan/results/mv__logistics-moving-transactional-small-moving.json|serpapi/naver-ai-overview": {
+      "response_sha256": "b8ebfa2952db09c5f5483b9ca207b68851b81deaa34a1f19460e8d5d61cc840f",
+      "question_slug": "logistics-moving-transactional-small-moving",
+      "response_chars": 896
+    },
+    "api_scan/results/mv__logistics-moving-transactional-small-moving.json|google/gemini-3.5-flash-lite": {
+      "response_sha256": "719e6f90793e6e967e63e9e6dd2e20e3d9e0030a067a3b0339ad3696a31c5053",
+      "question_slug": "logistics-moving-transactional-small-moving",
+      "response_chars": 1272
+    },
+    "api_scan/results/mv__logistics-moving-transactional-packing-moving.json|anthropic/claude-haiku-5.5": {
+      "response_sha256": "e6accf6007a1cc000ff3d965f3361104ab97d6f3b45fd3542289ba42e06fe6d6",
+      "question_slug": "logistics-moving-transactional-packing-moving",
+      "response_chars": 1483
+    },
+    "api_scan/results/ev__electric-cars-offer-value-money-ko.json|serpapi/naver-ai-overview": {
+      "response_sha256": "42987216ea979e657a2653454471722a60d0a2da751c8200dd50872a3549e49c",
+      "question_slug": "electric-cars-offer-value-money-ko",
+      "response_chars": 776
+    },
+    "api_scan/results/ev__electric-cars-offer-value-money-ko.json|anthropic/claude-haiku-5.5": {
+      "response_sha256": "7c3fa99a1c9be321ab5cc512b5c06365a8215f80ccca608358074a435b6a377a",
+      "question_slug": "electric-cars-offer-value-money-ko",
+      "response_chars": 1359
+    },
+    "api_scan/results/ev__electric-cars-offer-value-money-ko.json|openai/gpt-6-luna": {
+      "response_sha256": "e18ce88c73ccd887ca8cc0fde6858a2b23d9523630b5e4a158c3b771ea7bbba7",
+      "question_slug": "electric-cars-offer-value-money-ko",
+      "response_chars": 1128
+    },
+    "api_scan/results/ev__vehicles-ev-best-general.json|serpapi/google-ai-overview": {
+      "response_sha256": "70f4ecef1b626c8913fa169375e188b562c56f3251f808730021752910fe134c",
+      "question_slug": "vehicles-ev-best-general",
+      "response_chars": 1462
+    },
+    "api_scan/results/ev__vehicles-ev-best-general.json|openai/gpt-6-luna": {
+      "response_sha256": "a89dde7e6cee16aa79d455ff65b51032961c831bafa9f73bc241d5222edacfe5",
+      "question_slug": "vehicles-ev-best-general",
+      "response_chars": 1406
+    },
+    "api_scan/results/ev__vehicles-ev-best-general.json|serpapi/naver-ai-overview": {
+      "response_sha256": "d76ed55609e25efeb49b7b760fb9b54ebec3a7ab0015303d3c57b31a0808c0d4",
+      "question_slug": "vehicles-ev-best-general",
+      "response_chars": 860
+    },
+    "api_scan/results/rm__home-remodeling-transactional-apartment.json|anthropic/claude-haiku-5.5": {
+      "response_sha256": "091ed5bcce7e7e359056485b46d43019942b90acb53cce45c08145002bc3b005",
+      "question_slug": "home-remodeling-transactional-apartment",
+      "response_chars": 1093
+    },
+    "api_scan/results/rm__home-remodeling-transactional-apartment.json|google/gemini-3.5-flash-lite": {
+      "response_sha256": "d93cc29267482dce07d2c052ff0b7dcf00515844cf30ee08219c2dc12562494c",
+      "question_slug": "home-remodeling-transactional-apartment",
+      "response_chars": 2184
+    },
+    "api_scan/results/rm__home-remodeling-transactional-apartment.json|openai/gpt-6-luna": {
+      "response_sha256": "cc04804b5f3166743cc54d85fd9141062eaf21da8120b0c391452855d5dcd3e8",
+      "question_slug": "home-remodeling-transactional-apartment",
+      "response_chars": 1067
+    },
+    "api_scan/results/rm__home-remodeling-transactional-apartment.json|serpapi/google-ai-overview": {
+      "response_sha256": "6e97591a37ce98d11a4ebffa52a389dd78ab2e08acb64bded0fd58a79c0cca79",
+      "question_slug": "home-remodeling-transactional-apartment",
+      "response_chars": 1389
+    },
+    "api_scan/results/rm__home-remodeling-transactional-apartment.json|serpapi/naver-ai-mode": {
+      "response_sha256": "4c72c23160052e69eff76c404bb043b244f2b61cfc8cf169cb1a9b451c4b0137",
+      "question_slug": "home-remodeling-transactional-apartment",
+      "response_chars": 95
+    },
+    "api_scan/results/pp__care-postpartum-transactional-general.json|anthropic/claude-haiku-5.5": {
+      "response_sha256": "38b162056a241ef19a2f97ca47c7b37533a5db751900a5456c773bf4d209adda",
+      "question_slug": "care-postpartum-transactional-general",
+      "response_chars": 1209
+    },
+    "api_scan/results/pp__care-postpartum-transactional-general.json|openai/gpt-6-luna": {
+      "response_sha256": "a57b8ba722575cd67415002abc2974e03b7ebc450fac5fc6561c6fbbcbb07790",
+      "question_slug": "care-postpartum-transactional-general",
+      "response_chars": 359
+    },
+    "api_scan/results/pp__care-postpartum-transactional-general.json|serpapi/google-ai-overview": {
+      "response_sha256": "c832602ebd9769ba0cb2ab6ed9137392f83afe1b19cb6f37ef4572a61b53e249",
+      "question_slug": "care-postpartum-transactional-general",
+      "response_chars": 1443
+    },
+    "api_scan/results/pp__care-postpartum-transactional-general.json|serpapi/naver-ai-overview": {
+      "response_sha256": "f201578ab6355682cf0f1989ecb50aef5e1b594962f0b65798c1e2e1f278ccbf",
+      "question_slug": "care-postpartum-transactional-general",
+      "response_chars": 687
+    },
+    "api_scan/results/pp__care-postpartum-transactional-general.json|google/gemini-3.5-flash-lite": {
+      "response_sha256": "80428210a722249b9f77960b6f00f2b4c79b6368a44aadb76ac0856691276dec",
+      "question_slug": "care-postpartum-transactional-general",
+      "response_chars": 1486
+    },
+    "api_scan/results/pp__care-postpartum-transactional-general.json|serpapi/naver-ai-mode": {
+      "response_sha256": "8204f772189a47947ecadfdac4213107e058ce704ecb6d55ab8c0349edc7fb71",
+      "question_slug": "care-postpartum-transactional-general",
+      "response_chars": 2554
+    },
+    "api_scan/results/wed__events-wedding-transactional-sdme-package.json|anthropic/claude-haiku-5.5": {
+      "response_sha256": "bff8bb798d7b2111fe5d1068bd2f01ed8b990acd3383212539b7248c0f1be99a",
+      "question_slug": "events-wedding-transactional-sdme-package",
+      "response_chars": 1350
+    },
+    "api_scan/results/wed__events-wedding-transactional-sdme-package.json|openai/gpt-6-luna": {
+      "response_sha256": "ead80a7c15f804486c216f60aa010ca4420d5d626470d848568cd24e8840aba6",
+      "question_slug": "events-wedding-transactional-sdme-package",
+      "response_chars": 1055
+    },
+    "api_scan/results/wed__events-wedding-transactional-sdme-package.json|serpapi/google-ai-overview": {
+      "response_sha256": "593b1e9e9f6f90746215f7aa4b156529ffad20bfdc44f0fe13264626b8a0a706",
+      "question_slug": "events-wedding-transactional-sdme-package",
+      "response_chars": 1438
+    },
+    "api_scan/results/wed__events-wedding-transactional-sdme-package.json|serpapi/naver-ai-mode": {
+      "response_sha256": "2a0f413f1f4095dc1f019190c92c908c5938fb0a21690b542fd8c020a7514607",
+      "question_slug": "events-wedding-transactional-sdme-package",
+      "response_chars": 2026
+    },
+    "api_scan/results/wed__events-wedding-transactional-sdme-package.json|serpapi/naver-ai-overview": {
+      "response_sha256": "c6ca920af03b879e8f435ac7b969c4065c386d54c4ceef2da0b286396dfacd83",
+      "question_slug": "events-wedding-transactional-sdme-package",
+      "response_chars": 788
+    },
+    "api_scan/results/air__air-purifiers-offer-value-money-ko.json|serpapi/naver-ai-mode": {
+      "response_sha256": "0febfd805c10752c26eefb93dea26ddc59d44ca69eb8ec524661cf6fa14ad63f",
+      "question_slug": "air-purifiers-offer-value-money-ko",
+      "response_chars": 2959
+    },
+    "api_scan/results/air__air-purifiers-offer-value-money-ko.json|openai/gpt-6-luna": {
+      "response_sha256": "b28b9a7be4224f9fc0c52f74d89648b488a113b702908de4c6a3800f3c27a67c",
+      "question_slug": "air-purifiers-offer-value-money-ko",
+      "response_chars": 809
+    },
+    "api_scan/results/air__air-purifiers-offer-value-money-ko.json|google/gemini-3.5-flash-lite": {
+      "response_sha256": "a9285c70bb6d6c02addbc170e0bd3a32cefce019f03713094a0e0b7e88c36265",
+      "question_slug": "air-purifiers-offer-value-money-ko",
+      "response_chars": 1489
+    },
+    "api_scan/results/air__home-air-best-large-space.json|anthropic/claude-haiku-5.5": {
+      "response_sha256": "8216f28d57ecf3e8e449dee63a8e35157dc4b63e607b58cf73f4be727cd9665a",
+      "question_slug": "home-air-best-large-space",
+      "response_chars": 1147
+    },
+    "api_scan/results/air__home-air-best-large-space.json|openai/gpt-6-luna": {
+      "response_sha256": "e9f19126ad34573af3f5b70fc5d9e4811e8afcee112d23d1b049676956f119ec",
+      "question_slug": "home-air-best-large-space",
+      "response_chars": 1044
+    },
+    "api_scan/results/mh__health-mental-best-depression-anxiety.json|anthropic/claude-haiku-5.5": {
+      "response_sha256": "5b890baa4ba308e1582c99a0654c4adaa0aa2a25490fc92d18e2143460292de3",
+      "question_slug": "health-mental-best-depression-anxiety",
+      "response_chars": 1272
+    },
+    "api_scan/results/mh__health-mental-best-depression-anxiety.json|serpapi/google-ai-overview": {
+      "response_sha256": "5d8a3f9a09552b716233433b7990ec6df0f767b9e6a6eeb238a23fa693f76b6c",
+      "question_slug": "health-mental-best-depression-anxiety",
+      "response_chars": 2012
+    },
+    "api_scan/results/wed__wedding-venues-offer-value-money-ko.json|serpapi/naver-ai-overview": {
+      "response_sha256": "52605698e6aa65d569f1de09105cdf075c787da34a6536f5f3ecbfbdb9a6eaeb",
+      "question_slug": "wedding-venues-offer-value-money-ko",
+      "response_chars": 667
+    },
+    "api_scan/results/wed__wedding-venues-offer-value-money-ko.json|serpapi/google-ai-overview": {
+      "response_sha256": "dc31500f9cb59a471ad4b0aaeb2b0204b336f6b9342bb607246f7115b20ae83c",
+      "question_slug": "wedding-venues-offer-value-money-ko",
+      "response_chars": 1230
+    }
+  },
+  "quotes": {
+    "c01-q01": {
+      "response_sha256": "cb6b4bda95dcb6065b1cb9ff801571d53564f2026f0b6c7dfc0798c389144a00",
+      "quote_sha256": "c3e390d9c6e509e6e6c175b8ceab416ebe7faa12744250d9855703de0d71fca7",
+      "quote_chars": 93
+    },
+    "c01-q02": {
+      "response_sha256": "cb6b4bda95dcb6065b1cb9ff801571d53564f2026f0b6c7dfc0798c389144a00",
+      "quote_sha256": "4cde2f59323d9e32dea6f1973ce90cac2491c1916cc0cdd7139a8250e448afb2",
+      "quote_chars": 27
+    },
+    "c01-q03": {
+      "response_sha256": "cb6b4bda95dcb6065b1cb9ff801571d53564f2026f0b6c7dfc0798c389144a00",
+      "quote_sha256": "c6a9376fab399493e1b0dc930af972661494decc79cb8b9531eb19878fc5e41e",
+      "quote_chars": 75
+    },
+    "c01-q04": {
+      "response_sha256": "cb6b4bda95dcb6065b1cb9ff801571d53564f2026f0b6c7dfc0798c389144a00",
+      "quote_sha256": "9a933f80fc6a29d9c056cb49d9891e7b33e853d061fca05182b7f4f04c3f76fd",
+      "quote_chars": 68
+    },
+    "c01-q05": {
+      "response_sha256": "cb6b4bda95dcb6065b1cb9ff801571d53564f2026f0b6c7dfc0798c389144a00",
+      "quote_sha256": "90b8f655b0279703bdbf455f96eef0a399b8a4bedfab9137cab669030204af33",
+      "quote_chars": 69
+    },
+    "c01-q06": {
+      "response_sha256": "43d9dfd0d936d07452fad450ed2a99ca052e7105458ce469ecb57465241781f1",
+      "quote_sha256": "7e881aed39536b86bdef1a26002b25d543fe94c5da304f00279a1a88ec559ee9",
+      "quote_chars": 76
+    },
+    "c01-q07": {
+      "response_sha256": "43d9dfd0d936d07452fad450ed2a99ca052e7105458ce469ecb57465241781f1",
+      "quote_sha256": "f379a0c1269f8e203f01bcec9d3cd2c934fd85c52020f7c1ca5877f2a084ae40",
+      "quote_chars": 78
+    },
+    "c01-q08": {
+      "response_sha256": "43d9dfd0d936d07452fad450ed2a99ca052e7105458ce469ecb57465241781f1",
+      "quote_sha256": "fc67d34a4d709de86ecbf252cb4e1d70802b3bc5089d6cba1a8d204cd932437e",
+      "quote_chars": 58
+    },
+    "c01-q09": {
+      "response_sha256": "f9d796366d4cfb57c72ad90a9dc86d75d0ca8f5cc059e1395bcb48c7938bd320",
+      "quote_sha256": "5dca4cce06c40900170c19cbb32261ce8a421a56c004c116cfe60ef9799bd0d9",
+      "quote_chars": 81
+    },
+    "c01-q10": {
+      "response_sha256": "b081a3580fd41fc34cd97098ebe6d0051f6490c30ecf75ced9181b1cfa9a3edd",
+      "quote_sha256": "9f72ae6e325d2fa6381bee3fc86c2eec327b92b4f7ef7e6e66cd4bdbd3449e34",
+      "quote_chars": 92
+    },
+    "c01-q11": {
+      "response_sha256": "fab414a59dbd488eda957ff19153f5db50ac99f259ec42b58f8345bae95bc53d",
+      "quote_sha256": "a377e1bbb2e2b21af40913450f657d1cf0d634e6a3ff15b37acce3a5c9103466",
+      "quote_chars": 86
+    },
+    "c01-q12": {
+      "response_sha256": "98c88a878901184d5e94b3a15055d1af516f6330d2c32c60c1e2241dd78b20c7",
+      "quote_sha256": "74dfcbe1a3082c0c4a518638ea3e57ef8cc4904c13324dc4f1e68ed3b9f5cd4a",
+      "quote_chars": 74
+    },
+    "c01-q13": {
+      "response_sha256": "43d9dfd0d936d07452fad450ed2a99ca052e7105458ce469ecb57465241781f1",
+      "quote_sha256": "eb214dc44270547de5fcca5d713c69727711359f51a1b74b6d04c6c312d114fe",
+      "quote_chars": 53
+    },
+    "c01-q14": {
+      "response_sha256": "43d9dfd0d936d07452fad450ed2a99ca052e7105458ce469ecb57465241781f1",
+      "quote_sha256": "c43af95b75cbdee9adf1cfd84112fda040725578850e4b0a73944573f6436ee4",
+      "quote_chars": 49
+    },
+    "c02-q01": {
+      "response_sha256": "b21009a2efe617f7374df52ab8bb30a2707880ad32a75ad0b9e51db0126984e9",
+      "quote_sha256": "004a064412bb6483d0d579339cc1dc53d167acf39a4858a60fc3de14b5f707ce",
+      "quote_chars": 28
+    },
+    "c02-q02": {
+      "response_sha256": "b21009a2efe617f7374df52ab8bb30a2707880ad32a75ad0b9e51db0126984e9",
+      "quote_sha256": "e8a8ee932b087b7bd21e88e6093f7496466e464416f2c0651fbbc09127f909ef",
+      "quote_chars": 52
+    },
+    "c02-q03": {
+      "response_sha256": "b21009a2efe617f7374df52ab8bb30a2707880ad32a75ad0b9e51db0126984e9",
+      "quote_sha256": "d8cd5392de99500c7dd6634487badafff55d7ea91c96110bccf110dbb4e13ed1",
+      "quote_chars": 47
+    },
+    "c02-q04": {
+      "response_sha256": "03806e0e4bcabb55d53fb693c33723ce266c3f669b24652a588e6982f76832a8",
+      "quote_sha256": "6c598622ec2901f2e3a09d210e6d001952a8b9a78ff4c412a07914402a8b68ed",
+      "quote_chars": 147
+    },
+    "c02-q05": {
+      "response_sha256": "03806e0e4bcabb55d53fb693c33723ce266c3f669b24652a588e6982f76832a8",
+      "quote_sha256": "02fe3bbe96d3442dbdc5b4cac86796adc2e2d106ddd013f951476e34317077a5",
+      "quote_chars": 103
+    },
+    "c02-q06": {
+      "response_sha256": "03806e0e4bcabb55d53fb693c33723ce266c3f669b24652a588e6982f76832a8",
+      "quote_sha256": "f303b0988fa79ae34fe8de53c6bd26a7273fc97e0863610a0ecef588ef3367c1",
+      "quote_chars": 131
+    },
+    "c02-q07": {
+      "response_sha256": "ecaf1bc5d0c7e94c6979a7c18e523faf6cddc37ab541d08d486909c7eb02f2c3",
+      "quote_sha256": "f4eced25234d6f0f0e51285727f6fa0aea890c7e1f7c4906ddb796060ef70b05",
+      "quote_chars": 55
+    },
+    "c02-q08": {
+      "response_sha256": "46d1dce6d3baa82a1c2e3c491eed05c01377b2602817fbd5a88daac23b10f0d5",
+      "quote_sha256": "ecc18f993ad3e62edb6cdb7899aa02bc57fa17fa161d0738eec0219b5e2f911a",
+      "quote_chars": 79
+    },
+    "c02-q09": {
+      "response_sha256": "fd79ad4743c9a498b384f251830ad83e4f94e4b01ecfeb1c8dd2e868a45a774e",
+      "quote_sha256": "db669a15ab98750390a49a7cad6983196e31b77aa7f3209aeb8070012760f364",
+      "quote_chars": 67
+    },
+    "c03-q01": {
+      "response_sha256": "25c6d2642dc9cf1b21313457a0a3265f039de4d39451da8e0d0e92e485ea39ea",
+      "quote_sha256": "f01d2588182ce7e7256e048eb652d8a9e9581fc9bce337e143a90ad2b1633bdb",
+      "quote_chars": 174
+    },
+    "c03-q02": {
+      "response_sha256": "25c6d2642dc9cf1b21313457a0a3265f039de4d39451da8e0d0e92e485ea39ea",
+      "quote_sha256": "1e9d9b681739b03cc27721792bda8b013557e503acaf5e1377d0790744d8e2a1",
+      "quote_chars": 41
+    },
+    "c03-q03": {
+      "response_sha256": "cbd402e768b73d8be0fbdeff8985042734cf1d13875baf87d3f342100eef6b17",
+      "quote_sha256": "7d293f84aa3d466a946cb39dd7cbf9a2fd5d86e765e2f1b9f504e3ba74f701ac",
+      "quote_chars": 66
+    },
+    "c03-q03b": {
+      "response_sha256": "cbd402e768b73d8be0fbdeff8985042734cf1d13875baf87d3f342100eef6b17",
+      "quote_sha256": "37372249c3aedbab0dc194263cd2a2d96c01a449730e3f8be670e5406e5b1c05",
+      "quote_chars": 34
+    },
+    "c03-q04": {
+      "response_sha256": "cddf78be0c51a49bb6534cc99c0f43054d7eed4ea44472183ba575e5543037f6",
+      "quote_sha256": "dc0836ef5ea1ab49ecdc3027adb59710020a21de9d1461b248396948d4849bdd",
+      "quote_chars": 118
+    },
+    "c03-q05": {
+      "response_sha256": "c6c883a443989560326ba1db002c3c19c1d2559794e4c82fbe043c5a83346427",
+      "quote_sha256": "f4c949e9db83dd4cb8bc7f01ae60eeb68e414e2f38fdcfb4dfe6209997904df2",
+      "quote_chars": 110
+    },
+    "c04-q01": {
+      "response_sha256": "38b4b27cbb408e8ee80e7a939dee38d46adbe215d04f96c743f41d250445c380",
+      "quote_sha256": "d275f4a4fa87a6c9f99d8a57c3a9eec96d0e9906ad9cefebf71869454f6c306e",
+      "quote_chars": 107
+    },
+    "c04-q02": {
+      "response_sha256": "38b4b27cbb408e8ee80e7a939dee38d46adbe215d04f96c743f41d250445c380",
+      "quote_sha256": "2976e0a04559bebe558789ffe283f19b2e1c899a41d066fd03ab0fb30cf98725",
+      "quote_chars": 83
+    },
+    "c04-q03": {
+      "response_sha256": "b21009a2efe617f7374df52ab8bb30a2707880ad32a75ad0b9e51db0126984e9",
+      "quote_sha256": "e8a8ee932b087b7bd21e88e6093f7496466e464416f2c0651fbbc09127f909ef",
+      "quote_chars": 52
+    },
+    "c04-q04": {
+      "response_sha256": "b21009a2efe617f7374df52ab8bb30a2707880ad32a75ad0b9e51db0126984e9",
+      "quote_sha256": "d8cd5392de99500c7dd6634487badafff55d7ea91c96110bccf110dbb4e13ed1",
+      "quote_chars": 47
+    },
+    "c04-q05": {
+      "response_sha256": "b21009a2efe617f7374df52ab8bb30a2707880ad32a75ad0b9e51db0126984e9",
+      "quote_sha256": "004a064412bb6483d0d579339cc1dc53d167acf39a4858a60fc3de14b5f707ce",
+      "quote_chars": 28
+    },
+    "c04-q06": {
+      "response_sha256": "92676e85b76d8feb84c6fb7f7c994d72d07a8453076cdfaf0ec37e18ba451591",
+      "quote_sha256": "f6f999c506303142855ea72752d8dd53c18025d0c1efa35a8f6c4fdec1f940f8",
+      "quote_chars": 160
+    },
+    "c04-q07": {
+      "response_sha256": "92676e85b76d8feb84c6fb7f7c994d72d07a8453076cdfaf0ec37e18ba451591",
+      "quote_sha256": "0a0fd20b8e81e7dab640822a3579250abc32eaa4b724ba065750b488300b09ea",
+      "quote_chars": 62
+    },
+    "c04-q08": {
+      "response_sha256": "92676e85b76d8feb84c6fb7f7c994d72d07a8453076cdfaf0ec37e18ba451591",
+      "quote_sha256": "ccff121e67cb22b072ff11246be613645781086840cf11d080ebef62e1ee069a",
+      "quote_chars": 39
+    },
+    "c04-q09": {
+      "response_sha256": "92676e85b76d8feb84c6fb7f7c994d72d07a8453076cdfaf0ec37e18ba451591",
+      "quote_sha256": "49ec65f3550efa08880bff0e51efcd86a8b58087f7e9074658b50da3426c509e",
+      "quote_chars": 73
+    },
+    "c04-q10": {
+      "response_sha256": "92676e85b76d8feb84c6fb7f7c994d72d07a8453076cdfaf0ec37e18ba451591",
+      "quote_sha256": "b533175e5af0c7cd7da338e583bf8d6a2421eaad96f5983845c70c78a412c88e",
+      "quote_chars": 80
+    },
+    "c04-q11": {
+      "response_sha256": "0a8e05b025fa62fd1eebca0ffb11fe05697f6458bf8d1219fa063ccda4ff1417",
+      "quote_sha256": "ce1c87a4c323f9649422374917125dc0d54f6dd32b6564864b897924b5fdadf4",
+      "quote_chars": 67
+    },
+    "c04-q12": {
+      "response_sha256": "a15876d103b74381fc635d51f6978fc9b5a962642c18e37b8d6fc6f873a7329e",
+      "quote_sha256": "36594feb6e19534df4d5c6f7207e11796b3398b4d55219797ae3b1e5e8b83a2c",
+      "quote_chars": 32
+    },
+    "c04-q13": {
+      "response_sha256": "9bab441c61d9963def7615c9e20b03a1e6dc2512f35cad5f1150636602d28350",
+      "quote_sha256": "0abc251ba65bd88b182655fbc07aef1e78d68774a8f27dce2c9c0ec42a090e7b",
+      "quote_chars": 97
+    },
+    "c04-q14": {
+      "response_sha256": "9bab441c61d9963def7615c9e20b03a1e6dc2512f35cad5f1150636602d28350",
+      "quote_sha256": "594080bf014d25918c54a965c79f00b56b042423f00b5e3bc3510465f9a747d3",
+      "quote_chars": 57
+    },
+    "c04-q15": {
+      "response_sha256": "9bab441c61d9963def7615c9e20b03a1e6dc2512f35cad5f1150636602d28350",
+      "quote_sha256": "a3cf30d311ed569ee9f21b89566f57f6ed6488237dfa4e8ac710c04bda05fb02",
+      "quote_chars": 63
+    },
+    "c05-q01": {
+      "response_sha256": "cfc57d031343b145e664f9418c0e4b2af84b6f71deee77e17c6b9562817c4187",
+      "quote_sha256": "e3b2a8a13d9faf17bdb1408a9fcb8d28e2ec3445c0e4765e1011a9b6f5840ba2",
+      "quote_chars": 98
+    },
+    "c05-q02": {
+      "response_sha256": "061da59d913150cb61526608eabcb581cf959f282a19bc108a22322b7d4d1df0",
+      "quote_sha256": "39afafa5a5838e52886c749af02367af936b9b59493a4be70904a25d7d462a2a",
+      "quote_chars": 74
+    },
+    "c05-q03": {
+      "response_sha256": "061da59d913150cb61526608eabcb581cf959f282a19bc108a22322b7d4d1df0",
+      "quote_sha256": "666b40eaf1fec857add9a15fe7929b330360a8618ff3062ac8e4468982e97498",
+      "quote_chars": 94
+    },
+    "c05-q04": {
+      "response_sha256": "061da59d913150cb61526608eabcb581cf959f282a19bc108a22322b7d4d1df0",
+      "quote_sha256": "1305af88d8caf803dbae41fc71e923e7748278d30dc81fc039bcf49e14efd988",
+      "quote_chars": 72
+    },
+    "c05-q05": {
+      "response_sha256": "6bd3e58c9e8a5dfc53c1443a6ddc827ef157345b4c4e54db5ead3a30bbee6c6e",
+      "quote_sha256": "2ec1b8f927fc182029a05c4339aedaf1ab51f2da564a9e7928bc574b5d755e8a",
+      "quote_chars": 83
+    },
+    "c05-q06": {
+      "response_sha256": "6bd3e58c9e8a5dfc53c1443a6ddc827ef157345b4c4e54db5ead3a30bbee6c6e",
+      "quote_sha256": "3bbcb3f4b060c162868f5b5049b84034d391d2d7263630e6a786155970064d54",
+      "quote_chars": 55
+    },
+    "c05-q07": {
+      "response_sha256": "6bd3e58c9e8a5dfc53c1443a6ddc827ef157345b4c4e54db5ead3a30bbee6c6e",
+      "quote_sha256": "c88ec6b705906efe0fb968dd926957b59986090609ce54737f41a59e6af92ef3",
+      "quote_chars": 42
+    },
+    "c05-q08": {
+      "response_sha256": "81c09b87cda55b18fffd4d075465fd096b226da1b0a0a0bb7b52cd2cc5f8de67",
+      "quote_sha256": "d626ab3287a8fbb1170e8f991e997af27e57af246aecc2ad70f0d453e4f925e8",
+      "quote_chars": 46
+    },
+    "c05-q09": {
+      "response_sha256": "81c09b87cda55b18fffd4d075465fd096b226da1b0a0a0bb7b52cd2cc5f8de67",
+      "quote_sha256": "945bb3bceaf8d9ecf64b5d02a57fa2f1cc3ad9aeacfadb6dc78bf536d72c4144",
+      "quote_chars": 45
+    },
+    "c05-q10": {
+      "response_sha256": "81c09b87cda55b18fffd4d075465fd096b226da1b0a0a0bb7b52cd2cc5f8de67",
+      "quote_sha256": "d0fa4a3b78fa86812f1cc9e00b276a8586a9927478599a8a75c58a657bb17c29",
+      "quote_chars": 53
+    },
+    "c05-q11": {
+      "response_sha256": "81c09b87cda55b18fffd4d075465fd096b226da1b0a0a0bb7b52cd2cc5f8de67",
+      "quote_sha256": "30b967f3496eaaffa8465f3935f114356a0b61e654d9f43364f14e436175a847",
+      "quote_chars": 41
+    },
+    "c05-q12": {
+      "response_sha256": "b8ebfa2952db09c5f5483b9ca207b68851b81deaa34a1f19460e8d5d61cc840f",
+      "quote_sha256": "0c85c8a11ba45e48221aa665a0ec655067952615aa0ca064bc96647975cfa789",
+      "quote_chars": 47
+    },
+    "c05-q13": {
+      "response_sha256": "719e6f90793e6e967e63e9e6dd2e20e3d9e0030a067a3b0339ad3696a31c5053",
+      "quote_sha256": "1f1c37466cf1acd70448c25481398b6afa6c5f9720cd1a1e2da45bbb1e351040",
+      "quote_chars": 22
+    },
+    "c05-q14": {
+      "response_sha256": "e6accf6007a1cc000ff3d965f3361104ab97d6f3b45fd3542289ba42e06fe6d6",
+      "quote_sha256": "5e314f7a7fc35fced1745e7dea4e63ee10c10eeea48a1093ae540f14f6729582",
+      "quote_chars": 83
+    },
+    "c05-q15": {
+      "response_sha256": "81c09b87cda55b18fffd4d075465fd096b226da1b0a0a0bb7b52cd2cc5f8de67",
+      "quote_sha256": "2cf75c9c5cde0ced7698179b91601d805fd4748e5562d7d2e8582e6699fc6df7",
+      "quote_chars": 56
+    },
+    "c06-q01": {
+      "response_sha256": "42987216ea979e657a2653454471722a60d0a2da751c8200dd50872a3549e49c",
+      "quote_sha256": "971d290f491f7398c0dd21f95cf6efec04121615d211cc01c3af7a2621fcd670",
+      "quote_chars": 58
+    },
+    "c06-q01b": {
+      "response_sha256": "42987216ea979e657a2653454471722a60d0a2da751c8200dd50872a3549e49c",
+      "quote_sha256": "26fc71b83a0f4b78ee3e7eda3b1aa3d22ae290bca8217fdb5a85ca4a4eb16d69",
+      "quote_chars": 38
+    },
+    "c06-q02": {
+      "response_sha256": "7c3fa99a1c9be321ab5cc512b5c06365a8215f80ccca608358074a435b6a377a",
+      "quote_sha256": "2a5b789311c075bc4ec735441360024597c711e77bd0cecf6cb66d74a124f8aa",
+      "quote_chars": 65
+    },
+    "c06-q03": {
+      "response_sha256": "e18ce88c73ccd887ca8cc0fde6858a2b23d9523630b5e4a158c3b771ea7bbba7",
+      "quote_sha256": "73efd803b6699426686686048b181d57e651706583480982e27354b26bcdfa0e",
+      "quote_chars": 53
+    },
+    "c06-q04": {
+      "response_sha256": "70f4ecef1b626c8913fa169375e188b562c56f3251f808730021752910fe134c",
+      "quote_sha256": "5642fe98832b486046b52ab1c658ece2b2934d563f9bf633b4884e8fb73a9967",
+      "quote_chars": 54
+    },
+    "c06-q04b": {
+      "response_sha256": "70f4ecef1b626c8913fa169375e188b562c56f3251f808730021752910fe134c",
+      "quote_sha256": "36da861d755230c367c12140db18baec9a506815c20a5973a70fb0ba41f6538f",
+      "quote_chars": 61
+    },
+    "c06-q05": {
+      "response_sha256": "e18ce88c73ccd887ca8cc0fde6858a2b23d9523630b5e4a158c3b771ea7bbba7",
+      "quote_sha256": "1db1bffa2dc8f3843bfa4034dca73f2bda1727e6bb5f728d2f31f47c1d7cc01a",
+      "quote_chars": 84
+    },
+    "c06-q06": {
+      "response_sha256": "a89dde7e6cee16aa79d455ff65b51032961c831bafa9f73bc241d5222edacfe5",
+      "quote_sha256": "703ab5426f04be2c2714baf5660d4d93007dc06d229907a35a423051712995ac",
+      "quote_chars": 141
+    },
+    "c06-q07": {
+      "response_sha256": "d76ed55609e25efeb49b7b760fb9b54ebec3a7ab0015303d3c57b31a0808c0d4",
+      "quote_sha256": "576f93a1a1b0bac2b52ce24cc1ffc593c0114de341443182f1b8024e07f3a28e",
+      "quote_chars": 65
+    },
+    "c07-q01": {
+      "response_sha256": "091ed5bcce7e7e359056485b46d43019942b90acb53cce45c08145002bc3b005",
+      "quote_sha256": "20f2d50d3b257a5f4026bab542c294b53912e66be3ee6dea215be874bd112ce9",
+      "quote_chars": 83
+    },
+    "c07-q02": {
+      "response_sha256": "091ed5bcce7e7e359056485b46d43019942b90acb53cce45c08145002bc3b005",
+      "quote_sha256": "98ee92d46ee2d92f365f4a127a577576b03470da73eb49bdaa6940a992dbec25",
+      "quote_chars": 48
+    },
+    "c07-q03": {
+      "response_sha256": "d93cc29267482dce07d2c052ff0b7dcf00515844cf30ee08219c2dc12562494c",
+      "quote_sha256": "ea3a6ea8dbb0170621a439f9de0cebf8a25cd1eb04d9a378e56317fd5df73237",
+      "quote_chars": 34
+    },
+    "c07-q04": {
+      "response_sha256": "d93cc29267482dce07d2c052ff0b7dcf00515844cf30ee08219c2dc12562494c",
+      "quote_sha256": "d367a1e2fcffb83f7444b3086b87cf91d745c7076f4e0b6e16c67ef681f5d418",
+      "quote_chars": 38
+    },
+    "c07-q05": {
+      "response_sha256": "d93cc29267482dce07d2c052ff0b7dcf00515844cf30ee08219c2dc12562494c",
+      "quote_sha256": "573d37a6b8a967415e088debe9a12f9f039e044a901c73e3ee4df5726cfbe651",
+      "quote_chars": 31
+    },
+    "c07-q06": {
+      "response_sha256": "cc04804b5f3166743cc54d85fd9141062eaf21da8120b0c391452855d5dcd3e8",
+      "quote_sha256": "d25efa3beb372347b4222041ceffce5f09181712d62af4781bfe79c7d049dcc0",
+      "quote_chars": 113
+    },
+    "c07-q07": {
+      "response_sha256": "6e97591a37ce98d11a4ebffa52a389dd78ab2e08acb64bded0fd58a79c0cca79",
+      "quote_sha256": "031401c94e61adb8fb7689f4c7333ac6f12aeba301d718d0b8a23de15d8c7e49",
+      "quote_chars": 61
+    },
+    "c07-q08": {
+      "response_sha256": "6e97591a37ce98d11a4ebffa52a389dd78ab2e08acb64bded0fd58a79c0cca79",
+      "quote_sha256": "37140c5d94e7ef89aa6ab602f32c723a05627a0be7c903f93c5dab7084d072fa",
+      "quote_chars": 65
+    },
+    "c07-q09": {
+      "response_sha256": "6e97591a37ce98d11a4ebffa52a389dd78ab2e08acb64bded0fd58a79c0cca79",
+      "quote_sha256": "5beefb78d7728e85b47c845903a0f4256c40d5c7478a3e68b2598551a82f0344",
+      "quote_chars": 71
+    },
+    "c07-q10": {
+      "response_sha256": "fd79ad4743c9a498b384f251830ad83e4f94e4b01ecfeb1c8dd2e868a45a774e",
+      "quote_sha256": "f94514475a5cd625c95932944a7948411bcfb2fa28559d5ac1200ec6f475f93d",
+      "quote_chars": 88
+    },
+    "c07-q11": {
+      "response_sha256": "4c72c23160052e69eff76c404bb043b244f2b61cfc8cf169cb1a9b451c4b0137",
+      "quote_sha256": "fc5779dcd18a0c6532a825a91eaf6d5c5f716ef1b882120e3c30b376a1b9e681",
+      "quote_chars": 63
+    },
+    "c08-q01": {
+      "response_sha256": "38b162056a241ef19a2f97ca47c7b37533a5db751900a5456c773bf4d209adda",
+      "quote_sha256": "16289b8a9c5ec79d56d56a1e389df72a672922f02c0e0fd7c5b5d1fdfd84876d",
+      "quote_chars": 94
+    },
+    "c08-q02": {
+      "response_sha256": "38b162056a241ef19a2f97ca47c7b37533a5db751900a5456c773bf4d209adda",
+      "quote_sha256": "8cb1841a1d362ea0d616072e5513b26cede8d68440db939c96a34fe47ef79bd8",
+      "quote_chars": 133
+    },
+    "c08-q03": {
+      "response_sha256": "a57b8ba722575cd67415002abc2974e03b7ebc450fac5fc6561c6fbbcbb07790",
+      "quote_sha256": "60a1dccd1b9d4e6bea67a9ac23d3d11d231d58448dc151a12c223f4e48928715",
+      "quote_chars": 57
+    },
+    "c08-q04": {
+      "response_sha256": "c832602ebd9769ba0cb2ab6ed9137392f83afe1b19cb6f37ef4572a61b53e249",
+      "quote_sha256": "a8a00704bc6318f9d49260a65f99172c15882789454a5665b64d5f5f9cbd9d54",
+      "quote_chars": 138
+    },
+    "c08-q05": {
+      "response_sha256": "c832602ebd9769ba0cb2ab6ed9137392f83afe1b19cb6f37ef4572a61b53e249",
+      "quote_sha256": "87eb240def0904c7fab521ef272af740a58a1e7c0517752f83861ed504e79e45",
+      "quote_chars": 76
+    },
+    "c08-q06": {
+      "response_sha256": "f201578ab6355682cf0f1989ecb50aef5e1b594962f0b65798c1e2e1f278ccbf",
+      "quote_sha256": "7578131abff1ea3998235bc7adb999ecf51351bde589b3dfbaf7a2b038dffffe",
+      "quote_chars": 69
+    },
+    "c08-q06b": {
+      "response_sha256": "f201578ab6355682cf0f1989ecb50aef5e1b594962f0b65798c1e2e1f278ccbf",
+      "quote_sha256": "beccd6c95b06503f5c18e5519c42e55e60b50ac180590343a97ccfc3e5c8c447",
+      "quote_chars": 56
+    },
+    "c08-q07": {
+      "response_sha256": "f201578ab6355682cf0f1989ecb50aef5e1b594962f0b65798c1e2e1f278ccbf",
+      "quote_sha256": "8bcfd2e3e57280229f6301ffb31838dafeeec58bd13671c3bad5a67b20cf9248",
+      "quote_chars": 73
+    },
+    "c08-q08": {
+      "response_sha256": "80428210a722249b9f77960b6f00f2b4c79b6368a44aadb76ac0856691276dec",
+      "quote_sha256": "5db7bce01bd1deae0c0c82fa2d5010955fcb337356b225ed4b871c7c2d573624",
+      "quote_chars": 48
+    },
+    "c08-q09": {
+      "response_sha256": "8204f772189a47947ecadfdac4213107e058ce704ecb6d55ab8c0349edc7fb71",
+      "quote_sha256": "245ba5bd55192bc6a7f7b6ece64eb531b8348920eb2d68ca2452473250b0fe59",
+      "quote_chars": 47
+    },
+    "c09-q01": {
+      "response_sha256": "bff8bb798d7b2111fe5d1068bd2f01ed8b990acd3383212539b7248c0f1be99a",
+      "quote_sha256": "30c5f7572677f5d9e8edfd9c21ca6b0260ddf09fb5b1540613c726eda9aa1348",
+      "quote_chars": 110
+    },
+    "c09-q02": {
+      "response_sha256": "bff8bb798d7b2111fe5d1068bd2f01ed8b990acd3383212539b7248c0f1be99a",
+      "quote_sha256": "84208d7023b4ffadcca175217c2001a4e556938e6488ff8c72239934d16d2134",
+      "quote_chars": 50
+    },
+    "c09-q03": {
+      "response_sha256": "ead80a7c15f804486c216f60aa010ca4420d5d626470d848568cd24e8840aba6",
+      "quote_sha256": "f733be17f7115da0c35cf73d624a0f116fc1beee731316ce6a90a801dd621c26",
+      "quote_chars": 66
+    },
+    "c09-q04": {
+      "response_sha256": "593b1e9e9f6f90746215f7aa4b156529ffad20bfdc44f0fe13264626b8a0a706",
+      "quote_sha256": "f229e64e8a0d5860f5b976a08c305f8eb14380bcfe7f07c999070ba0f973390c",
+      "quote_chars": 96
+    },
+    "c09-q05": {
+      "response_sha256": "2a0f413f1f4095dc1f019190c92c908c5938fb0a21690b542fd8c020a7514607",
+      "quote_sha256": "ea5dbdd916a19bdfde68cc497ca59ca97bac5e2a5df655c397038bbd935951a3",
+      "quote_chars": 101
+    },
+    "c09-q06": {
+      "response_sha256": "2a0f413f1f4095dc1f019190c92c908c5938fb0a21690b542fd8c020a7514607",
+      "quote_sha256": "042d6fca045f98589fe8398cd11c369752dee0e21e05088904c721b5f3915554",
+      "quote_chars": 31
+    },
+    "c09-q07": {
+      "response_sha256": "2a0f413f1f4095dc1f019190c92c908c5938fb0a21690b542fd8c020a7514607",
+      "quote_sha256": "d90632ebbdfd7b5f3e363ce7df9f14d7c33beac181e05deb0fe9e4599de043ab",
+      "quote_chars": 31
+    },
+    "c09-q08": {
+      "response_sha256": "2a0f413f1f4095dc1f019190c92c908c5938fb0a21690b542fd8c020a7514607",
+      "quote_sha256": "3b0732ec912e638299a44e345949441bc1018c3fe01dec8f5236cc129d9f6ffa",
+      "quote_chars": 34
+    },
+    "c09-q09": {
+      "response_sha256": "c6ca920af03b879e8f435ac7b969c4065c386d54c4ceef2da0b286396dfacd83",
+      "quote_sha256": "b171159ea3db5defb405e07f59d53ab2a783692021ea26392aeccf1633399216",
+      "quote_chars": 79
+    },
+    "c10-q01": {
+      "response_sha256": "0febfd805c10752c26eefb93dea26ddc59d44ca69eb8ec524661cf6fa14ad63f",
+      "quote_sha256": "5d7eb67a8ad8f8b4d8c84d1895c07c5c561237e8845aa2ba8f18138675bf2f85",
+      "quote_chars": 92
+    },
+    "c10-q02": {
+      "response_sha256": "0febfd805c10752c26eefb93dea26ddc59d44ca69eb8ec524661cf6fa14ad63f",
+      "quote_sha256": "fbbafae9d09c3dc933148af8e418f1776a967cbbdb9feb139d5b95927356d92e",
+      "quote_chars": 30
+    },
+    "c10-q03": {
+      "response_sha256": "b28b9a7be4224f9fc0c52f74d89648b488a113b702908de4c6a3800f3c27a67c",
+      "quote_sha256": "175178fefb27456b5b1d594678cfdb02ae668955410df79da531becb8e2ced5e",
+      "quote_chars": 70
+    },
+    "c10-q04": {
+      "response_sha256": "a9285c70bb6d6c02addbc170e0bd3a32cefce019f03713094a0e0b7e88c36265",
+      "quote_sha256": "f67c61186a5307f9b30a71c30cc55b4a988bfbcb96da0692af4d744240541e93",
+      "quote_chars": 26
+    },
+    "c10-q05": {
+      "response_sha256": "8216f28d57ecf3e8e449dee63a8e35157dc4b63e607b58cf73f4be727cd9665a",
+      "quote_sha256": "e793ce6029a48075edb5cae2f58538391fc08efde52a1686d32cb3530e289be5",
+      "quote_chars": 107
+    },
+    "c10-q06": {
+      "response_sha256": "e9f19126ad34573af3f5b70fc5d9e4811e8afcee112d23d1b049676956f119ec",
+      "quote_sha256": "94685fe9c711b246cd051c3cd53d50c1eb8261144b3360aabd1f7b4a32ae730e",
+      "quote_chars": 74
+    },
+    "c11-q01": {
+      "response_sha256": "5b890baa4ba308e1582c99a0654c4adaa0aa2a25490fc92d18e2143460292de3",
+      "quote_sha256": "f78fda4e830a62f60e7b865a49afa88635eb6e7362c294174d0466df8bf2823d",
+      "quote_chars": 79
+    },
+    "c11-q02": {
+      "response_sha256": "5b890baa4ba308e1582c99a0654c4adaa0aa2a25490fc92d18e2143460292de3",
+      "quote_sha256": "929adfd448bf2871d6cd83b8de2307481ab8f323fb397afc6c4170da0c2d5a99",
+      "quote_chars": 47
+    },
+    "c11-q03": {
+      "response_sha256": "5d8a3f9a09552b716233433b7990ec6df0f767b9e6a6eeb238a23fa693f76b6c",
+      "quote_sha256": "82cf46d6939d2d388b535a24ab71b520148b9d34af6a6cd627dfc429b72b728e",
+      "quote_chars": 61
+    },
+    "c11-q04": {
+      "response_sha256": "5d8a3f9a09552b716233433b7990ec6df0f767b9e6a6eeb238a23fa693f76b6c",
+      "quote_sha256": "27b4dd7fd75819281836fea5eb0ce26688ef3932b471c18618730b264bd941ab",
+      "quote_chars": 63
+    },
+    "c12-q01": {
+      "response_sha256": "52605698e6aa65d569f1de09105cdf075c787da34a6536f5f3ecbfbdb9a6eaeb",
+      "quote_sha256": "7514fccaf04c8bac6da52b9b8263a0df2f28e3a4eb8126e2b3878571a11ab175",
+      "quote_chars": 60
+    },
+    "c12-q02": {
+      "response_sha256": "52605698e6aa65d569f1de09105cdf075c787da34a6536f5f3ecbfbdb9a6eaeb",
+      "quote_sha256": "de58d9c6897fb157c53e9f3a1a2a5c176773e27896ebb3c02dca7375e735283f",
+      "quote_chars": 24
+    },
+    "c12-q03": {
+      "response_sha256": "dc31500f9cb59a471ad4b0aaeb2b0204b336f6b9342bb607246f7115b20ae83c",
+      "quote_sha256": "f8094dd1898560069c1d8d478b20aa7abcbcb03603610ed51dca80af0ff99d11",
+      "quote_chars": 64
+    },
+    "c12-q04": {
+      "response_sha256": "dc31500f9cb59a471ad4b0aaeb2b0204b336f6b9342bb607246f7115b20ae83c",
+      "quote_sha256": "2156a53288c61a781eea7e3b9e13850f76028b87f8217bdf196d67d0c0c91832",
+      "quote_chars": 104
+    }
+  }
+}
