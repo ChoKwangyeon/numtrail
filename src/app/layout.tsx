@@ -11,15 +11,15 @@ const SITE = CONFIGURED_SITE_URL;
 export const metadata: Metadata = {
   ...(SITE ? { metadataBase: new URL(SITE) } : {}),
   title: {
-    default: "숫자꼬리 NumTrail — 숫자를 붙여넣으면 빠진 조건을 찾아 꼬리까지 복사합니다",
+    default: "숫자꼬리 NumTrail — 인테리어 견적 줄자 · 같은 원이라도 같은 기준일까?",
     template: "%s — 숫자꼬리 NumTrail",
   },
   description:
-    "AI 답변·기사의 숫자를 글에 옮기기 직전에. 붙여 넣은 문장에서 조건이 빠진 숫자를 찾아, 원문에서 복원되는 꼬리와 원문에서도 확인되지 않는 꼬리를 나눠 보여 주고 완성된 인용 문장을 원클릭으로 복사합니다. 출처: GenRank.com",
+    "인테리어 견적을 받고 답장 쓰기 직전에 여는 「견적 줄자」. 평수·총액 → 평당가 → AI 4곳 평당 단가 13개와 대조, 같은 '기본형'도 24평이면 1,680만 원 차이. 확인 질문·카톡 한 줄 복사, 내 견적 비교함(localStorage). 문장 속 숫자를 꼬리까지 복사하는 인용 교열기도 함께. 출처: GenRank.com",
   applicationName: "숫자꼬리 NumTrail",
   openGraph: {
-    title: "숫자꼬리 NumTrail — 숫자를 옮길 때, 의미도 함께 옮기세요",
-    description: "숫자를 붙여넣으면 빠진 조건을 찾아 꼬리까지 복사합니다. 출처: GenRank.com",
+    title: "숫자꼬리 NumTrail — 인테리어 견적 줄자 · 같은 원이라도 같은 기준일까?",
+    description: "평수·총액 → 평당가 → AI 4곳 평당 단가 13개와 대조. 같은 '기본형'도 AI마다 1,680만 원 차이. 확인 질문·카톡 한 줄 복사, 내 견적 비교함. 출처: GenRank.com",
     type: "website",
     locale: "ko_KR",
     siteName: "숫자꼬리 NumTrail",
@@ -27,8 +27,8 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: "숫자꼬리 NumTrail — 숫자를 옮길 때, 의미도 함께 옮기세요",
-    description: "숫자를 붙여넣으면 빠진 조건을 찾아 꼬리까지 복사합니다.",
+    title: "숫자꼬리 NumTrail — 인테리어 견적 줄자",
+    description: "평수·총액 → 평당가 → AI 4곳 평당 단가 13개와 대조. 같은 '기본형'도 AI마다 1,680만 원 차이.",
     images: ["/og.png"],
   },
   robots: { index: true, follow: true },
@@ -50,10 +50,10 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
               숫자꼬리 <small>NumTrail</small>
             </Link>
             <nav className="top-nav" aria-label="주요 메뉴">
-              <Link href="/">교열기</Link>
-              <Link href="/#genrank-api">GenRank API</Link>
+              <Link href="/">견적 줄자</Link>
+              <Link href="/#pair">비교 자격표</Link>
               <Link href="/method/">방법론</Link>
-              <Link href="/my/">내 숫자 꼬리표</Link>
+              <Link href="/my/">내 꼬리표</Link>
             </nav>
             <div className="credit-line">
               <span>출처: GenRank.com</span>
@@ -67,6 +67,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <footer className="site-footer">
           <div className="site-footer-inner">
             <span>숫자꼬리 / NumTrail v0.2.7 · 스냅샷 v2.7</span>
+            <span>v3 견적 줄자 · 내 견적 비교함(localStorage)</span>
             <span>측정 주 {index.generated_for_week} · 방법론 {index.methodology_version}</span>
             <span>출처: GenRank.com — 답변 발췌의 출처는 GenRank.com이며 MIT 라이선스 대상이 아닙니다.</span>
             <span>코드 MIT</span>

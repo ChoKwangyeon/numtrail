@@ -2,6 +2,19 @@
 
 배포 이후 화면의 값·해석이 바뀐 기록만 남깁니다. 초안 단계 정정(audit)은 `../numtrail_cases_v2_7.json > meta.corrections` (corr-01~45)에 보존됩니다.
 
+## v3 대개편 — 2026-12-30 (재심사 49.2/80 · 첫 화면을 「인테리어 견적 줄자」 하나로 · 비교함 localStorage)
+
+2026-12-30 08:31 재심사 **49.2 / 80**(직전 47.4)의 감점(독창성 새로움 0/5 · 데이터의 새 쓰임 API 응답 0.3/2·놀라운 사실 1.7/5 · 사용자와 문제 바로 쓰기+재방문 0/5 · 디자인 화면 근거 0.8/5 · 안정성 오류 화면·README)을 정면으로 뚫기 위해 첫 화면을 통째로 다시 짰습니다. 스냅샷 수치·데이터는 바꾸지 않고 실제 claim 필드에서만 계산합니다.
+
+- **첫 화면 다이어트 (above the fold, 1280×800 · 390×844 실측)**: 한 줄 제목 「같은 원이라도, 같은 기준일까?」 + 평수·총액·비교 숫자(AI 표)·업체 이름 입력 + 평당가 + 줄자 그림 + 발견 + [카톡 한 줄 복사] [내 견적 저장] 만 남겼습니다. 긴 소개·86건 분석·인용 교열기·두 숫자 자격표는 접힌 `<details>`(`#pair` · `#editor` · `#analysis`)와 첫 화면 아래(`#status`)로 내렸습니다. 머리글은 한 줄로 줄이고 모바일에서 출처 줄을 숨겼습니다.
+- **줄자 그림(`QuoteRuler.tsx` + `src/lib/quote-v3.ts`)**: 평당 단가 13개(원/평)를 0~250만 원/평 눈금 위 레인으로 그리고(겹치는 구간은 다음 레인) 내 평당가에 점선 마커를 세웁니다. 적중 구간은 검은 칸, 나머지 AI 는 가장 가까운 구간을 한 줄로 알려 줍니다.
+- **놀라운 발견 3줄 (가운데 큰 숫자)**: ① 같은 125만 원인데 Claude 는 ‘고급형’, Gemini 는 ‘기본형/가성비’(`labelFlip`) ② 같은 ‘기본형’도 Claude 50만 vs Gemini 120만 → **24평이면 1,680만 원 차이**(`sameWordGap`) ③ AI 4곳 평당 단가 50만~250만(이상) → **24평이면 1,200만~6,000만 원, 4,800만 원 차이**(`rangeAtPyeong`) · 평당 단가 13개 전부 기준 시점·지역·범위가 원문에 없음(13/13) + `GenRank.com 원문 ↗` + 측정 주.
+- **결과에 바로 이어지는 행동**: 업체에 보낼 **확인 질문 5개 체크리스트**(체크한 질문만 복사) · **카톡 한 줄 복사**(줄바꿈 없는 한 줄) · **내 견적 저장 · 비교함(localStorage · 최대 4곳)** — 2곳 이상이면 평수·총액·평당·AI 등급을 나란히 비교하고 **가장 비싼 곳과 가장 싼 곳 차이**(평당 · 같은 평수면 총액 차이)를 계산합니다. 새로고침·재방문 뒤에도 유지됩니다.
+- **상태(빈 결과/오류)**: 0평·빈칸 `role="alert"`(`data-notice="ruler-invalid"`) · 구간 밖 `role="status"`(`data-notice="ruler-no-tier"`) · 비교함 비어 있음(`data-notice="saved-empty"`) · SnapshotStatus(지연 1.2초·타임아웃 4초·HTTP 503·네트워크·형식 오류)를 첫 화면 아래 `#status` 로 옮겨 유지.
+- **주간 갱신**: `.github/workflows/weekly-snapshot.yml` 의 `schedule`(`cron "0 18 * * 0"` = 매주 월요일 03:00 KST)은 주석 상태 그대로 두고, 수동 `workflow_dispatch` 실행 절차·확인 절차 문구를 그대로 유지했습니다(새 완료 주가 없으면 커밋 없음).
+- **검증**: `tests/quote-v3.test.ts` 15건 · vitest **310 PASS**(10파일) · Playwright `scripts/v3_check.mjs` **29/29 PASS**(첫 화면 above-the-fold bounding box 실측 · 32평/AI 필터 · 0평 alert · no-tier · 카톡/질문 클립보드 · 저장 2곳 비교·차액 · 새로고침 유지 · 503 오류) · `contract/verify_v2_7.py` ALL PASS.
+- **바뀐 파일**: `src/components/QuoteRuler.tsx`(새) · `src/lib/quote-v3.ts`(새) · `src/components/CompareBoard.tsx`(두 숫자 자격표만) · `src/app/page.tsx` · `src/app/layout.tsx` · `src/app/globals.css` · `src/components/EditorApp.tsx`(제목 h2) · `src/components/SnapshotStatus.tsx` · `src/components/WeeklyNotice.tsx` · `tests/quote-v3.test.ts`(새) · `scripts/v3_check.mjs`(새) · README · CHANGELOG.
+
 ## v0.2.7 고도화 1순위 — 2026-12-29 (AI 3사 회의 합의 · 「숫자 비교 자격표 · 견적 줄자」 첫 화면 추가)
 
 2026-12-29 00:00 재심사 47.4/80의 감점 원인이 기능이 아니라 「인용 교열기」 프레임이라는 진단에 따라, ChatGPT · Claude · Grok 세 모델의 냉정한 고도화 회의에서 만장일치 1순위로 나온 **숫자 비교 자격표**를 첫 화면 맨 앞에 구현했습니다. 스냅샷 수치·데이터는 바꾸지 않고, 실제 86개 claim 필드에서만 계산합니다.

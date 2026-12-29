@@ -276,8 +276,8 @@ export default function EditorApp({
 
   return (
     <>
-      <section className="hero">
-        <h1>숫자를 옮길 때, 의미도 함께 옮기세요.</h1>
+      <section className="hero editor-lead">
+        <h2 className="editor-lead-title">숫자를 옮길 때, 의미도 함께 옮기세요.</h2>
         <p className="lead">
           붙여 넣은 문장에서 조건이 빠진 숫자를 찾아, <strong>원문에서 복원되는 꼬리</strong>와{" "}
           <strong>원문에서도 확인되지 않는 꼬리</strong>를 나눠 보여 드리고, 빠진 조건 칸을 채우면 완성된 인용 문장을

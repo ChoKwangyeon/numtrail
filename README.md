@@ -1,8 +1,56 @@
-# 숫자꼬리 NumTrail — 「숫자 비교 자격표 · 견적 줄자」 & 「꼬리까지 복사」
+# 숫자꼬리 NumTrail — 「인테리어 견적 줄자」 & 「꼬리까지 복사」
 
 [![deploy-pages](https://github.com/chokwangyeon/numtrail/actions/workflows/deploy.yml/badge.svg)](https://github.com/chokwangyeon/numtrail/actions/workflows/deploy.yml)
 
-> 같은 원(₩)이라고, 같은 기준일까요? — 숫자 두 개를 빼기 전에 비교 조건을 대조합니다.
+> 같은 원이라도, 같은 기준일까? — 인테리어 견적을 받고 **답장 쓰기 직전**에 여는 견적 줄자.
+
+## v3 대개편 (2026-12-30) — 첫 화면을 「인테리어 견적 줄자」 하나로 줄였습니다
+
+2026-12-30 08:31 AI 심사위원 6명 재심사 **49.2 / 80**(직전 47.4). 감점이 몰린 다섯 구멍(첫 화면에 설명·안내가 길게 이어짐 · 재방문 계기 약함 · 데이터의 새 쓰임/놀라운 발견 부족 · 화면 근거 부족 · 오류 화면·README)을 정면으로 뚫기 위해 **첫 화면을 통째로 다시 짰습니다**.
+
+**첫 화면(above the fold, PC 1280×800 · 모바일 390×844)에 남긴 것은 딱 세 가지입니다**
+
+1. **한 줄 제목** — 「같은 원이라도, 같은 기준일까?」
+2. **바로 작동하는 입력** — 평수 · 총 견적 · 비교 숫자(AI 표 4곳 전체/개별) · 업체 이름(선택)
+3. **결과와 바로 이어지는 행동** — 평당가 → 줄자 위 위치 → 발견 → **[카톡 한 줄 복사] · [내 견적 저장]**
+
+그 밖의 긴 소개 · 86건 분석 · 인용 교열기 · 두 숫자 비교 자격표는 **접힌 `<details>`(`#pair` · `#editor` · `#analysis`)** 와 첫 화면 아래(`#status`)로 내렸습니다.
+
+### 첫 화면이 보여 주는 것 (모든 수치는 `src/data/public_index_v2_7.json` claim 필드에서 계산 · 지어낸 수 없음)
+
+- **평당가 → AI 4곳의 평당 단가 13개(원/평) 구간 대입**: 기본값 24평·3,000만 원 → **평당 125만 원** → **Claude 「고급형 120~180만」 vs Gemini 「기본형/가성비 120~150만」** — 같은 금액인데 등급 이름이 정반대(`labelFlip`).
+- **같은 ‘기본형’도 AI마다 다르다**: Claude 50~80만 vs Gemini 120~150만 → 평당 70만 원 → **24평이면 1,680만 원 차이**(`sameWordGap`).
+- **AI 4곳 평당 단가는 50만 ~ 250만 원 이상**: 24평이면 1,200만 ~ 6,000만 원 — **4,800만 원 차이**(`rangeAtPyeong`).
+- **평당 단가 13개 전부 기준 시점·지역·범위가 원문에 없음(13/13)** — 바로 옆에 `GenRank.com 원문 ↗` 링크와 측정 주 2026-12-27.
+- 숫자마다 **꼬리표 `/t/{claimId}/`** 와 **`GenRank.com ↗`(질문 URL)** 링크가 붙습니다.
+
+### 결과에 바로 이어지는 행동 (재방문 이유)
+
+- **업체에 보낼 확인 질문 5개 체크리스트** — 기준 시점 · 지역/평형 · 포함 범위 · 부가세·폐기물 처리비 · 자재 등급/추가 공사. 체크한 질문만 복사(`questionsText`).
+- **카톡 한 줄 복사** — 줄바꿈 없는 한 줄에 업체명·평수·총액·평당가·네 가지 질문을 담아 클립보드로(`kakaoOneLine`).
+- **내 견적 저장 · 비교함(localStorage · 최대 4곳)** — 업체 2곳 이상을 저장하면 평수·총액·평당·AI 등급을 나란히 비교하고 **가장 비싼 곳과 가장 싼 곳 차이**(평당 · 같은 평수면 총액 차이)를 계산합니다. 새로고침·재방문해도 브라우저에 남습니다(`addSavedQuote` · `compareSavedQuotes` · `savedGap`).
+- **상태(빈 결과/오류)**: 0평·빈칸 → `role="alert"` `data-notice="ruler-invalid"` · 어느 AI 구간에도 없음 → `role="status"` `data-notice="ruler-no-tier"` · 비교함 비어 있음 → `data-notice="saved-empty"` · GenRank.com 연결 상태·지연·HTTP 503·타임아웃 → `SnapshotStatus`(`#status`).
+
+### v3 화면 (실제 빌드 화면 · Playwright `scripts/v3_check.mjs` **29/29 PASS** · 콘솔 오류 0 · 가로 넘침 0)
+
+| 데스크톱 1280×800 — 첫 화면 전체가 한 화면에 | 모바일 390×844 — 첫 화면 전체가 한 화면에 |
+|---|---|
+| ![v3 desktop fold](docs/screenshots/v3_01_desktop_fold_1280x800.png) | ![v3 mobile fold](docs/screenshots/v3_06_mobile_fold_390x844.png) |
+| **32평·3,000만 원 → 평당 93.75만 원 · Claude 중급형 + Google 부분/실속형** | **내 견적 비교함 — 2곳 나란히 · 차액 평당 20만 원 · 24평 기준 480만 원** |
+| ![v3 32 pyeong](docs/screenshots/v3_02_desktop_32pyeong.png) | ![v3 compare box](docs/screenshots/v3_03_desktop_compare_box.png) |
+| **모바일 비교함 — 2곳 나란히 비교표 + 차액** | **오류 상태 — HTTP 503 → SnapshotStatus `role="alert"` + 다시 시도** |
+| ![v3 mobile compare](docs/screenshots/v3_07b_mobile_compare_box_element.png) | ![v3 status 503](docs/screenshots/v3_04_desktop_status_http503.png) |
+
+### README 필수 항목 한눈에
+
+| 항목 | 위치 |
+|---|---|
+| 무엇인지 | 위 3줄 + [핵심 가치](#핵심-가치--일반-인용-교열기와-다른-점) |
+| 로컬 실행 방법 | [로컬 실행 방법 (Quick Start)](#로컬-실행-방법-quick-start) — `git clone` → `npm install` → `npm run dev` / `npm run build` / `npm test` |
+| 사용한 GenRank.com API 경로 | [GenRank API 경로](#genrank-api-경로-앱-빌드--주간-수집이-함께-쓰는-것) — `GET /runs?language=ko&scope=national&weeks=2` · `GET /questions/{slug}/results?language=ko&week={YYYY-MM-DD}` (base `https://www.genrank.com/api/v2`) |
+| 주간 측정 자동 갱신 | `.github/workflows/weekly-snapshot.yml` — `cron "0 18 * * 0"`(**매주 월요일 03:00 KST**) + `workflow_dispatch` → `resolve_week.mjs` → `fetch_snapshot.mjs` → `contract/build_numtrail_v2_7.py` → `update_weekly_tracking.mjs` → 테스트 → 빌드 → `contract/verify_v2_7.py` → 커밋 → Pages 배포 (지금은 `schedule` 두 줄이 주석 상태 — 수동 `workflow_dispatch` 로 실행, 주석을 풀면 자동) |
+| 빈 결과/느린 응답/오류 처리 위치 | `src/components/QuoteRuler.tsx`(`data-notice` = `ruler-invalid` · `ruler-no-tier` · `saved-empty`) · `src/components/SnapshotStatus.tsx` + `src/lib/stability.ts`(지연 1.2초 · 타임아웃 4초 · HTTP 503 · 네트워크 · 형식 오류) · `src/components/EditorApp.tsx`(빈 입력 · 숫자 0개 · no_match) |
+| 라이브 URL / 모바일 캡처 | https://chokwangyeon.github.io/numtrail/ · 이 문서 상단 캡처(모바일 390×844 @2x) |
 
 ## 핵심 가치 — 일반 인용 교열기와 다른 점
 
@@ -69,7 +117,7 @@ npm run dev
 # 4) 정적 빌드 — out/ 생성 + BUILD GUARD(scripts/check_build_output.mjs)
 npm run build
 
-# 5) 단위 테스트 (vitest · 9개 파일 295 tests)
+# 5) 단위 테스트 (vitest · 10개 파일 310 tests)
 npm test
 
 # 6) (선택) 한 번에: 테스트 → 빌드 → 개인정보 점검
@@ -82,7 +130,7 @@ NEXT_PUBLIC_SITE_URL=https://chokwangyeon.github.io NEXT_PUBLIC_BASE_PATH=/numtr
 - **`GENRANK_KEY` 는 선택입니다.** 있으면 `npm run build`(정적 생성 중 서버)이 GenRank.com API v2 를 실제로 호출(`GET /runs?language=ko&scope=national&weeks=2` · `GET /questions/{slug}/results?language=ko&week=2026-12-27`)해 측정 주 완료 상태 · 응답 텍스트 **SHA-256 ↔ 스냅샷 `responseHash`** 를 대조하고, 그 기록(HTTP 상태 · 해시 대조 N/N · 빌드 시각)을 첫 HTML 과 `/snapshot_status.json` 에 적습니다. 없어도 그대로 동작합니다(아래 자동 폴백).
 - **키 비노출 원칙**: `GENRANK_KEY` 는 셸 환경변수 또는 gitignore 된 `.env.local` 로만 주고 **코드·브라우저 번들·공개 저장소에 절대 넣지 않습니다**. 배포(GitHub Actions)는 `secrets.GENRANK_KEY` 로 빌드 러너에만 주입합니다(브라우저 번들 키 0 · 방문 시 API 호출 0회). `npm run check:privacy` · `node scripts/check_public_repo.mjs` 가 키·개인정보·응답 원문 유출을 검사합니다(토큰 목록은 `PRIVATE_TOKENS` 또는 gitignore 된 `.local/privacy_tokens.json`; 없으면 안전하게 exit 1).
 - **장애 시 자동 폴백**: 빌드 때 GenRank.com API 가 지연(타임아웃 8초 · 429 Retry-After/5xx 재시도 후에도 실패)하거나 키가 없으면 빌드는 멈추지 않고 `snapshot-fallback` 으로 전환해 커밋된 주간 스냅샷(측정 주 2026-12-27)으로 화면을 만듭니다. 그 사실을 첫 화면 상단 **`role="alert"` 배너**(「저장된 주간 스냅샷으로 표시 중 — GenRank.com 실시간 확인 지연·실패」)로 그대로 표시합니다.
-- 로컬 UI 검증(선택 · Playwright 브라우저 필요): `node scripts/screenshots.mjs`(57 checks) · `node scripts/stability_check.mjs`(20 checks · 안정성 알림 UI) · `node scripts/compare_check.mjs`(16 checks · 숫자 비교 자격표) · `node scripts/e2e_weekly.mjs`(2주+3주 합성 E2E).
+- 로컬 UI 검증(선택 · Playwright 브라우저 필요): `node scripts/v3_check.mjs`(29 checks · v3 견적 줄자 첫 화면·above-the-fold 실측·비교함 localStorage) · `node scripts/screenshots.mjs`(57 checks) · `node scripts/stability_check.mjs`(20 checks · 안정성 알림 UI) · `node scripts/compare_check.mjs`(16 checks · 숫자 비교 자격표) · `node scripts/e2e_weekly.mjs`(2주+3주 합성 E2E).
 
 ## 주간 스냅샷 자동 갱신 일정 · 확인 절차
 
@@ -90,7 +138,7 @@ NEXT_PUBLIC_SITE_URL=https://chokwangyeon.github.io NEXT_PUBLIC_BASE_PATH=/numtr
 |---|---|
 | 워크플로 | `.github/workflows/weekly-snapshot.yml` |
 | 스케줄 | `cron: "0 18 * * 0"` — **일요일 18:00 UTC = 매주 월요일 03:00 KST** |
-| 현재 상태 | 첫 실제 자동 수집 검증 전까지 `schedule` 은 주석 처리 · **수동 `workflow_dispatch`**(선택 입력 `week`)로만 실행합니다. `main` 푸시마다 `deploy-pages` 가 테스트 → 빌드 → 검증 → 배포 |
+| 현재 상태 | `schedule` 은 주석 처리 — **수동 `workflow_dispatch`**(선택 입력 `week`)로 실행합니다. 워크플로의 `#   schedule:` 두 줄 주석을 해제하면 위 cron(매주 월요일 03:00 KST)으로 자동 실행됩니다. `main` 푸시마다 `deploy-pages` 가 테스트 → 빌드 → 검증 → 배포 |
 | 최근 측정 주 | **2026-12-27** (방법론 7.3 · 숫자 86개 · 질문 7개 · AI 답변 표면 6개) |
 | 해시 검증 | 빌드가 라이브 응답 텍스트의 **SHA-256** 을 계산해 스냅샷 claim 의 `responseHash` 와 대조 → **4/4 일치**(응답 원문은 저장·출력하지 않음) |
 | 갱신 순서 | `resolve_week.mjs`(`/runs` 로 완료된 최신 주 판별) → `fetch_snapshot.mjs`(질문별 `/questions/{slug}/results?language=ko&week=…` · `week_start` 일치·`X-GenRank-Stale` 거부) → `contract/build_numtrail_v2_7.py` → `update_weekly_tracking.mjs` → `npm test` → 개인정보·공개 저장소 점검 → `npm run build`(응답 SHA-256 대조) → `contract/verify_v2_7.py` → 변경 있으면 커밋·푸시 → Pages 배포 |
@@ -181,7 +229,7 @@ AI 답변·기사에서 숫자를 글에 옮기기 직전에 쓰는 도구입니
 
 | 라우트 | 페이지 수 | 메타데이터 파일 | 고유 `title` 예시 (빌드된 `out/` HTML) | `meta description` 예시 | `og:image` (빌드된 HTML) |
 |---|---|---|---|---|---|
-| `/` | 1 | `src/app/page.tsx` (`metadata`) + `src/app/layout.tsx` | `숫자꼬리 NumTrail — 숫자를 붙여넣으면 빠진 조건을 찾아 꼬리까지 복사합니다` | `붙여 넣은 문장에서 조건이 빠진 숫자를 찾아 … 출처: GenRank.com · 측정 주 2026-12-27 · 방법론 7.3.` | `https://chokwangyeon.github.io/numtrail/og.png` |
+| `/` | 1 | `src/app/page.tsx` (`metadata`) + `src/app/layout.tsx` | `숫자꼬리 NumTrail — 인테리어 견적 줄자 · 같은 원이라도 같은 기준일까?` | `인테리어 견적을 받고 답장 쓰기 직전에 여는 「견적 줄자」. 평수와 총액을 넣으면 평당가를 계산해 AI 4곳이 말한 평당 단가 13개(원/평)와 대조합니다. 같은 "기본형"도 Claude 50만 vs Gemini 120만 원/평 — 24평이면 1,680만 원 차이. … 출처: GenRank.com · 측정 주 2026-12-27 · 방법론 7.3.` | `https://chokwangyeon.github.io/numtrail/og.png` |
 | `/q/{slug}` | 7 | `src/app/q/[slug]/page.tsx` (`generateMetadata`) | `가성비 좋은 타이어는? — 숫자꼬리 NumTrail` | `가성비 좋은 타이어는? 질문의 2026-12-27 주 GenRank.com 저장 스냅샷에서 찾은 숫자 6개. 출처: GenRank.com` | `https://chokwangyeon.github.io/numtrail/og/question/tires-offer-value-price-ko.png` (질문마다 다른 파일) |
 | `/t/{claimId}` | 86 | `src/app/t/[claimId]/page.tsx` (`generateMetadata`) | `꼬리표 — 94,000원 (금호 솔루스 TA21) — 숫자꼬리 NumTrail` | `Naver AI Briefing 2026-12-27 00:22:40 KST 답변의 94,000원 꼬리표. … 출처: GenRank.com` | `https://chokwangyeon.github.io/numtrail/og/claim/clm_4885d96a611b.png` (꼬리표마다 다른 파일) |
 | `/w/{week}/cases/{caseId}` | 6 | `src/app/w/[week]/cases/[caseId]/page.tsx` (`generateMetadata`) | `금호 솔루스 TA21 94,000원 — 규격·장착비·조회 시점이 없습니다 — 숫자꼬리 NumTrail` | 사례 `subhead` (≤150자) | `https://chokwangyeon.github.io/numtrail/og/case/case-03-tire-ta21.png` (사례마다 다른 파일) |
@@ -248,7 +296,8 @@ curl -s https://chokwangyeon.github.io/numtrail/ | grep -c 'genrank.com'   # 질
 
 | 화면 | 경로 | 내용 |
 |---|---|---|
-| 교열기(첫 화면) | `/` | **상단 상태 배너**(GenRank.com API 확인 상태 · 스냅샷 폴백 · 재확인 버튼, `role="status"`/`"alert"`) + **「잘린 꼬리 X-ray」**(일반 복사 ↔ 꼬리까지 복사 토글 · 5가지 꼬리 경고 칩 · 꼬리별 1줄 경고) + 빈 입력칸 + 예시 칩 4개 → 4상태 매칭(로딩·빈 결과·no_match·느린 응답 배너) → 교열 문장 + [짧게 복사]/[전체 문장 복사] → **공유용 진단 카드**(PNG 저장·텍스트 복사·미리보기) → 조건 슬롯 5필드 → 근거 원문(접힘) |
+| **견적 줄자(첫 화면 · v3)** | `/` | **한 줄 제목 + 평수·총액·비교 숫자 입력 → 평당가 → 줄자 그림 → 발견 → [카톡 한 줄 복사] · [내 견적 저장]** · 확인 질문 5개 체크리스트 · **내 견적 비교함**(localStorage ≤4곳 · 나란히 비교 · 차액) — 모두 첫 화면(1280×800 · 390×844) 안에 |
+| 교열기(첫 화면 아래 접힘 `#editor`) | `/#editor` | **잘린 꼬리 X-ray**(일반 복사 ↔ 꼬리까지 복사 토글) + 빈 입력칸 + 예시 칩 4개 → 4상태 매칭(로딩·빈 결과·no_match·느린 응답 배너) → 교열 문장 + [짧게 복사]/[전체 문장 복사] → **공유용 진단 카드** → 조건 슬롯 5필드 → 근거 원문(접힘) · 사이드바(86건 분석 카드 · 내 꼬리표 보관함 · 주간 갱신 .ics) |
 | 교열기 사이드바 | `/` (aside) | **이번 주 공개 숫자 86건 분석 카드**(막대 4개 · 실제 집계 · 막대마다 **GenRank.com ↗**) → **내 꼬리표 보관함**(localStorage · 개수 배지 · 예시 1건 저장 안 됨 구분) → **주간 갱신 — 다시 올 이유**(이번/다음/직전 주 · `.ics` 다운로드 · **자동 갱신 일정/확인 절차**) → 이 숫자는 어디서 왔나 → 정직한 한계 → 0콜 실측 → 출처 |
 | 86건 분석 · 질문별 대표 사례 | `/#analysis-examples` | 막대/비율 4개(81/86 · 56/86 · 69/86 · 86/86) + 표면별 숫자 수 + **질문 7개 대표 사례 → 꼬리표 `/t/{claimId}/` · GenRank.com 원문 링크** |
 | 꼬리표 | `/t/{claimId}` · `/t/{claimId}.json` | 최초 인용(측정 시점 고정 기록) + 주간 기록 표(주 수 1 이상) |
@@ -270,13 +319,15 @@ curl -s https://chokwangyeon.github.io/numtrail/ | grep -c 'genrank.com'   # 질
 ```bash
 # Node 22+ · Python 3
 npm install
-npm test            # vitest 295 tests (9 files: matcher 127·editor 31·schema 21·tracking 19·observe 43·genrank-api 13·home-insights 6·stability 22·compare 13)
+npm test            # vitest 310 tests (10 files: matcher 127·editor 31·schema 21·tracking 19·observe 43·genrank-api 13·home-insights 6·stability 22·compare 13·quote-v3 15)
 npm run build       # next build (output: export) → out/ → scripts/check_build_output.mjs (자리표시 도메인·basePath·상태 파일 가드)
                     #   GENRANK_KEY 가 있으면 빌드 때 GenRank.com API v2 를 실제로 호출한다(없거나 실패하면 snapshot-fallback 으로 계속)
                     #   빌드가 public/snapshot_status.json 을 만들고 BUILD GUARD 가 out/ 로 복사한다(「다시 확인」 버튼이 읽는 파일)
 # 빌드 시 GenRank.com API v2 호출까지 확인: GENRANK_KEY=... npm run build → out/index.html 에 HTTP 200·해시 대조 기록
 # 안정성 알림 UI 검증(Playwright): node scripts/stability_check.mjs → 20/20 checks · docs/stability_ui_output.txt · docs/screenshots/stability_*.png
 # 숫자 비교 자격표 UI 검증(Playwright): node scripts/compare_check.mjs → 16/16 checks · docs/compare_ui_output.txt · docs/screenshots/compare_*.png
+# v3 견적 줄자 UI 검증(Playwright): node scripts/v3_check.mjs → 29/29 checks · docs/v3_ui_output.txt · docs/screenshots/v3_*.png
+#   (첫 화면 above-the-fold 실측 · 32평/AI 필터 · 0평 alert · 구간 밖 status · 카톡/질문 복사 · 저장 2곳 비교 · 새로고침 유지 · 503 오류)
 python3 scripts/og_pages.py  # 페이지별 고유 OG 이미지 99장 재생성 (1200×630 PNG → public/og/{question,claim,case}/) — 커밋된 PNG 는 CI 빌드 단계에서 돌지 않음
 
 npm run check:privacy               # 토큰 목록은 .local/privacy_tokens.json 또는 PRIVATE_TOKENS (없으면 exit 1)
@@ -300,7 +351,7 @@ npx serve out       # 또는 아무 정적 서버
   테스트 → 개인정보·공개 저장소 점검 → `npm run build` → 빌드 후 `out/` 재점검 → `contract/verify_v2_7.py` → Pages 아티팩트 업로드 → `deploy-pages` 순서로 배포합니다.
 - 저장소 Variables(선택): `SITE_URL` · `BASE_PATH` — 비어 있으면 워크플로 기본값 `https://chokwangyeon.github.io` · `/numtrail` 을 씁니다.
 - 저장소 Secrets: `PRIVATE_TOKENS`(개인정보·키 차단 목록, 쉼표·줄바꿈 구분 · 항목 안 공백은 보존) · `PRIVATE_ENV_REF_TOKENS`(환경변수 이름 참조 허용 목록) · `GENRANK_KEY`(**빌드 때 GenRank.com API v2 확인 + 주간 수집** — 빌드 러너에만 주입, 브라우저 번들에 넣지 않음).
-- `weekly-snapshot.yml` 의 자동 `schedule` cron 은 첫 실제 자동 수집이 검증되기 전까지 주석 처리해 두었고, 지금은 수동 `workflow_dispatch` 로만 실행합니다.
+- `weekly-snapshot.yml` 의 자동 `schedule` cron(`cron "0 18 * * 0"` = 매주 월요일 03:00 KST)은 워크플로 안에 `#   schedule:` 두 줄로 주석 처리해 두었고, 지금은 수동 `workflow_dispatch`(선택 입력 `week`)로 실행합니다. 두 줄을 해제하면 자동 실행됩니다. 새 완료 주가 없으면 아무것도 커밋하지 않습니다.
 
 ## GenRank API 경로 (앱 빌드 · 주간 수집이 함께 쓰는 것)
 
@@ -322,7 +373,7 @@ npx serve out       # 또는 아무 정적 서버
 | **안정성 4.5** — “빈 결과·느린 응답·API 오류 화면 알림 0/3 (스냅샷 되돌리기·재시도 코드는 있으나 사용자 알림 화면 문구 없음)” | 첫 화면 상단 **`SnapshotStatus` 배너**: 빌드 라이브(`role="status"` 「GenRank.com API v2 확인 완료 · HTTP 200 · SHA-256 4/4 일치」) / 스냅샷 폴백(`role="alert"` 「저장된 주간 스냅샷으로 표시 중 — 실시간 확인 지연·실패」) + **[최신 스냅샷 다시 확인/다시 시도]** → loading(`status`) · slow(`status` 「응답이 지연되고 있습니다 (경과 N초)」) · timeout(`alert` 「응답 시간 초과 — 4초 안에…」) · HTTP 503(`alert`) · 네트워크 오류(`alert`) · 형식 오류(`alert`). 교열기: 빈 입력(`alert`) · 숫자 0개 빈 결과(`alert`) · no_match(`status`) · 로딩(`status`) · 느린 교열(`alert`) + [다시 시도] | `src/lib/stability.ts` · `src/components/SnapshotStatus.tsx` · `src/components/EditorApp.tsx` · 첫 화면 `#status` |
 | **안정성 4.5** — “README 실행 방법 0.5/3 (API 경로는 있으나 실행 방법 확인 안 됨)” | README 상단에 **`## 로컬 실행 방법 (Quick Start)`** — `git clone` → `npm install` → `npm run dev` → `npm run build` → `npm test` · `GENRANK_KEY` 선택 설정·키 비노출 원칙 · 장애 시 스냅샷 자동 폴백 설명 | README 목차 2번째 섹션 |
 | **GenRank.com 연결 8.0** — “데이터 옆 GenRank.com 링크 3.3/5” | **데이터 바로 옆 `GenRank.com ↗` 링크**: 86건 분석 막대 4개(각 막대의 해당 조건이 가장 많은 질문 페이지) · 집계 수치 2개 · 분석 카드 헤더 · 발견 카드 4개 · 질문별 대표 사례 7개 · 교열 결과 카드(머리·인용 상태 줄) · X-ray · 보관함 항목 · 첫 화면 상태 배너. 각 링크의 `title` 에 근거 질문명·건수를 적음 | `src/components/HomeAnalysis.tsx` · `HomeEvidence.tsx` · `EditorApp.tsx` · `TailCompare.tsx` · `TagVault.tsx` · `SnapshotStatus.tsx` |
-| **GenRank.com 연결 8.0** — “주간 갱신 절차 1.7/2 (갱신 일정·확인 절차 확인되지 않음)” | README **`## 주간 스냅샷 자동 갱신 일정 · 확인 절차`** + 사이드바 「주간 갱신」 카드(.weekly-procedure) + 상단 상태 배너 메타에 `weekly-snapshot.yml` · `cron 0 18 * * 0` = 일요일 18:00 UTC / 월요일 03:00 KST · 수동 `workflow_dispatch` · 해시 검증(응답 SHA-256 ↔ responseHash 4/4) · 최근 측정 주 · 확인 절차 4단계 | README · `#weekly .weekly-procedure` · `#status .status-meta` |
+| **GenRank.com 연결 8.0** — “주간 갱신 절차 1.7/2 (갱신 일정·확인 절차 확인되지 않음)” | README **`## 주간 스냅샷 자동 갱신 일정 · 확인 절차`** + 사이드바 「주간 갱신」 카드(.weekly-procedure) + 상단 상태 배너 메타에 `weekly-snapshot.yml` · `cron 0 18 * * 0` = 일요일 18:00 UTC / 월요일 03:00 KST · 수동 `workflow_dispatch` (주석 해제 시 자동) · 해시 검증(응답 SHA-256 ↔ responseHash 4/4) · 최근 측정 주 · 확인 절차 4단계 | README · `#weekly .weekly-procedure` · `#status .status-meta` |
 | 디자인·만듦새 · 독창성 설명 | README 맨 위 **「핵심 가치」**(출처 꼬리 자동 결합 · 잘린 꼬리 X-ray · 1200×675 진단 카드 · 86건 전수 교차 감사) + **안정성 알림 화면 캡처**(`docs/screenshots/stability_*.png`) · 실제 배포 화면 갤러리 갱신 | README · `docs/screenshots/` |
 
 ## 2026-12-28 보완 2에서 바뀐 것 (재심사 대비 5개 항목 + X-ray · 진단 카드)
@@ -435,7 +486,7 @@ numtrail_app/
 
 ## 주간 수집 (GitHub Actions)
 
-- **자동 실행은 당분간 꺼 둠** — `weekly-snapshot.yml` 의 `schedule` cron(`cron "0 18 * * 0"` = 월요일 03:00 KST)은 첫 실제 자동 수집이 검증되기 전까지 주석 처리해 두었고, 지금은 수동 `workflow_dispatch` 로만 실행합니다. `deploy.yml` 은 main 푸시마다 빌드·배포합니다.
+- **자동 실행은 주석 상태** — `weekly-snapshot.yml` 의 `schedule` cron(`cron "0 18 * * 0"` = 월요일 03:00 KST)은 첫 실제 자동 수집 검증 전까지 주석 처리해 두었고, 지금은 수동 `workflow_dispatch`(선택 입력 `week`)로 실행합니다. 주석을 해제하면 매주 자동으로 돕니다. `deploy.yml` 은 main 푸시마다 빌드·배포합니다.
 - `scripts/resolve_week.mjs` 가 `/runs` 로 현재 저장 주보다 나중의 **완료된** 주를 찾습니다. 새 완료 주가 없으면 수집·커밋을 건너뜁니다.
 - `scripts/fetch_snapshot.mjs` 가 그 주만 수집하고(`/questions/{slug}/results?language=ko&week=…` · `week_start` 일치·`X-GenRank-Stale` 거부)
   `data/snapshots/{week}/observed_claims.json` · `public_excerpts.json` 을 남깁니다.

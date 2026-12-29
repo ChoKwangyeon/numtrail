@@ -1,0 +1,167 @@
+{
+  "base": "http://127.0.0.1:36249",
+  "checks": [
+    {
+      "name": "첫 HTML(서버 렌더): 한 줄 제목 · 평당 125만 원 · Claude 고급형 / Gemini 기본형·가성비 · 1,680만 원 · 13/13 · GenRank.com · 측정 주",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "첫 HTML 에 <h1> 은 견적 줄자 제목 1개뿐 (교열기 제목은 h2 로 내림)",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "PC 1280×800 첫 화면(above the fold): 제목·평수·총액·비교 숫자·평당가·줄자·발견·카톡 복사·내 견적 저장 모두 bottom ≤ 800",
+      "pass": true,
+      "detail": "title 150 · pyeong 231 · total 231 · ai 231 · read 326 · ruler 465 · finding 503 · kakao 623 · save 623"
+    },
+    {
+      "name": "기본값 24평·3,000만 원 → 평당 125만 원 (1,250,000원/평) · 같은 금액 다른 등급 이름 · 같은 '기본형' 1,680만 원 차이 · 4,800만 원 차이",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "줄자 적중 2곳: Claude 고급형 · Gemini 기본형/가성비 (나머지 2곳은 가장 가까운 구간)",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "데이터 옆 GenRank.com ↗ 원문 링크(질문 URL) + 꼬리표(/t/…) 링크 · 측정 주 표기",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "줄자 검은 칸 라벨: 고급형 · 기본형/가성비",
+      "pass": true,
+      "detail": "고급형 / 기본형/가성비"
+    },
+    {
+      "name": "32평·3,000만 원 → 평당 93.75만 원 · Claude 중급형 + Google 부분/실속형 적중",
+      "pass": true,
+      "detail": "Claude 중급형 80~120만 원 꼬리표 GenRank.com ↗ | Google 부분/실속형 80만 ~ 120만 원 꼬리표 GenRank.com ↗"
+    },
+    {
+      "name": "비교 숫자 = Claude 만 고르면 적중 1곳(Claude 중급형)만 표시",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "0평 입력 → role=alert (data-notice=ruler-invalid) 안내",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "어느 AI 구간에도 없는 평당가(24평 500만 원 → 20.8만 원) → role=status (data-notice=ruler-no-tier) + 근접 구간 안내",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "「카톡 한 줄 복사」 → 클립보드에 줄바꿈 없는 한 줄(업체명·24평·3,000만 원·평당 125만 원·네 가지 질문) + role=status 확인 문구",
+      "pass": true,
+      "detail": "안녕하세요, A업체 24평 3,000만 원(평당 125만 원) 견적 받았는데 확인 부탁드려요. ① 몇 월 기준인지(자재·인건비…"
+    },
+    {
+      "name": "확인 질문 2개 체크 → 「체크한 질문 복사 (2)」 → 클립보드 2줄(몇 월 기준 · 부가세)",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "내 견적 저장 1건 → 비교함 1곳 저장 · localStorage 저장",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "2곳 저장 → 나란히 비교표(평수·총액·평당·AI 등급) + 차액 「평당 20만 원 · 24평 기준 480만 원」",
+      "pass": true,
+      "detail": "가장 비싼 곳과 가장 싼 곳 차이: 평당 20만 원 · 24평 기준 480만 원"
+    },
+    {
+      "name": "새로고침 뒤에도 비교함 2곳 유지(localStorage · 재방문해도 남음)",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "「불러오기」 → 그 견적(24평·3,000만 원)을 입력칸으로 다시 읽어 평당 125만 원",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "「삭제」 → 1곳 남고 「한 곳 더 저장하면 차액을 계산해 드립니다」",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "「전체 지우기」 → 빈 비교함 안내(data-notice=saved-empty) + localStorage 비움",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "보조 도구 3개는 접힌 details(#pair · #editor · #analysis) — 첫 화면을 차지하지 않음",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "두 숫자 비교 자격표 펼침 → 판정(data-verdict=different_basis) + 확인 질문 복사 버튼",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "「꼬리까지 복사」 교열기 펼침 → 문장 입력칸(#draft)와 교열하기 버튼",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "86건 전수 분석 펼침 → 대표 사례 섹션",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "상태 배너(#status, 첫 화면 아래) role=status/alert · GenRank.com API v2 확인 문구 · GenRank.com ↗ 링크",
+      "pass": true,
+      "detail": "role=alert"
+    },
+    {
+      "name": "SnapshotStatus 오류 상태 — HTTP 503 이면 role=alert 「스냅샷 상태 확인 실패 (HTTP 503)」 + 다시 시도 버튼",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "SnapshotStatus 다시 시도 → 정상 응답이면 role=status 「최신 확인 완료」로 복귀",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "모바일 390×844 첫 화면(above the fold): 제목·평수·총액·평당가·줄자·발견·카톡 복사·내 견적 저장 모두 bottom ≤ 844",
+      "pass": true,
+      "detail": "title 100 · pyeong 174 · total 174 · read 310 · ruler 551 · finding 611 · kakao 783 · save 783"
+    },
+    {
+      "name": "모바일 390 가로 넘침 0",
+      "pass": true,
+      "detail": "scrollWidth=390"
+    },
+    {
+      "name": "모바일에서도 2곳 저장 → 비교표·차액(평당 20만 원 · 480만 원) · 가로 넘침 0",
+      "pass": true,
+      "detail": "scrollWidth=390"
+    }
+  ],
+  "screenshots": [
+    "docs/screenshots/v3_01_desktop_fold_1280x800.png",
+    "docs/screenshots/v3_02_desktop_32pyeong.png",
+    "docs/screenshots/v3_03_desktop_compare_box.png",
+    "docs/screenshots/v3_03b_desktop_compare_box_element.png",
+    "docs/screenshots/v3_04_desktop_status_http503.png",
+    "docs/screenshots/v3_05_desktop_evidence.png",
+    "docs/screenshots/v3_06_mobile_fold_390x844.png",
+    "docs/screenshots/v3_07_mobile_compare_box.png",
+    "docs/screenshots/v3_07b_mobile_compare_box_element.png",
+    "docs/screenshots/v3_08_mobile_questions.png",
+    "docs/screenshots/v3_09_mobile_full.png"
+  ],
+  "consoleErrors": [],
+  "badResponses": [],
+  "passed": 29,
+  "total": 29
+}

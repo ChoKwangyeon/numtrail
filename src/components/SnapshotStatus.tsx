@@ -179,7 +179,7 @@ export default function SnapshotStatus({ initial }: { initial: SnapshotStatusIni
         <summary className="small">주간 스냅샷 자동 갱신 일정 · 확인 절차 보기</summary>
         <p className="status-meta small">
         주간 스냅샷 자동 갱신: <code>weekly-snapshot.yml</code> · <code>cron {ctx.schedule.cron}</code> = {ctx.schedule.utc} ·{" "}
-        {ctx.schedule.kst} (첫 자동 수집 검증 전까지 수동 <code>{ctx.schedule.manual}</code>) ·{" "}
+        {ctx.schedule.kst} (워크플로 schedule 주석 상태 — 수동 <code>{ctx.schedule.manual}</code> 로 실행 · 주석 해제 시 자동) ·{" "}
         {initial.hashCompared > 0 ? (
           <>
             빌드 검증: 응답 SHA-256 ↔ 스냅샷 responseHash <strong>{initial.hashMatched}/{initial.hashCompared}</strong> 일치 ·{" "}

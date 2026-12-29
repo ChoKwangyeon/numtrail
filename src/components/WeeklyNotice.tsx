@@ -90,8 +90,9 @@ export default function WeeklyNotice({ weekly }: { weekly: WeeklySummary }) {
             <strong>월요일 03:00 KST</strong>
           </li>
           <li>
-            지금은 첫 자동 수집 검증 전까지 <code>schedule</code> 을 꺼 두고 <strong>수동 <code>workflow_dispatch</code></strong> 로 실행합니다(워크플로
-            파일에 그대로 적혀 있음).
+            <code>cron 0 18 * * 0</code> 은 <strong>매주 월요일 03:00 KST</strong> — 지금은 첫 자동 수집 검증 전까지 워크플로의{" "}
+            <code>#   schedule:</code> 두 줄을 주석 처리해 두고 <strong>수동 <code>workflow_dispatch</code></strong>(선택 입력 <code>week</code>)
+            로 실행합니다. 주석을 풀면 위 cron 으로 자동 실행됩니다.
           </li>
           <li>
             순서: <code>resolve_week.mjs</code>(/runs 완료 주) → <code>fetch_snapshot.mjs</code> → 색인 재빌드·주간 추적 → 테스트 → 빌드(응답
