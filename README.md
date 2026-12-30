@@ -31,7 +31,15 @@
 - **내 견적 저장 · 비교함(localStorage · 최대 4곳)** — 업체 2곳 이상을 저장하면 평수·총액·평당·AI 등급을 나란히 비교하고 **가장 비싼 곳과 가장 싼 곳 차이**(평당 · 같은 평수면 총액 차이)를 계산합니다. 새로고침·재방문해도 브라우저에 남습니다(`addSavedQuote` · `compareSavedQuotes` · `savedGap`).
 - **상태(빈 결과/오류)**: 0평·빈칸 → `role="alert"` `data-notice="ruler-invalid"` · 어느 AI 구간에도 없음 → `role="status"` `data-notice="ruler-no-tier"` · 비교함 비어 있음 → `data-notice="saved-empty"` · GenRank.com 연결 상태·지연·HTTP 503·타임아웃 → `SnapshotStatus`(`#status`).
 
-### v3 화면 (실제 빌드 화면 · Playwright `scripts/v3_check.mjs` **29/29 PASS** · 콘솔 오류 0 · 가로 넘침 0)
+### v3 화면 — 실제 배포본 (https://chokwangyeon.github.io/numtrail/ · 2026-12-30 라이브 검증 **11/11 PASS** · `docs/live_verify_v3_output.txt`)
+
+| 라이브 1280×800 첫 화면 — 제목·입력·평당가·줄자·발견·[카톡 한 줄 복사]·[내 견적 저장] 전부 above the fold | 라이브 모바일 390×844 첫 화면 — 전부 above the fold (가로 넘침 0) |
+|---|---|
+| ![live desktop fold](docs/screenshots/v3_live_desktop_fold_1280x800.png) | ![live mobile fold](docs/screenshots/v3_live_mobile_fold_390x844.png) |
+| **라이브 — 내 견적 비교함 2곳 나란히 · 차액 평당 20만 원 · 24평 기준 480만 원** | **라이브 — 첫 화면 아래: 상태 배너(role=status · HTTP 200 · SHA-256 4/4) + 접힌 보조 도구 3개** |
+| ![live compare box](docs/screenshots/v3_live_desktop_compare_box.png) | ![live below fold](docs/screenshots/v3_live_desktop_below_fold.png) |
+
+로컬 정적 빌드 검증 화면 (Playwright `scripts/v3_check.mjs` **29/29 PASS** · 콘솔 오류 0 · 가로 넘침 0):
 
 | 데스크톱 1280×800 — 첫 화면 전체가 한 화면에 | 모바일 390×844 — 첫 화면 전체가 한 화면에 |
 |---|---|
@@ -173,6 +181,8 @@ NEXT_PUBLIC_SITE_URL=https://chokwangyeon.github.io NEXT_PUBLIC_BASE_PATH=/numtr
 - **검증**: `tests/stability.test.ts` 22건(모든 상태의 role·문구·다시 시도·매니페스트 검증) + `node scripts/stability_check.mjs` **20/20 PASS** — Playwright 로 503 · 지연(1.2초) · 타임아웃(4초) · 네트워크 실패 · 빈 입력 · 숫자 0개 · no_match · 로딩을 실제로 재현하고 화면을 캡처합니다(`docs/screenshots/stability_*.png` · `docs/stability_ui_output.txt`).
 
 ## 실제 배포 화면 (2026-12-29 · https://chokwangyeon.github.io/numtrail/)
+
+> 아래 갤러리는 2026-12-29 v2.9 시점의 배포 화면입니다. **2026-12-30 v3 대개편 화면은 문서 맨 위 「v3 화면 — 실제 배포본」**을 보세요.
 
 > 배포된 사이트를 헤드리스 Chrome 으로 직접 접속해 캡처했습니다 — 데스크톱 **1280×900**, 모바일 **390×844 @2x** · 라이브 검증 **14/14 PASS**(가로 넘침 0 · 콘솔 오류 0 · 4xx/5xx 리소스 0) · 빌드 시 GenRank.com API `/runs`·`/questions/{slug}/results` **HTTP 200** · 응답 **SHA-256 4/4 일치** · 상태 배너 `role="status"` 「GenRank.com API v2 확인 완료 — 지연·오류 없음」. 검증 로그: `docs/live_verify_v29_output.txt`. · **숫자 비교 자격표 라이브 검증 12/12 PASS**(`docs/live_verify_compare_output.txt`).
 

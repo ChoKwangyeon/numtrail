@@ -1,0 +1,17 @@
+live: https://chokwangyeon.github.io/numtrail/ · 2026-12-30T00:00:27.328Z
+[PASS] 라이브 페이지 HTTP 200 · status=200
+[PASS] 라이브 첫 HTML: v3 제목 · 평당 125만 원 · 고급형/기본형·가성비 · 1,680만 원 · 13/13 · 측정 주 2026-12-27
+[PASS] 라이브 메타: title · description · og:image 절대주소 · 숫자꼬리 NumTrail — 인테리어 견적 줄자 · 같은 원이라도 같은 기준일까? · https://chokwangyeon.github.io/numtrail/og.png
+[PASS] 라이브 PC 1280×800 첫 화면(above the fold): 제목·입력·평당가·줄자·발견·행동 버튼 bottom ≤ 800 · title 150 · pyeong 231 · read 326 · ruler 465 · finding 503 · kakao 623 · save 623
+[PASS] 라이브 상태 배너: 빌드 시 GenRank.com API v2 확인 완료(HTTP 200 · SHA-256 4/4) · role=status · kind=live role=status
+[PASS] 라이브 내 견적 비교함: 2곳 저장 → 차액 「평당 20만 원 · 24평 기준 480만 원」 · 가장 비싼 곳과 가장 싼 곳 차이: 평당 20만 원 · 24평 기준 480만 원
+[PASS] 라이브 새로고침 뒤 비교함 2곳 유지(localStorage)
+[PASS] 라이브 데이터 옆 GenRank.com 링크 2개 = 질문 원문 URL
+[PASS] 라이브 접힘 #pair → 두 숫자 비교 자격표 판정 표시
+[PASS] 라이브 모바일 390×844 첫 화면(above the fold): 제목·입력·평당가·줄자·발견·행동 버튼 bottom ≤ 844 · 가로 넘침 0 · title 100 · read 310 · ruler 551 · finding 611 · kakao 783 · save 783 · scrollW=390
+[PASS] 라이브 모바일 비교함 2곳 · 차액 표시 · 가로 넘침 0 · scrollW=390
+
+live checks: 11/11 PASS
+console errors: 0
+bad responses: 0
+RESULT: PASS
