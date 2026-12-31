@@ -3415,3 +3415,450 @@ ul.analysis-stats strong {
     font-size: 11.5px;
   }
 }
+
+/* ══ v4 (2026-12-31) 「거품·호갱 지수」 영수증 · 「정중한 네고 1줄」 · 모바일 390px 완성도 ══ */
+.rcpt-wrap {
+  display: grid;
+  grid-template-columns: 352px minmax(0, 1fr);
+  gap: 14px 22px;
+  align-items: start;
+  margin: 14px 0 0;
+  padding: 14px 0 0;
+  border-top: 1.5px solid var(--ink);
+  scroll-margin-top: 12px;
+}
+.rcpt-invalid {
+  grid-column: 1 / -1;
+  margin: 0;
+}
+
+/* 영수증 카드 — 종이(#fffdf9) · 점선 구분선 · 탭 숫자 */
+.rcpt {
+  position: relative;
+  background: #fffdf9;
+  border: 1.5px solid var(--ink);
+  border-radius: 5px;
+  padding: 12px 14px 12px;
+  font-variant-numeric: tabular-nums;
+}
+.rcpt-head {
+  margin-bottom: 2px;
+}
+.rcpt-kicker {
+  margin: 0;
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 0.04em;
+  color: var(--warn);
+}
+.rcpt-title {
+  margin: 1px 0 0;
+  font-size: 21px;
+  line-height: 1.2;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+}
+.rcpt-serial {
+  margin: 2px 0 0;
+  font-size: 11px;
+  font-weight: 600;
+  color: #555;
+  letter-spacing: 0.02em;
+}
+.rcpt-rule {
+  border-top: 1px dashed #8f96a1;
+  margin: 8px 0 6px;
+}
+.rcpt-sec h3 {
+  margin: 0 0 2px;
+  font-size: 10.5px;
+  font-weight: 800;
+  color: #666;
+  letter-spacing: 0.02em;
+}
+.rcpt-rows {
+  margin: 0;
+}
+.rcpt-row {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 2px 0;
+}
+.rcpt-row dt {
+  font-size: 11.5px;
+  color: #444;
+  font-weight: 500;
+  white-space: nowrap;
+}
+.rcpt-row dd {
+  margin: 0;
+  font-size: 12.5px;
+  font-weight: 600;
+  text-align: right;
+  white-space: nowrap;
+}
+.rcpt-row dd.is-strong {
+  font-weight: 800;
+  font-size: 13.5px;
+}
+.rcpt-match-title {
+  margin: 5px 0 1px;
+  font-size: 10.5px;
+  color: #555;
+  font-weight: 600;
+}
+.rcpt-matches {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.rcpt-matches li {
+  position: relative;
+  padding-left: 9px;
+  font-size: 11.5px;
+  font-weight: 700;
+  line-height: 1.45;
+  word-break: keep-all;
+}
+.rcpt-matches li::before {
+  content: "·";
+  position: absolute;
+  left: 1px;
+}
+.rcpt-index {
+  padding: 2px 0 4px;
+}
+.rcpt-index-label {
+  margin: 0;
+  font-size: 10.5px;
+  font-weight: 800;
+  color: #666;
+}
+.rcpt-index-num {
+  margin: 0;
+  display: flex;
+  align-items: baseline;
+  gap: 6px;
+  line-height: 1;
+}
+.rcpt-index-num strong {
+  font-size: 40px;
+  font-weight: 800;
+  letter-spacing: -0.04em;
+  line-height: 1;
+}
+.rcpt-index-num span {
+  font-size: 10.5px;
+  color: #555;
+  font-weight: 600;
+}
+.rcpt-index-formula {
+  margin: 4px 0 0;
+  font-size: 10.5px;
+  color: #555;
+  line-height: 1.4;
+  word-break: keep-all;
+}
+.rcpt-verdict {
+  margin: 7px 0 0;
+  padding: 5px 8px;
+  border: 1.5px solid var(--ink);
+  border-radius: 4px;
+  font-size: 12px;
+  font-weight: 600;
+  line-height: 1.4;
+  word-break: keep-all;
+}
+.rcpt-verdict b {
+  font-weight: 800;
+}
+.rcpt-verdict[data-nego-tone="above_max"],
+.rcpt-verdict[data-nego-tone="above_upper_median"] {
+  background: #fff1e3;
+}
+.rcpt-verdict[data-nego-tone="below_lower_median"],
+.rcpt-verdict[data-nego-tone="below_min"] {
+  background: #eef5ee;
+}
+.rcpt-foot {
+  margin: 0;
+}
+.rcpt-foot p {
+  margin: 0 0 1px;
+  font-size: 10px;
+  line-height: 1.45;
+  color: #555;
+  word-break: keep-all;
+}
+.rcpt-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: 9px;
+}
+.rcpt-actions .btn {
+  flex: 1 1 auto;
+}
+
+/* 정중한 네고 1줄 */
+.nego {
+  border: 1.5px solid var(--ink);
+  border-radius: 5px;
+  background: #fff;
+  padding: 12px 14px 12px;
+}
+.nego-kicker {
+  margin: 0;
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 0.03em;
+  color: var(--accent);
+}
+.nego-tone {
+  display: inline-block;
+  margin: 6px 0 0;
+  padding: 2px 9px;
+  border: 1px solid var(--ink);
+  border-radius: 999px;
+  background: var(--wash);
+  font-size: 11px;
+  font-weight: 800;
+}
+.nego-tone[data-nego-tone-label="above_max"],
+.nego-tone[data-nego-tone-label="above_upper_median"] {
+  background: #111;
+  color: #fff;
+}
+.nego-text {
+  margin: 8px 0 0;
+  font-size: 15px;
+  font-weight: 600;
+  line-height: 1.62;
+  letter-spacing: -0.01em;
+  word-break: keep-all;
+  overflow-wrap: anywhere;
+}
+.nego-basis {
+  margin: 8px 0 0;
+  font-size: 10.5px;
+  line-height: 1.5;
+  color: #555;
+  word-break: keep-all;
+}
+.nego-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px 10px;
+  margin-top: 10px;
+}
+.nego-hint {
+  color: #666;
+}
+.nego-btn {
+  min-height: 44px;
+}
+
+/* 직접 복사 fallback 상자 */
+.rcpt-fallback {
+  grid-column: 1 / -1;
+  border: 1px dashed var(--warn);
+  border-radius: 5px;
+  padding: 8px 10px;
+  background: #fff7ee;
+}
+.rcpt-fallback p {
+  margin: 0 0 5px;
+  color: #7a3c00;
+}
+.rcpt-fallback textarea {
+  width: 100%;
+  padding: 7px 8px;
+  border: 1px solid var(--line-strong);
+  border-radius: 4px;
+  background: #fff;
+  font: inherit;
+  font-size: 12.5px;
+  line-height: 1.5;
+  resize: vertical;
+}
+
+/* 복사 완료 토스트 (화면 아래 고정 · role=status) */
+.qr-toast {
+  position: fixed;
+  left: 50%;
+  bottom: 18px;
+  z-index: 80;
+  display: none;
+  max-width: calc(100vw - 24px);
+  padding: 10px 16px;
+  border-radius: 999px;
+  background: #0c0d0e;
+  color: #fff;
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.22);
+  font-size: 13px;
+  font-weight: 700;
+  line-height: 1.35;
+  text-align: center;
+  transform: translateX(-50%);
+  pointer-events: none;
+}
+.qr-toast[data-toast-show="1"] {
+  display: block;
+  animation: qr-toast-in 0.18s ease-out;
+}
+.qr-toast[data-toast="warn"] {
+  background: #8a4200;
+}
+@keyframes qr-toast-in {
+  from {
+    opacity: 0;
+    transform: translate(-50%, 6px);
+  }
+  to {
+    opacity: 1;
+    transform: translate(-50%, 0);
+  }
+}
+
+@media (max-width: 900px) {
+  .rcpt-wrap {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 12px;
+  }
+}
+
+/* ── 모바일 390px 완성도: 터치 영역 ≥44px · 줄바꿈 · 여백 ─────────────── */
+@media (max-width: 640px) {
+  .site-header-inner {
+    padding: 4px 12px 4px;
+  }
+  .top-nav a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+  }
+  .qr-inputs input[type="number"] {
+    height: 44px;
+  }
+  .qr-inputs select,
+  .qr-inputs input[type="text"] {
+    height: 44px;
+    font-size: 14px;
+  }
+  .qr-btn {
+    min-height: 48px;
+    font-size: 15px;
+  }
+  .btn-sm {
+    min-height: 44px;
+  }
+  .qr-mini {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    padding: 0 6px;
+    margin-right: 2px;
+  }
+  .qr-hit {
+    flex-wrap: wrap;
+    row-gap: 0;
+    padding: 4px 6px 2px;
+  }
+  .qr-hit-links {
+    flex-basis: 100%;
+    margin-left: 0;
+    padding-left: 48px;
+    justify-content: flex-start;
+    gap: 4px 14px;
+    font-size: 12px;
+  }
+  .qr-hit-links a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+  }
+  .qr-q-list li label {
+    min-height: 44px;
+    padding: 3px 0;
+  }
+  .qr-q-list input[type="checkbox"] {
+    width: 20px;
+    height: 20px;
+    margin-top: 1px;
+  }
+  .qr-questions > summary {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 2px 8px;
+    min-height: 44px;
+  }
+  .v3-fold > summary {
+    min-height: 44px;
+    align-items: center;
+  }
+  .status-meta-wrap > summary {
+    display: flex;
+    align-items: center;
+    min-height: 44px;
+  }
+  .rcpt-wrap {
+    margin-top: 12px;
+    padding-top: 12px;
+  }
+  .rcpt {
+    padding: 11px 12px 11px;
+  }
+  .rcpt-title {
+    font-size: 20px;
+  }
+  .rcpt-row {
+    padding: 3px 0;
+  }
+  .rcpt-row dt {
+    font-size: 12px;
+  }
+  .rcpt-row dd {
+    font-size: 13px;
+  }
+  .rcpt-row dd.is-strong {
+    font-size: 14px;
+  }
+  .rcpt-index-num strong {
+    font-size: 38px;
+  }
+  .rcpt-foot p {
+    font-size: 10.5px;
+  }
+  /* 본문 속 글자 링크도 터치 영역만 44px 로 넓힌다(레이아웃 높이는 그대로 — 음수 마진) */
+  .qr-finding-source a,
+  .rcpt-foot a {
+    display: inline-block;
+    padding: 14px 2px;
+    margin: -14px 0;
+  }
+  .rcpt-actions .btn {
+    min-height: 46px;
+  }
+  .nego {
+    padding: 11px 12px 12px;
+  }
+  .nego-text {
+    font-size: 15px;
+    line-height: 1.65;
+  }
+  .nego-basis {
+    font-size: 11px;
+  }
+  .nego-actions .nego-btn {
+    flex: 1 1 100%;
+    min-height: 48px;
+    font-size: 15px;
+  }
+  .nego-hint {
+    font-size: 11px;
+  }
+}

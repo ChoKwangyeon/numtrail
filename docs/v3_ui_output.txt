@@ -24,7 +24,7 @@
 [PASS] 상태 배너(#status, 첫 화면 아래) role=status/alert · GenRank.com API v2 확인 문구 · GenRank.com ↗ 링크 · role=alert
 [PASS] SnapshotStatus 오류 상태 — HTTP 503 이면 role=alert 「스냅샷 상태 확인 실패 (HTTP 503)」 + 다시 시도 버튼
 [PASS] SnapshotStatus 다시 시도 → 정상 응답이면 role=status 「최신 확인 완료」로 복귀
-[PASS] 모바일 390×844 첫 화면(above the fold): 제목·평수·총액·평당가·줄자·발견·카톡 복사·내 견적 저장 모두 bottom ≤ 844 · title 100 · pyeong 174 · total 174 · read 310 · ruler 551 · finding 611 · kakao 783 · save 783
+[PASS] 모바일 390×844 첫 화면(above the fold): 제목·평수·총액·평당가·줄자·발견·카톡 복사·내 견적 저장 모두 bottom ≤ 844 · title 112 · pyeong 193 · total 193 · read 340 · ruler 581 · finding 641 · kakao 817 · save 817
 [PASS] 모바일 390 가로 넘침 0 · scrollWidth=390
 [PASS] 모바일에서도 2곳 저장 → 비교표·차액(평당 20만 원 · 480만 원) · 가로 넘침 0 · scrollWidth=390
 

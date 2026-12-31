@@ -4,6 +4,36 @@
 
 > 같은 원이라도, 같은 기준일까? — 인테리어 견적을 받고 **답장 쓰기 직전**에 여는 견적 줄자.
 
+## v4 (2026-12-31 · 로컬 구현 — 아직 push·배포 전) — 「거품·호갱 지수」 영수증 · 「정중한 네고 1줄」 · 모바일 390px 마감
+
+v3 견적 줄자의 결과를 **영수증 한 장**으로 다시 세고, 그 위치에 맞는 **사장님께 보낼 정중한 네고 1줄**을 원클릭으로 복사합니다. 기준 수치는 모두 `src/data/public_index_v2_7.json` 의 아파트 인테리어 평당 단가 **13개(원/평)** 에서만 계산합니다 — 지어낸 「호갱 %」 통계는 없습니다(계산 근거: [`docs/v4-receipt.md`](docs/v4-receipt.md)).
+
+1. **「거품·호갱 지수」 영수증 진단 카드** (`src/components/QuoteReceipt.tsx` · `src/lib/receipt.ts`)
+   - AI 4곳 평당 단가 13개 시세: **하한 최저 50만 원/평**(Claude 기본형) · **하한 중앙값 150만 원/평**(13개 정렬 7번째) · **상한 중앙값 190만 원/평**(상한 있는 12개) · **상한 최고 250만 원/평 이상**(3개 구간)
+   - 기본값 24평·3,000만 원 → 평당 125만 원: 하한 중앙값 대비 **−25만 원/평** → 24평 환산 **−600만 원 낮음** · 드는 AI 구간 **2/13곳**(Claude 고급형 · Gemini 기본형/가성비) · **거품·호갱 지수 83**(= 내 평당가 ÷ 하한 중앙값 150만 원/평 × 100 · 100 = 하한 중앙값) · 판정 「하한 중앙값(150만 원/평)보다 낮음」
+   - 카드 하단에 **출처 GenRank.com · 측정일 2026-12-27 · 방법론 7.3 · 표본 AI 4곳 평당 단가 13개 · 공식 원자료 대조 0/13(전부 미대조)** 와 `GenRank.com 질문 원문 보기 ↗` 를 항상 표기
+   - **[영수증 복사]**(텍스트) · **[영수증 PNG 저장]**(브라우저 canvas 로 720px PNG · `numtrail-receipt-NT-261227-24-125.png` · 외부 요청 0)
+2. **「정중한 네고 1줄」 원클릭 복사** (`negotiationLine`)
+   - 위치별 5문구: 상한 초과 / 상위 구간 / 중간 구간 / 하한 중앙값 아래 / 하한 최저 아래 — 각각 AI 실데이터 구간 수치를 근거로 한 줄(줄바꿈 없음) · 업체 이름을 넣으면 「A업체 사장님,」으로 시작
+   - 복사 완료 토스트(`.qr-toast`, `role="status"`) + fallback(`navigator.clipboard` → `execCommand("copy")` → 직접 복사 상자 `data-fallback="copy"`)
+3. **모바일 390px 완성도**
+   - 390×844 첫 화면 above the fold 유지(제목·입력·평당가·줄자·발견·[카톡 한 줄 복사]·[내 견적 저장] bottom 817 ≤ 844) · 가로 넘침 0
+   - 터치 영역 ≥44px: 입력·셀렉트 44 · 주 버튼 48 · 작은 버튼 44 · 체크박스 행 44 · summary 44 · 꼬리표/GenRank 링크 44 · 비교함 버튼 44 · 본문 속 글자 링크도 좌우 여백 없이 44px 탭 영역
+   - 적중 행을 모바일에서 이름 줄 + 링크 줄 2단으로 접어 링크 터치 영역 확보
+
+### v4 전후 화면 (로컬 정적 빌드 · Playwright `scripts/v4_check.mjs` **25/25 PASS** · v3 회귀 `scripts/v3_check.mjs` **29/29 PASS** · `npm test` 326/326 · `docs/v4_ui_output.txt`)
+
+| BEFORE v3 (`ca2c38d`) 모바일 390×844 | AFTER v4 모바일 390×844 첫 화면 | AFTER v4 영수증 카드 (모바일 요소 캡처) | AFTER v4 네고 1줄 복사 토스트 (모바일) |
+|---|---|---|---|
+| ![v4 before mobile](docs/screenshots/v4_00_before_mobile_390x844.png) | ![v4 mobile fold](docs/screenshots/v4_10_mobile_fold_390x844.png) | ![v4 mobile receipt](docs/screenshots/v4_11b_mobile_receipt_element.png) | ![v4 mobile nego copied](docs/screenshots/v4_13_mobile_nego_copied_toast.png) |
+| **BEFORE v3 (`ca2c38d`) 데스크톱 1280×800** | **AFTER v4 데스크톱 첫 화면 (영수증·네고가 바로 아래에 보임)** | **AFTER v4 데스크톱 영수증 카드** | **AFTER v4 데스크톱 네고 1줄 복사 토스트** |
+| ![v4 before desktop](docs/screenshots/v4_00_before_desktop_1280x800.png) | ![v4 desktop fold](docs/screenshots/v4_01_desktop_fold_1280x800.png) | ![v4 desktop receipt](docs/screenshots/v4_02_desktop_receipt_card.png) | ![v4 desktop nego copied](docs/screenshots/v4_07_desktop_nego_copied_toast.png) |
+| **상한 초과(24평 6,120만 → 255만 원/평 · 지수 170) 영수증** | **상한 초과 네고 1줄 — 정중한 조율 요청** | **영수증 PNG 저장 결과 (720×1190)** | **복사 fallback 상자 (클립보드·execCommand 모두 실패 시)** |
+| ![v4 receipt high](docs/screenshots/v4_04_desktop_receipt_high_255.png) | ![v4 nego high](docs/screenshots/v4_05_desktop_nego_high_255.png) | ![v4 receipt png](docs/screenshots/v4_receipt_png_sample.png) | ![v4 fallback box](docs/screenshots/v4_08_desktop_copy_fallback_box.png) |
+
+- v4 검증: `docs/v4_ui_output.txt` · `docs/screenshots/v4_report.json` · 계산 근거 `docs/v4-receipt.md` · 테스트 `tests/receipt.test.ts` (16개)
+- **주의**: 이 절은 로컬 브랜치 `v4-receipt-mobile` 작업 결과입니다. `git push` · GitHub Pages 배포 · GenRank 재제출은 아직 하지 않았습니다.
+
 ## v3 대개편 (2026-12-30) — 첫 화면을 「인테리어 견적 줄자」 하나로 줄였습니다
 
 2026-12-30 08:31 AI 심사위원 6명 재심사 **49.2 / 80**(직전 47.4). 감점이 몰린 다섯 구멍(첫 화면에 설명·안내가 길게 이어짐 · 재방문 계기 약함 · 데이터의 새 쓰임/놀라운 발견 부족 · 화면 근거 부족 · 오류 화면·README)을 정면으로 뚫기 위해 **첫 화면을 통째로 다시 짰습니다**.

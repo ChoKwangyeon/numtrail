@@ -2,6 +2,21 @@
 
 배포 이후 화면의 값·해석이 바뀐 기록만 남깁니다. 초안 단계 정정(audit)은 `../numtrail_cases_v2_7.json > meta.corrections` (corr-01~45)에 보존됩니다.
 
+## v4 — 2026-12-31 (로컬 구현 · push·배포 전) — 「거품·호갱 지수」 영수증 카드 · 「정중한 네고 1줄」 · 모바일 390px 완성도
+
+4차 제출본 `ca2c38d`(52.8/80)의 감점(디자인 모바일 완성도 0.8/5 · 독창성 「남에게 알리고 싶을 만큼 새롭다」 0/5)을 정면으로 겨냥한 v4 1차 구현입니다. 스냅샷 수치·데이터는 바꾸지 않고 아파트 인테리어 평당 단가 claim 13개 필드에서만 계산합니다(지어낸 「호갱 %」 통계 없음 · 계산 근거 `docs/v4-receipt.md`).
+
+- **「거품·호갱 지수」 영수증 진단 카드** (`src/components/QuoteReceipt.tsx` · `src/lib/receipt.ts` · `src/lib/receipt-image.ts`):
+  - 시세 통계: 하한 최저 50만 원/평(Claude 기본형) · 하한 중앙값 150만 원/평(하한 13개 정렬 7번째) · 상한 중앙값 190만 원/평(상한 있는 12개) · 상한 최고 250만 원/평 이상(3개 구간).
+  - 24평·3,000만 원 → 평당 125만 원: 하한 중앙값 대비 −25만 원/평 · 24평 환산 −600만 원 낮음 · 드는 AI 구간 2/13곳(Claude 고급형 · Gemini 기본형/가성비) · 거품·호갱 지수 83(내 평당가 ÷ 하한 중앙값 × 100 · 100 = 하한 중앙값) · 판정 「하한 중앙값(150만 원/평)보다 낮음」.
+  - 카드 하단에 출처 GenRank.com · 측정일 2026-12-27 · 방법론 7.3 · 표본 AI 4곳 평당 단가 13개 · 공식 원자료 대조 0/13(전부 미대조) · 사실 판정 아님 면책 · GenRank.com 질문 원문 보기 ↗ 를 항상 표기.
+  - [영수증 복사](텍스트) · [영수증 PNG 저장](브라우저 canvas 720×1190 PNG · `numtrail-receipt-NT-261227-24-125.png` · 외부 요청 0).
+- **「정중한 네고 1줄」 원클릭 복사** (`negotiationLine`): 위치 5구간(상한 초과 / 상위 구간 / 중간 구간 / 하한 중앙값 아래 / 하한 최저 아래)에 맞는 정중한 확인·조율 메시지 한 줄(줄바꿈 없음) · 업체 이름이 있으면 「A업체 사장님,」으로 시작 · 근거 줄에 AI 13개 구간 수치·측정일 표시 · 복사 완료 토스트(`.qr-toast` role="status") + fallback(`src/lib/clipboard.ts`: clipboard → execCommand → 직접 복사 상자 `data-fallback="copy"`).
+- **모바일 390px 완성도**: 390×844 above the fold 유지(제목 112 · 입력 193 · 평당가 340 · 줄자 581 · 발견 641 · [카톡 한 줄 복사]·[내 견적 저장] 817 ≤ 844) · 가로 넘침 0 · 터치 영역 ≥44px(입력·셀렉트 44 · 주 버튼 48 · 작은 버튼 44 · 체크박스 행 44 · summary 44 · 꼬리표/GenRank 링크 44 · 비교함 버튼 44 · 본문 속 글자 링크는 음수 마진으로 44px 탭 영역) · 적중 행을 이름 줄 + 링크 줄 2단으로 접음.
+- **검증**: `tests/receipt.test.ts` 16건 · vitest **326 PASS**(11파일) · `npm run build` BUILD GUARD PASS(out 321) · Playwright `scripts/v4_check.mjs` **25/25 PASS**(`docs/v4_ui_output.txt` · 서버 렌더 영수증 · 다섯 구간 판정 · 복사/토스트/fallback · PNG 서명·크기 · 모바일 접힘·넘침 0·터치 영역) · v3 회귀 `scripts/v3_check.mjs` **29/29 PASS** · `check:privacy` PASS.
+- **바뀐 파일**: `src/lib/receipt.ts`(새) · `src/lib/receipt-image.ts`(새) · `src/lib/clipboard.ts`(새) · `src/components/QuoteReceipt.tsx`(새) · `src/components/QuoteRuler.tsx`(토스트·복사 fallback·영수증 배치) · `src/app/globals.css`(v4 영수증·네고·토스트·모바일 44px) · `tests/receipt.test.ts`(새) · `scripts/v4_check.mjs`(새) · `docs/v4-receipt.md`(새) · `docs/screenshots/v4_*.png`(새) · README · CHANGELOG.
+- **아직 안 한 것**: `git push` · GitHub Pages 배포 · GenRank 재제출 (브랜치 `v4-receipt-mobile` 로컬 커밋까지만).
+
 ## v3 대개편 — 2026-12-30 (재심사 49.2/80 · 첫 화면을 「인테리어 견적 줄자」 하나로 · 비교함 localStorage)
 
 2026-12-30 08:31 재심사 **49.2 / 80**(직전 47.4)의 감점(독창성 새로움 0/5 · 데이터의 새 쓰임 API 응답 0.3/2·놀라운 사실 1.7/5 · 사용자와 문제 바로 쓰기+재방문 0/5 · 디자인 화면 근거 0.8/5 · 안정성 오류 화면·README)을 정면으로 뚫기 위해 첫 화면을 통째로 다시 짰습니다. 스냅샷 수치·데이터는 바꾸지 않고 실제 claim 필드에서만 계산합니다.

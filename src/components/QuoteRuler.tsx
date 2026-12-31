@@ -19,10 +19,12 @@
  * 모든 수치는 src/data/public_index_v2_7.json claim 필드에서만 계산한다(지어낸 수 없음 · 공식 원자료 미대조 86/86).
  */
 import Link from "next/link";
-import { useEffect, useMemo, useState, type CSSProperties } from "react";
+import { useCallback, useEffect, useMemo, useRef, useState, type CSSProperties } from "react";
 import publicIndex from "@/data/public_index_v2_7.json";
 import type { PublicClaim, PublicIndex } from "@/lib/schema";
 import { pyeongTiers } from "@/lib/compare";
+import { copyTextWithFallback } from "@/lib/clipboard";
+import QuoteReceipt from "@/components/QuoteReceipt";
 import {
   addSavedQuote,
   aiSurfaces,
@@ -135,6 +137,8 @@ export default function QuoteRuler({
   const [saved, setSaved] = useState<SavedQuote[]>([]);
   const [hydrated, setHydrated] = useState(false);
   const [saveNote, setSaveNote] = useState("");
+  const [toast, setToast] = useState<{ msg: string; kind: "ok" | "warn" } | null>(null);
+  const toastTimer = useRef<number | null>(null);
 
   useEffect(() => {
     try {
@@ -143,6 +147,22 @@ export default function QuoteRuler({
       setSaved([]);
     }
     setHydrated(true);
+  }, []);
+
+  useEffect(() => {
+    return () => {
+      if (toastTimer.current !== null) window.clearTimeout(toastTimer.current);
+    };
+  }, []);
+
+  /** 복사·저장 결과를 화면 아래 고정 토스트(role=status)로 알린다 */
+  const notify = useCallback((msg: string, kind: "ok" | "warn" = "ok") => {
+    setToast({ msg, kind });
+    if (toastTimer.current !== null) window.clearTimeout(toastTimer.current);
+    toastTimer.current = window.setTimeout(() => {
+      setToast(null);
+      toastTimer.current = null;
+    }, 2800);
   }, []);
 
   const pyeongNum = Number(pyeong);
@@ -165,12 +185,14 @@ export default function QuoteRuler({
   };
 
   const copy = async (text: string, msg: string) => {
-    try {
-      await navigator.clipboard.writeText(text);
-      setCopyState(msg);
-    } catch {
+    const res = await copyTextWithFallback(text);
+    if (res === "failed") {
       setCopyState("클립보드에 접근하지 못했습니다 — 길게 눌러 복사해 주세요.");
+      notify("클립보드에 접근하지 못했습니다 — 길게 눌러 복사해 주세요.", "warn");
+      return;
     }
+    setCopyState(msg);
+    notify(msg);
   };
 
   const onCopyKakao = () => {
@@ -403,6 +425,15 @@ export default function QuoteRuler({
           </div>
         )}
 
+        <QuoteReceipt
+          pyeong={pyeongNum}
+          totalManwon={totalNum}
+          valid={reading.valid}
+          perPyeongWon={reading.valid ? reading.perPyeongWon : null}
+          name={bizName}
+          notify={notify}
+        />
+
         <details className="qr-questions" open>
           <summary>
             업체에 보낼 확인 질문 {CONFIRM_QUESTIONS.length}개 — 체크해서 복사
@@ -539,6 +570,9 @@ export default function QuoteRuler({
             인용된 단가의 기준 시점이 같다는 뜻이 아닙니다.
           </p>
         </div>
+      </div>
+      <div className="qr-toast" role="status" aria-live="polite" data-toast={toast ? toast.kind : ""} data-toast-show={toast ? "1" : "0"}>
+        {toast ? toast.msg : ""}
       </div>
     </section>
   );

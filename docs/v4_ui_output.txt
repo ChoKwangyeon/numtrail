@@ -1,0 +1,31 @@
+[PASS] 첫 HTML(서버 렌더)에 영수증 카드: 번호 NT-261227-24-125 · 하한 중앙값 150만 원/평 · 지수 83 · 출처 GenRank.com · 측정일 2026-12-27 · 표본 13개
+[PASS] 첫 HTML 에 네고 1줄(사장님, 24평 3,000만 원 · 하한 중앙값 150만 원/평)과 영수증 복사·PNG 저장·네고 복사 버튼이 들어 있다
+[PASS] PC 1280×800 첫 화면(above the fold) 유지: 제목·입력·평당가·줄자·발견·카톡 복사·내 견적 저장 모두 bottom ≤ 800 · title 150 · pyeong 231 · read 326 · ruler 465 · finding 503 · kakao 623 · save 623
+[PASS] 영수증 값: 24평 · 3,000만 원 · 125만 원/평 / 하한 중앙값 150만 · 하한 최저 50만 · 상한 중앙값 190만 · 상한 최고 250만 원/평 이상
+[PASS] 영수증 대조: 하한 중앙값 대비 −25만 원/평 · 24평 환산 −600만 원 낮음 · 드는 AI 구간 2 / 13곳 (Claude 고급형 · Gemini 기본형/가성비)
+[PASS] 거품·호갱 지수 83 (100 = 하한 중앙값 · 내 평당가 ÷ 하한 중앙값(150만 원/평) × 100) · 판정 「하한 중앙값(150만 원/평)보다 낮음」
+[PASS] 카드 하단 정직 표기: 출처 GenRank.com · 측정일 2026-12-27 · 방법론 7.3 / 표본 AI 4곳 평당 단가 13개 · 공식 원자료 대조 0/13 / 사실 판정 아님
+[PASS] 영수증 출처 옆 GenRank.com 질문 원문 링크(https://www.genrank.com/ko-kr/q/home-remodeling-transactional-apartment)
+[PASS] 지어낸 「호갱 %」 같은 허위 통계 없음 — 카드·네고 문구에 「호갱 N%」·「N% 호갱」 패턴 0
+[PASS] 32평 3,000만 원 → 평당 93.8만 원/평 · 지수 63 · −56.3만 원/평 · 32평 환산 −1,800만 원 낮음 · 드는 AI 구간 2/13곳(Claude 중급형 · Google 부분/실속형) · 번호 NT-261227-32-94
+[PASS] 다섯 구간 판정·지수·네고 1줄: 255만(상한 초과·170) / 200만(상위·133) / 150만(중간·100) / 125만(하한 중앙값 아래·83) / 40만(하한 최저 아래·27) — 모두 그 위치에 맞는 문구·업체명·한 줄 · above_max:ok · above_upper_median:ok · mid:ok · below_lower_median:ok · below_min:ok
+[PASS] 0평 입력 → 영수증 자리에 role=status (data-notice=receipt-invalid) 안내
+[PASS] 「영수증 복사」 → 클립보드에 영수증 텍스트(번호·하한 중앙값 150만 원/평·지수 83·출처·측정일·표본) + 완료 토스트 · [숫자꼬리 · 거품·호갱 지수] 견적 진단 영수증 …
+[PASS] 「네고 1줄 복사」 → 클립보드 = 화면 문구 그대로 · 줄바꿈 없음 · A업체 사장님 · 24평 3,000만 원(평당 125만 원) + 완료 토스트 · A업체 사장님, 24평 3,000만 원(평당 125만 원) 견적 감사합니다. 참고한 AI 평당 단가 13개 …
+[PASS] 「영수증 PNG 저장」 → 다운로드 파일(numtrail-receipt-NT-261227-24-125.png) 이 PNG 서명 · 720px 폭 · 20KB 이상 · 169947 bytes · 720×1190
+[PASS] 클립보드 API 가 거부되면 execCommand fallback 으로 복사 성공 + 완료 토스트 · toast=네고 1줄을 복사했습니다 — 사장님께 붙여 넣으세요
+[PASS] 클립보드·execCommand 둘 다 실패하면 직접 복사 상자(data-fallback=copy)에 문구가 담기고 경고 토스트(warn)
+[PASS] 모바일 390×844 첫 화면(above the fold): 제목·평수·총액·평당가·줄자·발견·카톡 복사·내 견적 저장 모두 bottom ≤ 844 · title 112 · pyeong 193 · total 193 · read 340 · ruler 581 · finding 641 · kakao 817 · save 817
+[PASS] 모바일 390 가로 넘침 0 (첫 화면) · scrollWidth=390
+[PASS] 모바일에서 영수증·네고 카드가 390px 안에 들어온다(넘침 0 · scrollWidth 390) · rcpt w=344 right=367 · nego w=344 right=367 · over=0
+[PASS] 모바일 영수증에도 같은 값: 하한 중앙값 150만 원/평 · 지수 83 · 출처·측정일 2026-12-27 · 표본 13개
+[PASS] 모바일 「네고 1줄 복사」 → 클립보드 = 화면 문구 · 완료 토스트 화면 하단에 표시
+[PASS] 모바일에서도 2곳 저장 → 비교표·차액(평당 20만 원 · 480만 원) · 가장 비싼 곳과 가장 싼 곳 차이: 평당 20만 원 · 24평 기준 480만 원
+[PASS] 모바일 터치 영역 ≥44px: 버튼·입력·셀렉트·summary·체크박스 행·꼬리표/GenRank 링크·비교함 버튼 전부(44px 미만 0개) · 0개
+[PASS] 모바일 가로 넘침 0 (끝까지 스크롤 후) · scrollWidth=390
+
+checks: 25/25 PASS
+console errors: 0
+bad responses: 0
+screenshots: 20
+RESULT: PASS
