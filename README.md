@@ -46,6 +46,21 @@ v3 견적 줄자의 결과를 **영수증 한 장**으로 다시 세고, 그 위
 - v4 검증: `docs/v4_ui_output.txt` · `docs/screenshots/v4_report.json` · 계산 근거 `docs/v4-receipt.md` · `docs/v4-xray.md` · 테스트 `tests/receipt.test.ts` (16개) · `tests/xray.test.ts` (16개)
 - **정직 표기**: X-ray 데이터 전체에 `%` 0 · 「호갱」 0 — 확률·퍼센트 통계를 만들지 않습니다. 평당 단가를 말하지 않은 2곳은 숫자를 채우지 않고 그대로 표시합니다.
 
+### v4 화면 — 실제 배포본 (https://chokwangyeon.github.io/numtrail/ · 2026-12-31 라이브 검증 **12/12 PASS** · `docs/live_verify_v4_output.txt`)
+
+- 배포: 커밋 `56d973f` → GitHub Actions `deploy-pages` run `52886736353` success(빌드 44s · 배포 9s) → 2026-12-31 11:31 KST 라이브 반영 · 빌드 시 GenRank.com API v2 확인 완료(HTTP 200 · 응답 SHA-256 4/4 일치 · 측정 주 2026-12-27) · 콘솔 오류 0 · 4xx/5xx 0
+- 라이브 첫 HTML 에 X-ray 6모델·13구간·정직 표기와 영수증(No. NT-261227-24-125 · 지수 83) · 네고 1줄이 그대로 들어 있고, 라이브에서도 영수증(X-ray) 밑선 정렬(rcpt bottom 1600 = axr bottom 1600) · 모바일 390 가로 넘침 0 · 네고 1줄 복사 동작 확인
+
+| 라이브 PC 1280×800 — 첫 화면 | 라이브 모바일 390×844 — 첫 화면 |
+|---|---|
+| ![v4 live desktop fold](docs/screenshots/v4_live_desktop_fold_1280x800.png) | ![v4 live mobile fold](docs/screenshots/v4_live_mobile_fold_390x844.png) |
+| **라이브 PC — 네고 1줄 아래를 채우는 X-ray (영수증과 밑선 정렬)** | **라이브 모바일 — AI 6곳 견적 편차 X-ray** |
+| ![v4 live desktop xray](docs/screenshots/v4_live_desktop_xray_1280x800.png) | ![v4 live mobile xray](docs/screenshots/v4_live_mobile_xray_390x844.png) |
+| **라이브 PC — X-ray 카드** | **라이브 모바일 — 영수증 카드** |
+| ![v4 live desktop xray card](docs/screenshots/v4_live_desktop_xray_card.png) | ![v4 live mobile receipt](docs/screenshots/v4_live_mobile_receipt_390x844.png) |
+
+전체 길이: [데스크톱 전체](docs/screenshots/v4_live_desktop_full.png) · [모바일 전체](docs/screenshots/v4_live_mobile_full.png) · [라이브 모바일 X-ray 요소](docs/screenshots/v4_live_mobile_xray_element.png)
+
 ## v3 대개편 (2026-12-30) — 첫 화면을 「인테리어 견적 줄자」 하나로 줄였습니다
 
 2026-12-30 08:31 AI 심사위원 6명 재심사 **49.2 / 80**(직전 47.4). 감점이 몰린 다섯 구멍(첫 화면에 설명·안내가 길게 이어짐 · 재방문 계기 약함 · 데이터의 새 쓰임/놀라운 발견 부족 · 화면 근거 부족 · 오류 화면·README)을 정면으로 뚫기 위해 **첫 화면을 통째로 다시 짰습니다**.

@@ -1,0 +1,18 @@
+live: https://chokwangyeon.github.io/numtrail/ · 2026-12-31T02:32:51.723Z
+[PASS] 라이브 페이지 HTTP 200 · status=200
+[PASS] 라이브 첫 HTML: v4 X-ray(6모델·13구간) — 「같은 질문에 AI 6곳 중 4곳만 평당 단가를 숫자로 말했습니다」 · Claude 기본형 50~80만 · 구조변경/확장형 200만 ~ 250만 원 이상 · Naver AI Briefing 평당 단가 미제시(총액만) · Naver AI Tab 가격 숫자 0개(95자)
+[PASS] 라이브 첫 HTML: v4 영수증·네고 — 「견적 진단 영수증」 No. NT-261227-24-125 · 거품·호갱 지수 83 · 출처 GenRank.com · 측정일 2026-12-27 · 표본 AI 4곳 평당 단가 13개 · 정중한 네고 1줄
+[PASS] 라이브 메타: title · og:image 절대주소 · 숫자꼬리 NumTrail — 인테리어 견적 줄자 · 같은 원이라도 같은 기준일까? · https://chokwangyeon.github.io/numtrail/og.png
+[PASS] 라이브 PC 1280×800 첫 화면(above the fold): 제목·입력·평당가·줄자·발견·행동 버튼 bottom ≤ 800 · title 150 · pyeong 231 · read 326 · ruler 465 · finding 503 · kakao 623 · save 623
+[PASS] 라이브 상태 배너: 빌드 시 GenRank.com API v2 확인 완료(HTTP 200 · SHA-256 4/4) · role=status · kind=live
+[PASS] 라이브 X-ray: 6모델(평당 제시 4곳 + 총액만 + 가격 없음) · 막대 13개 · 배지 5/3/2/3/0/0 · per_pyeong:5 · per_pyeong:3 · per_pyeong:2 · per_pyeong:3 · total_only:0 · no_price:0
+[PASS] 라이브 X-ray 문구: 같은 150~200만 구간 3곳 다른 이름 · 24평이면 1,200만 ~ 6,000만 원(4,800만 원 차이) · 출처 GenRank.com · 측정일 2026-12-27 · 가격 숫자 없음 1곳 · 공식 원자료 대조 0/13 · 질문 링크
+[PASS] 라이브 데스크톱 여백 정리: 네고 1줄 아래 빈칸을 X-ray 가 채우고(간격 14px) · 영수증 카드와 X-ray 밑선 정렬(≤1px) · gap 14 · rcpt bottom 1600 / axr bottom 1600
+[PASS] 라이브 「네고 1줄 복사」 → 클립보드 한 줄(24평 3,000만 원 · 평당 125만 원 · 하한 중앙값 150만 원/평) + 완료 토스트 · 사장님, 24평 3,000만 원(평당 125만 원) 견적 감사합니다. 참고한 AI 평당…
+[PASS] 라이브 모바일 390×844 첫 화면(above the fold) · 가로 넘침 0 · title 112 · read 340 · ruler 581 · finding 641 · kakao 817 · save 817 · scrollW=390
+[PASS] 라이브 모바일 X-ray: 390px 안에 들어옴(넘침 0 · scrollWidth 390) · 6모델 · 막대 13개 · right=367 · sw=390 · rows=6 · segs=13 · over=0
+
+live checks: 12/12 PASS
+console errors: 0
+bad responses: 0
+RESULT: PASS

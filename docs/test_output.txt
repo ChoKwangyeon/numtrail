@@ -5,21 +5,22 @@
 
  RUN  v3.2.7 /workspace/downloads/genrank_2027/numtrail_app
 
- ✓ tests/matcher.test.ts (127 tests) 154ms
- ✓ tests/schema.test.ts (21 tests) 161ms
- ✓ tests/tracking.test.ts (19 tests) 248ms
- ✓ tests/genrank-api.test.ts (13 tests) 84ms
- ✓ tests/editor.test.ts (31 tests) 75ms
- ✓ tests/observe.test.ts (43 tests) 63ms
- ✓ tests/quote-v3.test.ts (15 tests) 14ms
- ✓ tests/xray.test.ts (16 tests) 41ms
- ✓ tests/home-insights.test.ts (6 tests) 12ms
+ ✓ tests/matcher.test.ts (127 tests) 128ms
+ ✓ tests/tracking.test.ts (19 tests) 190ms
+ ✓ tests/genrank-api.test.ts (13 tests) 203ms
+ ✓ tests/editor.test.ts (31 tests) 131ms
+ ✓ tests/schema.test.ts (21 tests) 523ms
+   ✓ EvidenceAnchor 원문 위치·표 열 귀속 (전수 assert) > 242개 앵커: response_text[start:end] === text · responseHash 일치 · 같은 응답만 (fixture 모드에서는 해시·길이)  419ms
+ ✓ tests/observe.test.ts (43 tests) 57ms
+ ✓ tests/xray.test.ts (16 tests) 13ms
+ ✓ tests/receipt.test.ts (16 tests) 13ms
  ✓ tests/stability.test.ts (22 tests) 15ms
- ✓ tests/receipt.test.ts (16 tests) 18ms
- ✓ tests/compare.test.ts (13 tests) 9ms
+ ✓ tests/quote-v3.test.ts (15 tests) 13ms
+ ✓ tests/home-insights.test.ts (6 tests) 12ms
+ ✓ tests/compare.test.ts (13 tests) 12ms
 
  Test Files  12 passed (12)
       Tests  342 passed (342)
-   Start at  11:28:24
-   Duration  1.87s (transform 843ms, setup 0ms, collect 1.55s, tests 894ms, environment 2ms, prepare 918ms)
+   Start at  11:33:29
+   Duration  1.70s (transform 678ms, setup 0ms, collect 1.40s, tests 1.31s, environment 3ms, prepare 787ms)
 
