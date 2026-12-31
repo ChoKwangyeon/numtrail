@@ -4,9 +4,11 @@
 
 > 같은 원이라도, 같은 기준일까? — 인테리어 견적을 받고 **답장 쓰기 직전**에 여는 견적 줄자.
 
-## v4 (2026-12-31 · 로컬 구현 — 아직 push·배포 전) — 「거품·호갱 지수」 영수증 · 「정중한 네고 1줄」 · 모바일 390px 마감
+## v4 (2026-12-31 · 5차 재제출) — 「거품·호갱 지수」 영수증 · 「정중한 네고 1줄」 · 「AI 6곳 견적 편차 X-ray」 · 모바일 390px 마감
 
-v3 견적 줄자의 결과를 **영수증 한 장**으로 다시 세고, 그 위치에 맞는 **사장님께 보낼 정중한 네고 1줄**을 원클릭으로 복사합니다. 기준 수치는 모두 `src/data/public_index_v2_7.json` 의 아파트 인테리어 평당 단가 **13개(원/평)** 에서만 계산합니다 — 지어낸 「호갱 %」 통계는 없습니다(계산 근거: [`docs/v4-receipt.md`](docs/v4-receipt.md)).
+4차 제출본 `ca2c38d` 의 2026-12-31 01:12 재심사 **52.8 / 80**(직전 49.2 → 52.8, ▲3.6 · 예선 통과·공개 · 심사위원 Liquid 65 · Gemini 60 · JEV 55 · Drex 50 · GPT-6 Luna 45 · Claude Haiku 5.5 42)의 남은 감점(디자인 모바일 완성도 0.8/5 · 독창성 「남에게 알리고 싶을 만큼 새롭다」 0/5)을 겨냥해, 12-31 01:20 확정한 독창성 3안(① AI별 견적 편차 X-ray ② 거품·호갱 지수 영수증 ③ 정중한 네고 1줄)을 **모두 실데이터로** 구현했습니다.
+
+v3 견적 줄자의 결과를 **영수증 한 장**으로 다시 세고, 그 위치에 맞는 **사장님께 보낼 정중한 네고 1줄**을 원클릭으로 복사하며, 같은 질문에 **AI 6곳이 각자 어떤 평당 단가 구간을 말했는지**를 한 장에 나란히 그립니다. 기준 수치는 모두 `src/data/public_index_v2_7.json` 의 아파트 인테리어 평당 단가 **13개(원/평)** 와 총 공사비 2개(원/건)에서만 계산합니다 — 지어낸 「호갱 %」 통계는 없습니다(계산 근거: [`docs/v4-receipt.md`](docs/v4-receipt.md) · [`docs/v4-xray.md`](docs/v4-xray.md)).
 
 1. **「거품·호갱 지수」 영수증 진단 카드** (`src/components/QuoteReceipt.tsx` · `src/lib/receipt.ts`)
    - AI 4곳 평당 단가 13개 시세: **하한 최저 50만 원/평**(Claude 기본형) · **하한 중앙값 150만 원/평**(13개 정렬 7번째) · **상한 중앙값 190만 원/평**(상한 있는 12개) · **상한 최고 250만 원/평 이상**(3개 구간)
@@ -20,8 +22,15 @@ v3 견적 줄자의 결과를 **영수증 한 장**으로 다시 세고, 그 위
    - 390×844 첫 화면 above the fold 유지(제목·입력·평당가·줄자·발견·[카톡 한 줄 복사]·[내 견적 저장] bottom 817 ≤ 844) · 가로 넘침 0
    - 터치 영역 ≥44px: 입력·셀렉트 44 · 주 버튼 48 · 작은 버튼 44 · 체크박스 행 44 · summary 44 · 꼬리표/GenRank 링크 44 · 비교함 버튼 44 · 본문 속 글자 링크도 좌우 여백 없이 44px 탭 영역
    - 적중 행을 모바일에서 이름 줄 + 링크 줄 2단으로 접어 링크 터치 영역 확보
+4. **「AI 6곳 견적 편차 X-ray」** (`src/components/QuoteXray.tsx` · `src/lib/xray.ts` · `src/data/xray_models_v4.json`)
+   - 같은 질문 「아파트 인테리어 평당 단가 합리적인 업체 추천해 줘」(측정 주 2026-12-27 · 방법론 7.3)에 GenRank.com 이 모은 **AI 6곳**(Claude Haiku 5.5 · Gemini 3.5 Flash-Lite · Google AI Overviews · GPT-6 Luna · Naver AI Briefing · Naver AI Tab)을 0~250만 원/평 눈금 위에 모델별로 나란히 그립니다. 막대 13개 = 평당 단가 claim 13개 그대로.
+   - **AI 6곳 중 4곳만 평당 단가를 숫자로 말했습니다** — Claude **5구간 50~250만+**(기본형 50~80 · 중급형 80~120 · 고급형 120~180 · 프리미엄 180 이상 · 올수리(턴키) 200~250) · Google **3구간 80~250만+** · GPT-6 **2구간 100~200만**(32평 베이직 약 100만 · 마감 중심 150~200) · Gemini **3구간 120~250만+**
+   - **정직 표기** — Naver AI Briefing 은 `평당 단가 미제시 · 총액만 2개`(20평대 약 1,500만~3,000만 원 · 30평대 약 2,500만~5,000만 원 · 원/건), Naver AI Tab 은 `가격 숫자 0개`(지역을 먼저 되묻는 95자 답변). **억지로 숫자를 채우지 않습니다.**
+   - **발견 4줄** — 가장 낮은 구간 Claude ‘기본형’ 50~80만 ↔ 가장 높은 구간 Gemini ‘고급형’ · Google ‘구조변경/확장형’ 200만~250만 원 이상 · 같은 150만~200만 구간을 **3곳이 서로 다른 이름으로**(Gemini ‘표준형’ · Google ‘표준 전체 올수리’ · GPT-6 ‘마감 중심 공사’) · 80~120만 2곳 · 200~250만 이상 2곳 · 24평이면 1,200만~6,000만 원(**4,800만 원 차이**)
+   - 배경 3구간은 영수증과 같은 경계(낮음 < 150만 · 중간 150~190만 · 높음 > 190만 원/평) · 카드 머리에 `GenRank.com 원문 ↗` · 하단에 `출처 GenRank.com · 측정일 2026-12-27 · 방법론 7.3 · 표본 AI 6곳 응답 중 평당 단가 13개(AI 4곳) + 총 공사비 2개(AI 1곳) · 가격 숫자 없음 1곳 · 공식 원자료 대조 0/13`
+5. **데스크톱 여백 정리** — 네고 1줄 아래 오른쪽 빈칸을 X-ray 카드가 채우고, 왼쪽 영수증 카드는 늘어난 높이를 절 사이에 고르게 나눠 **두 기둥의 밑선이 1px 안으로 정렬**됩니다(무리한 리디자인 없이 그리드 영역만 정리 · 900px 이하에서는 영수증 → 네고 → X-ray 순서로 한 줄씩).
 
-### v4 전후 화면 (로컬 정적 빌드 · Playwright `scripts/v4_check.mjs` **25/25 PASS** · v3 회귀 `scripts/v3_check.mjs` **29/29 PASS** · `npm test` 326/326 · `docs/v4_ui_output.txt`)
+### v4 전후 화면 (로컬 정적 빌드 · Playwright `scripts/v4_check.mjs` **34/34 PASS** · v3 회귀 `scripts/v3_check.mjs` **29/29 PASS** · `npm test` 342/342 · `docs/v4_ui_output.txt`)
 
 | BEFORE v3 (`ca2c38d`) 모바일 390×844 | AFTER v4 모바일 390×844 첫 화면 | AFTER v4 영수증 카드 (모바일 요소 캡처) | AFTER v4 네고 1줄 복사 토스트 (모바일) |
 |---|---|---|---|
@@ -30,9 +39,12 @@ v3 견적 줄자의 결과를 **영수증 한 장**으로 다시 세고, 그 위
 | ![v4 before desktop](docs/screenshots/v4_00_before_desktop_1280x800.png) | ![v4 desktop fold](docs/screenshots/v4_01_desktop_fold_1280x800.png) | ![v4 desktop receipt](docs/screenshots/v4_02_desktop_receipt_card.png) | ![v4 desktop nego copied](docs/screenshots/v4_07_desktop_nego_copied_toast.png) |
 | **상한 초과(24평 6,120만 → 255만 원/평 · 지수 170) 영수증** | **상한 초과 네고 1줄 — 정중한 조율 요청** | **영수증 PNG 저장 결과 (720×1190)** | **복사 fallback 상자 (클립보드·execCommand 모두 실패 시)** |
 | ![v4 receipt high](docs/screenshots/v4_04_desktop_receipt_high_255.png) | ![v4 nego high](docs/screenshots/v4_05_desktop_nego_high_255.png) | ![v4 receipt png](docs/screenshots/v4_receipt_png_sample.png) | ![v4 fallback box](docs/screenshots/v4_08_desktop_copy_fallback_box.png) |
+| **AI 6곳 견적 편차 X-ray — 데스크톱 (네고 1줄 아래 오른쪽 기둥)** | **AI 6곳 견적 편차 X-ray — 모바일 390×844** |
+|---|---|
+| ![v4 desktop xray](docs/screenshots/v4_18_desktop_xray_card.png) | ![v4 mobile xray](docs/screenshots/v4_20_mobile_xray_element.png) |
 
-- v4 검증: `docs/v4_ui_output.txt` · `docs/screenshots/v4_report.json` · 계산 근거 `docs/v4-receipt.md` · 테스트 `tests/receipt.test.ts` (16개)
-- **주의**: 이 절은 로컬 브랜치 `v4-receipt-mobile` 작업 결과입니다. `git push` · GitHub Pages 배포 · GenRank 재제출은 아직 하지 않았습니다.
+- v4 검증: `docs/v4_ui_output.txt` · `docs/screenshots/v4_report.json` · 계산 근거 `docs/v4-receipt.md` · `docs/v4-xray.md` · 테스트 `tests/receipt.test.ts` (16개) · `tests/xray.test.ts` (16개)
+- **정직 표기**: X-ray 데이터 전체에 `%` 0 · 「호갱」 0 — 확률·퍼센트 통계를 만들지 않습니다. 평당 단가를 말하지 않은 2곳은 숫자를 채우지 않고 그대로 표시합니다.
 
 ## v3 대개편 (2026-12-30) — 첫 화면을 「인테리어 견적 줄자」 하나로 줄였습니다
 
@@ -107,7 +119,7 @@ AI 답변·기사에서 숫자를 글에 옮기기 직전에 쓰는 도구입니
 - 아키텍처: **정적 Export Next.js 15 + 순수 정적 JSON** — 빌드(`next build`) 때 GenRank.com API v2 를 실제로 호출해 측정 주·응답 해시를 확인하고(`genrank-api.mjs`), 방문 시 브라우저는 GenRank.com API 를 호출하지 않습니다(브라우저 번들에 키 0 · 0콜). 브라우저가 런타임에 하는 네트워크 확인은 빌드가 남긴 상태 파일 `/snapshot_status.json` 한 번뿐이며, 화면 데이터는 빌드 때 저장된 주간 스냅샷입니다(허위 과장 없음 — 빌드 시 API 확인 범위와 런타임 확인 범위를 나눠 적음).
 - 앱 버전: **v0.2.7** (스냅샷 v2.7)
 - 공개 주소: **https://chokwangyeon.github.io/numtrail/** · 저장소: **github.com/chokwangyeon/numtrail** (public · GitHub Pages 배포)
-- 공모전: GenRank 2027 개발 트랙 제출(2026-12-28 18:28 KST · 시연 영상 https://youtu.be/bUpdiy3jQdk) → 1차 예선 「GenRank.com API를 씀」 항목 불통과(심사 AI 가 `scripts/` 아래 호출 코드를 보지 못함) → **API 호출을 저장소 루트 `genrank-api.mjs` 로 올리고, 빌드 때 실제 호출 + 첫 HTML 에 호출 기록·질문 링크·데모 결과를 노출**해 같은 날 재제출 → **예선 통과 · 공개됨 (AI 1차 점수 50.0 / 80)** → 심사평의 감점 5항목을 보완한 **보완 2(잘린 꼬리 X-ray · 공유용 진단 카드 · 86건 분석 카드 · 내 꼬리표 보관함 · 주간 갱신 .ics · 페이지별 OG 이미지)** → 2026-12-29 00:00 재심사 47.4/80 의 감점(안정성 4.5 · GenRank.com 연결 8.0)을 보완한 **보완 3(오류·빈 결과·지연 알림 UI · 데이터 옆 GenRank.com ↗ 링크 · 주간 갱신 절차 · README 실행 방법)**.
+- 공모전: GenRank 2027 개발 트랙 제출(2026-12-28 18:28 KST · 시연 영상 https://youtu.be/bUpdiy3jQdk) → 1차 예선 「GenRank.com API를 씀」 항목 불통과(심사 AI 가 `scripts/` 아래 호출 코드를 보지 못함) → **API 호출을 저장소 루트 `genrank-api.mjs` 로 올리고, 빌드 때 실제 호출 + 첫 HTML 에 호출 기록·질문 링크·데모 결과를 노출**해 같은 날 재제출 → **예선 통과 · 공개됨 (AI 1차 점수 50.0 / 80)** → 심사평의 감점 5항목을 보완한 **보완 2(잘린 꼬리 X-ray · 공유용 진단 카드 · 86건 분석 카드 · 내 꼬리표 보관함 · 주간 갱신 .ics · 페이지별 OG 이미지)** → 2026-12-29 00:00 재심사 47.4/80 의 감점(안정성 4.5 · GenRank.com 연결 8.0)을 보완한 **보완 3(오류·빈 결과·지연 알림 UI · 데이터 옆 GenRank.com ↗ 링크 · 주간 갱신 절차 · README 실행 방법)** → 2026-12-30 08:31 재심사 49.2/80 뒤 **v3 대개편**(`ca2c38d` · 첫 화면 「인테리어 견적 줄자」 · 카톡 한 줄 · 내 견적 비교함) → 4차 재제출(12-30 09:04) → **2026-12-31 01:12 재심사 52.8/80** → **v4**(거품·호갱 지수 영수증 · 정중한 네고 1줄 · AI 6곳 견적 편차 X-ray · 모바일 390px 완성도) **5차 재제출(2026-12-31)**.
 - 첫 화면 구성: **상단 상태 배너(GenRank.com API 확인 상태 · 스냅샷 폴백 · 재확인)** → 히어로 → **「잘린 꼬리 X-ray」**(일반 복사 vs 꼬리까지 복사 실시간 비교) → 교열기(예시 결과 미리 채움) + 사이드바(**86건 분석 카드 · 내 꼬리표 보관함 · 주간 갱신 일정/절차 .ics**) → **질문별 대표 사례 7개** → GenRank API 근거·질문 링크 표 → 데이터에서 드러난 사실.
 
 ## 2026-12-29 고도화 1순위 — 숫자 비교 자격표 · 견적 줄자 (AI 3사 회의 합의)
@@ -155,7 +167,7 @@ npm run dev
 # 4) 정적 빌드 — out/ 생성 + BUILD GUARD(scripts/check_build_output.mjs)
 npm run build
 
-# 5) 단위 테스트 (vitest · 10개 파일 310 tests)
+# 5) 단위 테스트 (vitest · 12개 파일 342 tests)
 npm test
 
 # 6) (선택) 한 번에: 테스트 → 빌드 → 개인정보 점검
@@ -359,7 +371,7 @@ curl -s https://chokwangyeon.github.io/numtrail/ | grep -c 'genrank.com'   # 질
 ```bash
 # Node 22+ · Python 3
 npm install
-npm test            # vitest 310 tests (10 files: matcher 127·editor 31·schema 21·tracking 19·observe 43·genrank-api 13·home-insights 6·stability 22·compare 13·quote-v3 15)
+npm test            # vitest 342 tests (12 files: matcher 127·editor 31·schema 21·tracking 19·observe 43·genrank-api 13·home-insights 6·stability 22·compare 13·quote-v3 15·receipt 16·xray 16)
 npm run build       # next build (output: export) → out/ → scripts/check_build_output.mjs (자리표시 도메인·basePath·상태 파일 가드)
                     #   GENRANK_KEY 가 있으면 빌드 때 GenRank.com API v2 를 실제로 호출한다(없거나 실패하면 snapshot-fallback 으로 계속)
                     #   빌드가 public/snapshot_status.json 을 만들고 BUILD GUARD 가 out/ 로 복사한다(「다시 확인」 버튼이 읽는 파일)
@@ -368,6 +380,8 @@ npm run build       # next build (output: export) → out/ → scripts/check_bui
 # 숫자 비교 자격표 UI 검증(Playwright): node scripts/compare_check.mjs → 16/16 checks · docs/compare_ui_output.txt · docs/screenshots/compare_*.png
 # v3 견적 줄자 UI 검증(Playwright): node scripts/v3_check.mjs → 29/29 checks · docs/v3_ui_output.txt · docs/screenshots/v3_*.png
 #   (첫 화면 above-the-fold 실측 · 32평/AI 필터 · 0평 alert · 구간 밖 status · 카톡/질문 복사 · 저장 2곳 비교 · 새로고침 유지 · 503 오류)
+# v4 영수증·네고·AI 6곳 X-ray UI 검증(Playwright): node scripts/v4_check.mjs → 34/34 checks · docs/v4_ui_output.txt · docs/screenshots/v4_*.png
+#   (영수증 5구간 판정 · 지수 · 복사/토스트/fallback · PNG 저장 · X-ray 6모델 13막대 · 데스크톱 밑선 정렬 · 모바일 390 넘침 0 · 터치 44px)
 python3 scripts/og_pages.py  # 페이지별 고유 OG 이미지 99장 재생성 (1200×630 PNG → public/og/{question,claim,case}/) — 커밋된 PNG 는 CI 빌드 단계에서 돌지 않음
 
 npm run check:privacy               # 토큰 목록은 .local/privacy_tokens.json 또는 PRIVATE_TOKENS (없으면 exit 1)

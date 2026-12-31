@@ -3420,6 +3420,9 @@ ul.analysis-stats strong {
 .rcpt-wrap {
   display: grid;
   grid-template-columns: 352px minmax(0, 1fr);
+  grid-template-areas:
+    "rcpt nego"
+    "rcpt xray";
   gap: 14px 22px;
   align-items: start;
   margin: 14px 0 0;
@@ -3427,14 +3430,29 @@ ul.analysis-stats strong {
   border-top: 1.5px solid var(--ink);
   scroll-margin-top: 12px;
 }
+/* 0평 등으로 영수증이 없을 때: 안내 한 줄 + X-ray (오른쪽 빈칸 없이) */
+.rcpt-wrap-invalid {
+  grid-template-columns: minmax(0, 1fr);
+  grid-template-areas:
+    "notice"
+    "xray";
+}
+.rcpt-wrap-invalid .rcpt-invalid {
+  grid-area: notice;
+}
 .rcpt-invalid {
-  grid-column: 1 / -1;
   margin: 0;
 }
 
 /* 영수증 카드 — 종이(#fffdf9) · 점선 구분선 · 탭 숫자 */
 .rcpt {
   position: relative;
+  grid-area: rcpt;
+  /* 데스크톱: 오른쪽(네고 + AI 6곳 X-ray) 기둥과 밑선을 맞추기 위해 늘어난 높이를 각 절 사이에 고르게 나눈다 */
+  display: flex;
+  flex-direction: column;
+  align-self: stretch;
+  justify-content: space-between;
   background: #fffdf9;
   border: 1.5px solid var(--ink);
   border-radius: 5px;
@@ -3604,6 +3622,7 @@ ul.analysis-stats strong {
 
 /* 정중한 네고 1줄 */
 .nego {
+  grid-area: nego;
   border: 1.5px solid var(--ink);
   border-radius: 5px;
   background: #fff;
@@ -3659,6 +3678,206 @@ ul.analysis-stats strong {
 }
 .nego-btn {
   min-height: 44px;
+}
+
+/* ── v4 「AI 6곳 견적 편차 X-ray」 (2026-12-31 · TailCompare 의 .xray 와 겹치지 않게 .axr 접두어) ── */
+.axr {
+  grid-area: xray;
+  min-width: 0;
+  border: 1.5px solid var(--ink);
+  border-radius: 5px;
+  background: #fff;
+  padding: 12px 14px 12px;
+  font-variant-numeric: tabular-nums;
+}
+.axr-head {
+  min-width: 0;
+}
+.axr-kicker {
+  margin: 0;
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 0.03em;
+  color: var(--accent);
+}
+.axr-title {
+  margin: 2px 0 0;
+  font-size: 17px;
+  line-height: 1.3;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  word-break: keep-all;
+}
+.axr-sub {
+  margin: 4px 0 0;
+  font-size: 11px;
+  line-height: 1.45;
+  color: #555;
+  word-break: keep-all;
+}
+.axr-counts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 3px 14px;
+  list-style: none;
+  margin: 8px 0 0;
+  padding: 0;
+}
+.axr-counts li {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 3px;
+  font-size: 10.5px;
+  color: #444;
+  white-space: nowrap;
+}
+.axr-counts b {
+  font-size: 17px;
+  font-weight: 800;
+  line-height: 1.1;
+}
+.axr-body {
+  display: grid;
+  grid-template-columns: minmax(0, 1.62fr) minmax(0, 1fr);
+  column-gap: 18px;
+  align-items: start;
+  margin-top: 9px;
+}
+.axr-chart {
+  min-width: 0;
+}
+.axr-axis {
+  position: relative;
+  height: 13px;
+}
+.axr-axis span {
+  position: absolute;
+  top: 0;
+  transform: translateX(-50%);
+  font-size: 9.5px;
+  color: #666;
+  font-variant-numeric: tabular-nums;
+  line-height: 1;
+}
+.axr-axis span:first-child {
+  transform: none;
+}
+.axr-axis span:last-child {
+  transform: translateX(-100%);
+}
+.axr-legend {
+  margin: 1px 0 0;
+  font-size: 10px;
+  line-height: 1.4;
+  color: #555;
+  word-break: keep-all;
+}
+.axr-list {
+  list-style: none;
+  margin: 7px 0 0;
+  padding: 0;
+}
+.axr-row {
+  padding: 7px 0 6px;
+  border-top: 1px dashed var(--line);
+}
+.axr-row:first-child {
+  border-top: 0;
+  padding-top: 2px;
+}
+.axr-row-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 2px 8px;
+}
+.axr-model {
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: -0.01em;
+}
+.axr-badge {
+  padding: 1px 8px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: var(--wash);
+  font-size: 10.5px;
+  font-weight: 700;
+  color: #333;
+  white-space: nowrap;
+}
+.axr-row[data-status="total_only"] .axr-badge,
+.axr-row[data-status="no_price"] .axr-badge {
+  background: #fff6ea;
+  border-color: #d9b88f;
+  color: #7a3c00;
+}
+/* 0~250만 원/평 눈금 — 60%=150만(하한 중앙값) · 76%=190만(상한 중앙값) 배경 3구간 */
+.axr-track {
+  position: relative;
+  margin-top: 5px;
+  border-left: 1px solid #c9ced5;
+  border-radius: 1px;
+  background-image: linear-gradient(to right, rgba(12, 13, 14, 0.1) 1px, transparent 1px),
+    linear-gradient(to right, #f1f4f7 0 60%, #e7edf4 60% 76%, #f8f0e5 76% 100%);
+  background-size: 20% 100%, 100% 100%;
+  background-repeat: repeat-x, no-repeat;
+}
+.axr-seg {
+  position: absolute;
+  height: 13px;
+  box-sizing: border-box;
+  border: 1px solid #0c0d0e;
+  border-radius: 2px;
+  background: #1c1f24;
+}
+.axr-seg.is-open {
+  border-right-style: dashed;
+  background: repeating-linear-gradient(135deg, #1c1f24 0 3px, #4a5058 3px 5px);
+}
+.axr-nobar {
+  margin-top: 5px;
+  padding: 5px 8px;
+  border: 1px dashed var(--line-strong);
+  border-radius: 3px;
+  background: var(--wash);
+  font-size: 11px;
+  font-weight: 700;
+  color: #444;
+  word-break: keep-all;
+}
+.axr-nobar.is-none {
+  border-style: dotted;
+  background: #fff;
+}
+.axr-note {
+  margin: 4px 0 0;
+  font-size: 10.5px;
+  line-height: 1.45;
+  color: #444;
+  word-break: keep-all;
+}
+.axr-findings {
+  min-width: 0;
+  padding-left: 14px;
+  border-left: 1px solid var(--line);
+}
+.axr-find {
+  margin: 0 0 5px;
+  font-size: 11px;
+  line-height: 1.45;
+  word-break: keep-all;
+}
+.axr-find b {
+  font-weight: 800;
+}
+.axr-source {
+  margin: 5px 0 0;
+  font-size: 10px;
+  line-height: 1.45;
+  color: #555;
+  word-break: keep-all;
 }
 
 /* 직접 복사 fallback 상자 */
@@ -3726,7 +3945,26 @@ ul.analysis-stats strong {
 @media (max-width: 900px) {
   .rcpt-wrap {
     grid-template-columns: minmax(0, 1fr);
+    grid-template-areas:
+      "rcpt"
+      "nego"
+      "xray";
     gap: 12px;
+  }
+  .rcpt-wrap-invalid {
+    grid-template-areas:
+      "notice"
+      "xray";
+  }
+  .axr-body {
+    grid-template-columns: minmax(0, 1fr);
+    row-gap: 8px;
+  }
+  .axr-findings {
+    padding-left: 0;
+    padding-top: 7px;
+    border-left: 0;
+    border-top: 1.5px solid var(--ink);
   }
 }
 
@@ -3833,9 +4071,46 @@ ul.analysis-stats strong {
   .rcpt-foot p {
     font-size: 10.5px;
   }
+  .axr {
+    padding: 11px 12px 12px;
+  }
+  .axr-title {
+    font-size: 16px;
+  }
+  .axr-sub {
+    font-size: 11.5px;
+  }
+  .axr-counts {
+    gap: 4px 12px;
+  }
+  .axr-model {
+    font-size: 12.5px;
+  }
+  .axr-badge {
+    font-size: 11px;
+  }
+  .axr-axis span {
+    font-size: 10px;
+  }
+  .axr-legend {
+    font-size: 10.5px;
+  }
+  .axr-note {
+    font-size: 11px;
+  }
+  .axr-nobar {
+    font-size: 11.5px;
+  }
+  .axr-find {
+    font-size: 11.5px;
+  }
+  .axr-source {
+    font-size: 10.5px;
+  }
   /* 본문 속 글자 링크도 터치 영역만 44px 로 넓힌다(레이아웃 높이는 그대로 — 음수 마진) */
   .qr-finding-source a,
-  .rcpt-foot a {
+  .rcpt-foot a,
+  .axr-sub a {
     display: inline-block;
     padding: 14px 2px;
     margin: -14px 0;

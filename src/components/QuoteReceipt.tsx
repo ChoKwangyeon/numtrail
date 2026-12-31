@@ -18,6 +18,7 @@ import type { PublicClaim, PublicIndex } from "@/lib/schema";
 import { pyeongTiers } from "@/lib/compare";
 import { copyTextWithFallback } from "@/lib/clipboard";
 import { receiptPngBlob } from "@/lib/receipt-image";
+import QuoteXray from "@/components/QuoteXray";
 import {
   buildReceiptModel,
   buildReceiptStats,
@@ -81,7 +82,7 @@ export default function QuoteReceipt({
 
   if (!STATS || !diag || !model || !nego) {
     return (
-      <section className="rcpt-wrap" id="receipt" aria-label="거품·호갱 지수 영수증 진단 카드">
+      <section className="rcpt-wrap rcpt-wrap-invalid" id="receipt" aria-label="거품·호갱 지수 영수증 진단 카드">
         <p className="status-notice tone-warn rcpt-invalid" role="status" data-notice="receipt-invalid">
           <span className="status-dot" aria-hidden="true" />
           <span className="status-copy">
@@ -89,6 +90,7 @@ export default function QuoteReceipt({
             <span className="status-body">AI 4곳 평당 단가 13개 시세와 대조한 영수증과 네고 1줄이 여기에 나옵니다.</span>
           </span>
         </p>
+        <QuoteXray />
       </section>
     );
   }
@@ -235,6 +237,8 @@ export default function QuoteReceipt({
           <span className="small nego-hint">견적을 바꾸면 문구도 바로 바뀝니다 · 한 줄 · 줄바꿈 없음</span>
         </div>
       </div>
+
+      <QuoteXray />
 
       {fallback ? (
         <div className="rcpt-fallback" data-fallback="copy">

@@ -1,0 +1,62 @@
+{
+  "schema": "numtrail-xray-models-v4",
+  "source": "GenRank.com API v2 · GET /models?language=ko · GET /questions/home-remodeling-transactional-apartment/results?language=ko&week=2026-12-27",
+  "week": "2026-12-27",
+  "methodologyVersion": "7.3",
+  "questionSlug": "home-remodeling-transactional-apartment",
+  "questionText": "아파트 인테리어 평당 단가 합리적인 업체 추천해 줘",
+  "note": "models 6곳은 GET /models?language=ko 응답의 이번 주 활성 모델(2026-12-27) 그대로입니다. responseChars 는 같은 주 /questions/{slug}/results 응답의 답변 길이(문자 수)만 기록하며 응답 원문은 저장하지 않습니다. weight 는 API 가 준 참고 값(화면에 표시하지 않음).",
+  "models": [
+    {
+      "modelId": "openai/gpt-6-luna",
+      "name": "GPT-6 Luna",
+      "provider": "OpenAI",
+      "weight": 0.25,
+      "collection": "api",
+      "responseChars": 1067
+    },
+    {
+      "modelId": "serpapi/naver-ai-overview",
+      "name": "Naver AI Briefing",
+      "provider": "Naver",
+      "weight": 0.23,
+      "collection": "serp",
+      "responseChars": 668
+    },
+    {
+      "modelId": "anthropic/claude-haiku-5.5",
+      "name": "Claude Haiku 5.5",
+      "provider": "Anthropic",
+      "weight": 0.19,
+      "collection": "api",
+      "responseChars": 1093
+    },
+    {
+      "modelId": "google/gemini-3.5-flash-lite",
+      "name": "Gemini 3.5 Flash-Lite",
+      "provider": "Google",
+      "weight": 0.16,
+      "collection": "api",
+      "responseChars": 2184
+    },
+    {
+      "modelId": "serpapi/google-ai-overview",
+      "name": "Google AI Overviews",
+      "provider": "Google",
+      "weight": 0.09,
+      "collection": "serp",
+      "responseChars": 1389
+    },
+    {
+      "modelId": "serpapi/naver-ai-mode",
+      "name": "Naver AI Tab",
+      "provider": "Naver",
+      "weight": 0.08,
+      "collection": "serp",
+      "responseChars": 95
+    }
+  ],
+  "noPriceNotes": {
+    "serpapi/naver-ai-mode": "가격 숫자 없음 — 지역을 먼저 되묻는 답변(95자)"
+  }
+}

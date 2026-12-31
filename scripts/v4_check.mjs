@@ -4,10 +4,12 @@
  *
  * 로컬 정적 export(out/)를 127.0.0.1 HTTP 로 띄우고 Playwright(chrome-headless-shell)로 실제 화면을 확인한다 — 외부 네트워크 0.
  *
- *   A) 첫 HTML(서버 렌더)에 영수증 카드(번호·하한 중앙값·지수 83·출처·측정일·표본)와 네고 1줄이 들어 있는지
+ *   A) 첫 HTML(서버 렌더)에 영수증 카드(번호·하한 중앙값·지수 83·출처·측정일·표본)와 네고 1줄이 들어 있는지 +
+ *      AI 6곳 견적 편차 X-ray(6모델·13구간·Naver AI Briefing 평당 단가 미제시·Naver AI Tab 가격 숫자 0개·출처)가 들어 있는지
  *   B) 데스크톱 1280×800: 첫 화면 접힘 유지(버튼 bottom ≤ 800) · 영수증 값(24평·3,000만 → 평당 125만 · 하한 중앙값 150만 ·
  *      하한 최저 50만 · 상한 중앙값 190만 · 상한 최고 250만 이상 · −25만 원/평 · −600만 원 · 2/13곳 · 지수 83) ·
- *      지어낸 「호갱 %」 없음 · 출처/측정일/표본 표기 · GenRank.com 링크
+ *      지어낸 「호갱 %」 없음 · 출처/측정일/표본 표기 · GenRank.com 링크 · X-ray 6모델·13구간·같은 구간 이름 3곳·편차 4,800만 원·
+ *      데스크톱 두 기둥(영수증 ↔ 네고+X-ray) 밑선 정렬
  *   C) 입력을 바꾸면 영수증도 바뀐다(32평 → 93.8만·지수 63·2/13곳) · 다섯 구간 판정(상한 초과/상위/중간/하한 중앙값 아래/하한 최저 아래)과
  *      그에 맞는 네고 1줄 · 0평이면 영수증 자리 안내
  *   D) 영수증 복사(클립보드 + 토스트) · 네고 1줄 복사(클립보드 + 토스트, 줄바꿈 없음) · 클립보드 거부 시 execCommand fallback ·
@@ -169,6 +171,21 @@ async function setQuote(page, pyeong, total, name = "") {
       firstHtml.includes('data-action="save-receipt-png"') &&
       firstHtml.includes('data-action="copy-nego"'),
   );
+  check(
+    "첫 HTML(서버 렌더)에 AI 6곳 견적 편차 X-ray: 6모델·13구간 · Claude 기본형 50~80만 ~ Gemini/Google 250만 이상 · Naver AI Briefing 평당 단가 미제시(총액만 1,500만 ~ 3,000만) · Naver AI Tab 가격 숫자 0개(95자) · 출처 GenRank.com · 측정일 2026-12-27",
+    firstHtml.includes('class="axr"') &&
+      firstHtml.includes('id="ai-xray"') &&
+      firstHtml.includes('data-xray-models="6"') &&
+      firstHtml.includes('data-xray-segments="13"') &&
+      firstHtml.includes("같은 질문에 AI 6곳 중 4곳만 평당 단가를 숫자로 말했습니다") &&
+      firstHtml.includes("기본형 50~80만 원") &&
+      firstHtml.includes("구조변경/확장형 200만 ~ 250만 원 이상") &&
+      firstHtml.includes("평당 단가 미제시 — 총 공사비만 (원/건)") &&
+      firstHtml.includes("20평대 약 1,500만 ~ 3,000만 원") &&
+      firstHtml.includes("가격 숫자 0개 — 평당·총액 모두 없음") &&
+      firstHtml.includes("지역을 먼저 되묻는 답변(95자)") &&
+      firstHtml.includes("출처 GenRank.com · 측정일 2026-12-27 · 방법론 7.3 · 표본 AI 6곳 응답 중 평당 단가 13개(AI 4곳)"),
+  );
 
   /* B) 첫 화면 접힘 유지 + 영수증 값 */
   await page.waitForTimeout(200);
@@ -232,9 +249,103 @@ async function setQuote(page, pyeong, total, name = "") {
     !/호갱\s*\d+\s*%/.test(rcptText) && !/\d+\s*%\s*(가|이)?\s*호갱/.test(rcptText) && !/%\s*호갱/.test(rcptText),
   );
 
+  /* X-ray — AI 6곳 견적 편차 (2026-12-31) */
+  const axrRows = await page.locator(".axr-row").evaluateAll((els) =>
+    els.map((e) => ({
+      model: e.getAttribute("data-model"),
+      status: e.getAttribute("data-status"),
+      badge: e.querySelector("[data-xray-badge]")?.textContent?.trim(),
+      segs: e.querySelectorAll(".axr-seg").length,
+      text: e.innerText.replace(/\s+/g, " "),
+    })),
+  );
+  const axrText = (await page.locator(".axr").innerText()).replace(/\s+/g, " ");
+  check(
+    "X-ray — AI 6곳 모델 행 6개: 평당 제시 4곳(Claude·Google·GPT-6·Gemini) + Naver AI Briefing(총액만) + Naver AI Tab(가격 없음) · 막대 13개",
+    axrRows.length === 6 &&
+      axrRows.map((r) => r.status).join(",") === "per_pyeong,per_pyeong,per_pyeong,per_pyeong,total_only,no_price" &&
+      axrRows.map((r) => r.segs).join(",") === "5,3,2,3,0,0" &&
+      axrRows[0].model === "anthropic/claude-haiku-5.5" &&
+      axrRows[4].model === "serpapi/naver-ai-overview" &&
+      axrRows[5].model === "serpapi/naver-ai-mode",
+    axrRows.map((r) => `${String(r.model).split("/")[1]}:${r.segs}`).join(" · "),
+  );
+  check(
+    "X-ray 모델별 견적 분포: Claude 5구간 50~250만+ · Google 3구간 80~250만+ · GPT-6 2구간 100~200만 · Gemini 3구간 120~250만+ (구간 이름·금액 원문 그대로)",
+    axrRows[0].badge === "5구간 · 50만~250만+" &&
+      axrRows[0].text.includes("기본형 50~80만 원") &&
+      axrRows[0].text.includes("프리미엄 180만 원 이상") &&
+      axrRows[0].text.includes("올수리(턴키) 200~250만 원") &&
+      axrRows[1].badge === "3구간 · 80만~250만+" &&
+      axrRows[1].text.includes("부분/실속형 80만 ~ 120만 원") &&
+      axrRows[1].text.includes("구조변경/확장형 200만 ~ 250만 원 이상") &&
+      axrRows[2].badge === "2구간 · 100만~200만" &&
+      axrRows[2].text.includes("32평 베이직 약 100만 원") &&
+      axrRows[2].text.includes("마감 중심 공사 150만~200만 원") &&
+      axrRows[3].badge === "3구간 · 120만~250만+" &&
+      axrRows[3].text.includes("기본형/가성비 120만 ~ 150만 원") &&
+      axrRows[3].text.includes("고급형 200만 ~ 250만 원 이상"),
+  );
+  check(
+    "X-ray 정직 표기: Naver AI Briefing 「평당 단가 미제시 · 총액만 2개」 — 총 공사비 20평대 1,500만~3,000만 · 30평대 2,500만~5,000만(원/건 · 평당 아님) · Naver AI Tab 「가격 숫자 0개」 — 지역을 먼저 되묻는 답변(95자)",
+    axrRows[4].badge === "평당 단가 미제시 · 총액만 2개" &&
+      axrRows[4].text.includes("평당 단가 미제시 — 총 공사비만 (원/건)") &&
+      axrRows[4].text.includes("20평대 약 1,500만 ~ 3,000만 원") &&
+      axrRows[4].text.includes("30평대 약 2,500만 ~ 5,000만 원") &&
+      axrRows[4].text.includes("원/건 · 평당 아님") &&
+      axrRows[5].badge === "가격 숫자 0개" &&
+      axrRows[5].text.includes("가격 숫자 0개 — 평당·총액 모두 없음") &&
+      axrRows[5].text.includes("지역을 먼저 되묻는 답변(95자)"),
+  );
+  check(
+    "X-ray 발견: 가장 낮은 구간 Claude 기본형 50~80만 ↔ 가장 높은 구간 Gemini 고급형·Google 구조변경/확장형 200만~250만 원 이상 · 같은 150만~200만 구간을 3곳이 서로 다른 이름으로(Gemini 표준형 · Google 표준 전체 올수리 · GPT-6 마감 중심 공사) · 80만~120만 2곳 · 200만~250만 이상 2곳 · 24평이면 1,200만~6,000만 원(4,800만 원 차이)",
+    axrText.includes("가장 낮은 구간 Claude ‘기본형’ 50~80만 원 ↔ 가장 높은 구간 Gemini ‘고급형’ · Google ‘구조변경/확장형’ 200만 ~ 250만 원 이상") &&
+      axrText.includes("Claude ‘올수리(턴키)’는 200~250만 원") &&
+      axrText.includes("같은 80만 ~ 120만 구간을 2곳이 서로 다른 이름으로 — Claude ‘중급형’ · Google ‘부분/실속형’") &&
+      axrText.includes("같은 150만 ~ 200만 구간을 3곳이 서로 다른 이름으로 — Gemini ‘표준형’ · Google ‘표준 전체 올수리’ · GPT-6 ‘마감 중심 공사’") &&
+      axrText.includes("같은 200만 ~ 250만 이상 구간을 2곳이 서로 다른 이름으로 — Gemini ‘고급형’ · Google ‘구조변경/확장형’") &&
+      axrText.includes("50만 ~ 250만 원/평(이상 구간 포함)") &&
+      axrText.includes("24평이면 1,200만 ~ 6,000만 원 (4,800만 원 차이)"),
+  );
+  check(
+    "X-ray 출처·표본·정직 표기: 출처 GenRank.com · 측정일 2026-12-27 · 방법론 7.3 · 표본 AI 6곳 응답 중 평당 단가 13개(AI 4곳) + 총 공사비 2개(AI 1곳) · 가격 숫자 없음 1곳 · 공식 원자료 대조 0/13 · 13개 전부 기준 시점·지역·범위 원문에 없음(13/13) · 숫자 채우지 않고 그대로 표시 · % 없음",
+    axrText.includes("출처 GenRank.com · 측정일 2026-12-27 · 방법론 7.3 · 표본 AI 6곳 응답 중 평당 단가 13개(AI 4곳) + 총 공사비 2개(AI 1곳) · 가격 숫자 없음 1곳 · 공식 원자료 대조 0/13") &&
+      axrText.includes("평당 단가 13개 전부 기준 시점·지역·범위가 원문에 없음(13/13)") &&
+      axrText.includes("평당 단가를 말하지 않은 2곳은 숫자를 채우지 않고 그대로 표시") &&
+      !axrText.includes("%") &&
+      !axrText.includes("호갱"),
+  );
+  const axrLinks = await page.locator(".axr-sub a.genrank-link").evaluateAll((els) => els.map((e) => e.getAttribute("href")));
+  check(
+    "X-ray 머리 바로 옆 GenRank.com 원문 링크(질문 URL) + 질문 원문·측정 주 2026-12-27 · 방법론 7.3",
+    axrLinks.length === 1 &&
+      axrLinks[0] === "https://www.genrank.com/ko-kr/q/home-remodeling-transactional-apartment" &&
+      axrText.includes("아파트 인테리어 평당 단가 합리적인 업체 추천해 줘") &&
+      axrText.includes("측정 주 2026-12-27 · 방법론 7.3"),
+  );
+  const colBottom = await page.evaluate(() => {
+    const a = document.querySelector(".rcpt").getBoundingClientRect();
+    const b = document.querySelector(".axr").getBoundingClientRect();
+    const n = document.querySelector(".nego").getBoundingClientRect();
+    return {
+      rcptBottom: Math.round(a.bottom),
+      axrBottom: Math.round(b.bottom),
+      negoBottom: Math.round(n.bottom),
+      axrTop: Math.round(b.top),
+      gap: Math.round(b.top - n.bottom),
+      axrHeight: Math.round(b.height),
+    };
+  });
+  check(
+    "데스크톱 여백 정리: 네고 박스 아래 오른쪽 빈칸을 AI 6곳 X-ray 가 채우고(간격 10~20px), 왼쪽 영수증 카드와 오른쪽 기둥(X-ray)의 밑선이 1px 안으로 정렬",
+    colBottom.gap >= 10 && colBottom.gap <= 20 && Math.abs(colBottom.rcptBottom - colBottom.axrBottom) <= 1,
+    `nego bottom ${colBottom.negoBottom} → xray top ${colBottom.axrTop} (gap ${colBottom.gap}) · rcpt bottom ${colBottom.rcptBottom} / axr bottom ${colBottom.axrBottom} · axr h ${colBottom.axrHeight}`,
+  );
+
   await page.locator(".rcpt").scrollIntoViewIfNeeded();
   await elementShot(page, ".rcpt", "v4_02_desktop_receipt_card.png");
   await elementShot(page, ".nego", "v4_03_desktop_nego_box.png");
+  await elementShot(page, ".axr", "v4_18_desktop_xray_card.png");
 
   /* C) 입력을 바꾸면 영수증도 바뀐다 */
   await setQuote(page, 32, 3000);
@@ -331,9 +442,12 @@ async function setQuote(page, pyeong, total, name = "") {
   await page.fill('input[aria-label="평수"]', "0");
   await page.waitForSelector('[data-notice="receipt-invalid"]');
   check(
-    "0평 입력 → 영수증 자리에 role=status (data-notice=receipt-invalid) 안내",
+    "0평 입력 → 영수증 자리에 role=status (data-notice=receipt-invalid) 안내 · AI 6곳 X-ray 는 그대로 표시",
     (await page.locator('[data-notice="receipt-invalid"]').getAttribute("role")) === "status" &&
-      (await page.locator('[data-notice="receipt-invalid"]').innerText()).includes("영수증이 발급됩니다"),
+      (await page.locator('[data-notice="receipt-invalid"]').innerText()).includes("영수증이 발급됩니다") &&
+      (await page.locator(".rcpt-wrap-invalid .axr").count()) === 1 &&
+      (await page.locator(".axr-row").count()) === 6 &&
+      (await page.locator(".axr-seg").count()) === 13,
   );
 
   /* D) 복사·토스트·fallback·PNG */
@@ -485,6 +599,41 @@ async function setQuote(page, pyeong, total, name = "") {
   );
   await shot(page, "v4_11_mobile_receipt_card.png", { clip: { x: 0, y: 0, width: 390, height: 844 } });
   await elementShot(page, ".rcpt", "v4_11b_mobile_receipt_element.png");
+  // X-ray — 모바일 390px 안에 들어오는지 + 핵심 문구 + 스크린샷
+  const axrMobile = (await page.locator(".axr").innerText()).replace(/\s+/g, " ");
+  const axrFit = await page.evaluate(() => {
+    const el = document.querySelector(".axr");
+    const r = el.getBoundingClientRect();
+    const over = [];
+    for (const e of document.querySelectorAll(".axr *")) {
+      const b = e.getBoundingClientRect();
+      if (b.width > 0 && (b.right > 390.5 || b.left < -0.5)) over.push(`${e.tagName}.${e.className}`);
+    }
+    return {
+      w: Math.round(r.width),
+      right: Math.round(r.right),
+      over: over.slice(0, 5),
+      segs: document.querySelectorAll(".axr-seg").length,
+      rows: document.querySelectorAll(".axr-row").length,
+      sw: document.documentElement.scrollWidth,
+    };
+  });
+  check(
+    "모바일 X-ray 카드가 390px 안에 들어온다(넘침 0 · 6모델 · 막대 13개) · 평당 단가 미제시·가격 숫자 0개·출처 그대로",
+    axrFit.sw <= 390 &&
+      axrFit.right <= 390 &&
+      axrFit.over.length === 0 &&
+      axrFit.rows === 6 &&
+      axrFit.segs === 13 &&
+      axrMobile.includes("평당 단가 미제시 — 총 공사비만 (원/건)") &&
+      axrMobile.includes("가격 숫자 0개 — 평당·총액 모두 없음") &&
+      axrMobile.includes("출처 GenRank.com · 측정일 2026-12-27 · 방법론 7.3"),
+    `w=${axrFit.w} right=${axrFit.right} rows=${axrFit.rows} segs=${axrFit.segs} over=${axrFit.over.join(",") || "0"}`,
+  );
+  await page.locator(".axr").scrollIntoViewIfNeeded();
+  await page.waitForTimeout(150);
+  await shot(page, "v4_19_mobile_xray_scrolled.png", { clip: { x: 0, y: 0, width: 390, height: 844 } });
+  await elementShot(page, ".axr", "v4_20_mobile_xray_element.png");
   await page.locator(".nego").scrollIntoViewIfNeeded();
   await page.waitForTimeout(150);
   await shot(page, "v4_12_mobile_nego_box.png", { clip: { x: 0, y: 0, width: 390, height: 844 } });
@@ -537,13 +686,13 @@ async function setQuote(page, pyeong, total, name = "") {
       if (el.closest(".site-main details:not([open])")) continue;
       checkEl(el, el.tagName);
     }
-    for (const el of document.querySelectorAll(".top-nav a, .qr-questions .qr-q-list label, .qr-hit-links a, .qr-finding-source a, .rcpt-foot a, .rcpt-actions button, .nego-actions button, .qr-mini")) {
+    for (const el of document.querySelectorAll(".top-nav a, .qr-questions .qr-q-list label, .qr-hit-links a, .qr-finding-source a, .rcpt-foot a, .axr-sub a, .rcpt-actions button, .nego-actions button, .qr-mini")) {
       checkEl(el, el.tagName === "A" ? "A" : el.tagName === "LABEL" ? "LABEL" : el.tagName);
     }
     return { small, sw: document.documentElement.scrollWidth };
   });
   check(
-    "모바일 터치 영역 ≥44px: 버튼·입력·셀렉트·summary·체크박스 행·꼬리표/GenRank 링크·비교함 버튼 전부(44px 미만 0개)",
+    "모바일 터치 영역 ≥44px: 버튼·입력·셀렉트·summary·체크박스 행·꼬리표/GenRank 링크·X-ray GenRank 링크·비교함 버튼 전부(44px 미만 0개)",
     touch.small.length === 0,
     touch.small.slice(0, 8).join(" | ") || "0개",
   );

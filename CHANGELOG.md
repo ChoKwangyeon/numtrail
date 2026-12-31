@@ -2,7 +2,7 @@
 
 배포 이후 화면의 값·해석이 바뀐 기록만 남깁니다. 초안 단계 정정(audit)은 `../numtrail_cases_v2_7.json > meta.corrections` (corr-01~45)에 보존됩니다.
 
-## v4 — 2026-12-31 (로컬 구현 · push·배포 전) — 「거품·호갱 지수」 영수증 카드 · 「정중한 네고 1줄」 · 모바일 390px 완성도
+## v4 — 2026-12-31 (5차 재제출) — 「거품·호갱 지수」 영수증 카드 · 「정중한 네고 1줄」 · 「AI 6곳 견적 편차 X-ray」 · 모바일 390px 완성도
 
 4차 제출본 `ca2c38d`(52.8/80)의 감점(디자인 모바일 완성도 0.8/5 · 독창성 「남에게 알리고 싶을 만큼 새롭다」 0/5)을 정면으로 겨냥한 v4 1차 구현입니다. 스냅샷 수치·데이터는 바꾸지 않고 아파트 인테리어 평당 단가 claim 13개 필드에서만 계산합니다(지어낸 「호갱 %」 통계 없음 · 계산 근거 `docs/v4-receipt.md`).
 
@@ -13,9 +13,10 @@
   - [영수증 복사](텍스트) · [영수증 PNG 저장](브라우저 canvas 720×1190 PNG · `numtrail-receipt-NT-261227-24-125.png` · 외부 요청 0).
 - **「정중한 네고 1줄」 원클릭 복사** (`negotiationLine`): 위치 5구간(상한 초과 / 상위 구간 / 중간 구간 / 하한 중앙값 아래 / 하한 최저 아래)에 맞는 정중한 확인·조율 메시지 한 줄(줄바꿈 없음) · 업체 이름이 있으면 「A업체 사장님,」으로 시작 · 근거 줄에 AI 13개 구간 수치·측정일 표시 · 복사 완료 토스트(`.qr-toast` role="status") + fallback(`src/lib/clipboard.ts`: clipboard → execCommand → 직접 복사 상자 `data-fallback="copy"`).
 - **모바일 390px 완성도**: 390×844 above the fold 유지(제목 112 · 입력 193 · 평당가 340 · 줄자 581 · 발견 641 · [카톡 한 줄 복사]·[내 견적 저장] 817 ≤ 844) · 가로 넘침 0 · 터치 영역 ≥44px(입력·셀렉트 44 · 주 버튼 48 · 작은 버튼 44 · 체크박스 행 44 · summary 44 · 꼬리표/GenRank 링크 44 · 비교함 버튼 44 · 본문 속 글자 링크는 음수 마진으로 44px 탭 영역) · 적중 행을 이름 줄 + 링크 줄 2단으로 접음.
-- **검증**: `tests/receipt.test.ts` 16건 · vitest **326 PASS**(11파일) · `npm run build` BUILD GUARD PASS(out 321) · Playwright `scripts/v4_check.mjs` **25/25 PASS**(`docs/v4_ui_output.txt` · 서버 렌더 영수증 · 다섯 구간 판정 · 복사/토스트/fallback · PNG 서명·크기 · 모바일 접힘·넘침 0·터치 영역) · v3 회귀 `scripts/v3_check.mjs` **29/29 PASS** · `check:privacy` PASS.
-- **바뀐 파일**: `src/lib/receipt.ts`(새) · `src/lib/receipt-image.ts`(새) · `src/lib/clipboard.ts`(새) · `src/components/QuoteReceipt.tsx`(새) · `src/components/QuoteRuler.tsx`(토스트·복사 fallback·영수증 배치) · `src/app/globals.css`(v4 영수증·네고·토스트·모바일 44px) · `tests/receipt.test.ts`(새) · `scripts/v4_check.mjs`(새) · `docs/v4-receipt.md`(새) · `docs/screenshots/v4_*.png`(새) · README · CHANGELOG.
-- **아직 안 한 것**: `git push` · GitHub Pages 배포 · GenRank 재제출 (브랜치 `v4-receipt-mobile` 로컬 커밋까지만).
+- **AI 6곳 견적 편차 X-ray** (`src/components/QuoteXray.tsx` · `src/lib/xray.ts` · `src/data/xray_models_v4.json`): 같은 질문(측정 주 2026-12-27 · 방법론 7.3)에 GenRank.com 이 모은 **AI 6곳**(Claude Haiku 5.5 · Gemini 3.5 Flash-Lite · Google AI Overviews · GPT-6 Luna · Naver AI Briefing · Naver AI Tab) 중 평당 단가를 숫자로 말한 4곳(13구간)을 0~250만 원/평 눈금 위에 모델별로 그린다. Claude 5구간 50~250만+ · Google 3구간 80~250만+ · GPT-6 2구간 100~200만 · Gemini 3구간 120~250만+. **Naver AI Briefing 은 「평당 단가 미제시 · 총액만 2개」**(20평대 약 1,500만~3,000만 · 30평대 약 2,500만~5,000만 원, 원/건), **Naver AI Tab 은 「가격 숫자 0개」**(지역을 먼저 되묻는 95자 답변)로 숫자를 채우지 않고 그대로 표기. 발견 4줄 — 최저 Claude ‘기본형’ 50~80만 ↔ 최고 Gemini ‘고급형’ · Google ‘구조변경/확장형’ 200~250만 이상 · 같은 150~200만 구간을 3곳이 다른 이름으로(Gemini ‘표준형’ · Google ‘표준 전체 올수리’ · GPT-6 ‘마감 중심 공사’) · 80~120만 2곳 · 200~250만 이상 2곳 · 24평이면 1,200만~6,000만 원(4,800만 원 차이). 배경 3구간은 영수증과 같은 경계(낮음 <150만 · 중간 150~190만 · 높음 >190만 원/평) · `%`·「호갱」 통계 0 · 출처 GenRank.com · 측정일 2026-12-27 · 방법론 7.3 · 표본 AI 6곳 응답 중 평당 단가 13개(AI 4곳) + 총 공사비 2개(AI 1곳) · 가격 숫자 없음 1곳 · 공식 원자료 대조 0/13.
+- **데스크톱 여백 정리**: 네고 1줄 아래 오른쪽 빈칸을 X-ray 카드가 채우고, 왼쪽 영수증 카드는 늘어난 높이를 절 사이에 고르게 나눠 두 기둥의 밑선이 1px 안으로 정렬됩니다(그리드 영역 정리만 · 900px 이하에서는 영수증 → 네고 → X-ray 순서). 카드 클래스는 기존 「잘린 꼬리 X-ray」(.xray · #xray)와 겹치지 않게 `.axr` · `#ai-xray`.
+- **검증**: `tests/receipt.test.ts` 16건 · `tests/xray.test.ts` 16건 · vitest **342 PASS**(12파일) · `npm run build` BUILD GUARD PASS(out 321) · Playwright `scripts/v4_check.mjs` **34/34 PASS**(`docs/v4_ui_output.txt` · 서버 렌더 영수증·X-ray · 다섯 구간 판정 · 복사/토스트/fallback · PNG 서명·크기 · X-ray 6모델 13막대 · 데스크톱 밑선 정렬 · 모바일 접힘·넘침 0·터치 영역) · v3 회귀 `scripts/v3_check.mjs` **29/29 PASS** · `check:privacy` PASS · `check_public_repo` PASS.
+- **바뀐 파일**: `src/lib/receipt.ts`(새) · `src/lib/receipt-image.ts`(새) · `src/lib/clipboard.ts`(새) · `src/components/QuoteReceipt.tsx`(새) · `src/components/QuoteXray.tsx`(새) · `src/lib/xray.ts`(새) · `src/data/xray_models_v4.json`(새) · `src/components/QuoteRuler.tsx`(토스트·복사 fallback·영수증 배치) · `src/app/globals.css`(v4 영수증·네고·X-ray·토스트·모바일 44px) · `tests/receipt.test.ts`(새) · `tests/xray.test.ts`(새) · `scripts/v4_check.mjs`(새) · `docs/v4-receipt.md`(새) · `docs/v4-xray.md`(새) · `docs/screenshots/v4_*.png`(새) · README · CHANGELOG.
 
 ## v3 대개편 — 2026-12-30 (재심사 49.2/80 · 첫 화면을 「인테리어 견적 줄자」 하나로 · 비교함 localStorage)
 
