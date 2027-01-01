@@ -70,7 +70,7 @@ GET https://www.genrank.com/api/v2/questions/home-remodeling-transactional-apart
 
 ### v6 화면 — 실제 배포본 (https://chokwangyeon.github.io/numtrail/ · 2027-01-02 라이브 검증 · `docs/live_verify_v6_output.txt`)
 
-- 배포: 커밋 **`7a91a70`** → GitHub Actions `deploy-pages` run **`53166605285`** success (build + deploy) · HTTP 200 · 라이브 첫 HTML 에 v6 문구·런타임 공개 API 경로·개별 페이지 링크 12개 · `/py/24/`·`/py/32/`·`/scope/{kitchen,bath,wallpaper,flooring,full}/` 전부 HTTP 200 · 고유 title·description·og:image·canonical 확인 · `sitemap.xml` 131 URL · 앱 콘솔 오류 0 · github.io 4xx/5xx 0
+- 배포: 기능 커밋 **`7a91a70`** → GitHub Actions `deploy-pages` run **`53166605285`** success (build + deploy) · 문서 후속 커밋 `567675d` → run `53167032884` success · HTTP 200 · 라이브 첫 HTML 에 v6 문구·런타임 공개 API 경로·개별 페이지 링크 12개 · `/py/24/`·`/py/32/`·`/scope/{kitchen,bath,wallpaper,flooring,full}/` 전부 HTTP 200 · 고유 title·description·og:image·canonical 확인 · `sitemap.xml` 131 URL · 앱 콘솔 오류 0 · github.io 4xx/5xx 0
 - 라이브 런타임 배지: 페이지를 열면 브라우저가 키 없이 공개 GenRank.com API 를 실행 중에 직접 호출 → 응답 읽기 불가(CORS 없음·키는 서버에만) → 배지 **「스냅샷(2026-12-27)」** + 사유 표시(예상 GenRank 프로브 로그 1회 — 앱 오류 아님). 서버 릴레이(`NEXT_PUBLIC_GENRANK_RELAY`)를 두면 같은 코드가 **「실시간」** 으로 바뀝니다.
 - 라이브 실측(모바일 390×844): 역산 영수증 431~781 · 누락 공정 5칩 44px 한 줄 609~653 · [카톡 한 줄 복사]·[내 견적 저장] 787~835 ≤ 844 · 가로 넘침 0 · 철거·방수 탭 → 「미확인 3공정: 보양·전기증설·폐기물」
 

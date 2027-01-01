@@ -1,5 +1,6 @@
 숫자꼬리 NumTrail v6 라이브 검증 — https://chokwangyeon.github.io/numtrail/ (2027-01-02 KST)
-배포: 커밋 7a91a70 → GitHub Actions deploy-pages run 53166605285 success (build + deploy success)
+배포: 기능 커밋 7a91a70 → GitHub Actions deploy-pages run 53166605285 success (build + deploy success)
+문서 후속 커밋 4e84b91 · 567675d → run 53167032884 success (같은 화면 빌드 · README 라이브 절 정정)
 
 [HTTP 200 · curl] (User-Agent: 일반 브라우저)
   /                     200  247929B
