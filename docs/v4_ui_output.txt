@@ -23,7 +23,7 @@
 [PASS] 「영수증 PNG 저장」 → 다운로드 파일(numtrail-receipt-NT-261227-24-125.png) 이 PNG 서명 · 720px 폭 · 20KB 이상 · 169947 bytes · 720×1190
 [PASS] 클립보드 API 가 거부되면 execCommand fallback 으로 복사 성공 + 완료 토스트 · toast=네고 1줄을 복사했습니다 — 사장님께 붙여 넣으세요
 [PASS] 클립보드·execCommand 둘 다 실패하면 직접 복사 상자(data-fallback=copy)에 문구가 담기고 경고 토스트(warn)
-[PASS] 모바일 390×844 첫 화면(above the fold): 제목·평수·총액·평당가·줄자·발견·카톡 복사·내 견적 저장 모두 bottom ≤ 844 · title 130 · pyeong 212 · total 212 · read 358 · ruler 599 · finding 659 · kakao 836 · save 836
+[PASS] 모바일 390×844 첫 화면(above the fold): 제목·평수·총액·평당가·줄자·발견·카톡 복사·내 견적 저장 모두 bottom ≤ 844 · title 130 · pyeong 212 · total 212 · read 358 · ruler 599 · finding 659 · kakao 835 · save 835
 [PASS] 모바일 390 가로 넘침 0 (첫 화면) · scrollWidth=390
 [PASS] 모바일에서 영수증·네고 카드가 390px 안에 들어온다(넘침 0 · scrollWidth 390) · rcpt w=344 right=367 · nego w=344 right=367 · over=0
 [PASS] 모바일 영수증에도 같은 값: 하한 중앙값 150만 원/평 · 지수 83 · 출처·측정일 2026-12-27 · 표본 13개

@@ -1,5 +1,5 @@
 {
-  "base": "http://127.0.0.1:37461",
+  "base": "http://127.0.0.1:41863",
   "checks": [
     {
       "name": "첫 HTML(서버 렌더)에 영수증 카드: 번호 NT-261227-24-125 · 하한 중앙값 150만 원/평 · 지수 83 · 출처 GenRank.com · 측정일 2026-12-27 · 표본 13개",
@@ -129,7 +129,7 @@
     {
       "name": "모바일 390×844 첫 화면(above the fold): 제목·평수·총액·평당가·줄자·발견·카톡 복사·내 견적 저장 모두 bottom ≤ 844",
       "pass": true,
-      "detail": "title 130 · pyeong 212 · total 212 · read 358 · ruler 599 · finding 659 · kakao 836 · save 836"
+      "detail": "title 130 · pyeong 212 · total 212 · read 358 · ruler 599 · finding 659 · kakao 835 · save 835"
     },
     {
       "name": "모바일 390 가로 넘침 0 (첫 화면)",

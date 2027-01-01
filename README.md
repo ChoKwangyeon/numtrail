@@ -2,7 +2,7 @@
 
 [![deploy-pages](https://github.com/chokwangyeon/numtrail/actions/workflows/deploy.yml/badge.svg)](https://github.com/chokwangyeon/numtrail/actions/workflows/deploy.yml) · **라이브** https://chokwangyeon.github.io/numtrail/ · **코드** https://github.com/chokwangyeon/numtrail · **시연 영상 56초** https://youtu.be/bUpdiy3jQdk
 
-**한 줄 소개**: 인테리어 견적을 받고 **사장님께 답장 쓰기 직전 30초**에 여는 도구. 평수·총액(기본 24평·3,000만 원)을 넣으면 평당가가 AI 6곳의 어느 구간인지 보여 주고 ① **AI 6곳 견적 편차 X-ray**(24평이면 1,200만~6,000만 원 · 4,800만 원 차이) ② **거품 지수 영수증**(지수 83 · −600만 원) ③ **정중한 네고 1줄 복사**를 한 화면에 뽑습니다. 평당 단가 비교기가 아니라 **답장 직전 30초에 필요한 세 가지를 주는 「견적 답장 도구」**입니다. 출처 GenRank.com · 측정 주 2026-12-27 · 방법론 7.3.
+**한 줄 소개**: 인테리어 견적을 받고 **사장님께 답장 쓰기 직전 30초**에 여는 도구. 평수·총액(기본 24평·3,000만 원)을 넣으면 평당가가 **평당 단가를 숫자로 답한 AI 4곳(6곳 중)의 어느 구간인지** 보여 주고 ① **AI 6곳 견적 편차 X-ray**(같은 질문에 AI 6곳 중 평당 단가를 말한 4곳의 구간 13개 — 24평이면 1,200만~6,000만 원 · 4,800만 원 차이) ② **거품 지수 영수증**(지수 83 · −600만 원) ③ **정중한 네고 1줄 복사**를 한 화면에 뽑습니다. 평당 단가 비교기가 아니라 **답장 직전 30초에 필요한 세 가지를 주는 「견적 답장 도구」**입니다. 출처 GenRank.com · 측정 주 2026-12-27 · 방법론 7.3.
 
 | 모바일 390×844 첫 화면 | 모바일 영수증 | 모바일 AI 6곳 X-ray |
 |---|---|---|
@@ -15,8 +15,9 @@
 ```bash
 git clone https://github.com/chokwangyeon/numtrail.git && cd numtrail
 npm ci && npm run dev     # http://localhost:3000 — 첫 화면 「견적 줄자」
-npm test                  # vitest 354/354 · npm run build → out/ + BUILD GUARD
-python3 contract/verify_v2_7.py   # 205/205 ALL PASS
+npm test                  # vitest 354/354 (13 files)
+npm run build             # out/ 정적 빌드 + BUILD GUARD
+PRIVATE_TOKENS=local-check python3 contract/verify_v2_7.py   # 203/203 ALL PASS (빌드 뒤 · 토큰 목록은 임의 값)
 # 배포와 같은 절대주소 빌드:
 NEXT_PUBLIC_SITE_URL=https://chokwangyeon.github.io NEXT_PUBLIC_BASE_PATH=/numtrail npm run build
 ```
@@ -68,8 +69,8 @@ NEXT_PUBLIC_SITE_URL=https://chokwangyeon.github.io NEXT_PUBLIC_BASE_PATH=/numtr
 | **독창성 0.7** — 「평당 단가 비교 도구로 다른 참가작들 사이에서 …」 | 첫 화면 kicker·title·설명을 **「인테리어 견적 답장 직전 30초 — AI 6곳 편차 X-ray · 거품 지수 영수증 · 정중한 네고 1줄 복사」** 로 통일 (평당 비교기가 아닌 답장 도구) | 홈 `<title>`·`<h1>` 위 kicker · v5_check 차별화 문구 PASS |
 
 - **v5 변경 파일**: `src/lib/landing.ts` · `src/components/LandingNav.tsx` · `src/app/c/[cat]/page.tsx` · `src/app/p/[pyeong]/page.tsx` · `src/app/b/[brand]/page.tsx` · `src/app/sitemap.ts` · `src/app/page.tsx` · `src/app/layout.tsx` · `src/components/QuoteRuler.tsx` · `src/components/QuoteReceipt.tsx` · `src/components/QuoteXray.tsx` · `src/app/globals.css` · `scripts/og_v5.py`(OG 17장) · `scripts/v5_check.mjs` · `tests/landing.test.ts`(12) · `contract/verify_v2_7.py`(sitemap 119 · v5 검사 6개 추가)
-- **검증 수치**: `npm test` **354/354**(13 files) · `npm run build` static **124/124** · `contract/verify_v2_7.py` **205/205 ALL PASS** · `scripts/v4_check.mjs` **34/34** · `scripts/v3_check.mjs` **29/29** · `scripts/v5_check.mjs` **21/21** · `npm run check:privacy` PASS · `check_public_repo.mjs` PASS
-- **정직하게 남는 한계**: 측정 주는 여전히 **2026-12-27 1개**(주간 자동 스케줄은 주석 상태 · 수동 `workflow_dispatch`), 공식 원자료 대조 **0/86**, 화면 숫자는 전부 GenRank.com 스냅샷 claim 필드에서만 계산합니다. 브라우저는 GenRank.com API 를 호출하지 않습니다(빌드 확인용 호출만).
+- **검증 수치**: `npm test` **354/354**(13 files) · `npm run build` static **124/124** · `contract/verify_v2_7.py` **203/203 ALL PASS** · `scripts/v4_check.mjs` **34/34** · `scripts/v3_check.mjs` **29/29** · `scripts/v5_check.mjs` **21/21** · `npm run check:privacy` PASS · `check_public_repo.mjs` PASS
+- **정직하게 남는 한계**: 측정 주는 여전히 **2026-12-27 1개**(주간 자동 스케줄은 주석 상태 · 수동 `workflow_dispatch` — `weekly-snapshot.yml` 의 `#   schedule:` 두 줄을 해제하면 매주 월요일 03:00 KST 자동), 공식 원자료 대조 **0/86**, 화면 숫자는 전부 GenRank.com 스냅샷 claim 필드에서만 계산합니다. 브라우저는 GenRank.com API 를 호출하지 않습니다(빌드 확인용 호출만).
 
 ### v5 화면 — 실제 배포본 (https://chokwangyeon.github.io/numtrail/ · 2027-01-01 라이브 검증 **17/17 PASS** · `docs/live_verify_v5_output.txt`)
 

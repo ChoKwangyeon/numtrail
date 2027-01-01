@@ -1,5 +1,5 @@
 {
-  "base": "http://127.0.0.1:32787",
+  "base": "http://127.0.0.1:44887",
   "checks": [
     {
       "name": "첫 HTML(서버 렌더): 한 줄 제목 · 평당 125만 원 · Claude 고급형 / Gemini 기본형·가성비 · 1,680만 원 · 13/13 · GenRank.com · 측정 주",
@@ -134,7 +134,7 @@
     {
       "name": "모바일 390×844 첫 화면(above the fold): 제목·평수·총액·평당가·줄자·발견·카톡 복사·내 견적 저장 모두 bottom ≤ 844",
       "pass": true,
-      "detail": "title 130 · pyeong 212 · total 212 · read 358 · ruler 599 · finding 659 · kakao 836 · save 836"
+      "detail": "title 130 · pyeong 212 · total 212 · read 358 · ruler 599 · finding 659 · kakao 835 · save 835"
     },
     {
       "name": "모바일 390 가로 넘침 0",

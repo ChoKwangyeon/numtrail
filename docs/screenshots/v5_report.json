@@ -1,5 +1,5 @@
 {
-  "base": "http://127.0.0.1:32847",
+  "base": "http://127.0.0.1:37855",
   "checks": [
     {
       "name": "v5 개별 정적 페이지 17개(평수 7 · 품목 6 · 브랜드 4) 모두 존재 · h1 1개 · noindex 없음",
@@ -64,7 +64,7 @@
     {
       "name": "모바일 390×844 첫 화면 above the fold: 제목·입력·평당가·줄자·발견·[카톡 한 줄 복사]·[내 견적 저장] 모두 bottom ≤ 844 · 가로 넘침 0",
       "pass": true,
-      "detail": "title 130 · read 358 · ruler 599 · finding 659 · kakao 836 · scrollWidth=390"
+      "detail": "title 130 · read 358 · ruler 599 · finding 659 · kakao 835 · scrollWidth=390"
     },
     {
       "name": "모바일 영수증 푸터에 GenRank.com 질문 원문 전체 URL + 측정일 2026-12-27 이 그대로 보인다 · 390px 안에 들어온다",
