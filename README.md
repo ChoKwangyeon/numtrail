@@ -77,8 +77,8 @@ GET https://www.genrank.com/api/v2/questions/home-remodeling-transactional-apart
 | 라이브 PC 1280×800 첫 화면 | 라이브 모바일 390×844 첫 화면 | 라이브 모바일 — 누락 공정 감지기(탭 후) |
 |---|---|---|
 | ![v6 live desktop fold](docs/screenshots/v6_live_desktop_fold_1280x800.png) | ![v6 live mobile fold](docs/screenshots/v6_live_mobile_fold_390x844.png) | ![v6 live mobile reverse receipt](docs/screenshots/v6_live_mobile_reverse_receipt_390x844.png) |
-| **라이브 모바일 — 역산 영수증 + 누락 공정 탭 후** | **라이브 모바일 — /py/24/ 평수 페이지** | **라이브 모바일 — /scope/kitchen/ 공정 페이지** |
-| ![v6 live mobile reverse receipt 2](docs/screenshots/v6_live_mobile_reverse_receipt_390x844.png) | ![v6 live mobile py24](docs/screenshots/v6_live_mobile_py24_390x844.png) | ![v6 live mobile scope kitchen](docs/screenshots/v6_live_mobile_scope_kitchen_390x844.png) |
+| **라이브 PC — 전체 길이(상세 영수증·네고·X-ray·보관함)** | **라이브 모바일 — /py/24/ 평수 페이지** | **라이브 모바일 — /scope/kitchen/ 공정 페이지** |
+| ![v6 live desktop full](docs/screenshots/v6_live_desktop_full.png) | ![v6 live mobile py24](docs/screenshots/v6_live_mobile_py24_390x844.png) | ![v6 live mobile scope kitchen](docs/screenshots/v6_live_mobile_scope_kitchen_390x844.png) |
 
 ## Quick Start — 로컬 실행
 
