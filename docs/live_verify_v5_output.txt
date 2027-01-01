@@ -1,4 +1,4 @@
-live: https://chokwangyeon.github.io/numtrail/ · 2027-01-01T00:45:01.813Z
+live: https://chokwangyeon.github.io/numtrail/ · 2027-01-01T00:49:36.252Z
 [PASS] 라이브 개별 페이지 17개(평수 7·품목 6·브랜드 4): HTTP 200 · 고유 title 17 · 고유 description 17 · og:image 절대주소(1200×630 PNG HTTP 200) · h1 1개 · noindex 0 · titles 17/17 · descs 17/17 
 [PASS] 라이브 sitemap.xml 119 URL · 모두 배포 주소 아래 · 개별 페이지 17개 포함 · 119 URL · p 7 · c 6 · b 4
 [PASS] 라이브 페이지 HTTP 200 · status=200

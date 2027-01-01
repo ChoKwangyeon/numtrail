@@ -85,7 +85,7 @@ v5 첫 배포본을 세 AI 에게 보여 주고 ① 5차 감점 5곳이 실제�
 
 ### v5 화면 — 실제 배포본 (https://chokwangyeon.github.io/numtrail/ · 2027-01-01 라이브 검증 **17/17 PASS** · `docs/live_verify_v5_output.txt`)
 
-- 배포: 커밋 `b65b343`(기능 `55b7783` + CI 검사 수정 `b65b343`) → GitHub Actions `deploy-pages` run `53061084686` success (2027-01-01 09:19 KST 반영) · HTTP 200 · 빌드 시 GenRank.com API v2 확인 완료(HTTP 200 · 응답 SHA-256 4/4 일치) · 콘솔 오류 0 · 4xx/5xx 0
+- 배포: 커밋 **`057e236`**(기능 `55b7783` → CI 검사 수정 `b65b343` → AI 검수 반영 `6b1c063` → 「이상」 구간 표기 `057e236`) → GitHub Actions `deploy-pages` run **`53064589518`** success (2027-01-01 09:46 KST 반영) · HTTP 200 · 빌드 시 GenRank.com API v2 확인 완료(HTTP 200 · 응답 SHA-256 4/4 일치) · 콘솔 오류 0 · 4xx/5xx 0
 - 라이브 개별 페이지 17개 전부 HTTP 200 · 고유 title 17/17 · 고유 description 17/17 · og:image 절대주소(`https://chokwangyeon.github.io/numtrail/og/pyeong/24.png` 등 1200×630) · noindex 0 · `sitemap.xml` 119 URL
 - 라이브 첫 HTML: `GenRank.com 질문 원문:` 3곳 + 전체 URL, 측정 주 2026-12-27, 개별 페이지 17개 `<a href>` 링크. 라이브 데스크톱 밑선 정렬 유지(rcpt 1659 = axr 1659, gap 14px). 모바일 라이브 캡처는 로컬 정적 빌드 캡처와 바이트 단위로 같습니다(MD5 동일 — 같은 빌드 산출물이 배포됨)
 
