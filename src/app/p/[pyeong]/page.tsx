@@ -3,7 +3,7 @@
  *
  * 검색 노출: 페이지마다 고유 <title> · <meta name="description"> · og:image(/og/pyeong/{평수}.png) · canonical.
  * 데이터: src/data/public_index_v2_7.json 의 평당 단가 claim 13개(원/평 · AI 4곳)에서만 계산.
- *   예) 24평 → 평당 50만~250만 원/평 이상 → 1,200만~6,000만 원(4,800만 원 차이)
+ *   예) 24평 → 평당 50만~250만 원/평 이상 → 1,200만~6,000만 원 이상(최소 4,800만 원 차이)
  *        같은 '기본형'도 Claude 50~80만 vs Gemini 120~150만 → 24평이면 1,680만 원 차이
  *   지수 = 평당가 ÷ 하한 중앙값(150만 원/평) × 100 (지어낸 「호갱 %」 없음)
  */
@@ -35,8 +35,8 @@ export async function generateMetadata({ params }: { params: Promise<{ pyeong: s
   const n = parsePyeong(pyeong);
   if (n === null) return { title: "평수 페이지를 찾지 못했습니다" };
   const s = summarizePyeong(n);
-  const title = `${n}평 인테리어 견적 — AI ${s.aiCount}곳 평당 단가로 보면 ${manwon(s.lowManwon)}~${manwon(s.highManwon)}`;
-  const description = `${n}평 아파트 인테리어: AI ${s.aiCount}곳이 말한 평당 단가 ${s.n}개(${s.minPerPyeongManwon}만~${s.maxPerPyeongManwon}만 원/평 이상)를 ${n}평에 곱하면 ${manwon(s.lowManwon)}~${manwon(s.highManwon)}(${manwon(s.gapManwon)} 차이). 같은 '기본형'도 AI마다 ${manwon(s.sameWord?.gapManwon ?? 0)} 차이. 출처 GenRank.com · 측정 주 ${s.week} · 방법론 ${s.methodologyVersion}.`;
+  const title = `${n}평 인테리어 견적 — AI ${s.aiCount}곳 평당 단가로 보면 ${manwon(s.lowManwon)}~${manwon(s.highManwon)} 이상`;
+  const description = `${n}평 아파트 인테리어: AI ${s.aiCount}곳이 말한 평당 단가 ${s.n}개(${s.minPerPyeongManwon}만~${s.maxPerPyeongManwon}만 원/평 이상)를 ${n}평에 곱하면 ${manwon(s.lowManwon)}~${manwon(s.highManwon)} 이상(최소 ${manwon(s.gapManwon)} 차이 · 상한 250만 원/평 이상 구간 포함). 같은 '기본형'도 AI마다 ${manwon(s.sameWord?.gapManwon ?? 0)} 차이. 출처 GenRank.com · 측정 주 ${s.week} · 방법론 ${s.methodologyVersion}.`;
   const og = `/og/pyeong/${n}.png`;
   return {
     title,
@@ -86,7 +86,7 @@ function TiersTable({ s }: { s: PyeongSummary }) {
                 <strong>{t.rawNumber}</strong>
               </td>
               <td data-label={`${s.pyeong}평 총액 환산`}>
-                {manwon(lo)} ~ {hi === null ? `${manwon(Math.round((t.min * s.pyeong) / 10000))} 이상` : manwon(hi)}
+                {manwon(lo)} ~ {hi === null ? `${manwon(lo)} 이상` : `${manwon(hi)}${t.openEnded ? " 이상" : ""}`}
               </td>
               <td data-label="꼬리표">
                 <Link href={t.tailPath}>{t.claimId}</Link>
@@ -108,25 +108,25 @@ function PyeongBody({ s }: { s: PyeongSummary }) {
         {s.n}
       </p>
       <h1>
-        {n}평 아파트 인테리어 견적 — AI {s.aiCount}곳 평당 단가로 보면 {manwon(s.lowManwon)} ~ {manwon(s.highManwon)}
+        {n}평 아파트 인테리어 견적 — AI {s.aiCount}곳 평당 단가로 보면 {manwon(s.lowManwon)} ~ {manwon(s.highManwon)} 이상
       </h1>
       <p className="landing-lead">
         {n}평 견적을 평당 단가로 바꿔 보면, AI {s.aiCount}곳이 말한 평당 단가 {s.n}개({s.minPerPyeongManwon}만 ~ {s.maxPerPyeongManwon}만 원/평
         이상)가 모두 「기준 시점·지역·범위」를 원문에 적지 않았습니다({s.bothMissing}/{s.n}). 그래도 {n}평에 곱해 보면{" "}
         <strong>
-          {manwon(s.lowManwon)} ~ {manwon(s.highManwon)}
+          {manwon(s.lowManwon)} ~ {manwon(s.highManwon)} 이상
         </strong>{" "}
-        — <strong>{manwon(s.gapManwon)} 차이</strong>입니다.
+        — <strong>최소 {manwon(s.gapManwon)} 차이</strong>입니다(상한 250만 원/평 「이상」 구간이 있어 최고액은 더 클 수 있습니다).
       </p>
 
       <div className="landing-cards">
         <div className="landing-card" data-card="range">
           <p className="landing-card-kicker">AI {s.aiCount}곳 평당 단가 {s.n}개 × {n}평</p>
           <p className="landing-card-num">
-            {manwon(s.lowManwon)} ~ {manwon(s.highManwon)}
+            {manwon(s.lowManwon)} ~ {manwon(s.highManwon)} 이상
           </p>
           <p className="landing-card-sub">
-            가장 낮은 구간 {s.minLabel} ↔ 가장 높은 구간 {s.maxLabel} · {n}평 환산 {manwon(s.gapManwon)} 차이
+            가장 낮은 구간 {s.minLabel} ↔ 가장 높은 구간 {s.maxLabel}(상한 250만 원/평 이상) · {n}평 환산 최소 {manwon(s.gapManwon)} 차이
           </p>
         </div>
         {s.sameWord ? (

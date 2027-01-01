@@ -189,7 +189,7 @@ def main():
         render(
             "숫자꼬리 · 평수별 페이지 — 아파트 인테리어",
             "%d평 아파트 인테리어 견적" % n,
-            "%s만 ~ %s만 원" % (format(lo, ","), format(hi, ",")),
+            "%s만 ~ %s만 원 이상" % (format(lo, ","), format(hi, ",")),
             "AI 4곳 평당 단가 %d개(%s만~%s만 원/평) × %d평 — %s만 원 차이"
             % (len(per), format(round(low_won / 10000), ","), format(round(high_won / 10000), ","), n, format(gap, ",")),
             os.path.join(args.out, "pyeong", "%d.png" % n),

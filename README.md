@@ -2,7 +2,7 @@
 
 [![deploy-pages](https://github.com/chokwangyeon/numtrail/actions/workflows/deploy.yml/badge.svg)](https://github.com/chokwangyeon/numtrail/actions/workflows/deploy.yml) · **라이브** https://chokwangyeon.github.io/numtrail/ · **코드** https://github.com/chokwangyeon/numtrail · **시연 영상 56초** https://youtu.be/bUpdiy3jQdk
 
-**한 줄 소개**: 인테리어 견적을 받고 **사장님께 답장 쓰기 직전 30초**에 여는 도구. 평수·총액(기본 24평·3,000만 원)을 넣으면 평당가가 **평당 단가를 숫자로 답한 AI 4곳(6곳 중)의 어느 구간인지** 보여 주고 ① **AI 6곳 견적 편차 X-ray**(같은 질문에 AI 6곳 중 평당 단가를 말한 4곳의 구간 13개 — 24평이면 1,200만~6,000만 원 · 4,800만 원 차이) ② **거품 지수 영수증**(지수 83 · −600만 원) ③ **정중한 네고 1줄 복사**를 한 화면에 뽑습니다. 평당 단가 비교기가 아니라 **답장 직전 30초에 필요한 세 가지를 주는 「견적 답장 도구」**입니다. 출처 GenRank.com · 측정 주 2026-12-27 · 방법론 7.3.
+**한 줄 소개**: 인테리어 견적을 받고 **사장님께 답장 쓰기 직전 30초**에 여는 도구. 평수·총액(기본 24평·3,000만 원)을 넣으면 평당가가 **평당 단가를 숫자로 답한 AI 4곳(6곳 중)의 어느 구간인지** 보여 주고 ① **AI 6곳 견적 편차 X-ray**(같은 질문에 AI 6곳 중 평당 단가를 말한 4곳의 구간 13개 — 24평이면 1,200만~6,000만 원 이상 · 최소 4,800만 원 차이) ② **거품 지수 영수증**(지수 83 · −600만 원) ③ **정중한 네고 1줄 복사**를 한 화면에 뽑습니다. 평당 단가 비교기가 아니라 **답장 직전 30초에 필요한 세 가지를 주는 「견적 답장 도구」**입니다. 출처 GenRank.com · 측정 주 2026-12-27 · 방법론 7.3.
 
 | 모바일 390×844 첫 화면 | 모바일 영수증 | 모바일 AI 6곳 X-ray |
 |---|---|---|
@@ -47,7 +47,7 @@ NEXT_PUBLIC_SITE_URL=https://chokwangyeon.github.io NEXT_PUBLIC_BASE_PATH=/numtr
 
 ## 질문 · 평수 · 품목 · 브랜드마다 따로 열리는 정적 페이지 — 119 URL (`sitemap.xml` 전부 · noindex 0)
 
-- **평수 7개** `/p/10/` `/p/15/` `/p/20/` `/p/24/` `/p/30/` `/p/32/` `/p/34/` — 예: `/p/24/` 「24평 아파트 인테리어 견적 — AI 4곳 평당 단가로 보면 1,200만 원~6,000만 원」 (평당 단가 13개 × 24평 · 4,800만 원 차이 · 같은 '기본형'도 1,680만 원 차이) → 견적 줄자 `/?pyeong=24&total=3600` 로 이어짐 (https://chokwangyeon.github.io/numtrail/p/24/)
+- **평수 7개** `/p/10/` `/p/15/` `/p/20/` `/p/24/` `/p/30/` `/p/32/` `/p/34/` — 예: `/p/24/` 「24평 아파트 인테리어 견적 — AI 4곳 평당 단가로 보면 1,200만 원~6,000만 원 이상」 (평당 단가 13개 × 24평 · 최소 4,800만 원 차이 · 같은 '기본형'도 1,680만 원 차이 — 상한 250만 원/평 「이상」 구간 포함) → 견적 줄자 `/?pyeong=24&total=3600` 로 이어짐 (https://chokwangyeon.github.io/numtrail/p/24/)
 - **품목 6개** `/c/interior/` `/c/moving/` `/c/postpartum/` `/c/sdme/` `/c/air-purifier/` `/c/tires/` · **브랜드 4개** `/b/kumho/` `/b/nexen/` `/b/xiaomi/` `/b/winix/` · **GenRank 질문 7개** `/q/{slug}/` · 꼬리표 86개 `/t/{claimId}/` · 사례 6개 `/w/2026-12-27/cases/{id}/`
 - 17개 새 페이지 각각 **고유 `<title>` · `<meta name="description">` · `og:image`**(`/og/pyeong/24.png` · `/og/category/interior.png` · `/og/brand/kumho.png` — 1200×630) · `canonical` · `<h1>` 1개. 정적 HTML(SSG)로 빌드되고 **홈 첫 HTML 에서 17개 모두 `<a href>` 로 연결**됩니다 (`scripts/v5_check.mjs`).
 - **평수 페이지 모바일 캡처** · **오류 화면(HTTP 503) 캡처**:
@@ -71,6 +71,17 @@ NEXT_PUBLIC_SITE_URL=https://chokwangyeon.github.io NEXT_PUBLIC_BASE_PATH=/numtr
 - **v5 변경 파일**: `src/lib/landing.ts` · `src/components/LandingNav.tsx` · `src/app/c/[cat]/page.tsx` · `src/app/p/[pyeong]/page.tsx` · `src/app/b/[brand]/page.tsx` · `src/app/sitemap.ts` · `src/app/page.tsx` · `src/app/layout.tsx` · `src/components/QuoteRuler.tsx` · `src/components/QuoteReceipt.tsx` · `src/components/QuoteXray.tsx` · `src/app/globals.css` · `scripts/og_v5.py`(OG 17장) · `scripts/v5_check.mjs` · `tests/landing.test.ts`(12) · `contract/verify_v2_7.py`(sitemap 119 · v5 검사 6개 추가)
 - **검증 수치**: `npm test` **354/354**(13 files) · `npm run build` static **124/124** · `contract/verify_v2_7.py` **203/203 ALL PASS** · `scripts/v4_check.mjs` **34/34** · `scripts/v3_check.mjs` **29/29** · `scripts/v5_check.mjs` **21/21** · `npm run check:privacy` PASS · `check_public_repo.mjs` PASS
 - **정직하게 남는 한계**: 측정 주는 여전히 **2026-12-27 1개**(주간 자동 스케줄은 주석 상태 · 수동 `workflow_dispatch` — `weekly-snapshot.yml` 의 `#   schedule:` 두 줄을 해제하면 매주 월요일 03:00 KST 자동), 공식 원자료 대조 **0/86**, 화면 숫자는 전부 GenRank.com 스냅샷 claim 필드에서만 계산합니다. 브라우저는 GenRank.com API 를 호출하지 않습니다(빌드 확인용 호출만).
+
+### AI 3사 검수 반영 (2027-01-01 · ChatGPT 6.2 Sol Extra High · Claude Opus 5.6 높음 · Gemini Pro Neon 높음 · Grok 미사용 · 학습 OFF · 1라운드)
+
+v5 첫 배포본을 세 AI 에게 보여 주고 ① 5차 감점 5곳이 실제로 해소됐는지 ② 새로 생긴 치명 결함만 확인했습니다. **치명 지적만 반영**했습니다.
+
+- **표기 정정(3사 공통)**: 「평당가가 AI 6곳의 어느 구간인지」 → 「**평당 단가를 숫자로 답한 AI 4곳(6곳 중)의 어느 구간인지**」 — X-ray 제목 「AI 6곳 중 4곳만 평당 단가를 숫자로」 와 일치
+- **이상 구간 표기(ChatGPT)**: 24평 총액 「1,200만~6,000만 원」 → 「**1,200만~6,000만 원 이상** · **최소** 4,800만 원 차이」 — 평당 250만 원/평 「이상」 구간(3개)을 반영해 평수 페이지 · 홈 설명 · README · OG 이미지에 적용
+- **검증 수치(Claude)**: Quick Start·검증 수치의 `205/205` → 실제 값 **`203/203`**, 새 클론에서 그대로 도는 명령으로 교체(`npm run build` 뒤 `PRIVATE_TOKENS=local-check python3 contract/verify_v2_7.py`)
+- **모바일 링크 밑줄(Claude)**: 44px 탭 영역용 padding 밖으로 파란 밑줄이 떨어져 버튼·「측정 주」 줄에 겹치던 결함 수정(밑줄을 글자에만) + kicker `word-break: keep-all`(「정/중한」 어절 중간 잘림 제거) → 모바일 캡처 7장 · 라이브 캡처 재촬영(above-the-fold bottom 835 ≤ 844)
+- **남은 지적 — 반영하지 못 한 것(정직)**: 「주간 자동 갱신 cron 이 주석 상태」라는 지적. `weekly-snapshot.yml` 의 `schedule` 두 줄을 켜는 편집은 연결된 GitHub App 에 `workflows` 권한이 없어 푸시가 거부되어 **주석 상태 그대로**이며 수동 `workflow_dispatch` 만 됩니다(누리집의 「주간 스냅샷 자동 갱신 일정」 카드에도 그대로 적혀 있습니다).
+- **3사 예상 점수**: ChatGPT 57.2 / Claude 53.6 / Gemini 54.5~59.0 (중위 56.5) — 직전 44.6 · 4차 최고 52.8
 
 ### v5 화면 — 실제 배포본 (https://chokwangyeon.github.io/numtrail/ · 2027-01-01 라이브 검증 **17/17 PASS** · `docs/live_verify_v5_output.txt`)
 
@@ -159,7 +170,7 @@ v3 견적 줄자의 결과를 **영수증 한 장**으로 다시 세고, 그 위
 
 - **평당가 → AI 4곳의 평당 단가 13개(원/평) 구간 대입**: 기본값 24평·3,000만 원 → **평당 125만 원** → **Claude 「고급형 120~180만」 vs Gemini 「기본형/가성비 120~150만」** — 같은 금액인데 등급 이름이 정반대(`labelFlip`).
 - **같은 ‘기본형’도 AI마다 다르다**: Claude 50~80만 vs Gemini 120~150만 → 평당 70만 원 → **24평이면 1,680만 원 차이**(`sameWordGap`).
-- **AI 4곳 평당 단가는 50만 ~ 250만 원 이상**: 24평이면 1,200만 ~ 6,000만 원 — **4,800만 원 차이**(`rangeAtPyeong`).
+- **AI 4곳 평당 단가는 50만 ~ 250만 원 이상**: 24평이면 1,200만 ~ 6,000만 원 이상 — **최소 4,800만 원 차이**(`rangeAtPyeong` · 상한 250만 원/평 「이상」 구간 포함).
 - **평당 단가 13개 전부 기준 시점·지역·범위가 원문에 없음(13/13)** — 바로 옆에 `GenRank.com 원문 ↗` 링크와 측정 주 2026-12-27.
 - 숫자마다 **꼬리표 `/t/{claimId}/`** 와 **`GenRank.com ↗`(질문 URL)** 링크가 붙습니다.
 
@@ -379,7 +390,7 @@ AI 답변·기사에서 숫자를 글에 옮기기 직전에 쓰는 도구입니
 | 라우트 | 페이지 수 | 메타데이터 파일 | 고유 `title` 예시 (빌드된 `out/` HTML) | `meta description` 예시 | `og:image` (빌드된 HTML) |
 |---|---|---|---|---|---|
 | `/` | 1 | `src/app/page.tsx` (`metadata`) + `src/app/layout.tsx` | `숫자꼬리 NumTrail — 인테리어 견적 답장 직전 30초: AI 6곳 편차 X-ray · 거품 지수 영수증 · 정중한 네고 1줄 복사` | `인테리어 견적을 받고 사장님께 답장 쓰기 직전 30초에 여는 도구. 평수와 총액을 넣으면 평당가를 계산해 AI 6곳 견적 편차 X-ray(24평이면 1,200만~6,000만 원 · 4,800만 원 차이) · 거품 지수 영수증(24평·3,000만 원 → 지수 83 · −600만 원) · 정중한 네고 1줄 복사(원클릭)를 한 화면에 뽑습니다. … 출처: GenRank.com · 측정 주 2026-12-27 · 방법론 7.3.` | `https://chokwangyeon.github.io/numtrail/og.png` |
-| `/p/{평수}` (v5) | 7 | `src/app/p/[pyeong]/page.tsx` (`generateMetadata`) | `24평 인테리어 견적 — AI 4곳 평당 단가로 보면 1,200만 원~6,000만 원 — 숫자꼬리 NumTrail` | `24평 아파트 인테리어: AI 4곳이 말한 평당 단가 13개(50만~250만 원/평 이상)를 24평에 곱하면 1,200만 원~6,000만 원(4,800만 원 차이). 같은 '기본형'도 AI마다 1,680만 원 차이. 출처 GenRank.com · 측정 주 2026-12-27 · 방법론 7.3.` | `https://chokwangyeon.github.io/numtrail/og/pyeong/24.png` (1200×630) |
+| `/p/{평수}` (v5) | 7 | `src/app/p/[pyeong]/page.tsx` (`generateMetadata`) | `24평 인테리어 견적 — AI 4곳 평당 단가로 보면 1,200만 원~6,000만 원 이상 — 숫자꼬리 NumTrail` | `24평 아파트 인테리어: AI 4곳이 말한 평당 단가 13개(50만~250만 원/평 이상)를 24평에 곱하면 1,200만 원~6,000만 원(4,800만 원 차이). 같은 '기본형'도 AI마다 1,680만 원 차이. 출처 GenRank.com · 측정 주 2026-12-27 · 방법론 7.3.` | `https://chokwangyeon.github.io/numtrail/og/pyeong/24.png` (1200×630) |
 | `/c/{품목}` (v5) | 6 | `src/app/c/[cat]/page.tsx` (`generateMetadata`) | `아파트 인테리어 AI 가격 숫자 15개 — GenRank 질문 1개 — 숫자꼬리 NumTrail` | `아파트 인테리어 견적을 받고 답장 쓰기 직전에 보는 평당 단가 — AI 4곳이 말한 평당 단가 13개와 총 공사비 2개. AI 5곳 답변에서 뽑은 공개 숫자 15개(기준 시점 미복원 15개 · 범위·모집단 미복원 15개 · 공식 원자료 대조 15개). GenRank.com 질문 원문 링크와 측정 주 2026-12-27 · 방법론 7.3.` | `https://chokwangyeon.github.io/numtrail/og/category/interior.png` (1200×630) |
 | `/b/{브랜드}` (v5) | 4 | `src/app/b/[brand]/page.tsx` (`generateMetadata`) | `금호타이어 AI 가격·스펙 숫자 5개 — 제품 3개 — 숫자꼬리 NumTrail` | `금호 솔루스 TA21 · 마제스티9 · 솔루스 어드밴스 TA51+ — AI 답변에 나온 가격 숫자. AI 4곳 답변에서 뽑은 공개 숫자 5개 — 금호 솔루스 TA21 · 금호 마제스티9 · 금호 솔루스 어드밴스 TA51+. 빠진 조건(기준 시점·범위)과 GenRank.com 질문 원문 링크 · 측정 주 2026-12-27 · 방법론 7.3.` | `https://chokwangyeon.github.io/numtrail/og/brand/kumho.png` (1200×630) |
 | `/q/{slug}` | 7 | `src/app/q/[slug]/page.tsx` (`generateMetadata`) | `가성비 좋은 타이어는? — 숫자꼬리 NumTrail` | `가성비 좋은 타이어는? 질문의 2026-12-27 주 GenRank.com 저장 스냅샷에서 찾은 숫자 6개. 출처: GenRank.com` | `https://chokwangyeon.github.io/numtrail/og/question/tires-offer-value-price-ko.png` (질문마다 다른 파일) |
