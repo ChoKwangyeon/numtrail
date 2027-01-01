@@ -1,0 +1,40 @@
+숫자꼬리 NumTrail v6 라이브 검증 — https://chokwangyeon.github.io/numtrail/ (2027-01-02 KST)
+배포: 커밋 7a91a70 → GitHub Actions deploy-pages run 53166605285 success (build + deploy success)
+
+[HTTP 200 · curl] (User-Agent: 일반 브라우저)
+  /                     200  247929B
+  /py/24/ · /py/32/     200  61204B (고유 title·description·og:image /og/py/{n}.png · canonical /py/{n}/)
+  /scope/kitchen/ bath wallpaper flooring full   200  (고유 title·description·og:image /og/scope/{slug}.png)
+  /p/24/ · /c/interior/ · /b/kumho/  200
+  /og/py/24.png · /og/scope/kitchen.png · /og.png  200 (1200×630 PNG)
+  /sitemap.xml 200 — <loc> 131개(/py 7 · /scope 5 포함) · /robots.txt 200
+
+[홈 첫 HTML] (주석 제거·엔티티 복원 뒤 검사)
+  <title>숫자꼬리 NumTrail — 평당가 역산 견적 영수증 · 누락 공정 감지기(철거·방수·보양·전기증설·폐기물)</title>
+  평당가 역산 견적 영수증 True · 누락 공정 감지기 True · 스냅샷(2026-12-27) True · 실시간 True
+  https://www.genrank.com/api/v2/questions/home-remodeling-transactional-apartment/results?language=ko&week=2026-12-27 True
+  NEXT_PUBLIC_GENRANK_RELAY True · /py/24/ True · /scope/kitchen/ True · 카톡 한 줄 복사 True · 내 견적 저장 True
+
+[Playwright 라이브 · 데스크톱 1280×800]
+  sw=1280 · h1=평당가 역산 견적 영수증 · 역산 영수증 460~648 · [카톡 한 줄 복사]·[내 견적 저장] 658~703 (≤800)
+  런타임 배지: 실시간 확인 → data-live-state=snapshot · 배지 「스냅샷(2026-12-27)」
+    사유: 브라우저 직접 호출 응답을 읽을 수 없음(CORS 없음·키는 서버에만) → 스냅샷(2026-12-27)으로 표시
+  앱 콘솔 오류 0 · 예상 GenRank 프로브 로그 1(401) · github.io 4xx/5xx 0
+
+[Playwright 라이브 · 모바일 390×844 · DPR 2]
+  sw=390 · 역산 영수증 431~781 · 누락 공정 5칩 609~653(44px 한 줄) · [카톡 한 줄 복사]·[내 견적 저장] 787~835 (≤844)
+  누락 공정 탭: 철거·방수 탭 → 「미확인 3공정: 보양·전기증설·폐기물 — 견적서에 포함됐는지 사장님께 확인하세요.」
+  배지: 스냅샷(2026-12-27) (로컬 정적 빌드와 동일 — 같은 빌드 산출물이 배포됨)
+  앱 콘솔 오류 0 · 예상 GenRank 프로브 로그 1(401)
+
+[라이브 개별 페이지 메타]
+  /py/24/  title 「24평 인테리어 견적 — 평당가 역산 견적 영수증 · 누락 공정 5종(철거·방수·보양·전기증설·폐기물) — 숫자꼬리 NumTrail」
+           og https://chokwangyeon.github.io/numtrail/og/py/24.png · canonical .../py/24/
+  /py/32/  title 「32평 인테리어 견적 — …」 og .../og/py/32.png · canonical .../py/32/
+  /scope/kitchen/  title 「주방 인테리어 견적 — 평당가 역산 전에 확인할 누락 공정과 AI 평당 단가 — 숫자꼬리 NumTrail」 og .../og/scope/kitchen.png
+  /scope/bath/ wallpaper flooring full 각각 고유 title·description·og:image·canonical 확인
+
+[라이브 캡처 — docs/screenshots/]
+  v6_live_desktop_fold_1280x800.png · v6_live_desktop_full.png
+  v6_live_mobile_fold_390x844.png · v6_live_mobile_reverse_receipt_390x844.png
+  v6_live_mobile_py24_390x844.png · v6_live_mobile_scope_kitchen_390x844.png

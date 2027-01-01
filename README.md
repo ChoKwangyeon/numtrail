@@ -68,6 +68,18 @@ GET https://www.genrank.com/api/v2/questions/home-remodeling-transactional-apart
 - 실측(모바일 390×844): 제목 83~112 · 입력 231~303 · 역산 영수증 431~781 · 누락 공정 칩 5개 44px 한 줄 · [카톡 한 줄 복사]·[내 견적 저장] bottom **835≤844** · 가로 넘침 0 · 앱 콘솔 오류 0 · 4xx/5xx 0
 - **정직한 한계**: 측정 주는 여전히 **2026-12-27 1개**, 공식 원자료 대조 **0/86**, 화면 숫자는 전부 GenRank.com 스냅샷 claim 필드 계산입니다. 정적 배포본의 런타임 직접 호출은 CORS·키 제약으로 응답을 읽지 못해 **스냅샷 배지로 폴백**하며, 「실시간」 배지는 서버 릴레이(`NEXT_PUBLIC_GENRANK_RELAY`)를 둘 때 같은 코드 경로로 동작합니다.
 
+### v6 화면 — 실제 배포본 (https://chokwangyeon.github.io/numtrail/ · 2027-01-02 라이브 검증 · `docs/live_verify_v6_output.txt`)
+
+- 배포: 커밋 **`7a91a70`** → GitHub Actions `deploy-pages` run **`53166605285`** success (build + deploy) · HTTP 200 · 라이브 첫 HTML 에 v6 문구·런타임 공개 API 경로·개별 페이지 링크 12개 · `/py/24/`·`/py/32/`·`/scope/{kitchen,bath,wallpaper,flooring,full}/` 전부 HTTP 200 · 고유 title·description·og:image·canonical 확인 · `sitemap.xml` 131 URL · 앱 콘솔 오류 0 · github.io 4xx/5xx 0
+- 라이브 런타임 배지: 페이지를 열면 브라우저가 키 없이 공개 GenRank.com API 를 실행 중에 직접 호출 → 응답 읽기 불가(CORS 없음·키는 서버에만) → 배지 **「스냅샷(2026-12-27)」** + 사유 표시(예상 GenRank 프로브 로그 1회 — 앱 오류 아님). 서버 릴레이(`NEXT_PUBLIC_GENRANK_RELAY`)를 두면 같은 코드가 **「실시간」** 으로 바뀝니다.
+- 라이브 실측(모바일 390×844): 역산 영수증 431~781 · 누락 공정 5칩 44px 한 줄 609~653 · [카톡 한 줄 복사]·[내 견적 저장] 787~835 ≤ 844 · 가로 넘침 0 · 철거·방수 탭 → 「미확인 3공정: 보양·전기증설·폐기물」
+
+| 라이브 PC 1280×800 첫 화면 | 라이브 모바일 390×844 첫 화면 | 라이브 모바일 — 누락 공정 감지기(탭 후) |
+|---|---|---|
+| ![v6 live desktop fold](docs/screenshots/v6_live_desktop_fold_1280x800.png) | ![v6 live mobile fold](docs/screenshots/v6_live_mobile_fold_390x844.png) | ![v6 live mobile reverse receipt](docs/screenshots/v6_live_mobile_reverse_receipt_390x844.png) |
+| **라이브 모바일 — 역산 영수증 + 누락 공정 탭 후** | **라이브 모바일 — /py/24/ 평수 페이지** | **라이브 모바일 — /scope/kitchen/ 공정 페이지** |
+| ![v6 live mobile reverse receipt 2](docs/screenshots/v6_live_mobile_reverse_receipt_390x844.png) | ![v6 live mobile py24](docs/screenshots/v6_live_mobile_py24_390x844.png) | ![v6 live mobile scope kitchen](docs/screenshots/v6_live_mobile_scope_kitchen_390x844.png) |
+
 ## Quick Start — 로컬 실행
 
 ```bash
