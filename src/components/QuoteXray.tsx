@@ -53,9 +53,9 @@ export default function QuoteXray() {
           같은 질문에 AI {x.counts.models}곳 중 {x.counts.perPyeongModels}곳만 평당 단가를 숫자로 말했습니다
         </h2>
         <p className="axr-sub">
-          「{x.questionText}」 ·{" "}
-          <a className="genrank-link nowrap" href={x.questionUrl} target="_blank" rel="noreferrer">
-            GenRank.com 원문 ↗
+          「{x.questionText}」 · GenRank.com 질문 원문:{" "}
+          <a className="genrank-link is-url" href={x.questionUrl} target="_blank" rel="noreferrer">
+            {x.questionUrl} ↗
           </a>{" "}
           · 측정 주 {x.week} · 방법론 {x.methodologyVersion}
         </p>

@@ -3,6 +3,7 @@ import CompareBoard from "@/components/CompareBoard";
 import EditorApp from "@/components/EditorApp";
 import HomeEvidence from "@/components/HomeEvidence";
 import { AnalysisCard, AnalysisSection } from "@/components/HomeAnalysis";
+import LandingNav from "@/components/LandingNav";
 import QuoteRuler from "@/components/QuoteRuler";
 import SnapshotStatus from "@/components/SnapshotStatus";
 import TagVault, { type VaultExampleItem, type VaultItem } from "@/components/TagVault";
@@ -29,13 +30,13 @@ const idx = publicIndex as unknown as PublicIndex;
 const statuses = (tailStatus as unknown as { statuses: Record<string, { latestStatus: TailStatus; weekCount: number }> }).statuses;
 
 export const metadata: Metadata = {
-  title: "숫자꼬리 NumTrail — 인테리어 견적 줄자 · 같은 원이라도 같은 기준일까?",
-  description: `인테리어 견적을 받고 답장 쓰기 직전에 여는 「견적 줄자」. 평수와 총액을 넣으면 평당가를 계산해 AI 4곳이 말한 평당 단가 13개(원/평)와 대조합니다. 같은 '기본형'도 Claude 50만 vs Gemini 120만 원/평 — 24평이면 1,680만 원 차이. 업체에 보낼 확인 질문·카톡 한 줄 복사, 내 견적 저장·비교함(localStorage). 출처: GenRank.com · 측정 주 ${idx.generated_for_week} · 방법론 ${idx.methodology_version}.`,
+  title: "숫자꼬리 NumTrail — 인테리어 견적 답장 직전 30초: AI 6곳 편차 X-ray · 거품 지수 영수증 · 정중한 네고 1줄 복사",
+  description: `인테리어 견적을 받고 사장님께 답장 쓰기 직전 30초에 여는 도구. 평수와 총액을 넣으면 평당가를 계산해 AI 6곳 견적 편차 X-ray(24평이면 1,200만~6,000만 원 · 4,800만 원 차이) · 거품 지수 영수증(24평·3,000만 원 → 지수 83 · −600만 원) · 정중한 네고 1줄 복사(원클릭)를 한 화면에 뽑습니다. 평당 단가 비교기가 아니라 답장 직전 30초에 필요한 세 가지를 바로 주는 「견적 답장 도구」. 출처: GenRank.com · 측정 주 ${idx.generated_for_week} · 방법론 ${idx.methodology_version}.`,
   alternates: { canonical: "/" },
   openGraph: {
-    title: "숫자꼬리 NumTrail — 인테리어 견적 줄자 · 같은 원이라도 같은 기준일까?",
+    title: "숫자꼬리 NumTrail — 인테리어 견적 답장 직전 30초: AI 6곳 편차 X-ray · 거품 지수 영수증 · 정중한 네고 1줄 복사",
     description:
-      "평수·총액 → 평당가 → AI 4곳의 평당 단가 13개와 대조. 같은 '기본형'도 AI마다 1,680만 원 차이. 확인 질문·카톡 한 줄 복사, 내 견적 비교함.",
+      "평수·총액 → 평당가 → AI 6곳 견적 편차 X-ray(4,800만 원 차이) · 거품 지수 영수증(지수 83) · 정중한 네고 1줄 복사. 평당 단가 비교기가 아닌 답장 직전 30초 도구.",
     images: ["/og.png"],
   },
 };
@@ -124,6 +125,8 @@ export default async function HomePage() {
   return (
     <>
       <QuoteRuler week={meta.week} methodologyVersion={meta.methodologyVersion} />
+
+      <LandingNav />
 
       <div className="v3-secondary" id="more">
         <SnapshotStatus initial={statusInitial} />

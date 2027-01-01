@@ -799,17 +799,38 @@ def main():
     n_index = 0
     for dp, dns, fns in os.walk(os.path.join(APP, "out")):
         n_index += sum(1 for f in fns if f == "index.html")
-    check("out/ index.html 102개 이상(정적 페이지 107) · out/t/*.json 86개", n_index >= 102 and os.path.getsize(out_html) > 5000 and len([f for f in os.listdir(os.path.join(APP, "out", "t")) if f.endswith(".json")]) == 86, f"index.html={n_index}")
+    check("out/ index.html 119개 이상(정적 페이지 124) · out/t/*.json 86개", n_index >= 119 and os.path.getsize(out_html) > 5000 and len([f for f in os.listdir(os.path.join(APP, "out", "t")) if f.endswith(".json")]) == 86, f"index.html={n_index}")
     sm = open(os.path.join(APP, "out", "sitemap.xml"), encoding="utf-8").read()
     sm_locs = re.findall(r"<loc>([^<]+)</loc>", sm)
-    check("sitemap.xml 102 URL · 꼬리표 86 · 숨긴 사례 0 · noindex 없음", len(sm_locs) == 102 and sum(1 for u in sm_locs if "/t/clm_" in u) == 86 and not any(t in sm for t in ["47.3", "travel-airlines", "health-mental", "wedding-venues"]) and "noindex" not in open(out_html, encoding="utf-8").read().lower())
+    check("sitemap.xml 119 URL(v5 개별 페이지 17 포함) · 꼬리표 86 · 숨긴 사례 0 · noindex 없음", len(sm_locs) == 119 and sum(1 for u in sm_locs if "/t/clm_" in u) == 86 and not any(t in sm for t in ["47.3", "travel-airlines", "health-mental", "wedding-venues"]) and "noindex" not in open(out_html, encoding="utf-8").read().lower())
+    # v5 (2027-01-01): 질문·품목·평수·브랜드별 개별 정적 페이지 17개 추가 → sitemap 119 URL
+    v5_new = [u for u in sm_locs if ("/p/" in u or "/c/" in u or "/b/" in u)]
+    v5_ok = (
+        len(sm_locs) == 119
+        and sum(1 for u in sm_locs if "/p/" in u) == 7
+        and sum(1 for u in sm_locs if "/c/" in u) == 6
+        and sum(1 for u in sm_locs if "/b/" in u) == 4
+        and all(os.path.isfile(os.path.join(APP, "out", p.strip("/"), "index.html")) for p in ["p/24", "p/32", "c/interior", "c/moving", "c/postpartum", "c/sdme", "c/air-purifier", "c/tires", "b/kumho", "b/xiaomi", "b/winix", "b/nexen"])
+    )
+    check("v5 개별 정적 페이지 17개(평수 7 · 품목 6 · 브랜드 4) · sitemap 119 URL · noindex 없음", v5_ok and not any(t in sm for t in ["47.3", "travel-airlines", "health-mental", "wedding-venues"]), f"p={sum(1 for u in sm_locs if '/p/' in u)} c={sum(1 for u in sm_locs if '/c/' in u)} b={sum(1 for u in sm_locs if '/b/' in u)} total={len(sm_locs)}")
+    _lp = os.path.join(APP, "out", "p", "24", "index.html")
+    _lc = os.path.join(APP, "out", "c", "interior", "index.html")
+    _lb = os.path.join(APP, "out", "b", "kumho", "index.html")
+    _lp_h = open(_lp, encoding="utf-8").read() if os.path.isfile(_lp) else ""
+    _lc_h = open(_lc, encoding="utf-8").read() if os.path.isfile(_lc) else ""
+    _lb_h = open(_lb, encoding="utf-8").read() if os.path.isfile(_lb) else ""
+    check("v5 평수 페이지 HTML: 고유 title · description · og:image(/og/pyeong/24.png) · 1,200만~6,000만 · 4,800만 원 차이 · 질문 원문 URL · 측정 주", "24평 인테리어 견적" in _lp_h and 'og:image" content="' in _lp_h and "/og/pyeong/24.png" in _lp_h and "1,200만 원" in _lp_h and "6,000만 원" in _lp_h and "4,800만 원" in _lp_h and "https://www.genrank.com/ko-kr/q/home-remodeling-transactional-apartment" in _lp_h and "2026-12-27" in _lp_h and "noindex" not in _lp_h.lower())
+    check("v5 품목 페이지 HTML: 고유 title · description · og:image(/og/category/interior.png) · 숫자 15개 · 질문 원문 URL · 꼬리표 링크", "아파트 인테리어" in _lc_h and "/og/category/interior.png" in _lc_h and "숫자" in _lc_h and "https://www.genrank.com/ko-kr/q/home-remodeling-transactional-apartment" in _lc_h and "/t/clm_" in _lc_h and "noindex" not in _lc_h.lower())
+    check("v5 브랜드 페이지 HTML: 고유 title · description · og:image(/og/brand/kumho.png) · 금호 솔루스 TA21 · 질문 원문 URL", "금호타이어" in _lb_h and "/og/brand/kumho.png" in _lb_h and "금호 솔루스 TA21" in _lb_h and "https://www.genrank.com/ko-kr/q/tires-offer-value-price-ko" in _lb_h and "noindex" not in _lb_h.lower())
+    _home_h = open(out_html, encoding="utf-8").read()
+    check("v5 홈 첫 HTML: GenRank.com 질문 원문 전체 URL 이 데이터 옆에 보임 · 측정 주 · 개별 페이지 링크(/p/24/ · /c/interior/ · /b/kumho/) · 차별화 문구", "https://www.genrank.com/ko-kr/q/home-remodeling-transactional-apartment" in _home_h and "GenRank.com 질문 원문:" in _home_h and "측정 주 2026-12-27" in _home_h and 'href="/p/24/"' in _home_h and 'href="/c/interior/"' in _home_h and 'href="/b/kumho/"' in _home_h and "답장 직전 30초" in _home_h)
     test_out = open(os.path.join(APP, "docs", "test_output.txt"), encoding="utf-8").read()
     tm = re.search(r"Tests\s+(\d+) passed \((\d+)\)", test_out)
     tf = re.search(r"Test Files\s+(\d+) passed \((\d+)\)", test_out)
     test_n = int(tm.group(1)) if tm else 0
     check(f"테스트 출력: Tests {test_n} passed (전원 통과 · {test_n}건 ≥ 213) · Test Files {tf.group(1) if tf else '?'} passed (≥5) · tracking·observe 테스트 포함", bool(tm) and tm.group(1) == tm.group(2) and test_n >= 213 and bool(tf) and tf.group(1) == tf.group(2) and int(tf.group(1)) >= 5 and "tests/tracking.test.ts" in test_out and "tests/observe.test.ts" in test_out)
     build_out = open(os.path.join(APP, "docs", "build_output.txt"), encoding="utf-8").read()
-    check("빌드 출력: Generating static pages (107/107) · Exporting (2/2) · BUILD GUARD: PASS · 에러 없음", "Generating static pages (107/107)" in build_out and "Exporting (2/2)" in build_out and "BUILD GUARD: PASS" in build_out and "Failed to compile" not in build_out)
+    check("빌드 출력: Generating static pages (124/124) · Exporting (2/2) · BUILD GUARD: PASS · 에러 없음", "Generating static pages (124/124)" in build_out and "Exporting (2/2)" in build_out and "BUILD GUARD: PASS" in build_out and "Failed to compile" not in build_out)
     ui_out = open(os.path.join(APP, "docs", "ui_check_output.txt"), encoding="utf-8").read()
     rep = json.load(open(os.path.join(APP, "docs", "screenshots", "report.json"), encoding="utf-8"))
     n_ui = len(rep["checks"])

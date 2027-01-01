@@ -5,6 +5,7 @@ import publicIndex from "@/data/public_index_v2_7.json";
 import publicCases from "@/data/public_cases_v2_7.json";
 import type { PublicIndex } from "@/lib/schema";
 import { CONFIGURED_SITE_URL, siteUrl } from "@/lib/site";
+import { landingPaths } from "@/lib/landing";
 
 const index = publicIndex as unknown as PublicIndex;
 const cases = publicCases as unknown as { week: string; cases: { id: string }[] };
@@ -32,10 +33,14 @@ export default function sitemap(): MetadataRoute.Sitemap {
   const tagIds = Array.from(new Set([...index.claims.map((c) => c.claimId), ...allTagIds()]));
   const u = (p: string) => siteUrl(p);
   void CONFIGURED_SITE_URL;
+  const landing = landingPaths();
   return [
     { url: u("/"), lastModified: now, changeFrequency: "weekly", priority: 1 },
     { url: u("/method/"), lastModified: now, changeFrequency: "weekly", priority: 0.6 },
     { url: u("/my/"), lastModified: now, changeFrequency: "monthly", priority: 0.2 },
+    ...landing.pyeongs.map((p): MetadataRoute.Sitemap[number] => ({ url: u(p), lastModified: now, changeFrequency: "weekly", priority: 0.8 })),
+    ...landing.categories.map((p): MetadataRoute.Sitemap[number] => ({ url: u(p), lastModified: now, changeFrequency: "weekly", priority: 0.8 })),
+    ...landing.brands.map((p): MetadataRoute.Sitemap[number] => ({ url: u(p), lastModified: now, changeFrequency: "weekly", priority: 0.7 })),
     ...cases.cases.map((c): MetadataRoute.Sitemap[number] => ({ url: u(`/w/${cases.week}/cases/${c.id}/`), lastModified: now, changeFrequency: "weekly", priority: 0.7 })),
     ...slugs.map((s): MetadataRoute.Sitemap[number] => ({ url: u(`/q/${s}/`), lastModified: now, changeFrequency: "weekly", priority: 0.6 })),
     ...tagIds.map((id): MetadataRoute.Sitemap[number] => ({ url: u(`/t/${id}/`), lastModified: now, changeFrequency: "weekly", priority: 0.5 })),

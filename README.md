@@ -1,8 +1,75 @@
-# 숫자꼬리 NumTrail — 「인테리어 견적 줄자」 & 「꼬리까지 복사」
+# 숫자꼬리 NumTrail — 인테리어 견적 답장 직전 30초: AI 6곳 편차 X-ray · 거품 지수 영수증 · 정중한 네고 1줄 복사
 
-[![deploy-pages](https://github.com/chokwangyeon/numtrail/actions/workflows/deploy.yml/badge.svg)](https://github.com/chokwangyeon/numtrail/actions/workflows/deploy.yml)
+[![deploy-pages](https://github.com/chokwangyeon/numtrail/actions/workflows/deploy.yml/badge.svg)](https://github.com/chokwangyeon/numtrail/actions/workflows/deploy.yml) · **라이브** https://chokwangyeon.github.io/numtrail/ · **코드** https://github.com/chokwangyeon/numtrail · **시연 영상 56초** https://youtu.be/bUpdiy3jQdk
 
-> 같은 원이라도, 같은 기준일까? — 인테리어 견적을 받고 **답장 쓰기 직전**에 여는 견적 줄자.
+**한 줄 소개**: 인테리어 견적을 받고 **사장님께 답장 쓰기 직전 30초**에 여는 도구. 평수·총액(기본 24평·3,000만 원)을 넣으면 평당가가 AI 6곳의 어느 구간인지 보여 주고 ① **AI 6곳 견적 편차 X-ray**(24평이면 1,200만~6,000만 원 · 4,800만 원 차이) ② **거품 지수 영수증**(지수 83 · −600만 원) ③ **정중한 네고 1줄 복사**를 한 화면에 뽑습니다. 평당 단가 비교기가 아니라 **답장 직전 30초에 필요한 세 가지를 주는 「견적 답장 도구」**입니다. 출처 GenRank.com · 측정 주 2026-12-27 · 방법론 7.3.
+
+| 모바일 390×844 첫 화면 | 모바일 영수증 | 모바일 AI 6곳 X-ray |
+|---|---|---|
+| ![v5 모바일 첫 화면](docs/screenshots/v5_mobile_fold_390x844.png) | ![v5 모바일 영수증](docs/screenshots/v5_mobile_receipt_390x844.png) | ![v5 모바일 X-ray](docs/screenshots/v5_mobile_xray_390x844.png) |
+
+*위 3장은 정적 빌드(out/)의 **실제 모바일 390×844·DPR 2 캡처** — above-the-fold bottom 836≤844 · 가로 넘침 0 · 터치 44px↑ · 본문 16/13px Pretendard · 잉크 #0c0d0e · 강조 #1447c7 · 경고 #9a4a00.*
+
+## Quick Start — 로컬 실행
+
+```bash
+git clone https://github.com/chokwangyeon/numtrail.git && cd numtrail
+npm ci && npm run dev     # http://localhost:3000 — 첫 화면 「견적 줄자」
+npm test                  # vitest 354/354 · npm run build → out/ + BUILD GUARD
+python3 contract/verify_v2_7.py   # 205/205 ALL PASS
+# 배포와 같은 절대주소 빌드:
+NEXT_PUBLIC_SITE_URL=https://chokwangyeon.github.io NEXT_PUBLIC_BASE_PATH=/numtrail npm run build
+```
+
+`GENRANK_KEY` 는 빌드 러너 환경변수에만 넘깁니다(없으면 커밋된 스냅샷으로 빌드 · 첫 화면 상태 배너가 「스냅샷 폴백」으로 표시). 브라우저 번들 키 0 · 방문 시 GenRank.com API 호출 0회.
+
+## 실제 호출하는 GenRank.com API 경로 (base `https://www.genrank.com/api/v2`)
+
+| 언제 | 메서드 · 경로 | 하는 일 |
+|---|---|---|
+| 빌드 `next build` (`genrank-api.mjs`) | `GET /runs?language=ko&scope=national&weeks=2` | 완료된 최신 측정 주(completed) 확인 — 2026-12-27 |
+| 빌드 `next build` (같은 곳) | `GET /questions/home-remodeling-transactional-apartment/results?language=ko&week=2026-12-27` | 응답 SHA-256 ↔ 스냅샷 `responseHash` **4/4 일치** 검증 · 방법론 7.3 |
+| 주간 워크플로 `.github/workflows/weekly-snapshot.yml` | `GET /runs?…&weeks=4` → `GET /questions/{slug}/results?language=ko&week={주}` (질문 7개 · `fetch_snapshot.mjs`) | 새 주 스냅샷 수집 → 색인 재빌드 → 테스트 → 빌드 → verify → 커밋 (`cron "0 18 * * 0"` 주석 · 수동 `workflow_dispatch`) |
+
+**API 키 비노출**: `GENRANK_KEY` 는 GitHub Actions Secret 과 빌드 러너 환경변수에만 · 저장소·브라우저 번들 0 · 방문 시 0콜(빌드가 남긴 `/snapshot_status.json` 만 읽음). **데이터 옆 원문 링크**: 견적 줄자·영수증 푸터·X-ray 머리·품목/평수/브랜드 표에 질문 원문 전체 URL 과 측정 주를 나란히 — https://www.genrank.com/ko-kr/q/home-remodeling-transactional-apartment (HTTP 200) · 측정 주 2026-12-27 · 방법론 7.3.
+
+## 빈 결과 · 느린 응답 · API 오류 — 화면 알림 (`role="status"` / `role="alert"`)
+
+| 상황 | 화면에 보이는 것 (`QuoteRuler.tsx` · `SnapshotStatus.tsx` · `src/lib/stability.ts`) |
+|---|---|
+| 평수·총액 빈칸·0 이하 | `role="alert"` 「평수와 총 견적을 0보다 큰 숫자로 넣어 주세요」 (`data-notice="ruler-invalid"`) |
+| 어느 AI 구간에도 없는 평당가 | `role="status"` 「어느 AI 표의 구간에도 없는 평당가입니다」 (`data-notice="ruler-no-tier"`) |
+| 저장 견적 없음 / 1곳뿐 | 「아직 저장한 견적이 없습니다…」 (`saved-empty`) · 「한 곳 더 저장하면 차액을 계산해 드립니다」 |
+| 확인 중 · 느린 응답(1.2초) | `role="status"` 「최신 스냅샷 상태를 확인하는 중…」 → 「응답이 지연되고 있습니다 (경과 N초)」 |
+| 4초 타임아웃 · HTTP 503 · 네트워크·형식 오류 | `role="alert"` 「응답 시간 초과 — 4초 안에…」 / 「스냅샷 상태 확인 실패 (HTTP 503)」 + **[다시 시도]** |
+| 빌드 때 API 확인 실패(키 없음 등) | 첫 화면 배너 `role="alert"` 「저장된 주간 스냅샷으로 표시 중 — GenRank.com 실시간 확인 지연·실패」 + [다시 확인] |
+
+## 질문 · 평수 · 품목 · 브랜드마다 따로 열리는 정적 페이지 — 119 URL (`sitemap.xml` 전부 · noindex 0)
+
+- **평수 7개** `/p/10/` `/p/15/` `/p/20/` `/p/24/` `/p/30/` `/p/32/` `/p/34/` — 예: `/p/24/` 「24평 아파트 인테리어 견적 — AI 4곳 평당 단가로 보면 1,200만 원~6,000만 원」 (평당 단가 13개 × 24평 · 4,800만 원 차이 · 같은 '기본형'도 1,680만 원 차이) → 견적 줄자 `/?pyeong=24&total=3600` 로 이어짐 (https://chokwangyeon.github.io/numtrail/p/24/)
+- **품목 6개** `/c/interior/` `/c/moving/` `/c/postpartum/` `/c/sdme/` `/c/air-purifier/` `/c/tires/` · **브랜드 4개** `/b/kumho/` `/b/nexen/` `/b/xiaomi/` `/b/winix/` · **GenRank 질문 7개** `/q/{slug}/` · 꼬리표 86개 `/t/{claimId}/` · 사례 6개 `/w/2026-12-27/cases/{id}/`
+- 17개 새 페이지 각각 **고유 `<title>` · `<meta name="description">` · `og:image`**(`/og/pyeong/24.png` · `/og/category/interior.png` · `/og/brand/kumho.png` — 1200×630) · `canonical` · `<h1>` 1개. 정적 HTML(SSG)로 빌드되고 **홈 첫 HTML 에서 17개 모두 `<a href>` 로 연결**됩니다 (`scripts/v5_check.mjs`).
+- **평수 페이지 모바일 캡처** · **오류 화면(HTTP 503) 캡처**:
+
+| 모바일 `/p/24/` 평수 페이지 | 모바일 `/c/interior/` 품목 페이지 | 모바일 HTTP 503 오류 알림 |
+|---|---|---|
+| ![v5 pyeong 24](docs/screenshots/v5_mobile_pyeong24_390x844.png) | ![v5 category interior](docs/screenshots/v5_mobile_category_interior_390x844.png) | ![v5 error 503](docs/screenshots/v5_mobile_error_503_390x844.png) |
+
+## v5 (2027-01-01 · 6차 재제출) — 5차 `44.6/80` 감점 5곳을 외과적으로 패치 (v4 핵심 기능 `10/10` 그대로)
+
+5차(`f260091`) 2027-01-01 00:00 재심사 **44.6 / 80** (4차 52.8 → −8.2): **핵심 기능 10.0 만점** 유지 · 안정성 5.5(−4.0) · 검색 노출 6.5(−2.0) · 독창성 0.7(−1.6) · 사용자와 문제 6.4(−0.9) · GenRank.com 연결 8.0(−0.5) · 디자인 4.0(휴대폰 완성도 **0/5** 2연속). v4 의 영수증·네고 1줄·AI 6곳 X-ray 는 한 글자도 훼손하지 않고, 심사평에 직접 적힌 다섯 감점만 고쳤습니다.
+
+| 5차 지적 (심사평 원문) | v5 패치 | 검증 |
+|---|---|---|
+| **안정성 5.5** — 「README 발췌에서 실행 방법과 호출하는 GenRank.com 경로를 충분히 확인할 수 없다」 · 「빈 결과·느린 응답·실패 알림이 확인되지 않는다」 | README **맨 위 40줄**에 ① 한 줄 소개(누가/언제) ② **Quick Start** ③ **실제 호출 GenRank.com API 경로 표**(`/runs` · `/questions/{slug}/results` · 주간 워크플로 · 키 비노출) ④ **빈 결과·느린 응답·503·타임아웃 화면 알림 표**를 다시 배치 | `scripts/v5_check.mjs` 21/21 · 503 알림 실제 재현 캡처 `docs/screenshots/v5_mobile_error_503_390x844.png` |
+| **디자인 4.0 · 휴대폰 완성도 0/5** — 「휴대전화 화면과 반응형 배치를 확인할 수 있는 실제 화면 자료가 없다」 | **모바일 390×844 · DPR 2 실캡처 7장**(첫 화면·영수증·X-ray·평수 24·품목·딥링크·오류)을 `docs/screenshots/v5_mobile_*.png` 에 커밋하고 README 맨 위·v5 절에 임베드 + 반응형 배치·컬러·타이포 근거 수치 명시 | above-the-fold bottom 836≤844 · 가로 넘침 0 · 터치 44px↑ · `docs/v5_ui_output.txt` |
+| **검색 노출 6.5** — 「브랜드나 질문마다 따로 열리는 서비스 주소는 확인되지 않는다」 | **평수 7 · 품목 6 · 브랜드 4 = 17개 정적 페이지**(`/p/24/` `/c/interior/` `/b/kumho/` …) 각각 고유 title·description·og:image·canonical·h1 → `sitemap.xml` **119 URL** · 홈 첫 HTML 에 17개 링크 | `out/p/24/index.html` 등 17개 실물 · `docs/v5_ui_output.txt` |
+| **GenRank.com 연결 8.0** — 「데이터 옆에 달린 GenRank.com 질문 페이지 링크가 인정되는 수 0건」 | 견적 줄자 구간 목록 아래 · 영수증 푸터 · X-ray 머리 · 모든 품목/평수/브랜드 표 위에 **질문 원문 전체 URL** (`https://www.genrank.com/ko-kr/q/home-remodeling-transactional-apartment`, HTTP 200 확인)과 **측정 주 2026-12-27**을 나란히 표시 | 첫 HTML 에 `GenRank.com 질문 원문:` 3곳+ · v5_check PASS |
+| **독창성 0.7** — 「평당 단가 비교 도구로 다른 참가작들 사이에서 …」 | 첫 화면 kicker·title·설명을 **「인테리어 견적 답장 직전 30초 — AI 6곳 편차 X-ray · 거품 지수 영수증 · 정중한 네고 1줄 복사」** 로 통일 (평당 비교기가 아닌 답장 도구) | 홈 `<title>`·`<h1>` 위 kicker · v5_check 차별화 문구 PASS |
+
+- **v5 변경 파일**: `src/lib/landing.ts` · `src/components/LandingNav.tsx` · `src/app/c/[cat]/page.tsx` · `src/app/p/[pyeong]/page.tsx` · `src/app/b/[brand]/page.tsx` · `src/app/sitemap.ts` · `src/app/page.tsx` · `src/app/layout.tsx` · `src/components/QuoteRuler.tsx` · `src/components/QuoteReceipt.tsx` · `src/components/QuoteXray.tsx` · `src/app/globals.css` · `scripts/og_v5.py`(OG 17장) · `scripts/v5_check.mjs` · `tests/landing.test.ts`(12) · `contract/verify_v2_7.py`(sitemap 119 · v5 검사 6개 추가)
+- **검증 수치**: `npm test` **354/354**(13 files) · `npm run build` static **124/124** · `contract/verify_v2_7.py` **205/205 ALL PASS** · `scripts/v4_check.mjs` **34/34** · `scripts/v3_check.mjs` **29/29** · `scripts/v5_check.mjs` **21/21** · `npm run check:privacy` PASS · `check_public_repo.mjs` PASS
+- **정직하게 남는 한계**: 측정 주는 여전히 **2026-12-27 1개**(주간 자동 스케줄은 주석 상태 · 수동 `workflow_dispatch`), 공식 원자료 대조 **0/86**, 화면 숫자는 전부 GenRank.com 스냅샷 claim 필드에서만 계산합니다. 브라우저는 GenRank.com API 를 호출하지 않습니다(빌드 확인용 호출만).
 
 ## v4 (2026-12-31 · 5차 재제출) — 「거품·호갱 지수」 영수증 · 「정중한 네고 1줄」 · 「AI 6곳 견적 편차 X-ray」 · 모바일 390px 마감
 
@@ -296,7 +363,10 @@ AI 답변·기사에서 숫자를 글에 옮기기 직전에 쓰는 도구입니
 
 | 라우트 | 페이지 수 | 메타데이터 파일 | 고유 `title` 예시 (빌드된 `out/` HTML) | `meta description` 예시 | `og:image` (빌드된 HTML) |
 |---|---|---|---|---|---|
-| `/` | 1 | `src/app/page.tsx` (`metadata`) + `src/app/layout.tsx` | `숫자꼬리 NumTrail — 인테리어 견적 줄자 · 같은 원이라도 같은 기준일까?` | `인테리어 견적을 받고 답장 쓰기 직전에 여는 「견적 줄자」. 평수와 총액을 넣으면 평당가를 계산해 AI 4곳이 말한 평당 단가 13개(원/평)와 대조합니다. 같은 "기본형"도 Claude 50만 vs Gemini 120만 원/평 — 24평이면 1,680만 원 차이. … 출처: GenRank.com · 측정 주 2026-12-27 · 방법론 7.3.` | `https://chokwangyeon.github.io/numtrail/og.png` |
+| `/` | 1 | `src/app/page.tsx` (`metadata`) + `src/app/layout.tsx` | `숫자꼬리 NumTrail — 인테리어 견적 답장 직전 30초: AI 6곳 편차 X-ray · 거품 지수 영수증 · 정중한 네고 1줄 복사` | `인테리어 견적을 받고 사장님께 답장 쓰기 직전 30초에 여는 도구. 평수와 총액을 넣으면 평당가를 계산해 AI 6곳 견적 편차 X-ray(24평이면 1,200만~6,000만 원 · 4,800만 원 차이) · 거품 지수 영수증(24평·3,000만 원 → 지수 83 · −600만 원) · 정중한 네고 1줄 복사(원클릭)를 한 화면에 뽑습니다. … 출처: GenRank.com · 측정 주 2026-12-27 · 방법론 7.3.` | `https://chokwangyeon.github.io/numtrail/og.png` |
+| `/p/{평수}` (v5) | 7 | `src/app/p/[pyeong]/page.tsx` (`generateMetadata`) | `24평 인테리어 견적 — AI 4곳 평당 단가로 보면 1,200만 원~6,000만 원 — 숫자꼬리 NumTrail` | `24평 아파트 인테리어: AI 4곳이 말한 평당 단가 13개(50만~250만 원/평 이상)를 24평에 곱하면 1,200만 원~6,000만 원(4,800만 원 차이). 같은 '기본형'도 AI마다 1,680만 원 차이. 출처 GenRank.com · 측정 주 2026-12-27 · 방법론 7.3.` | `https://chokwangyeon.github.io/numtrail/og/pyeong/24.png` (1200×630) |
+| `/c/{품목}` (v5) | 6 | `src/app/c/[cat]/page.tsx` (`generateMetadata`) | `아파트 인테리어 AI 가격 숫자 15개 — GenRank 질문 1개 — 숫자꼬리 NumTrail` | `아파트 인테리어 견적을 받고 답장 쓰기 직전에 보는 평당 단가 — AI 4곳이 말한 평당 단가 13개와 총 공사비 2개. AI 5곳 답변에서 뽑은 공개 숫자 15개(기준 시점 미복원 15개 · 범위·모집단 미복원 15개 · 공식 원자료 대조 15개). GenRank.com 질문 원문 링크와 측정 주 2026-12-27 · 방법론 7.3.` | `https://chokwangyeon.github.io/numtrail/og/category/interior.png` (1200×630) |
+| `/b/{브랜드}` (v5) | 4 | `src/app/b/[brand]/page.tsx` (`generateMetadata`) | `금호타이어 AI 가격·스펙 숫자 5개 — 제품 3개 — 숫자꼬리 NumTrail` | `금호 솔루스 TA21 · 마제스티9 · 솔루스 어드밴스 TA51+ — AI 답변에 나온 가격 숫자. AI 4곳 답변에서 뽑은 공개 숫자 5개 — 금호 솔루스 TA21 · 금호 마제스티9 · 금호 솔루스 어드밴스 TA51+. 빠진 조건(기준 시점·범위)과 GenRank.com 질문 원문 링크 · 측정 주 2026-12-27 · 방법론 7.3.` | `https://chokwangyeon.github.io/numtrail/og/brand/kumho.png` (1200×630) |
 | `/q/{slug}` | 7 | `src/app/q/[slug]/page.tsx` (`generateMetadata`) | `가성비 좋은 타이어는? — 숫자꼬리 NumTrail` | `가성비 좋은 타이어는? 질문의 2026-12-27 주 GenRank.com 저장 스냅샷에서 찾은 숫자 6개. 출처: GenRank.com` | `https://chokwangyeon.github.io/numtrail/og/question/tires-offer-value-price-ko.png` (질문마다 다른 파일) |
 | `/t/{claimId}` | 86 | `src/app/t/[claimId]/page.tsx` (`generateMetadata`) | `꼬리표 — 94,000원 (금호 솔루스 TA21) — 숫자꼬리 NumTrail` | `Naver AI Briefing 2026-12-27 00:22:40 KST 답변의 94,000원 꼬리표. … 출처: GenRank.com` | `https://chokwangyeon.github.io/numtrail/og/claim/clm_4885d96a611b.png` (꼬리표마다 다른 파일) |
 | `/w/{week}/cases/{caseId}` | 6 | `src/app/w/[week]/cases/[caseId]/page.tsx` (`generateMetadata`) | `금호 솔루스 TA21 94,000원 — 규격·장착비·조회 시점이 없습니다 — 숫자꼬리 NumTrail` | 사례 `subhead` (≤150자) | `https://chokwangyeon.github.io/numtrail/og/case/case-03-tire-ta21.png` (사례마다 다른 파일) |
@@ -304,7 +374,7 @@ AI 답변·기사에서 숫자를 글에 옮기기 직전에 쓰는 도구입니
 | `/my/` | 1 | `src/app/my/layout.tsx` (`metadata`) | `내 숫자 꼬리표 보관함 — 숫자꼬리 NumTrail` | 「꼬리까지 복사」로 저장한 숫자 꼬리표 목록. 이 브라우저(localStorage)에만 저장되며 서버 저장은 없습니다. 출처: GenRank.com | `https://chokwangyeon.github.io/numtrail/og.png` |
 
 - 각 동적 라우트의 `generateMetadata` 는 `title` · `description` · `alternates.canonical` · `openGraph`(`type: "article"`, `url`, `siteName`, `locale`, **고유 `images`** 1200×630 + `alt`) · `twitter`(`card: summary_large_image`, `title`, `description`, `images`)를 반환합니다.
-- 고유 OG 이미지 99장(`public/og/question/{slug}.png` 7 · `public/og/claim/{claimId}.png` 86 · `public/og/case/{caseId}.png` 6, 1200×630 PNG)을 **`scripts/og_pages.py`** 가 공개 스냅샷에서 생성했습니다(지어낸 수 없음 · 외부 API 0 · Noto Sans CJK KR).
+- 고유 OG 이미지 116장(`public/og/question/{slug}.png` 7 · `public/og/claim/{claimId}.png` 86 · `public/og/case/{caseId}.png` 6 · v5 `public/og/pyeong/{n}.png` 7 · `public/og/category/{slug}.png` 6 · `public/og/brand/{slug}.png` 4, 1200×630 PNG)을 **`scripts/og_pages.py`** 가 공개 스냅샷에서 생성했습니다(지어낸 수 없음 · 외부 API 0 · Noto Sans CJK KR).
 - 빌드된 HTML 확인: `out/q/tires-offer-value-price-ko/index.html` · `out/t/clm_4885d96a611b/index.html` · `out/w/2026-12-27/cases/case-03-tire-ta21/index.html` 에 각각 다른 `<title>` · `<meta name="description">` · `<link rel="canonical">` · `<meta property="og:title|og:description|og:url|og:image|og:type">` · `<meta name="twitter:card|twitter:title|twitter:image">` 가 들어 있습니다(배포 빌드에서 `og:image` 는 `https://chokwangyeon.github.io/numtrail/og/…` 절대주소).
 
 ## GenRank.com API 사용 위치 (심사용 요약)

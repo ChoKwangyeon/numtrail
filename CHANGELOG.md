@@ -2,6 +2,18 @@
 
 배포 이후 화면의 값·해석이 바뀐 기록만 남깁니다. 초안 단계 정정(audit)은 `../numtrail_cases_v2_7.json > meta.corrections` (corr-01~45)에 보존됩니다.
 
+## v5 — 2027-01-01 (6차 재제출) — 5차 44.6/80 감점 5곳 패치: README 상단 복구 · 모바일 390×844 캡처 · 개별 정적 페이지 17개 · GenRank 질문 원문 전체 URL · 차별화 문구
+
+5차(`f260091`) 2027-01-01 00:00 재심사 **44.6 / 80**(4차 52.8 → −8.2: 핵심 기능 10.0 만점 유지 · 안정성 5.5 · 검색 노출 6.5 · 독창성 0.7 · 사용자와 문제 6.4 · GenRank.com 연결 8.0 · 디자인 4.0 · 휴대폰 완성도 0/5)의 감점만 고쳤습니다. v4 의 영수증·네고 1줄·X-ray(핵심 기능 10/10)는 그대로입니다.
+
+- **README 상단 복구(안정성)**: 맨 앞 40줄 안에 ① 한 줄 소개(누가/언제) ② Quick Start ③ 실제 호출 GenRank.com API 경로 표(`GET /runs?language=ko&scope=national&weeks=2` · `GET /questions/{slug}/results?language=ko&week={YYYY-MM-DD}` · 주간 워크플로 · 키 비노출) ④ 빈 결과·느린 응답·HTTP 503·4초 타임아웃 화면 알림 표를 다시 배치했습니다.
+- **모바일 390×844 캡처(디자인·휴대폰 완성도)**: 정적 빌드를 Playwright 390×844 · DPR 2 로 캡처한 `docs/screenshots/v5_mobile_fold_390x844.png` · `v5_mobile_receipt_390x844.png` · `v5_mobile_xray_390x844.png` · `v5_mobile_pyeong24_390x844.png` · `v5_mobile_category_interior_390x844.png` · `v5_mobile_deeplink_24pyeong_390x844.png` · `v5_mobile_error_503_390x844.png` 를 README 맨 위와 v5 절에 임베드했습니다. above-the-fold bottom 836≤844 · 가로 넘침 0 · 터치 44px↑.
+- **개별 정적 페이지 17개(검색 노출)**: 평수 7 `/p/{10,15,20,24,30,32,34}/` · 품목 6 `/c/{interior,moving,postpartum,sdme,air-purifier,tires}/` · 브랜드 4 `/b/{kumho,nexen,xiaomi,winix}/` — 각각 고유 `<title>` · `<meta name="description">` · `og:image`(`scripts/og_v5.py` → `public/og/pyeong|category|brand/*.png` 17장 1200×630) · `canonical` · `<h1>` 1개. `sitemap.xml` 102 → **119 URL**, 홈 첫 HTML 에 17개 `<a href>` 링크(`src/components/LandingNav.tsx`). 평수 페이지 CTA 는 견적 줄자 딥링크 `/?pyeong=24&total=3600#quote-ruler` 로 이어집니다(`QuoteRuler` 가 `?pyeong`·`?total` 을 읽음).
+- **GenRank.com 질문 원문 전체 URL(연결)**: 견적 줄자 구간 목록 아래(`.qr-hits-src`) · 영수증 푸터(`.rcpt-foot`) · AI 6곳 X-ray 머리(`.axr-sub`) · 품목/평수/브랜드 표 위(`.landing-src`)에 `https://www.genrank.com/ko-kr/q/{slug}` **전체 URL** 과 측정 주 2026-12-27 을 나란히 표시(질문 페이지 HTTP 200 확인: 「아파트 인테리어 평당 단가 합리적인 업체 추천해 줘 | GenRank.com」).
+- **차별화 문구(독창성)**: 첫 화면 kicker 「인테리어 견적 답장 직전 30초 — AI 6곳 편차 X-ray · 거품 지수 영수증 · 정중한 네고 1줄」 · 홈 `<title>`/`description` 도 같은 문구로 통일.
+- **검증**: `tests/landing.test.ts` 12건 · vitest **354/354**(13파일) · `npm run build` static **124/124** · `contract/verify_v2_7.py` **205/205 ALL PASS** · `scripts/v4_check.mjs` 34/34 · `scripts/v3_check.mjs` 29/29 · `scripts/v5_check.mjs` **21/21 PASS** (`docs/v5_ui_output.txt` · `docs/screenshots/v5_report.json`) · privacy PASS · public repo PASS.
+- **바뀐 파일**: `src/lib/landing.ts`(새) · `src/components/LandingNav.tsx`(새) · `src/app/c/[cat]/page.tsx`(새) · `src/app/p/[pyeong]/page.tsx`(새) · `src/app/b/[brand]/page.tsx`(새) · `scripts/og_v5.py`(새) · `scripts/v5_check.mjs`(새) · `tests/landing.test.ts`(새) · `src/app/sitemap.ts` · `src/app/page.tsx` · `src/app/layout.tsx` · `src/components/QuoteRuler.tsx` · `src/components/QuoteReceipt.tsx` · `src/components/QuoteXray.tsx` · `src/app/globals.css` · `contract/verify_v2_7.py` · `README.md`.
+
 ## v4 — 2026-12-31 (5차 재제출) — 「거품·호갱 지수」 영수증 카드 · 「정중한 네고 1줄」 · 「AI 6곳 견적 편차 X-ray」 · 모바일 390px 완성도
 
 4차 제출본 `ca2c38d`(52.8/80)의 감점(디자인 모바일 완성도 0.8/5 · 독창성 「남에게 알리고 싶을 만큼 새롭다」 0/5)을 정면으로 겨냥한 v4 1차 구현입니다. 스냅샷 수치·데이터는 바꾸지 않고 아파트 인테리어 평당 단가 claim 13개 필드에서만 계산합니다(지어낸 「호갱 %」 통계 없음 · 계산 근거 `docs/v4-receipt.md`).

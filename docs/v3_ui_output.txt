@@ -1,6 +1,6 @@
 [PASS] 첫 HTML(서버 렌더): 한 줄 제목 · 평당 125만 원 · Claude 고급형 / Gemini 기본형·가성비 · 1,680만 원 · 13/13 · GenRank.com · 측정 주
 [PASS] 첫 HTML 에 <h1> 은 견적 줄자 제목 1개뿐 (교열기 제목은 h2 로 내림)
-[PASS] PC 1280×800 첫 화면(above the fold): 제목·평수·총액·비교 숫자·평당가·줄자·발견·카톡 복사·내 견적 저장 모두 bottom ≤ 800 · title 150 · pyeong 231 · total 231 · ai 231 · read 326 · ruler 465 · finding 503 · kakao 623 · save 623
+[PASS] PC 1280×800 첫 화면(above the fold): 제목·평수·총액·비교 숫자·평당가·줄자·발견·카톡 복사·내 견적 저장 모두 bottom ≤ 800 · title 150 · pyeong 231 · total 231 · ai 231 · read 326 · ruler 465 · finding 548 · kakao 668 · save 668
 [PASS] 기본값 24평·3,000만 원 → 평당 125만 원 (1,250,000원/평) · 같은 금액 다른 등급 이름 · 같은 '기본형' 1,680만 원 차이 · 4,800만 원 차이
 [PASS] 줄자 적중 2곳: Claude 고급형 · Gemini 기본형/가성비 (나머지 2곳은 가장 가까운 구간)
 [PASS] 데이터 옆 GenRank.com ↗ 원문 링크(질문 URL) + 꼬리표(/t/…) 링크 · 측정 주 표기
@@ -24,7 +24,7 @@
 [PASS] 상태 배너(#status, 첫 화면 아래) role=status/alert · GenRank.com API v2 확인 문구 · GenRank.com ↗ 링크 · role=alert
 [PASS] SnapshotStatus 오류 상태 — HTTP 503 이면 role=alert 「스냅샷 상태 확인 실패 (HTTP 503)」 + 다시 시도 버튼
 [PASS] SnapshotStatus 다시 시도 → 정상 응답이면 role=status 「최신 확인 완료」로 복귀
-[PASS] 모바일 390×844 첫 화면(above the fold): 제목·평수·총액·평당가·줄자·발견·카톡 복사·내 견적 저장 모두 bottom ≤ 844 · title 112 · pyeong 193 · total 193 · read 340 · ruler 581 · finding 641 · kakao 817 · save 817
+[PASS] 모바일 390×844 첫 화면(above the fold): 제목·평수·총액·평당가·줄자·발견·카톡 복사·내 견적 저장 모두 bottom ≤ 844 · title 130 · pyeong 212 · total 212 · read 358 · ruler 599 · finding 659 · kakao 836 · save 836
 [PASS] 모바일 390 가로 넘침 0 · scrollWidth=390
 [PASS] 모바일에서도 2곳 저장 → 비교표·차액(평당 20만 원 · 480만 원) · 가로 넘침 0 · scrollWidth=390
 

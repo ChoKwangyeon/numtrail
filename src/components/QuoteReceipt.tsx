@@ -200,8 +200,9 @@ export default function QuoteReceipt({
             <p key={f}>{f}</p>
           ))}
           <p>
-            <a className="genrank-link nowrap" href={STATS.questionUrl} target="_blank" rel="noreferrer">
-              GenRank.com 질문 원문 보기 ↗
+            GenRank.com 질문 원문:{" "}
+            <a className="genrank-link is-url" href={STATS.questionUrl} target="_blank" rel="noreferrer">
+              {STATS.questionUrl} ↗
             </a>
           </p>
         </footer>

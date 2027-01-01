@@ -149,6 +149,19 @@ export default function QuoteRuler({
     setHydrated(true);
   }, []);
 
+  /* v5: 평수별 페이지(/p/24/ 등)에서 넘어올 때 ?pyeong=24&total=3600 으로 입력을 미리 채운다 */
+  useEffect(() => {
+    try {
+      const q = new URLSearchParams(window.location.search);
+      const p = Number(q.get("pyeong"));
+      const t = Number(q.get("total"));
+      if (Number.isFinite(p) && p > 0 && p <= 999) setPyeong(String(Math.round(p)));
+      if (Number.isFinite(t) && t > 0 && t <= 1000000) setTotal(String(Math.round(t)));
+    } catch {
+      /* 주소를 읽을 수 없으면 기본값 유지 */
+    }
+  }, []);
+
   useEffect(() => {
     return () => {
       if (toastTimer.current !== null) window.clearTimeout(toastTimer.current);
@@ -246,7 +259,7 @@ export default function QuoteRuler({
   return (
     <section className="qr" id="quote-ruler" aria-label="인테리어 견적 줄자 — 같은 원이라도 같은 기준일까?">
       <header className="qr-head">
-        <p className="qr-kicker">숫자꼬리 · 인테리어 견적 줄자</p>
+        <p className="qr-kicker">인테리어 견적 답장 직전 30초 — AI 6곳 편차 X-ray · 거품 지수 영수증 · 정중한 네고 1줄</p>
         <h1 className="qr-title">같은 원이라도, 같은 기준일까?</h1>
       </header>
 
@@ -356,6 +369,13 @@ export default function QuoteRuler({
                     ),
                   )
                 : null}
+              <li className="qr-hits-src">
+                이 구간들의 GenRank.com 질문 원문:{" "}
+                <a className="genrank-link is-url" href={AUDIT.questionUrl} target="_blank" rel="noreferrer">
+                  {AUDIT.questionUrl} ↗
+                </a>{" "}
+                · 측정 주 {week}
+              </li>
             </ul>
 
             <div className="qr-ruler-wrap">
