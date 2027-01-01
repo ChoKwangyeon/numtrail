@@ -5,6 +5,7 @@ import type { PublicClaim, PublicIndex } from "@/lib/schema";
 import {
   addSavedQuote,
   auditInterior,
+  baselineDeltaText,
   CONFIRM_QUESTIONS,
   evaluateQuote,
   formatManwon,
@@ -17,6 +18,7 @@ import {
   removeSavedQuote,
   rulerLayout,
   sameWordGap,
+  savedBaselineDeltas,
   savedGap,
   savedQuoteRows,
   serializeSavedQuotes,
@@ -170,7 +172,8 @@ describe("v3 내 견적 저장 · 비교함 (localStorage 직렬화)", () => {
     expect(gap!.gapPerPyeongWon).toBe(250000);
   });
 
-  it("이름이 비면 「견적 N」 · 최대 4곳 · 5번째는 안내 오류 · 삭제", () => {
+  it("이름이 비면 「견적 N」 · 최대 5곳(v6) · 6번째는 안내 오류 · 삭제", () => {
+    expect(MAX_SAVED_QUOTES).toBe(5);
     let list = [];
     for (let i = 0; i < MAX_SAVED_QUOTES; i++) {
       list = addSavedQuote(list, { pyeong: 24, totalManwon: 3000 + i * 100 }).list;
@@ -178,7 +181,7 @@ describe("v3 내 견적 저장 · 비교함 (localStorage 직렬화)", () => {
     expect(list[0].name).toBe("견적 1");
     const over = addSavedQuote(list, { pyeong: 24, totalManwon: 4000 });
     expect(over.saved).toBeNull();
-    expect(over.error).toContain("최대 4곳");
+    expect(over.error).toContain("최대 5곳");
     const removed = removeSavedQuote(list, list[1].id);
     expect(removed.length).toBe(MAX_SAVED_QUOTES - 1);
     const bad = addSavedQuote(list, { pyeong: 0, totalManwon: 3000 });
@@ -186,7 +189,7 @@ describe("v3 내 견적 저장 · 비교함 (localStorage 직렬화)", () => {
     expect(bad.error.length).toBeGreaterThan(3);
   });
 
-  it("직렬화·복원 — 깨진 값·0평·음수는 버리고, 최대 4개만", () => {
+  it("직렬화·복원 — 깨진 값·0평·음수는 버리고, 최대 5개만", () => {
     let list = addSavedQuote([], { name: "A", pyeong: 24, totalManwon: 3000 }).list;
     const raw = serializeSavedQuotes(list);
     expect(parseSavedQuotes(raw)).toEqual(list);
@@ -195,6 +198,25 @@ describe("v3 내 견적 저장 · 비교함 (localStorage 직렬화)", () => {
     expect(parseSavedQuotes(JSON.stringify([{ pyeong: 0, totalManwon: 3000 }, { pyeong: 24, totalManwon: 3000 }]))).toHaveLength(1);
     const many = Array.from({ length: 9 }, (_, i) => ({ id: `q${i}`, name: `N${i}`, pyeong: 24, totalManwon: 3000, savedAt: "" }));
     expect(parseSavedQuotes(JSON.stringify(many)).length).toBe(MAX_SAVED_QUOTES);
+  });
+
+  it("v6 기준 시점 대비 가격 변화 — 첫 저장 견적이 기준 · 이후 저장 견적의 평당가 증감(원/평 · %)", () => {
+    let list = addSavedQuote([], { name: "A업체", pyeong: 24, totalManwon: 3000 }, new Date("2027-01-02T00:00:00Z")).list;
+    list = addSavedQuote(list, { name: "B업체", pyeong: 24, totalManwon: 3600 }, new Date("2027-01-02T01:00:00Z")).list;
+    list = addSavedQuote(list, { name: "C업체", pyeong: 24, totalManwon: 2520 }, new Date("2027-01-02T02:00:00Z")).list;
+    const rows = savedQuoteRows(list, tiers);
+    const d = savedBaselineDeltas(rows);
+    expect(d.map((x) => x.isBaseline)).toEqual([true, false, false]);
+    expect(d[0].deltaPerPyeongWon).toBe(0);
+    expect(d[0].deltaPct).toBe(0);
+    expect(d[1].deltaPerPyeongWon).toBe(250000); // 150만 − 125만
+    expect(d[1].deltaPct).toBe(20);
+    expect(d[2].deltaPerPyeongWon).toBe(-200000); // 105만 − 125만
+    expect(d[2].deltaPct).toBe(-16);
+    expect(baselineDeltaText(d[0])).toBe("기준");
+    expect(baselineDeltaText(d[1])).toBe("+25만/평 (+20%)");
+    expect(baselineDeltaText(d[2])).toBe("−20만/평 (−16%)");
+    expect(savedBaselineDeltas([])).toEqual([]);
   });
 });
 

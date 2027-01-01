@@ -5,14 +5,17 @@ import {
   BRANDS,
   CATEGORIES,
   PYEONG_LIST,
+  SCOPES,
   WEEK,
   genrankQuestionUrl,
   getBrand,
   getCategory,
+  getScope,
   landingPaths,
   summarizeBrand,
   summarizeCategory,
   summarizePyeong,
+  v6LandingPaths,
 } from "@/lib/landing";
 
 const index = publicIndex as unknown as PublicIndex;
@@ -124,5 +127,24 @@ describe("v5 개별 페이지 주소 목록", () => {
     expect(p.pyeongs).toContain("/p/24/");
     expect(p.categories).toContain("/c/interior/");
     expect(p.brands).toContain("/b/kumho/");
+  });
+});
+
+describe("v6 개별 페이지 주소 목록 — /py/{n}/ · /scope/{slug}/", () => {
+  it("평수 7개(/py/10/ … /py/34/) · 공정 5개(주방·욕실·도배·마루·전체 올수리) · 기존 /p/ 와 겹치지 않는다", () => {
+    const v6 = v6LandingPaths();
+    expect(v6.pyPyeongs.length).toBe(7);
+    expect(v6.scopes.length).toBe(5);
+    expect(v6.pyPyeongs).toContain("/py/24/");
+    expect(v6.pyPyeongs).toContain("/py/32/");
+    expect(v6.scopes).toContain("/scope/kitchen/");
+    expect(v6.scopes).toContain("/scope/bath/");
+    const all = [...v6.pyPyeongs, ...v6.scopes];
+    expect(new Set(all).size).toBe(12);
+    for (const s of SCOPES) {
+      expect(s.lead.length).toBeGreaterThan(20);
+      expect(s.processIds.length).toBeGreaterThanOrEqual(4);
+    }
+    expect(getScope("kitchen")?.ko).toBe("주방");
   });
 });

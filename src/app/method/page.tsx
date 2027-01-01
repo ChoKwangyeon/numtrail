@@ -62,11 +62,11 @@ export default function MethodPage() {
       <h1>방법론·출처 — 숫자가 어디서 왔고, 어디까지 확인했나</h1>
       <p>
         숫자꼬리(NumTrail)는 <strong>GenRank.com</strong>이 공개한 질문 답변 스냅샷에서 숫자와 조건을 추출해, 인용할 때 빠지기 쉬운
-        조건을 함께 보여 주는 정적 웹앱입니다. 서버 API·프록시는 없고, 브라우저에서는 공개 정적 색인만 검색합니다(0콜).
+        조건을 함께 보여 주는 정적 웹앱입니다. 자체 서버 API·프록시는 없고, 브라우저에서는 공개 정적 색인으로 문장을 대조합니다. 첫 화면에서는 공개 GenRank.com API 를 키 없이 실행 중에 한 번 직접 호출해 스냅샷 숫자와 대조를 시도하고(배지: 실시간 / 스냅샷), 실패하면 빌드 스냅샷으로 폴백합니다(키 비노출).
       </p>
       <div className="callout">
         출처: GenRank.com · 측정 주 {index.generated_for_week} · 방법론 {index.methodology_version} · 6개 품목 · 숫자 {index.claims.length}개 · 질문 {index.scope.questions}개. 이 앱은
-        GenRank.com API를 주 1회 호출해 만든 저장본(정적 스냅샷)으로 동작하며, 방문 시 외부 API를 호출하지 않습니다.
+        GenRank.com API를 주 1회 호출해 만든 저장본(정적 스냅샷)으로 동작하며, 방문 시에는 키 없이 공개 API 실시간 확인을 한 번 시도하고 실패하면 스냅샷으로 폴백합니다.
       </div>
 
       <h2>1. 첫 화면의 판정 순서 (19단계 고정)</h2>

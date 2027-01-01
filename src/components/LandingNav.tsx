@@ -3,15 +3,15 @@
  * 홈(첫 화면 아래)과 새 페이지들 끝에 붙는다 — 크롤러가 첫 HTML 에서 그대로 따라갈 수 있는 <a href>.
  */
 import Link from "next/link";
-import { ALL_CLAIMS, BRANDS, CATEGORIES, PYEONG_LIST, WEEK, genrankQuestionUrl } from "@/lib/landing";
+import { ALL_CLAIMS, BRANDS, CATEGORIES, PYEONG_LIST, SCOPES, WEEK, genrankQuestionUrl } from "@/lib/landing";
 
 export default function LandingNav({ compact = false }: { compact?: boolean }) {
   const slugs: string[] = [];
   for (const c of ALL_CLAIMS) if (!slugs.includes(c.questionSlug)) slugs.push(c.questionSlug);
   return (
-    <nav className="landing-nav" aria-label="질문·품목·평수·브랜드별 페이지">
+    <nav className="landing-nav" aria-label="질문·품목·평수·공정·브랜드별 페이지">
       <p className="landing-nav-head">
-        질문 · 품목 · 평수 · 브랜드마다 따로 열리는 정적 페이지 <small>각 페이지 고유 title · description · og:image · sitemap.xml · 측정 주 {WEEK}</small>
+        질문 · 품목 · 평수 · 공정 · 브랜드마다 따로 열리는 정적 페이지 <small>각 페이지 고유 title · description · og:image · sitemap.xml · 측정 주 {WEEK}</small>
       </p>
 
       <div className="landing-nav-group" data-group="pyeong">
@@ -20,6 +20,28 @@ export default function LandingNav({ compact = false }: { compact?: boolean }) {
           {PYEONG_LIST.map((n) => (
             <li key={n}>
               <Link href={`/p/${n}/`}>{n}평</Link>
+            </li>
+          ))}
+        </ul>
+      </div>
+
+      <div className="landing-nav-group" data-group="py">
+        <span className="landing-nav-label">평수별 v6 — 평당가 역산 영수증 (/py)</span>
+        <ul>
+          {PYEONG_LIST.map((n) => (
+            <li key={n}>
+              <Link href={`/py/${n}/`}>{n}평 역산</Link>
+            </li>
+          ))}
+        </ul>
+      </div>
+
+      <div className="landing-nav-group" data-group="scope">
+        <span className="landing-nav-label">공정 범위별 — 누락 공정 (/scope)</span>
+        <ul>
+          {SCOPES.map((s) => (
+            <li key={s.slug}>
+              <Link href={`/scope/${s.slug}/`}>{s.ko}</Link>
             </li>
           ))}
         </ul>

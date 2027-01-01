@@ -30,26 +30,28 @@ const idx = publicIndex as unknown as PublicIndex;
 const statuses = (tailStatus as unknown as { statuses: Record<string, { latestStatus: TailStatus; weekCount: number }> }).statuses;
 
 export const metadata: Metadata = {
-  title: "숫자꼬리 NumTrail — 인테리어 견적 답장 직전 30초: AI 6곳 편차 X-ray · 거품 지수 영수증 · 정중한 네고 1줄 복사",
-  description: `인테리어 견적을 받고 사장님께 답장 쓰기 직전 30초에 여는 도구. 평수와 총액을 넣으면 평당가를 계산해 AI 6곳 견적 편차 X-ray(24평이면 1,200만~6,000만 원 이상 · 최소 4,800만 원 차이) · 거품 지수 영수증(24평·3,000만 원 → 지수 83 · −600만 원) · 정중한 네고 1줄 복사(원클릭)를 한 화면에 뽑습니다. 평당 단가 비교기가 아니라 답장 직전 30초에 필요한 세 가지를 바로 주는 「견적 답장 도구」. 출처: GenRank.com · 측정 주 ${idx.generated_for_week} · 방법론 ${idx.methodology_version}.`,
+  title: "숫자꼬리 NumTrail — 평당가 역산 견적 영수증 · 누락 공정 감지기(철거·방수·보양·전기증설·폐기물)",
+  description: `인테리어 견적을 받고 사장님께 답장 쓰기 직전 30초에 여는 도구. 평수·총액을 넣으면 평당가로 AI 4곳 평당 단가 13개 시세를 역산한 「평당가 역산 견적 영수증」(24평·3,000만 원 → 하한 중앙값 3,600만 원 대비 −600만 원 · 지수 83)과 견적서에서 빠지기 쉬운 철거·방수·보양·전기증설·폐기물 5공정 누락 공정 감지기, 정중한 네고 1줄 복사를 한 화면에 뽑습니다. 근거로 AI 6곳 견적 편차 X-ray(24평이면 1,200만~6,000만 원 이상 · 최소 4,800만 원 차이). 실행 중 공개 GenRank.com API 실시간 확인(키 비노출) · 실패 시 빌드 스냅샷(${idx.generated_for_week}) 폴백. 출처: GenRank.com · 측정 주 ${idx.generated_for_week} · 방법론 ${idx.methodology_version}.`,
   alternates: { canonical: "/" },
   openGraph: {
-    title: "숫자꼬리 NumTrail — 인테리어 견적 답장 직전 30초: AI 6곳 편차 X-ray · 거품 지수 영수증 · 정중한 네고 1줄 복사",
+    title: "숫자꼬리 NumTrail — 평당가 역산 견적 영수증 · 누락 공정 감지기",
     description:
-      "평수·총액 → 평당가 → AI 6곳 견적 편차 X-ray(최소 4,800만 원 차이) · 거품 지수 영수증(지수 83) · 정중한 네고 1줄 복사. 평당 단가 비교기가 아닌 답장 직전 30초 도구.",
+      "평수·총액 → 평당가 역산 견적 영수증 → 철거·방수·보양·전기증설·폐기물 누락 공정 감지 → 정중한 네고 1줄 복사. 출처: GenRank.com · 측정 주 2026-12-27.",
     images: ["/og.png"],
   },
 };
 
 /**
- * 첫 화면(v3 대개편 · 2026-12-30):
- *  1) QuoteRuler — 한 줄 제목 + 평수·총액 입력 + 평당가 결과 + 줄자 그림 + 발견 + 확인 질문/카톡 복사 + 내 견적 저장·비교함.
+ * 첫 화면(v6 · 2027-01-02):
+ *  1) QuoteRuler — 「평당가 역산 견적 영수증」 + 「누락 공정 감지기」. 한 줄 제목 + 런타임 API 배지(실시간/스냅샷)
+ *     + 평수·총액 입력 + 평당가 + 역산 영수증(3줄·지수) + 누락 공정 5칩 + [카톡 한 줄 복사]·[내 견적 저장].
  *     서버 컴포넌트에서 빌드 때 렌더되므로 첫 HTML 에 기본값(24평·3,000만 원 → 평당 125만 원) 결과가 그대로 들어간다.
  *  2) 그 아래(v3-secondary): SnapshotStatus(상태·폴백 알림) → 접힌 details 3개(두 숫자 비교 자격표 · 꼬리까지 복사 교열기 ·
  *     86건 전수 분석) → HomeEvidence(GenRank API 근거·질문 링크 표).
  *  - loadHomeProvenance() 가 빌드 러너에서 GenRank.com API v2 를 실제로 호출해(GET /runs?weeks=2, GET /questions/{slug}/results)
  *    측정 주 완료 상태·주별 완료 기록·응답 해시를 확인하고, 그 기록을 첫 HTML 과 /snapshot_status.json 에 적는다.
- *  - asideTop(86건 분석 카드 · 내 꼬리표 보관함 · 주간 갱신 .ics)은 접힌 교열기(details#editor) 사이드바에 그대로 둔다.
+ *  - 브라우저는 페이지를 열 때 공개 API 를 키 없이 한 번 직접 호출해 응답을 스냅샷과 대조한다(LiveStatusBadge · src/lib/live-api.ts).
+ *    실패하면 빌드 스냅샷 배지로 폴백한다.
  */
 export default async function HomePage() {
   const provenance = await loadHomeProvenance();

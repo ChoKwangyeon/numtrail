@@ -5,41 +5,46 @@
    ▲ Next.js 15.5.31
 
    Creating an optimized production build ...
- ✓ Compiled successfully in 2.7s
+ ✓ Compiled successfully in 1602ms
    Linting and checking validity of types ...
    Collecting page data ...
-   Generating static pages (0/124) ...
+   Generating static pages (0/136) ...
  ⚠ metadataBase property in metadata export is not set for resolving social open graph or twitter images, using "http://localhost:3000". See https://nextjs.org/docs/app/api-reference/functions/generate-metadata#metadatabase
  ⚠ metadataBase property in metadata export is not set for resolving social open graph or twitter images, using "http://localhost:3000". See https://nextjs.org/docs/app/api-reference/functions/generate-metadata#metadatabase
  ⚠ metadataBase property in metadata export is not set for resolving social open graph or twitter images, using "http://localhost:3000". See https://nextjs.org/docs/app/api-reference/functions/generate-metadata#metadatabase
-   Generating static pages (31/124) 
-   Generating static pages (62/124) 
-   Generating static pages (93/124) 
- ✓ Generating static pages (124/124)
+   Generating static pages (34/136) 
+   Generating static pages (68/136) 
+   Generating static pages (102/136) 
+ ✓ Generating static pages (136/136)
    Finalizing page optimization ...
    Collecting build traces ...
    Exporting (0/2) ...
  ✓ Exporting (2/2)
 
 Route (app)                                                   Size  First Load JS
-┌ ○ /                                                      63.7 kB         203 kB
+┌ ○ /                                                      69.9 kB         210 kB
 ├ ○ /_not-found                                              995 B         104 kB
-├ ● /b/[brand]                                               167 B         106 kB
+├ ● /b/[brand]                                               169 B         106 kB
 ├   ├ /b/kumho
 ├   ├ /b/nexen
 ├   ├ /b/xiaomi
 ├   └ /b/winix
-├ ● /c/[cat]                                                 167 B         106 kB
+├ ● /c/[cat]                                                 169 B         106 kB
 ├   ├ /c/interior
 ├   ├ /c/moving
 ├   ├ /c/postpartum
 ├   └ [+3 more paths]
 ├ ○ /method                                                  164 B         106 kB
 ├ ○ /my                                                    3.11 kB         143 kB
-├ ● /p/[pyeong]                                              167 B         106 kB
+├ ● /p/[pyeong]                                              169 B         106 kB
 ├   ├ /p/10
 ├   ├ /p/15
 ├   ├ /p/20
+├   └ [+4 more paths]
+├ ● /py/[pyeong]                                             169 B         106 kB
+├   ├ /py/10
+├   ├ /py/15
+├   ├ /py/20
 ├   └ [+4 more paths]
 ├ ● /q/[slug]                                                164 B         106 kB
 ├   ├ /q/tires-offer-value-price-ko
@@ -47,6 +52,11 @@ Route (app)                                                   Size  First Load J
 ├   ├ /q/home-remodeling-transactional-apartment
 ├   └ [+4 more paths]
 ├ ○ /robots.txt                                              131 B         103 kB
+├ ● /scope/[scope]                                           169 B         106 kB
+├   ├ /scope/kitchen
+├   ├ /scope/bath
+├   ├ /scope/wallpaper
+├   └ [+2 more paths]
 ├ ○ /sitemap.xml                                             131 B         103 kB
 ├ ● /t/[claimId]                                           1.07 kB         111 kB
 ├   ├ /t/clm_442f6536dfdc
@@ -67,4 +77,4 @@ Route (app)                                                   Size  First Load J
 ○  (Static)  prerendered as static content
 ●  (SSG)     prerendered as static HTML (uses generateStaticParams)
 
-BUILD GUARD: PASS (out 358 files · data 91 files · placeholder 0 · absolute tail URL 0 · basePath dup 0 · status manifest out/snapshot_status.json · site=(unset → window.location.origin))
+BUILD GUARD: PASS (out 384 files · data 91 files · placeholder 0 · absolute tail URL 0 · basePath dup 0 · status manifest out/snapshot_status.json · site=(unset → window.location.origin))

@@ -29,7 +29,8 @@ export default function HomeEvidence({
       <p className="small">
         출처: GenRank.com · 측정 주 {meta.week} · 방법론 {meta.methodologyVersion} · 공개 허용 {meta.questionCount}개 질문 · AI
         답변 {meta.surfaceCount}개 표면 · 숫자 {meta.totalClaims}개. API 키는 빌드 러너(서버)에만 있고 브라우저로 보내지
-        않습니다. 이 페이지를 열 때 방문자의 브라우저가 GenRank.com API 를 부르는 횟수는 0회입니다.
+        않습니다. 이 페이지를 열면 방문자의 브라우저가 키 없이 공개 GenRank.com API 를 실행 중에 직접 한 번 호출해 스냅샷 숫자와 대조하고
+        (첫 화면 배지 — 실시간 / 스냅샷({meta.week})), 실패하면 빌드 스냅샷으로 폴백합니다. 아래는 빌드 때의 호출 기록입니다.
       </p>
 
       <div className="callout api-provenance">

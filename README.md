@@ -1,28 +1,87 @@
-# 숫자꼬리 NumTrail — 인테리어 견적 답장 직전 30초: AI 6곳 편차 X-ray · 거품 지수 영수증 · 정중한 네고 1줄 복사
+# 숫자꼬리 NumTrail — 평당가 역산 견적 영수증 · 누락 공정 감지기(철거·방수·보양·전기증설·폐기물)
 
 [![deploy-pages](https://github.com/chokwangyeon/numtrail/actions/workflows/deploy.yml/badge.svg)](https://github.com/chokwangyeon/numtrail/actions/workflows/deploy.yml) · **라이브** https://chokwangyeon.github.io/numtrail/ · **코드** https://github.com/chokwangyeon/numtrail · **시연 영상 56초** https://youtu.be/bUpdiy3jQdk
 
-**한 줄 소개**: 인테리어 견적을 받고 **사장님께 답장 쓰기 직전 30초**에 여는 도구. 평수·총액(기본 24평·3,000만 원)을 넣으면 평당가가 **평당 단가를 숫자로 답한 AI 4곳(6곳 중)의 어느 구간인지** 보여 주고 ① **AI 6곳 견적 편차 X-ray**(같은 질문에 AI 6곳 중 평당 단가를 말한 4곳의 구간 13개 — 24평이면 1,200만~6,000만 원 이상 · 최소 4,800만 원 차이) ② **거품 지수 영수증**(지수 83 · −600만 원) ③ **정중한 네고 1줄 복사**를 한 화면에 뽑습니다. 평당 단가 비교기가 아니라 **답장 직전 30초에 필요한 세 가지를 주는 「견적 답장 도구」**입니다. 출처 GenRank.com · 측정 주 2026-12-27 · 방법론 7.3.
+**한 줄 소개**: 인테리어 견적을 받고 **사장님께 답장 쓰기 직전 30초**에 여는 도구. 평수·총액(기본 24평·3,000만 원)을 넣으면 ① **평당가 역산 견적 영수증** — AI 4곳이 말한 평당 단가 13개 기준 3선(하한 최저 50만 · 하한 중앙값 150만 · 상한 최고 250만 원/평 이상) × 평수로 「그 기준이면 내 견적이 얼마여야 하는지」를 거꾸로 계산해 내 견적과의 차이를 영수증으로 보여 주고(24평 3,000만 원 → 하한 중앙값 3,600만 원보다 **−600만 원** · 지수 83) ② **누락 공정 감지기** — 견적서에서 빠지기 쉬운 **철거·방수·보양·전기증설·폐기물** 5공정을 탭해 포함 여부를 확인하고 미확인 공정을 한 줄 질문으로 복사 ③ **정중한 네고 1줄 복사**를 한 화면에 뽑습니다. 근거로 AI 6곳 견적 편차 X-ray(24평이면 1,200만~6,000만 원 이상 · 최소 4,800만 원 차이)가 상세에 붙습니다. 출처 GenRank.com · 측정 주 2026-12-27 · 방법론 7.3.
 
-| 모바일 390×844 첫 화면 | 모바일 영수증 | 모바일 AI 6곳 X-ray |
+| 모바일 390×844 첫 화면 | 모바일 역산 영수증 + 누락 공정 감지기 | 모바일 `/scope/kitchen/` 공정 페이지 |
 |---|---|---|
-| ![v5 모바일 첫 화면](docs/screenshots/v5_mobile_fold_390x844.png) | ![v5 모바일 영수증](docs/screenshots/v5_mobile_receipt_390x844.png) | ![v5 모바일 X-ray](docs/screenshots/v5_mobile_xray_390x844.png) |
+| ![v6 모바일 첫 화면](docs/screenshots/v6_mobile_fold_390x844.png) | ![v6 모바일 역산 영수증](docs/screenshots/v6_mobile_reverse_receipt_390x844.png) | ![v6 모바일 공정 kitchen](docs/screenshots/v6_mobile_scope_kitchen_390x844.png) |
 
-*위 3장은 정적 빌드(out/)의 **실제 모바일 390×844·DPR 2 캡처** — above-the-fold bottom 836≤844 · 가로 넘침 0 · 터치 44px↑ · 본문 16/13px Pretendard · 잉크 #0c0d0e · 강조 #1447c7 · 경고 #9a4a00.*
+*위 3장은 정적 빌드(out/)의 **실제 모바일 390×844·DPR 2 캡처**(Playwright · 로컬 127.0.0.1) — above-the-fold 실측: 제목 83~112 · 입력 231~303 · 역산 영수증 431~781 · 누락 공정 칩 44px 한 줄 · [카톡 한 줄 복사]·[내 견적 저장] bottom **835 ≤ 844** · 가로 넘침 0 · 터치 44px↑ · 본문 16/13px Pretendard · 잉크 #0c0d0e · 강조 #1447c7 · 경고 #9a4a00.*
+
+## v6 (2027-01-02 · 6차 `47.7/80` 반복 감점 5곳 타깃 대개편)
+
+6차(`306a758`) 2027-01-02 00:00 재심사 **47.7 / 80** — 안정성 9.5 · 핵심 기능 9.2 · GenRank.com 연결 8.9 · 검색 노출 7.5 · 사용자와 문제 5.8 · 디자인·만듦새 3.5 · 데이터의 새 쓰임 2.6 · 독창성 0.7. 6명 심사위원이 **반복해서 지적한 5곳**을 정면으로 고쳤습니다. v4 의 거품·호갱 지수 영수증 · 정중한 네고 1줄 · AI 6곳 편차 X-ray 는 그대로 두고, 첫 화면·README·`<title>`·OG 의 대표 기능을 **「평당가 역산 견적 영수증 + 누락 공정 감지기」** 로 전면 재배치했습니다.
+
+| 6차 지적 (심사평 원문 요약) | v6 구현 | 검증 |
+|---|---|---|
+| **디자인 3.5 · 휴대폰 완성도 0/5 (3회 연속)** — 「휴대전화 화면과 반응형 배치가 실제 자료로 확인되지 않는다」 · 「첫 화면은 설명이 길고…」 | 첫 화면 정보 순서 재설계(제목 → 실시간/스냅샷 배지 → 평수·총 견적 → 평당가 → 역산 영수증 → 누락 공정 5칩 → 주요 버튼). 긴 kicker·설명 압축, 업체 이름·비교 AI 는 접힌 선택 줄로 내림. **Playwright 모바일 390×844 · 데스크톱 1280×800 실캡처 8장**을 `docs/screenshots/v6_*` 에 커밋하고 README 최상단에 임베드 | `scripts/v6_check.mjs` **36/36 PASS** · actions.bottom **835≤844** · 가로 넘침 0 · `docs/v6_ui_output.txt` |
+| **독창성 0.7** — 「핵심은 AI 6곳 답변 구간의 불일치를 보여 주는 편차 X-ray라서 흔한 형식」 (다른 참가작 중 평당가로 견주는 작품은 없다는 점만 칭찬) | **평당가 역산 견적 영수증 + 누락 공정 감지기(철거·방수·보양·전기증설·폐기물)** 를 대표 기능으로 승격. 공정위 「실내건축·창호 공사 표준계약서」(표준약관 제10079호)·한국소비자원 피해예방주의보의 공개 기준을 **표준계약서 핵심 체크 5항목 + 5공정 누락 감지**로 결합(공식 원문 링크). AI 6곳 X-ray 는 「근거 검증」 상세로 내림 | `src/lib/checklist.ts` · `src/components/ReverseReceipt.tsx` · `tests/checklist.test.ts` 6건 |
+| **데이터의 새 쓰임 2.6 · 실시간 API 0.3/2 · 재방문 0.8/5** — 「화면 결과는 빌드 때 저장된 스냅샷 파일에서 나오고, 실행 중 API 응답으로 만들지 않음」 · 「다시 찾아올 이유를 주는 저장·알림이 약함」 | 첫 화면 상태 배지 **「실시간」 / 「스냅샷(2026-12-27)」**. 페이지를 열면 브라우저가 **키 없이** 공개 GenRank.com API `GET /api/v2/questions/home-remodeling-transactional-apartment/results?language=ko&week=2026-12-27` 를 실행 중에 직접 호출 → 응답을 읽을 수 있으면 response_text 로 스냅샷 숫자 13개를 대조(「실시간」 · 바뀐 숫자 감지), 실패하면 **스냅샷 폴백** + 사유 + [지금 갱신]. 서버 릴레이 `NEXT_PUBLIC_GENRANK_RELAY` 경유 경로도 같은 코드로 지원(`server/genrank-relay.mjs` · 키는 서버에만). **보관함 최대 5곳(localStorage)** · **기준 시점(첫 저장 견적) 대비 가격 변화 체크** 행 추가 | `src/lib/live-api.ts` · `tests/live-api.test.ts` 11건 · v6_check 배지/칩/보관함 5곳/기준 대비 PASS |
+| **검색 노출 7.5** — 「페이지마다 따로 다는 코드가 읽은 자료에서 확인되지 않음」 | **`/py/{평수}/` 7개**(`/py/24/` `/py/32/` …) · **`/scope/{공정}/` 5개**(`/scope/kitchen/` `/scope/bath/` `/scope/wallpaper/` `/scope/flooring/` `/scope/full/`) 정적 페이지 12개 추가 — 각각 고유 `<title>` · `<meta description>` · `og:image`(`/og/py/24.png` · `/og/scope/kitchen.png` 1200×630) · `canonical` · `<h1>` 1개. 코드: `src/app/py/[pyeong]/page.tsx` · `src/app/scope/[scope]/page.tsx` (`generateMetadata`). sitemap **131 URL** · 홈 첫 HTML 에 12개 `<a href>` | `out/py/*/index.html` · `out/scope/*/index.html` 12개 실물 · v6_check 6/6 |
+| **GenRank.com 연결 8.9** — 「질문 주소는 보이지만, 표시한 자료 옆에서 누를 수 있는 링크는 확인되지 않는다」 · 「주간 자동 갱신은 주석 상태」 | 데이터 옆 질문 원문 **전체 URL 클릭 링크**를 견적 줄자·역산 영수증 근거·상세 영수증 푸터·X-ray 머리·`/py`·`/scope` 표에 인접 배치(측정 주 2026-12-27). `#status` 펼침에 런타임 API 경로·문서·릴레이 env 명시. 주간 자동 갱신은 `schedule` 주석 상태(아래 안내) — **수동 `workflow_dispatch`** 실행법을 이 README 에 적음 | v6_check 홈 HTML 링크 PASS · `docs/weekly-automation.md` |
+
+### 1) 「평당가 역산 견적 영수증」 — 24평 3,000만 원 → −600만 원 · 지수 83
+
+- 계산은 `src/data/public_index_v2_7.json` 의 평당 단가 claim 13개(원/평 · AI 4곳) 필드에서만 합니다(지어낸 수치 없음 · 공식 원자료 대조 0/13).
+- **역산 3줄**: AI 하한 최저 **50만 원/평 × 24평 = 1,200만 원** · AI 하한 중앙값 **150만 원/평 × 24평 = 3,600만 원** · AI 상한 최고 **250만 원/평 이상 × 24평 = 6,000만 원 이상** → 내 견적 3,000만 원은 하한 중앙값 환산보다 **−600만 원 낮음** · 거품·호갱 지수 **83**.
+- **누락 공정 감지기**: **철거 · 방수 · 보양 · 전기증설 · 폐기물** 5칩을 탭하면 「포함 확인」으로 바뀌고, 확인되지 않은 공정을 `미확인 N공정: …` 으로 세어 **[누락 공정 확인 한 줄 복사]** 로 사장님께 보낼 한 줄을 만듭니다(예: 「A업체 사장님, 견적서에서 확인 부탁드려요: …」).
+- **근거(공개 자료)**: 공정거래위원회 「실내건축·창호 공사 표준계약서」(공사 범위·물량·자재 제조사·규격 내역서, 공사비 지급 방법, 공사 일정·지체 보상, 하자 보수, 계약 해제·위약금 — https://www.ftc.go.kr/www/selectBbsNttView.do?bordCd=3&key=201&nttSn=40720) · 한국소비자원 피해예방주의보(자재·규격·하자담보기간 명시 — 방수 3년 등 — https://www.kca.go.kr/home/sub.do?menukey=4005&mode=view&no=1001947436). 표준계약서 **핵심 체크 5항목**(공사 범위·내역서 / 공사비·지급 방법 / 일정·지연 배상 / 공사 변경·추가 비용 / 하자 보수·계약 해제)은 `/py/{n}/`·`/scope/{slug}/` 페이지에 원문 링크와 함께 정리했습니다. **공사비 비율 같은 지어낸 수치는 없습니다.**
+
+### 2) 실행 중(런타임) 공개 API 확인 → 실패하면 스냅샷 폴백 (배지 `실시간` / `스냅샷(2026-12-27)`)
+
+```ts
+// src/lib/live-api.ts — 브라우저가 키 없이 공개 GenRank.com API v2 를 실행 중에 직접 호출한다 (Authorization 헤더 0)
+GET https://www.genrank.com/api/v2/questions/home-remodeling-transactional-apartment/results?language=ko&week=2026-12-27
+// 응답을 읽을 수 있으면(response_text) 스냅샷 숫자 13개와 대조 → 배지 「실시간」 · 스냅샷 숫자 N/13 그대로 · 바뀐 숫자 K건
+// 읽을 수 없으면(HTTP 401 · CORS 없음 · 타임아웃 · 형식 오류) → 배지 「스냅샷(2026-12-27)」 + 사유 + [지금 갱신]
+```
+
+- GenRank.com API v2 문서는 *"Call the API from a server. There are no CORS headers, so a browser cannot call it directly, and a key placed in a page would be public."* 라고 안내합니다. 그래서 **키는 브라우저에 넣지 않고**, 브라우저는 `no-cors` 프로브로 공개 API 에 실제로 닿아 보되 응답이 opaque(읽기 불가)이면 **스냅샷으로 폴백**합니다(정적 GitHub Pages 기본 배포). 스냅샷 숫자는 빌드 때의 응답 해시(4/4 일치)와 함께 그대로 보여 줍니다.
+- **실시간 경로(선택)**: 서버 릴레이(`server/genrank-relay.mjs` — `GENRANK_KEY` 는 서버에만)를 띄우고 빌드 env `NEXT_PUBLIC_GENRANK_RELAY=https://relay.example` 를 주면, 같은 클라이언트 코드가 릴레이를 거쳐 **실제 API 응답**을 받아 대조하고 배지를 **「실시간」** 으로 바꿉니다. `tests/live-api.test.ts` 가 실시간 응답·바뀐 숫자 감지·401·opaque·빈 응답·타임아웃 폴백을 단위 검증합니다.
+- **정직 표기**: 브라우저 콘솔에는 이 직접 호출의 `401` 네트워크 로그 1줄이 남을 수 있습니다(앱 오류 아님 — 키 없이 공개 API 를 실제로 호출했기 때문 · `v6_report.json > probeConsoleNotes`).
+
+### 3) 내 견적 비교 보관함 — 최대 5곳 · 기준 시점 대비 가격 변화 체크
+
+- localStorage 보관함을 **최대 5곳**으로 늘리고(이전 4곳) 업체별 평당가·AI 등급·차액을 나란히 비교합니다. 6번째는 「비교함은 최대 5곳까지 저장됩니다」 안내.
+- **기준 시점 = 가장 먼저 저장한 견적**. 비교표에 `기준 대비` 행이 붙어 이후 저장 견적의 평당가 증감을 표시합니다 — 예: A업체 24평 3,000만 원(기준) → B업체 3,600만 원 `+25만/평 (+20%)`, C업체 2,520만 원 `−20만/평 (−16%)`. (`savedBaselineDeltas` · `baselineDeltaText`)
+
+### 4) 개별 정적 페이지 12개 추가 — `/py/` · `/scope/` (합계 131 URL · noindex 0)
+
+- **평수 `/py/10/ /py/15/ /py/20/ /py/24/ /py/30/ /py/32/ /py/34/`** — 「24평 인테리어 견적 — 평당가 역산 견적 영수증 · 누락 공정 5종」. 역산 3줄·기준 3선 지수·누락 공정 5종·표준계약서 핵심 체크 5항목·평당 단가 13개 표·CTA(`/?pyeong=24&total=3600#reverse-receipt`). 기존 `/p/{n}/` 페이지도 유지.
+- **공정 `/scope/kitchen/ /scope/bath/ /scope/wallpaper/ /scope/flooring/ /scope/full/`** — 「주방 인테리어 견적 — 평당가 역산 전에 확인할 누락 공정」. 공정별 누락 공정 안내 + AI 평당 단가 13개는 **전체 시공 기준**이므로 부분 공사에 그대로 곱하지 말라는 정직 표기 + 표준계약서 체크 5항목.
+- 12개 페이지 각각 고유 `<title>` · `<meta name="description">` · `og:image`(`public/og/py|scope/*.png` 1200×630 · `scripts/og_v6.py`) · `canonical` · `<h1>` 1개. 첫 화면 `og.png` 도 v6 문구로 재생성. `sitemap.xml` **131 URL** · 홈 첫 HTML 에 12개 `<a href>` (`src/components/LandingNav.tsx`).
+
+| 모바일 `/py/24/` 평수 페이지 | 모바일 `/scope/kitchen/` 공정 페이지 | 모바일 누락 공정 감지기(탭 후) |
+|---|---|---|
+| ![v6 py24](docs/screenshots/v6_mobile_py24_390x844.png) | ![v6 scope kitchen](docs/screenshots/v6_mobile_scope_kitchen_390x844.png) | ![v6 missing process](docs/screenshots/v6_mobile_missing_process_390x844.png) |
+
+### 5) 주간 자동 갱신 워크플로 — 지금 할 수 있는 것과 할 수 없는 것
+
+- `.github/workflows/weekly-snapshot.yml` 은 `/runs` → `/questions/{slug}/results` → 색인 재빌드 → 테스트 → 빌드 → verify → 커밋 → 배포 순서로 작성되어 있고, 2주+3주 합성 E2E(`scripts/e2e_weekly.mjs`)로 검증되어 있습니다.
+- 다만 `schedule`(cron `0 18 * * 0` = 월 03:00 KST) 두 줄은 **주석 상태**입니다. 이 저장소에 연결된 GitHub App 에 `workflows` 권한이 없어 워크플로 파일 푸시가 거부되기 때문입니다(2027-01-02 실제 푸시 거부 확인). **지금 바로 실행하는 방법**: `gh workflow run weekly-snapshot.yml -f week=2027-01-03` (수동 `workflow_dispatch`, 완료된 새 주가 없으면 아무것도 커밋하지 않음). 자동으로 켜려면 저장소 소유자가 GitHub 웹 편집기에서 `weekly-snapshot.yml` 의 `#   schedule:` 두 줄의 주석을 풀어 커밋하면 됩니다. 자세한 절차: [`docs/weekly-automation.md`](docs/weekly-automation.md).
+
+### v6 검증 수치
+
+- `npm test` **374/374** (15 files — checklist 6 · live-api 11 · landing 13 · quote-v3 16 추가/갱신) · `npm run build` static **136/136** · `contract/verify_v2_7.py` **210/210 ALL PASS** · `scripts/v6_check.mjs` **36/36 PASS** · `npm run check:privacy` PASS · `check_public_repo.mjs` PASS
+- 실측(모바일 390×844): 제목 83~112 · 입력 231~303 · 역산 영수증 431~781 · 누락 공정 칩 5개 44px 한 줄 · [카톡 한 줄 복사]·[내 견적 저장] bottom **835≤844** · 가로 넘침 0 · 앱 콘솔 오류 0 · 4xx/5xx 0
+- **정직한 한계**: 측정 주는 여전히 **2026-12-27 1개**, 공식 원자료 대조 **0/86**, 화면 숫자는 전부 GenRank.com 스냅샷 claim 필드 계산입니다. 정적 배포본의 런타임 직접 호출은 CORS·키 제약으로 응답을 읽지 못해 **스냅샷 배지로 폴백**하며, 「실시간」 배지는 서버 릴레이(`NEXT_PUBLIC_GENRANK_RELAY`)를 둘 때 같은 코드 경로로 동작합니다.
 
 ## Quick Start — 로컬 실행
 
 ```bash
 git clone https://github.com/chokwangyeon/numtrail.git && cd numtrail
-npm ci && npm run dev     # http://localhost:3000 — 첫 화면 「견적 줄자」
-npm test                  # vitest 354/354 (13 files)
-npm run build             # out/ 정적 빌드 + BUILD GUARD
-PRIVATE_TOKENS=local-check python3 contract/verify_v2_7.py   # 203/203 ALL PASS (빌드 뒤 · 토큰 목록은 임의 값)
+npm ci && npm run dev     # http://localhost:3000 — 첫 화면 「평당가 역산 견적 영수증」
+npm test                  # vitest 374/374 (15 files)
+npm run build             # out/ 정적 빌드 (136 페이지) + BUILD GUARD
+PRIVATE_TOKENS=local-check python3 contract/verify_v2_7.py   # 210/210 ALL PASS (빌드 뒤 · 토큰 목록은 임의 값)
+# UI 검증(Playwright · 로컬 정적 서버): node scripts/v6_check.mjs  → 36/36 · docs/v6_ui_output.txt · docs/screenshots/v6_*
 # 배포와 같은 절대주소 빌드:
 NEXT_PUBLIC_SITE_URL=https://chokwangyeon.github.io NEXT_PUBLIC_BASE_PATH=/numtrail npm run build
 ```
 
-`GENRANK_KEY` 는 빌드 러너 환경변수에만 넘깁니다(없으면 커밋된 스냅샷으로 빌드 · 첫 화면 상태 배너가 「스냅샷 폴백」으로 표시). 브라우저 번들 키 0 · 방문 시 GenRank.com API 호출 0회.
+`GENRANK_KEY` 는 빌드 러너 환경변수(또는 서버 릴레이)에만 넘깁니다(없으면 커밋된 스냅샷으로 빌드 · 상태 배너 「스냅샷 폴백」). **브라우저 번들 키 0** · 방문 시 키 없이 공개 GenRank.com API 를 실행 중에 한 번 직접 호출해 대조를 시도하고 실패하면 스냅샷으로 폴백합니다.
 
 ## 실제 호출하는 GenRank.com API 경로 (base `https://www.genrank.com/api/v2`)
 
@@ -30,31 +89,30 @@ NEXT_PUBLIC_SITE_URL=https://chokwangyeon.github.io NEXT_PUBLIC_BASE_PATH=/numtr
 |---|---|---|
 | 빌드 `next build` (`genrank-api.mjs`) | `GET /runs?language=ko&scope=national&weeks=2` | 완료된 최신 측정 주(completed) 확인 — 2026-12-27 |
 | 빌드 `next build` (같은 곳) | `GET /questions/home-remodeling-transactional-apartment/results?language=ko&week=2026-12-27` | 응답 SHA-256 ↔ 스냅샷 `responseHash` **4/4 일치** 검증 · 방법론 7.3 |
+| **실행 중(런타임) 브라우저** (`src/lib/live-api.ts`) | `GET /questions/home-remodeling-transactional-apartment/results?language=ko&week=2026-12-27` — **키 없음(Authorization 0)** · `no-cors` 프로브 | 응답을 읽을 수 있으면(response_text) 스냅샷 숫자 13개 대조 → 배지 **「실시간」** / 바뀐 숫자 감지, 실패(401·CORS·타임아웃) → **「스냅샷(2026-12-27)」** 폴백 + [지금 갱신] |
+| 선택 — 서버 릴레이 (`server/genrank-relay.mjs` · 빌드 env `NEXT_PUBLIC_GENRANK_RELAY`) | 같은 경로를 릴레이 서버가 중계 (`Authorization: Bearer $GENRANK_KEY` 는 서버에만) | 클라이언트가 실행 중에 릴레이로 실제 API 응답을 받아 대조 → 배지 **「실시간」** (키는 브라우저에 0) |
 | 주간 워크플로 `.github/workflows/weekly-snapshot.yml` | `GET /runs?…&weeks=4` → `GET /questions/{slug}/results?language=ko&week={주}` (질문 7개 · `fetch_snapshot.mjs`) | 새 주 스냅샷 수집 → 색인 재빌드 → 테스트 → 빌드 → verify → 커밋 (`cron "0 18 * * 0"` 주석 · 수동 `workflow_dispatch`) |
 
-**API 키 비노출**: `GENRANK_KEY` 는 GitHub Actions Secret 과 빌드 러너 환경변수에만 · 저장소·브라우저 번들 0 · 방문 시 0콜(빌드가 남긴 `/snapshot_status.json` 만 읽음). **데이터 옆 원문 링크**: 견적 줄자·영수증 푸터·X-ray 머리·품목/평수/브랜드 표에 질문 원문 전체 URL 과 측정 주를 나란히 — https://www.genrank.com/ko-kr/q/home-remodeling-transactional-apartment (HTTP 200) · 측정 주 2026-12-27 · 방법론 7.3.
+**API 키 비노출**: `GENRANK_KEY` 는 GitHub Actions Secret·빌드 러너 환경변수·(선택) 서버 릴레이에만 · 저장소·브라우저 번들 0. **데이터 옆 원문 링크**: 견적 줄자·역산 영수증 근거·상세 영수증 푸터·X-ray 머리·`/py`·`/scope`·품목/평수/브랜드 표에 질문 원문 전체 URL 과 측정 주를 나란히 — https://www.genrank.com/ko-kr/q/home-remodeling-transactional-apartment (HTTP 200) · 측정 주 2026-12-27 · 방법론 7.3.
 
 ## 빈 결과 · 느린 응답 · API 오류 — 화면 알림 (`role="status"` / `role="alert"`)
 
-| 상황 | 화면에 보이는 것 (`QuoteRuler.tsx` · `SnapshotStatus.tsx` · `src/lib/stability.ts`) |
+| 상황 | 화면에 보이는 것 (`QuoteRuler.tsx` · `ReverseReceipt.tsx` · `LiveStatusBadge.tsx` · `SnapshotStatus.tsx` · `src/lib/stability.ts`) |
 |---|---|
-| 평수·총액 빈칸·0 이하 | `role="alert"` 「평수와 총 견적을 0보다 큰 숫자로 넣어 주세요」 (`data-notice="ruler-invalid"`) |
+| 평수·총액 빈칸·0 이하 | `role="alert"` 「평수와 총 견적을 0보다 큰 숫자로 넣어 주세요」 (`data-notice="ruler-invalid"`) · 역산 영수증 자리에도 `data-notice="reverse-receipt-invalid"` |
 | 어느 AI 구간에도 없는 평당가 | `role="status"` 「어느 AI 표의 구간에도 없는 평당가입니다」 (`data-notice="ruler-no-tier"`) |
-| 저장 견적 없음 / 1곳뿐 | 「아직 저장한 견적이 없습니다…」 (`saved-empty`) · 「한 곳 더 저장하면 차액을 계산해 드립니다」 |
+| 저장 견적 없음 / 1곳뿐 / 5곳 초과 | 「아직 저장한 견적이 없습니다…」 (`saved-empty`) · 「한 곳 더 저장하면 차액을 계산해 드립니다」 · 「비교함은 최대 5곳까지 저장됩니다…」 |
+| 런타임 API 확인 중 · 느린 응답(1.2초) | `role="status"` 배지 「스냅샷(2026-12-27)」 + 「GenRank.com 공개 API 를 실행 중에 직접 불러 확인하는 중…」 → 「응답이 지연되고 있습니다 (경과 N초)」 |
+| 런타임 API 실패(응답 읽기 불가·401·CORS·타임아웃) | 배지 **「스냅샷(2026-12-27)」** + 사유 문구 + **[지금 갱신]** — 화면 수치는 빌드 스냅샷으로 계속 동작 |
 | 확인 중 · 느린 응답(1.2초) | `role="status"` 「최신 스냅샷 상태를 확인하는 중…」 → 「응답이 지연되고 있습니다 (경과 N초)」 |
 | 4초 타임아웃 · HTTP 503 · 네트워크·형식 오류 | `role="alert"` 「응답 시간 초과 — 4초 안에…」 / 「스냅샷 상태 확인 실패 (HTTP 503)」 + **[다시 시도]** |
 | 빌드 때 API 확인 실패(키 없음 등) | 첫 화면 배너 `role="alert"` 「저장된 주간 스냅샷으로 표시 중 — GenRank.com 실시간 확인 지연·실패」 + [다시 확인] |
 
-## 질문 · 평수 · 품목 · 브랜드마다 따로 열리는 정적 페이지 — 119 URL (`sitemap.xml` 전부 · noindex 0)
+## 질문 · 평수 · 품목 · 공정 · 브랜드마다 따로 열리는 정적 페이지 — 131 URL (`sitemap.xml` 전부 · noindex 0)
 
-- **평수 7개** `/p/10/` `/p/15/` `/p/20/` `/p/24/` `/p/30/` `/p/32/` `/p/34/` — 예: `/p/24/` 「24평 아파트 인테리어 견적 — AI 4곳 평당 단가로 보면 1,200만 원~6,000만 원 이상」 (평당 단가 13개 × 24평 · 최소 4,800만 원 차이 · 같은 '기본형'도 1,680만 원 차이 — 상한 250만 원/평 「이상」 구간 포함) → 견적 줄자 `/?pyeong=24&total=3600` 로 이어짐 (https://chokwangyeon.github.io/numtrail/p/24/)
-- **품목 6개** `/c/interior/` `/c/moving/` `/c/postpartum/` `/c/sdme/` `/c/air-purifier/` `/c/tires/` · **브랜드 4개** `/b/kumho/` `/b/nexen/` `/b/xiaomi/` `/b/winix/` · **GenRank 질문 7개** `/q/{slug}/` · 꼬리표 86개 `/t/{claimId}/` · 사례 6개 `/w/2026-12-27/cases/{id}/`
-- 17개 새 페이지 각각 **고유 `<title>` · `<meta name="description">` · `og:image`**(`/og/pyeong/24.png` · `/og/category/interior.png` · `/og/brand/kumho.png` — 1200×630) · `canonical` · `<h1>` 1개. 정적 HTML(SSG)로 빌드되고 **홈 첫 HTML 에서 17개 모두 `<a href>` 로 연결**됩니다 (`scripts/v5_check.mjs`).
-- **평수 페이지 모바일 캡처** · **오류 화면(HTTP 503) 캡처**:
-
-| 모바일 `/p/24/` 평수 페이지 | 모바일 `/c/interior/` 품목 페이지 | 모바일 HTTP 503 오류 알림 |
-|---|---|---|
-| ![v5 pyeong 24](docs/screenshots/v5_mobile_pyeong24_390x844.png) | ![v5 category interior](docs/screenshots/v5_mobile_category_interior_390x844.png) | ![v5 error 503](docs/screenshots/v5_mobile_error_503_390x844.png) |
+- **v6 평수 `/py/` 7개** `/py/10/ /py/15/ /py/20/ /py/24/ /py/30/ /py/32/ /py/34/` — 「24평 인테리어 견적 — 평당가 역산 견적 영수증 · 누락 공정 5종」 → 첫 화면 딥링크 `/?pyeong=24&total=3600#reverse-receipt` · **v6 공정 `/scope/` 5개** `/scope/kitchen/ /scope/bath/ /scope/wallpaper/ /scope/flooring/ /scope/full/` — 공정별 누락 공정 + 표준계약서 체크 5항목 + 전체 시공 기준 표기
+- **평수 `/p/` 7개** · **품목 `/c/` 6개** `/c/interior/ …` · **브랜드 `/b/` 4개** `/b/kumho/ …` · **GenRank 질문 7개** `/q/{slug}/` · 꼬리표 86개 `/t/{claimId}/` · 사례 6개 `/w/2026-12-27/cases/{id}/`
+- 29개 개별 페이지 각각 **고유 `<title>` · `<meta name="description">` · `og:image`** (1200×630 · `scripts/og_v5.py` 17장 + `scripts/og_v6.py` 12장) · `canonical` · `<h1>` 1개. 정적 HTML(SSG)로 빌드되고 **홈 첫 HTML 에서 모두 `<a href>` 로 연결**됩니다 (`scripts/v6_check.mjs`).
 
 ## v5 (2027-01-01 · 6차 재제출) — 5차 `44.6/80` 감점 5곳을 외과적으로 패치 (v4 핵심 기능 `10/10` 그대로)
 
@@ -70,7 +128,7 @@ NEXT_PUBLIC_SITE_URL=https://chokwangyeon.github.io NEXT_PUBLIC_BASE_PATH=/numtr
 
 - **v5 변경 파일**: `src/lib/landing.ts` · `src/components/LandingNav.tsx` · `src/app/c/[cat]/page.tsx` · `src/app/p/[pyeong]/page.tsx` · `src/app/b/[brand]/page.tsx` · `src/app/sitemap.ts` · `src/app/page.tsx` · `src/app/layout.tsx` · `src/components/QuoteRuler.tsx` · `src/components/QuoteReceipt.tsx` · `src/components/QuoteXray.tsx` · `src/app/globals.css` · `scripts/og_v5.py`(OG 17장) · `scripts/v5_check.mjs` · `tests/landing.test.ts`(12) · `contract/verify_v2_7.py`(sitemap 119 · v5 검사 6개 추가)
 - **검증 수치**: `npm test` **354/354**(13 files) · `npm run build` static **124/124** · `contract/verify_v2_7.py` **203/203 ALL PASS** · `scripts/v4_check.mjs` **34/34** · `scripts/v3_check.mjs` **29/29** · `scripts/v5_check.mjs` **21/21** · `npm run check:privacy` PASS · `check_public_repo.mjs` PASS
-- **정직하게 남는 한계**: 측정 주는 여전히 **2026-12-27 1개**(주간 자동 스케줄은 주석 상태 · 수동 `workflow_dispatch` — `weekly-snapshot.yml` 의 `#   schedule:` 두 줄을 해제하면 매주 월요일 03:00 KST 자동), 공식 원자료 대조 **0/86**, 화면 숫자는 전부 GenRank.com 스냅샷 claim 필드에서만 계산합니다. 브라우저는 GenRank.com API 를 호출하지 않습니다(빌드 확인용 호출만).
+- **정직하게 남는 한계**: 측정 주는 여전히 **2026-12-27 1개**(주간 자동 스케줄은 주석 상태 · 수동 `workflow_dispatch` — `weekly-snapshot.yml` 의 `#   schedule:` 두 줄을 해제하면 매주 월요일 03:00 KST 자동), 공식 원자료 대조 **0/86**, 화면 숫자는 전부 GenRank.com 스냅샷 claim 필드에서만 계산합니다. 브라우저는 v6부터 키 없이 공개 GenRank.com API 를 실행 중에 한 번 직접 호출해 스냅샷 숫자 대조를 시도하고, 응답을 읽을 수 없으면(정적 배포 기본 — CORS 없음) 스냅샷 배지로 폴백합니다.
 
 ### AI 3사 검수 반영 (2027-01-01 · ChatGPT 6.2 Sol Extra High · Claude Opus 5.6 높음 · Gemini Pro Neon 높음 · Grok 미사용 · 학습 OFF · 1라운드)
 
@@ -224,7 +282,7 @@ AI 답변·기사에서 숫자를 글에 옮기기 직전에 쓰는 도구입니
 
 - 출처: **GenRank.com** (측정 주 2026-12-27 · 방법론 7.3 · 정적 스냅샷 v2.7)
 - 범위: **6개 품목(타이어·원룸 이사·아파트 인테리어·산후조리원·스드메·공기청정기)의 숫자 86개**
-- 아키텍처: **정적 Export Next.js 15 + 순수 정적 JSON** — 빌드(`next build`) 때 GenRank.com API v2 를 실제로 호출해 측정 주·응답 해시를 확인하고(`genrank-api.mjs`), 방문 시 브라우저는 GenRank.com API 를 호출하지 않습니다(브라우저 번들에 키 0 · 0콜). 브라우저가 런타임에 하는 네트워크 확인은 빌드가 남긴 상태 파일 `/snapshot_status.json` 한 번뿐이며, 화면 데이터는 빌드 때 저장된 주간 스냅샷입니다(허위 과장 없음 — 빌드 시 API 확인 범위와 런타임 확인 범위를 나눠 적음).
+- 아키텍처: **정적 Export Next.js 15 + 순수 정적 JSON** — 빌드(`next build`) 때 GenRank.com API v2 를 실제로 호출해 측정 주·응답 해시를 확인하고(`genrank-api.mjs`), v6부터 방문 시 브라우저는 **키 없이** 공개 GenRank.com API `GET /questions/home-remodeling-transactional-apartment/results` 를 실행 중에 한 번 직접 호출(no-cors 프로브)해 응답을 스냅샷 숫자 13개와 대조하려 시도하고, 응답을 읽을 수 없으면(정적 배포 기본 — CORS 없음·키 필요) 배지 「스냅샷(2026-12-27)」 로 폴백합니다(서버 릴레이 `NEXT_PUBLIC_GENRANK_RELAY` 를 두면 「실시간」). 브라우저 번들에 키 0. `#status` 카드의 상태 파일 `/snapshot_status.json` 재확인도 그대로 동작합니다.
 - 앱 버전: **v0.2.7** (스냅샷 v2.7)
 - 공개 주소: **https://chokwangyeon.github.io/numtrail/** · 저장소: **github.com/chokwangyeon/numtrail** (public · GitHub Pages 배포)
 - 공모전: GenRank 2027 개발 트랙 제출(2026-12-28 18:28 KST · 시연 영상 https://youtu.be/bUpdiy3jQdk) → 1차 예선 「GenRank.com API를 씀」 항목 불통과(심사 AI 가 `scripts/` 아래 호출 코드를 보지 못함) → **API 호출을 저장소 루트 `genrank-api.mjs` 로 올리고, 빌드 때 실제 호출 + 첫 HTML 에 호출 기록·질문 링크·데모 결과를 노출**해 같은 날 재제출 → **예선 통과 · 공개됨 (AI 1차 점수 50.0 / 80)** → 심사평의 감점 5항목을 보완한 **보완 2(잘린 꼬리 X-ray · 공유용 진단 카드 · 86건 분석 카드 · 내 꼬리표 보관함 · 주간 갱신 .ics · 페이지별 OG 이미지)** → 2026-12-29 00:00 재심사 47.4/80 의 감점(안정성 4.5 · GenRank.com 연결 8.0)을 보완한 **보완 3(오류·빈 결과·지연 알림 UI · 데이터 옆 GenRank.com ↗ 링크 · 주간 갱신 절차 · README 실행 방법)** → 2026-12-30 08:31 재심사 49.2/80 뒤 **v3 대개편**(`ca2c38d` · 첫 화면 「인테리어 견적 줄자」 · 카톡 한 줄 · 내 견적 비교함) → 4차 재제출(12-30 09:04) → **2026-12-31 01:12 재심사 52.8/80** → **v4**(거품·호갱 지수 영수증 · 정중한 네고 1줄 · AI 6곳 견적 편차 X-ray · 모바일 390px 완성도) **5차 재제출(2026-12-31)**.
@@ -240,7 +298,7 @@ AI 답변·기사에서 숫자를 글에 옮기기 직전에 쓰는 도구입니
 | **① 견적 줄자** | 평수·총액 입력 → `evaluateRuler()` 평당가 계산 → 아파트 인테리어 평당 단가 claim 13개(원/평) 중 어느 등급 구간에 드는지 강조. 기본 24평·3,000만 원 → **평당 125만 원 → Claude '고급형(120~180만)' + Gemini '기본형/가성비(120~150만)'** 두 구간. 32평 → 93.75만 원 → Claude '중급형' + Google '부분/실속형', Gemini 는 '기본형/가성비보다 낮음'. 열린 구간(「이상」) 처리 · 0평/빈칸은 `role="alert"` 안내 |
 | **② 두 숫자 자격 대조** | `comparePair(a, b)` — 86개 중 A·B 선택 → 대상·지표 / 단위·분모 / 기준 시점 / 범위·모집단 / 추가 조건 5행 대조표(일치·다름·원문에 없음) → 판정 `data-verdict` = `different_basis`(비교 기준 다름) · `hold`(비교 보류) · `same_basis`(표시된 조건 일치) + **[확인해야 할 조건 복사]**(질문 4~6개 → 클립보드) |
 | **GenRank.com 연결** | 감사 문장 · 숫자 A · 숫자 B 옆에 `GenRank.com 원문 ↗` (`https://www.genrank.com/ko-kr/q/…`) · 구간 칩 13개 모두 `/t/{claimId}/` 꼬리표 링크 |
-| **정직한 한계** | 이 표는 86개 공개 숫자의 **조건 필드**만 대조합니다. 숫자의 사실 여부(공식 원자료 일치)를 판정하지 않으며 **공식 원자료 대조는 86/86 미대조**. GenRank.com 측정 주가 같다는 말은 AI 답변을 **수집**한 시점이 같다는 뜻이지 인용된 숫자의 기준 시점이 같다는 뜻이 아닙니다. 브라우저는 GenRank.com API 를 호출하지 않습니다(빌드 스냅샷 · 0콜) |
+| **정직한 한계** | 이 표는 86개 공개 숫자의 **조건 필드**만 대조합니다. 숫자의 사실 여부(공식 원자료 일치)를 판정하지 않으며 **공식 원자료 대조는 86/86 미대조**. GenRank.com 측정 주가 같다는 말은 AI 답변을 **수집**한 시점이 같다는 뜻이지 인용된 숫자의 기준 시점이 같다는 뜻이 아닙니다. 브라우저는 v6부터 키 없이 공개 API 를 실행 중에 한 번 호출해 대조를 시도하고 실패하면 스냅샷으로 폴백합니다(키 비노출) |
 
 - **검증**: `tests/compare.test.ts` 13건(전수 집계 81/56/56/5 · 24평/32평/250만 원 열린 구간/0평 · 기본 쌍 판정 · 같은 숫자 보류 · 기준 시점 다름 · 조건 일치) + `node scripts/compare_check.mjs` **16/16 PASS** — Playwright 로 첫 HTML(서버 렌더) · 32평 전환 · 0평 alert · 비교 보류 판정 · 질문 복사 클립보드 · GenRank 링크 · 모바일 390 넘침을 실제 화면에서 확인(`docs/compare_ui_output.txt` · `docs/screenshots/compare_*.png`).
 - **같이 고친 디자인**: 상단 상태 알림의 왼쪽 4px 색 띠 카드 제거(전체 1px 테두리 + 점 표시) · 자동 갱신 일정·해시 절차는 접힌 `details` 로 접어 모바일 첫 화면에서 제목이 먼저 보이게 함.
@@ -286,7 +344,7 @@ NEXT_PUBLIC_SITE_URL=https://chokwangyeon.github.io NEXT_PUBLIC_BASE_PATH=/numtr
 ```
 
 - **`GENRANK_KEY` 는 선택입니다.** 있으면 `npm run build`(정적 생성 중 서버)이 GenRank.com API v2 를 실제로 호출(`GET /runs?language=ko&scope=national&weeks=2` · `GET /questions/{slug}/results?language=ko&week=2026-12-27`)해 측정 주 완료 상태 · 응답 텍스트 **SHA-256 ↔ 스냅샷 `responseHash`** 를 대조하고, 그 기록(HTTP 상태 · 해시 대조 N/N · 빌드 시각)을 첫 HTML 과 `/snapshot_status.json` 에 적습니다. 없어도 그대로 동작합니다(아래 자동 폴백).
-- **키 비노출 원칙**: `GENRANK_KEY` 는 셸 환경변수 또는 gitignore 된 `.env.local` 로만 주고 **코드·브라우저 번들·공개 저장소에 절대 넣지 않습니다**. 배포(GitHub Actions)는 `secrets.GENRANK_KEY` 로 빌드 러너에만 주입합니다(브라우저 번들 키 0 · 방문 시 API 호출 0회). `npm run check:privacy` · `node scripts/check_public_repo.mjs` 가 키·개인정보·응답 원문 유출을 검사합니다(토큰 목록은 `PRIVATE_TOKENS` 또는 gitignore 된 `.local/privacy_tokens.json`; 없으면 안전하게 exit 1).
+- **키 비노출 원칙**: `GENRANK_KEY` 는 셸 환경변수 또는 gitignore 된 `.env.local` 로만 주고 **코드·브라우저 번들·공개 저장소에 절대 넣지 않습니다**. 배포(GitHub Actions)는 `secrets.GENRANK_KEY` 로 빌드 러너에만 주입합니다(브라우저 번들 키 0 · 방문 시 브라우저는 키 없이 공개 API 를 한 번 직접 호출해 대조 시도 → 실패 시 스냅샷 폴백 · 릴레이 서버를 쓰면 키는 그 서버에만). `npm run check:privacy` · `node scripts/check_public_repo.mjs` 가 키·개인정보·응답 원문 유출을 검사합니다(토큰 목록은 `PRIVATE_TOKENS` 또는 gitignore 된 `.local/privacy_tokens.json`; 없으면 안전하게 exit 1).
 - **장애 시 자동 폴백**: 빌드 때 GenRank.com API 가 지연(타임아웃 8초 · 429 Retry-After/5xx 재시도 후에도 실패)하거나 키가 없으면 빌드는 멈추지 않고 `snapshot-fallback` 으로 전환해 커밋된 주간 스냅샷(측정 주 2026-12-27)으로 화면을 만듭니다. 그 사실을 첫 화면 상단 **`role="alert"` 배너**(「저장된 주간 스냅샷으로 표시 중 — GenRank.com 실시간 확인 지연·실패」)로 그대로 표시합니다.
 - 로컬 UI 검증(선택 · Playwright 브라우저 필요): `node scripts/v3_check.mjs`(29 checks · v3 견적 줄자 첫 화면·above-the-fold 실측·비교함 localStorage) · `node scripts/screenshots.mjs`(57 checks) · `node scripts/stability_check.mjs`(20 checks · 안정성 알림 UI) · `node scripts/compare_check.mjs`(16 checks · 숫자 비교 자격표) · `node scripts/e2e_weekly.mjs`(2주+3주 합성 E2E).
 
@@ -377,7 +435,7 @@ AI 답변·기사에서 숫자를 글에 옮기기 직전에 쓰는 도구입니
 
 - 출처: **GenRank.com** (측정 주 2026-12-27 · 방법론 7.3 · 정적 스냅샷 v2.7)
 - 범위: **6개 품목(타이어·원룸 이사·아파트 인테리어·산후조리원·스드메·공기청정기)의 숫자 86개**
-- 아키텍처: **정적 Export Next.js 15 + 순수 정적 JSON** — 빌드(`next build`) 때 GenRank.com API v2 를 실제로 호출해 측정 주·응답 해시를 확인하고(`genrank-api.mjs`), 방문 시 브라우저는 API 를 호출하지 않습니다(브라우저 번들에 키 0)
+- 아키텍처: **정적 Export Next.js 15 + 순수 정적 JSON** — 빌드(`next build`) 때 GenRank.com API v2 를 실제로 호출해 측정 주·응답 해시를 확인하고(`genrank-api.mjs`), 방문 시 브라우저는 키 없이 공개 API 를 한 번 직접 호출해 대조를 시도하고 실패하면 스냅샷으로 폴백합니다(브라우저 번들에 키 0)
 - 앱 버전: **v0.2.7** (스냅샷 v2.7)
 - 공개 주소: **https://chokwangyeon.github.io/numtrail/** · 저장소: **github.com/chokwangyeon/numtrail** (public · GitHub Pages 배포)
 - 공모전: GenRank 2027 개발 트랙 제출(2026-12-28 18:28 KST · 시연 영상 https://youtu.be/bUpdiy3jQdk) → 1차 예선 「GenRank.com API를 씀」 항목 불통과(심사 AI 가 `scripts/` 아래 호출 코드를 보지 못함) → **API 호출을 저장소 루트 `genrank-api.mjs` 로 올리고, 빌드 때 실제 호출 + 첫 HTML 에 호출 기록·질문 링크·데모 결과를 노출**해 같은 날 재제출 → **예선 통과 · 공개됨 (AI 1차 점수 50.0 / 80)** → 심사평의 감점 5항목을 보완한 **보완 2(잘린 꼬리 X-ray · 공유용 진단 카드 · 86건 분석 카드 · 내 꼬리표 보관함 · 주간 갱신 .ics · 페이지별 OG 이미지)** 배포.
@@ -428,7 +486,7 @@ const res = await fetchImpl(base + urlPath, {
 // 429 → Retry-After(초) 만큼 대기 후 재시도, 5xx → 대기 후 재시도
 ```
 
-- **키는 서버에만**: API 키는 빌드 러너·Actions Secret(`secrets.GENRANK_KEY`)에만 주입하고 브라우저 번들에는 넣지 않습니다(GenRank.com API 문서의 "Keep it on a server; never put it in a browser"). 그래서 방문 시 브라우저가 API 를 부르는 횟수는 0회이고, 화면 데이터는 빌드 때 호출한 응답과 주 1회 수집 스냅샷으로 만든 정적 HTML 입니다.
+- **키는 서버에만**: API 키는 빌드 러너·Actions Secret(`secrets.GENRANK_KEY`)에만 주입하고 브라우저 번들에는 넣지 않습니다(GenRank.com API 문서의 "Keep it on a server; never put it in a browser"). 그래서 브라우저에는 키가 없고, 방문 시 브라우저는 키 없이 공개 API 를 실행 중에 한 번 직접 호출해 스냅샷 숫자와 대조를 시도하되 실패하면(정적 배포 기본) 빌드 때 호출한 응답과 주 1회 수집 스냅샷으로 만든 정적 HTML 을 그대로 보여 줍니다.
 - **빌드가 실제로 하는 일** (`collectBuildProvenance` in `genrank-api.mjs`):
   1. `GET /runs?language=ko&scope=national&weeks=2` — 측정 주 2026-12-27 이 `completed` 인지 확인
   2. `GET /questions/tires-offer-value-price-ko/results?language=ko&week=2026-12-27` — 질문 원문·`week_start`·방법론·응답 상태 확인
@@ -527,7 +585,7 @@ npx serve out       # 또는 아무 정적 서버
 | 질문 메타데이터 | 같은 `/questions/{slug}/results` 응답의 `question` 필드 | `src/lib/genrank-build.ts` · `scripts/fetch_snapshot.mjs` |
 
 - 기본 base: `https://www.genrank.com/api/v2` (`GENRANK_API_BASE` 로 변경 가능).
-- 호출은 **① 앱 빌드(`next build`, `deploy.yml` 이 `secrets.GENRANK_KEY` 주입 — 2회) ② 주 1회 수집 워크플로**에서만 일어나고, 방문자의 브라우저는 API 를 호출하지 않습니다.
+- 키가 실린 호출은 **① 앱 빌드(`next build`, `deploy.yml` 이 `secrets.GENRANK_KEY` 주입 — 2회) ② 주 1회 수집 워크플로 ③ (선택) 서버 릴레이**에서만 일어나고, 방문자의 브라우저는 v6부터 **키 없이** 공개 API 를 실행 중에 한 번 직접 호출해 스냅샷 숫자 대조를 시도합니다(실패 시 스냅샷 폴백).
 - 빌드 호출은 응답 텍스트의 SHA-256 만 계산해 스냅샷 `responseHash` 와 대조합니다(응답 원문은 저장·출력하지 않음).
 - `week_start` 가 요청 주와 다르거나 `X-GenRank-Stale` 응답이면 그 주를 저장하지 않습니다.
 

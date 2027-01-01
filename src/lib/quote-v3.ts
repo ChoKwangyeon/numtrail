@@ -29,7 +29,8 @@ export const AI_ORDER = [
 ];
 
 export const QUOTES_STORAGE_KEY = "numtrail.quotes.v3";
-export const MAX_SAVED_QUOTES = 4;
+/** v6: 최대 5곳 저장 · 업체별 비교 (이전 4곳) */
+export const MAX_SAVED_QUOTES = 5;
 export const RULER_MAX_MANWON = 250;
 
 export function isPerPyeongClaim(c: PublicClaim): boolean {
@@ -388,6 +389,44 @@ export function savedGap(rows: SavedQuoteRow[]): SavedGap | null {
     pyeong: samePyeong ? cheapest.pyeong : null,
     gapAtPyeongWon: samePyeong ? gapPerPyeongWon * cheapest.pyeong : null,
   };
+}
+
+/* ── 기준 시점 대비 가격 변화 체크 (v6) ─────────────────────────────────
+ * 보관함에 가장 먼저 저장한 견적을 「기준 시점」으로 두고, 뒤에 저장한 견적마다
+ * 평당가가 기준 대비 얼마나 올랐/내렸는지(원/평 · %)를 계산한다.
+ */
+export interface BaselineDeltaRow {
+  id: string;
+  name: string;
+  isBaseline: boolean;
+  /** 기준 견적 평당가 − 이 견적 평당가 (원). 양수 = 기준보다 비쌈 */
+  deltaPerPyeongWon: number;
+  /** 기준 대비 % (기준이 0이면 null) */
+  deltaPct: number | null;
+  savedAt: string;
+}
+
+export function savedBaselineDeltas(rows: SavedQuoteRow[]): BaselineDeltaRow[] {
+  if (rows.length === 0) return [];
+  const base = rows[0];
+  return rows.map((r, i) => ({
+    id: r.id,
+    name: r.name,
+    isBaseline: i === 0,
+    deltaPerPyeongWon: r.perPyeongWon - base.perPyeongWon,
+    deltaPct: base.perPyeongWon > 0 ? Math.round(((r.perPyeongWon - base.perPyeongWon) / base.perPyeongWon) * 1000) / 10 : null,
+    savedAt: r.savedAt,
+  }));
+}
+
+/** 「+8만/평 (+6%)」 같은 기준 대비 변화 문구 — 기준이면 「기준」 */
+export function baselineDeltaText(d: BaselineDeltaRow): string {
+  if (d.isBaseline) return "기준";
+  const won = d.deltaPerPyeongWon;
+  const sign = won > 0 ? "+" : won < 0 ? "−" : "±";
+  const man = Math.round(Math.abs(won) / 10000);
+  const pct = d.deltaPct === null ? "" : ` (${d.deltaPct > 0 ? "+" : d.deltaPct < 0 ? "−" : "±"}${Math.abs(d.deltaPct)}%)`;
+  return `${sign}${man}만/평${pct}`;
 }
 
 /* ── 줄자 그림 배치 ────────────────────────────────────────────────────── */

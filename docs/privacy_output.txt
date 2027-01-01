@@ -1,7 +1,3 @@
-
-> numtrail@0.2.7 check:privacy
-> node scripts/check_privacy.mjs
-
-scanned files: 614
+scanned files: 653
 token source: file:.local/privacy_tokens.json (10 tokens)
 PRIVACY CHECK: PASS (private 0 · key 0 · email 0 · phone 0 · hidden-case tokens 0 · raw-response field 0 · api_scan/results absent)

@@ -131,15 +131,22 @@
 [PASS] cases_v2_7 편집 필드 금지 표현·과거 주장 0건 · {}
 [PASS] cases_v2_7 전체 문자열(증거 인용 포함) 금지 토큰 0건 ('5배' 제외 · condition_conflict reason 제외) · {}
 [PASS] '사용자가 확인한 조건' 표현: 편집 예시·복사문·MVP 카드 0건 (schema 금지 규칙에만 존재)
-[PASS] out/ index.html 119개 이상(정적 페이지 124) · out/t/*.json 86개 · index.html=120
-[PASS] sitemap.xml 119 URL(v5 개별 페이지 17 포함) · 꼬리표 86 · 숨긴 사례 0 · noindex 없음
-[PASS] v5 개별 정적 페이지 17개(평수 7 · 품목 6 · 브랜드 4) · sitemap 119 URL · noindex 없음 · p=7 c=6 b=4 total=119
+[PASS] out/ index.html 131개 이상(정적 페이지 136) · out/t/*.json 86개 · index.html=132
+[PASS] sitemap.xml 131 URL(v6 12: /py 7 · /scope 5 포함) · 꼬리표 86 · 숨긴 사례 0 · noindex 없음
+[PASS] v5·v6 개별 정적 페이지 29개(평수 7 · 품목 6 · 브랜드 4 · /py 7 · /scope 5) · sitemap 131 URL · noindex 없음 · p=7 py=7 scope=5 total=131
 [PASS] v5 평수 페이지 HTML: 고유 title · description · og:image(/og/pyeong/24.png) · 1,200만~6,000만 · 4,800만 원 차이 · 질문 원문 URL · 측정 주
 [PASS] v5 품목 페이지 HTML: 고유 title · description · og:image(/og/category/interior.png) · 숫자 15개 · 질문 원문 URL · 꼬리표 링크
 [PASS] v5 브랜드 페이지 HTML: 고유 title · description · og:image(/og/brand/kumho.png) · 금호 솔루스 TA21 · 질문 원문 URL
 [PASS] v5 홈 첫 HTML: GenRank.com 질문 원문 전체 URL 이 데이터 옆에 보임 · 측정 주 · 개별 페이지 링크(/p/24/ · /c/interior/ · /b/kumho/) · 차별화 문구
-[PASS] 테스트 출력: Tests 354 passed (전원 통과 · 354건 ≥ 213) · Test Files 13 passed (≥5) · tracking·observe 테스트 포함
-[PASS] 빌드 출력: Generating static pages (124/124) · Exporting (2/2) · BUILD GUARD: PASS · 에러 없음
+[PASS] 테스트 출력: Tests 374 passed (전원 통과 · 374건 ≥ 213) · Test Files 15 passed (≥5) · tracking·observe 테스트 포함
+[PASS] 빌드 출력: Generating static pages (136/136) · Exporting (2/2) · BUILD GUARD: PASS · 에러 없음
+[PASS] v6 /py/24/: 고유 title · description · og:image(/og/py/24.png) · canonical(/py/24/) · 평당가 역산 · 누락 공정 5종
+[PASS] v6 /scope/kitchen/: 고유 title · og:image(/og/scope/kitchen.png) · 누락 공정 · 전체 시공 기준 표기 · ftc.go.kr · kca.go.kr
+[PASS] v6 OG 이미지 13장(og.png + /py 7 + /scope 5) 실제 PNG 1200×630
+[PASS] v6 홈 첫 HTML: 「평당가 역산 견적 영수증」·누락 공정 5종·실시간/스냅샷 배지·런타임 공개 API 경로·릴레이 env·개별 링크(/py/24/ · /scope/kitchen/)
+[PASS] v6 런타임 API 경로 코드: runLiveCheck · no-cors 프로브 · NEXT_PUBLIC_GENRANK_RELAY · 실시간/스냅샷 배지 · Authorization 헤더 없음 · summarizeLiveResults 대조
+[PASS] v6 누락 공정 감지기 코드: checklist.ts 5공정(철거·방수·보양·전기증설·폐기물) · 표준계약서 5항목 · ftc/kca 원문 · ReverseReceipt 탭/복사 · MAX_SAVED_QUOTES = 5 · 기준 시점 대비(savedBaselineDeltas)
+[PASS] v6 UI 검증 출력: V6 UI CHECK: PASS · 체크 전원 PASS · 앱 콘솔 오류 0 · 스크린샷 8장 이상 · 모바일 390 above-the-fold
 [PASS] UI 검증 출력: 57/57 checks PASS (≥36) · 스크린샷 19장 · 콘솔 오류 0
 [PASS] 개인정보 grep 출력: PRIVACY CHECK: PASS
 [PASS] README·LICENSE·workflow·fetch 스크립트 필수 내용(cron 0 18 * * 0 · workflow_dispatch · Secret · 429/Retry-After · MIT+데이터 고지 · v2.6 · basePath)
@@ -200,16 +207,16 @@
 [PASS] v2.7 치명3: 전각 숫자 정규화(normalize·observe 공통) · '수준' 어림 인정(APPROX_WORDS)
 [PASS] v2.7 높음: schema match_reasons·labels 에 value_changed_since_first 포함 · schema observation_contract 에 condition_labels·cross_clause_conflict · index_update_contract original_vs_latest
 [PASS] v2.7 높음: docs/official-source-checks.md 에 구 schema_v2_3.json 참조 0 · privacy_output 파일 수 == data-provenance 파일 수 · /method 1단계 회귀 문구 정리
-[PASS] v2.7 높음: verify_v2_7.py 라벨 schema_version = 2.7 · package.json 0.2.7 · footer v0.2.7 · 스냅샷 v2.7 · test 241건 · tests=354
+[PASS] v2.7 높음: verify_v2_7.py 라벨 schema_version = 2.7 · package.json 0.2.7 · footer v0.2.7 · 스냅샷 v2.7 · test 241건 · tests=374
 
 ==== SUMMARY ====
-checks: 203/203 PASS
+checks: 210/210 PASS
 cases: 12 · quotes: 112 · claims_public: 86 · anchors: 242 · tail_tags: 86
 citation_status(112): {"answer_level": 89, "unresolved": 19, "direct_confirmed": 1, "none": 3}
 citation_status(MVP57): {"unresolved": 14, "answer_level": 42, "none": 1} · claims86: {"unresolved": 17, "answer_level": 69}
 comparison: {"metric_mismatch": 3, "aggregate_not_comparison": 1, "condition_missing": 8} · evidence_class: {"confirmed_mismatch": 3, "not_comparison": 1, "insufficient_evidence": 8}
 fragment_kind(112): {"number_claim": 93, "supporting_evidence": 19} · MVP57: {"number_claim": 51, "supporting_evidence": 6}
 anchors: 242 · relations {"same_paragraph": 12, "same_sentence": 176, "same_row": 29, "table_header": 8, "same_response": 17} · roles {"target": 68, "metric": 45, "unit_denominator": 94, "population": 30, "as_of": 5}
-app: static index.html 120 · sitemap 119 · tests 354 · UI 57/57 · screenshots 19 · e2e=PASS
+app: static index.html 132 · sitemap 131 · tests 374 · UI 57/57 · screenshots 19 · v6 UI 36 · e2e=PASS
 forbidden: plan 0 · cases editorial 0 · cases full 0
 RESULT: ALL PASS

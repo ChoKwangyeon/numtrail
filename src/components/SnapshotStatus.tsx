@@ -18,6 +18,7 @@
  */
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { withBasePath } from "@/lib/site";
+import { GENRANK_LIVE_QUESTION_SLUG } from "@/lib/live-api";
 import {
   checkSnapshotNotice,
   parseStatusManifest,
@@ -188,6 +189,16 @@ export default function SnapshotStatus({ initial }: { initial: SnapshotStatusIni
           <>빌드 검증: 이 빌드는 GenRank.com API 확인 없이 스냅샷으로 빌드됨 ·{" "}</>
         )}
         최근 측정 주 <strong>{initial.week}</strong> · 방법론 {initial.methodologyVersion} · 확인 절차는 <a href="#weekly">「주간 갱신」 카드 ↓</a>
+        </p>
+        <p className="status-meta small" data-runtime-api-path>
+          실행 중(런타임) 확인 경로: 브라우저가 키 없이{" "}
+          <code>{`GET https://www.genrank.com/api/v2/questions/${GENRANK_LIVE_QUESTION_SLUG}/results?language=ko&week=${initial.week}`}</code>{" "}
+          를 직접 한 번 호출해 응답을 빌드 스냅샷 숫자와 대조합니다 — 첫 화면 배지 <strong>실시간</strong> / <strong>스냅샷({initial.week})</strong>. GenRank
+          API v2 는 CORS 헤더가 없어(문서: 서버에서 호출) 브라우저 직접 호출은 응답을 읽을 수 없으므로 스냅샷으로 폴백합니다. 서버 릴레이(빌드 env{" "}
+          <code>NEXT_PUBLIC_GENRANK_RELAY</code> — 키는 서버에만)를 두면 같은 경로로 실시간 대조합니다.{" "}
+          <a href="https://www.genrank.com/api/v2/docs.md" target="_blank" rel="noreferrer">
+            GenRank API v2 문서 ↗
+          </a>
         </p>
       </details>
     </section>

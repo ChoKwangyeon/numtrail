@@ -5,22 +5,24 @@
 
  RUN  v3.2.7 /workspace/downloads/genrank_2027/numtrail_app
 
- ✓ tests/editor.test.ts (31 tests) 154ms
- ✓ tests/schema.test.ts (21 tests) 148ms
- ✓ tests/tracking.test.ts (19 tests) 213ms
- ✓ tests/genrank-api.test.ts (13 tests) 78ms
- ✓ tests/matcher.test.ts (127 tests) 115ms
- ✓ tests/observe.test.ts (43 tests) 75ms
- ✓ tests/stability.test.ts (22 tests) 19ms
- ✓ tests/receipt.test.ts (16 tests) 12ms
- ✓ tests/compare.test.ts (13 tests) 10ms
- ✓ tests/landing.test.ts (12 tests) 15ms
- ✓ tests/home-insights.test.ts (6 tests) 9ms
- ✓ tests/xray.test.ts (16 tests) 12ms
- ✓ tests/quote-v3.test.ts (15 tests) 9ms
+ ✓ tests/schema.test.ts (21 tests) 120ms
+ ✓ tests/editor.test.ts (31 tests) 149ms
+ ✓ tests/tracking.test.ts (19 tests) 167ms
+ ✓ tests/genrank-api.test.ts (13 tests) 76ms
+ ✓ tests/matcher.test.ts (127 tests) 92ms
+ ✓ tests/observe.test.ts (43 tests) 48ms
+ ✓ tests/quote-v3.test.ts (16 tests) 12ms
+ ✓ tests/xray.test.ts (16 tests) 9ms
+ ✓ tests/stability.test.ts (22 tests) 12ms
+ ✓ tests/receipt.test.ts (16 tests) 14ms
+ ✓ tests/live-api.test.ts (12 tests) 6ms
+ ✓ tests/landing.test.ts (13 tests) 15ms
+ ✓ tests/compare.test.ts (13 tests) 12ms
+ ✓ tests/home-insights.test.ts (6 tests) 10ms
+ ✓ tests/checklist.test.ts (6 tests) 4ms
 
- Test Files  13 passed (13)
-      Tests  354 passed (354)
-   Start at  09:46:39
-   Duration  1.62s (transform 723ms, setup 0ms, collect 1.27s, tests 869ms, environment 2ms, prepare 876ms)
+ Test Files  15 passed (15)
+      Tests  374 passed (374)
+   Start at  01:32:24
+   Duration  1.51s (transform 684ms, setup 0ms, collect 1.15s, tests 747ms, environment 3ms, prepare 865ms)
 

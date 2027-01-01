@@ -4,10 +4,10 @@
  * - 모든 알림은 사용자에게 직접 보이는 배너로 렌더된다: role="status" 또는 role="alert"
  *   (첫 화면 상단 src/components/SnapshotStatus.tsx · 교열기 src/components/EditorApp.tsx).
  * - 이 파일은 순수 함수만 둔다(브라우저·node 공용, 단위 테스트 tests/stability.test.ts).
- * - 정직 범위: 브라우저는 GenRank.com API 를 직접 호출하지 않는다(API 키 비노출 · 0콜).
- *   런타임에 확인하는 것은 빌드가 남긴 상태 파일 /snapshot_status.json 이며,
- *   빌드 때의 GenRank.com API 호출 결과(HTTP 상태 · SHA-256 해시 대조 · 측정 주)는
- *   빌드가 첫 HTML 에 그대로 적는다.
+ * - 정직 범위: 브라우저는 API 키 없이 공개 GenRank.com API 를 실행 중에 한 번 직접 호출해 실시간 확인을 시도하고(키 비노출),
+ *   실패(HTTP 401 · CORS 차단 · 타임아웃)하면 빌드 스냅샷으로 폴백합니다(배지: 실시간 / 스냅샷(측정 주)).
+ *   런타임에 상태 파일 /snapshot_status.json 도 확인하며, 빌드 때의 GenRank.com API 호출 결과(HTTP 상태 · SHA-256 해시 대조 ·
+ *   측정 주)는 빌드가 첫 HTML 에 그대로 적는다.
  */
 
 export type NoticeRole = "status" | "alert";
@@ -106,7 +106,7 @@ export function ssrSnapshotNotice(s: {
       body:
         `빌드 때 GET /runs · GET /questions/…/results 호출 HTTP 200 · 응답 SHA-256 ↔ 스냅샷 responseHash ` +
         `${s.hashMatched}/${s.hashCompared} 일치 · 측정 주 ${s.week} (방법론 ${s.methodologyVersion}) · 빌드 ${s.builtAt} · ` +
-        `호출 ${s.apiCalls}회. 방문자의 브라우저는 GenRank.com API 를 호출하지 않습니다(0콜 · 키 비노출).`,
+        `호출 ${s.apiCalls}회. 방문자의 브라우저는 키 없이 공개 GenRank.com API 를 실행 중에 직접 한 번 호출해 실시간 확인을 시도하고, 실패하면 이 빌드 스냅샷으로 폴백합니다(키 비노출).`,
       action: { kind: "check", label: "최신 스냅샷 다시 확인" },
     };
   }

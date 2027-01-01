@@ -293,3 +293,68 @@ export function landingPaths(): { categories: string[]; pyeongs: string[]; brand
     brands: BRANDS.map((b) => `/b/${b.slug}/`),
   };
 }
+
+/* ── v6 (2027-01-02) — 평수별 새 주소 /py/{n}/ · 공정 범위별 /scope/{slug}/ ─────── */
+
+export interface ScopeDef {
+  slug: string;
+  ko: string;
+  /** scope 페이지 첫 줄 */
+  lead: string;
+  /** 이 공정에서 특히 확인할 것 한 줄 */
+  focus: string;
+  /** 강조할 누락 공정 id (src/lib/checklist.ts) */
+  processIds: string[];
+}
+
+export const SCOPES: ScopeDef[] = [
+  {
+    slug: "kitchen",
+    ko: "주방",
+    lead:
+      "주방 리모델링 견적을 받기 전에 — 싱크대 철거·배수 방수·전열(전기) 증설·폐기물 처리비가 견적서 어디에 적혀 있는지 먼저 확인하세요.",
+    focus: "주방은 철거(기존 가구·타일)와 전열·배수 증설이 본공사와 따로 청구되기 쉬운 공간입니다.",
+    processIds: ["demolition", "waterproof", "electrical", "waste"],
+  },
+  {
+    slug: "bath",
+    ko: "욕실",
+    lead:
+      "욕실 리모델링 견적을 받기 전에 — 방수(하자담보 3년 공종)·환풍기와 전기증설·기존 타일 철거·폐기물 처리비를 확인하세요.",
+    focus: "욕실은 방수와 배관·전기 증설이 빠지면 공사 뒤 누수·누전으로 이어지는 공간입니다.",
+    processIds: ["waterproof", "electrical", "demolition", "waste"],
+  },
+  {
+    slug: "wallpaper",
+    ko: "도배·벽지",
+    lead: "도배·벽지 공사 견적을 받기 전에 — 기존 벽지 철거·바닥과 가구 보양·콘센트 위치 전기증설·폐기물 처리비를 확인하세요.",
+    focus: "도배만 견적서에 있으면 기존 벽지 제거·보양·전기 위치 이동이 나중에 별도가 되기 쉽습니다.",
+    processIds: ["demolition", "protection", "electrical", "waste"],
+  },
+  {
+    slug: "flooring",
+    ko: "마루·바닥",
+    lead: "마루·장판·타일 바닥 공사 견적을 받기 전에 — 기존 바닥 철거·보양·바닥 난방 전기증설·폐기물 처리비를 확인하세요.",
+    focus: "바닥 공사는 기존 바닥 철거와 수평 상태에 따라 추가 공사가 생기기 쉬운 공정입니다.",
+    processIds: ["demolition", "protection", "electrical", "waste"],
+  },
+  {
+    slug: "full",
+    ko: "전체 올수리(턴키)",
+    lead: "전체 올수리(턴키) 견적을 받기 전에 — 철거·방수·보양·전기증설·폐기물 5공정과 AI 4곳 평당 단가 13개를 함께 대조하세요.",
+    focus: "전체 올수리는 5공정이 한 금액에 묶여 보이기 쉬워, 항목별 내역서가 있는지가 가장 중요합니다.",
+    processIds: ["demolition", "waterproof", "protection", "electrical", "waste"],
+  },
+];
+
+export function getScope(slug: string): ScopeDef | undefined {
+  return SCOPES.find((s) => s.slug === slug);
+}
+
+/** v6 평수 페이지 /py/{n}/ 와 공정 범위 페이지 /scope/{slug}/ 목록 */
+export function v6LandingPaths(): { pyPyeongs: string[]; scopes: string[] } {
+  return {
+    pyPyeongs: PYEONG_LIST.map((n) => `/py/${n}/`),
+    scopes: SCOPES.map((s) => `/scope/${s.slug}/`),
+  };
+}

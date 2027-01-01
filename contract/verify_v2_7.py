@@ -799,20 +799,22 @@ def main():
     n_index = 0
     for dp, dns, fns in os.walk(os.path.join(APP, "out")):
         n_index += sum(1 for f in fns if f == "index.html")
-    check("out/ index.html 119개 이상(정적 페이지 124) · out/t/*.json 86개", n_index >= 119 and os.path.getsize(out_html) > 5000 and len([f for f in os.listdir(os.path.join(APP, "out", "t")) if f.endswith(".json")]) == 86, f"index.html={n_index}")
+    check("out/ index.html 131개 이상(정적 페이지 136) · out/t/*.json 86개", n_index >= 131 and os.path.getsize(out_html) > 5000 and len([f for f in os.listdir(os.path.join(APP, "out", "t")) if f.endswith(".json")]) == 86, f"index.html={n_index}")
     sm = open(os.path.join(APP, "out", "sitemap.xml"), encoding="utf-8").read()
     sm_locs = re.findall(r"<loc>([^<]+)</loc>", sm)
-    check("sitemap.xml 119 URL(v5 개별 페이지 17 포함) · 꼬리표 86 · 숨긴 사례 0 · noindex 없음", len(sm_locs) == 119 and sum(1 for u in sm_locs if "/t/clm_" in u) == 86 and not any(t in sm for t in ["47.3", "travel-airlines", "health-mental", "wedding-venues"]) and "noindex" not in open(out_html, encoding="utf-8").read().lower())
-    # v5 (2027-01-01): 질문·품목·평수·브랜드별 개별 정적 페이지 17개 추가 → sitemap 119 URL
+    check("sitemap.xml 131 URL(v6 12: /py 7 · /scope 5 포함) · 꼬리표 86 · 숨긴 사례 0 · noindex 없음", len(sm_locs) == 131 and sum(1 for u in sm_locs if "/t/clm_" in u) == 86 and not any(t in sm for t in ["47.3", "travel-airlines", "health-mental", "wedding-venues"]) and "noindex" not in open(out_html, encoding="utf-8").read().lower())
+    # v5 (2027-01-01): 질문·품목·평수·브랜드별 개별 정적 페이지 17개 → v6 (2027-01-02) /py 7 · /scope 5 추가 → sitemap 131 URL
     v5_new = [u for u in sm_locs if ("/p/" in u or "/c/" in u or "/b/" in u)]
     v5_ok = (
-        len(sm_locs) == 119
+        len(sm_locs) == 131
         and sum(1 for u in sm_locs if "/p/" in u) == 7
         and sum(1 for u in sm_locs if "/c/" in u) == 6
         and sum(1 for u in sm_locs if "/b/" in u) == 4
-        and all(os.path.isfile(os.path.join(APP, "out", p.strip("/"), "index.html")) for p in ["p/24", "p/32", "c/interior", "c/moving", "c/postpartum", "c/sdme", "c/air-purifier", "c/tires", "b/kumho", "b/xiaomi", "b/winix", "b/nexen"])
+        and sum(1 for u in sm_locs if "/py/" in u) == 7
+        and sum(1 for u in sm_locs if "/scope/" in u) == 5
+        and all(os.path.isfile(os.path.join(APP, "out", p.strip("/"), "index.html")) for p in ["p/24", "p/32", "c/interior", "c/moving", "c/postpartum", "c/sdme", "c/air-purifier", "c/tires", "b/kumho", "b/xiaomi", "b/winix", "b/nexen", "py/24", "py/32", "scope/kitchen", "scope/bath", "scope/wallpaper", "scope/flooring", "scope/full"])
     )
-    check("v5 개별 정적 페이지 17개(평수 7 · 품목 6 · 브랜드 4) · sitemap 119 URL · noindex 없음", v5_ok and not any(t in sm for t in ["47.3", "travel-airlines", "health-mental", "wedding-venues"]), f"p={sum(1 for u in sm_locs if '/p/' in u)} c={sum(1 for u in sm_locs if '/c/' in u)} b={sum(1 for u in sm_locs if '/b/' in u)} total={len(sm_locs)}")
+    check("v5·v6 개별 정적 페이지 29개(평수 7 · 품목 6 · 브랜드 4 · /py 7 · /scope 5) · sitemap 131 URL · noindex 없음", v5_ok and not any(t in sm for t in ["47.3", "travel-airlines", "health-mental", "wedding-venues"]), f"p={sum(1 for u in sm_locs if '/p/' in u)} py={sum(1 for u in sm_locs if '/py/' in u)} scope={sum(1 for u in sm_locs if '/scope/' in u)} total={len(sm_locs)}")
     _lp = os.path.join(APP, "out", "p", "24", "index.html")
     _lc = os.path.join(APP, "out", "c", "interior", "index.html")
     _lb = os.path.join(APP, "out", "b", "kumho", "index.html")
@@ -830,7 +832,28 @@ def main():
     test_n = int(tm.group(1)) if tm else 0
     check(f"테스트 출력: Tests {test_n} passed (전원 통과 · {test_n}건 ≥ 213) · Test Files {tf.group(1) if tf else '?'} passed (≥5) · tracking·observe 테스트 포함", bool(tm) and tm.group(1) == tm.group(2) and test_n >= 213 and bool(tf) and tf.group(1) == tf.group(2) and int(tf.group(1)) >= 5 and "tests/tracking.test.ts" in test_out and "tests/observe.test.ts" in test_out)
     build_out = open(os.path.join(APP, "docs", "build_output.txt"), encoding="utf-8").read()
-    check("빌드 출력: Generating static pages (124/124) · Exporting (2/2) · BUILD GUARD: PASS · 에러 없음", "Generating static pages (124/124)" in build_out and "Exporting (2/2)" in build_out and "BUILD GUARD: PASS" in build_out and "Failed to compile" not in build_out)
+    check("빌드 출력: Generating static pages (136/136) · Exporting (2/2) · BUILD GUARD: PASS · 에러 없음", "Generating static pages (136/136)" in build_out and "Exporting (2/2)" in build_out and "BUILD GUARD: PASS" in build_out and "Failed to compile" not in build_out)
+    # v6 (2027-01-02): /py 7 · /scope 5 정적 페이지 + 평당가 역산 견적 영수증 · 누락 공정 감지기 · 런타임 API 배지/폴백
+    _py24 = os.path.join(APP, "out", "py", "24", "index.html")
+    _sc = os.path.join(APP, "out", "scope", "kitchen", "index.html")
+    _py24_h = open(_py24, encoding="utf-8").read() if os.path.isfile(_py24) else ""
+    _sc_h = open(_sc, encoding="utf-8").read() if os.path.isfile(_sc) else ""
+    _home_v6 = open(out_html, encoding="utf-8").read().replace("<!-- -->", "").replace("&amp;", "&")
+    check("v6 /py/24/: 고유 title · description · og:image(/og/py/24.png) · canonical(/py/24/) · 평당가 역산 · 누락 공정 5종", "24평 인테리어 견적" in _py24_h and "/og/py/24.png" in _py24_h and "평당가 역산" in _py24_h and "4,800만 원" in _py24_h and "철거" in _py24_h and "폐기물" in _py24_h and "https://www.genrank.com/ko-kr/q/home-remodeling-transactional-apartment" in _py24_h and "noindex" not in _py24_h.lower())
+    check("v6 /scope/kitchen/: 고유 title · og:image(/og/scope/kitchen.png) · 누락 공정 · 전체 시공 기준 표기 · ftc.go.kr · kca.go.kr", "주방 인테리어 견적" in _sc_h and "/og/scope/kitchen.png" in _sc_h and "누락 공정" in _sc_h and "전체 시공" in _sc_h and "ftc.go.kr" in _sc_h and "kca.go.kr" in _sc_h and "noindex" not in _sc_h.lower())
+    _og12 = [os.path.join(APP, "public", "og", "py", f"{n}.png") for n in (10, 15, 20, 24, 30, 32, 34)] + [os.path.join(APP, "public", "og", "scope", s + ".png") for s in ("kitchen", "bath", "wallpaper", "flooring", "full")]
+    check("v6 OG 이미지 13장(og.png + /py 7 + /scope 5) 실제 PNG 1200×630", all(os.path.isfile(p) and open(p, "rb").read(4) == b"\x89PNG" for p in _og12 + [os.path.join(APP, "public", "og.png")]))
+    check("v6 홈 첫 HTML: 「평당가 역산 견적 영수증」·누락 공정 5종·실시간/스냅샷 배지·런타임 공개 API 경로·릴레이 env·개별 링크(/py/24/ · /scope/kitchen/)", all(k in _home_v6 for k in ["평당가 역산 견적 영수증", "누락 공정 감지기", "철거", "방수", "보양", "전기증설", "폐기물", "실시간", "스냅샷(2026-12-27)", "https://www.genrank.com/api/v2/questions/home-remodeling-transactional-apartment/results?language=ko&week=2026-12-27", "NEXT_PUBLIC_GENRANK_RELAY", "기준 시점"]) and re.search(r'href="[^"]*/py/24/"', _home_v6) is not None and re.search(r'href="[^"]*/scope/kitchen/"', _home_v6) is not None)
+    _live_src = open(os.path.join(APP, "src", "lib", "live-api.ts"), encoding="utf-8").read() if os.path.isfile(os.path.join(APP, "src", "lib", "live-api.ts")) else ""
+    _chk_src = open(os.path.join(APP, "src", "lib", "checklist.ts"), encoding="utf-8").read() if os.path.isfile(os.path.join(APP, "src", "lib", "checklist.ts")) else ""
+    _rv_src = open(os.path.join(APP, "src", "components", "ReverseReceipt.tsx"), encoding="utf-8").read() if os.path.isfile(os.path.join(APP, "src", "components", "ReverseReceipt.tsx")) else ""
+    _lb_src = open(os.path.join(APP, "src", "components", "LiveStatusBadge.tsx"), encoding="utf-8").read() if os.path.isfile(os.path.join(APP, "src", "components", "LiveStatusBadge.tsx")) else ""
+    check("v6 런타임 API 경로 코드: runLiveCheck · no-cors 프로브 · NEXT_PUBLIC_GENRANK_RELAY · 실시간/스냅샷 배지 · Authorization 헤더 없음 · summarizeLiveResults 대조", all(k in _live_src for k in ["runLiveCheck", "no-cors", "NEXT_PUBLIC_GENRANK_RELAY", "LIVE_BADGE_LIVE", "liveBadgeSnapshot", "summarizeLiveResults", "claimPresentInResponse", "snapshotResult"]) and "Authorization" not in _live_src.split("export async function runLiveCheck")[1].split("finally")[0] and "실시간" in _lb_src and "스냅샷" in _lb_src)
+    check("v6 누락 공정 감지기 코드: checklist.ts 5공정(철거·방수·보양·전기증설·폐기물) · 표준계약서 5항목 · ftc/kca 원문 · ReverseReceipt 탭/복사 · MAX_SAVED_QUOTES = 5 · 기준 시점 대비(savedBaselineDeltas)", all(k in _chk_src for k in ["MISSING_PROCESS_ITEMS", "철거", "방수", "보양", "전기증설", "폐기물", "STANDARD_CONTRACT_CHECKS", "ftc.go.kr", "kca.go.kr"]) and "data-process" in _rv_src and "copy-missing-processes" in _rv_src and "MAX_SAVED_QUOTES = 5" in open(os.path.join(APP, "src", "lib", "quote-v3.ts"), encoding="utf-8").read() and "savedBaselineDeltas" in open(os.path.join(APP, "src", "lib", "quote-v3.ts"), encoding="utf-8").read())
+    _v6_ui = os.path.join(APP, "docs", "v6_ui_output.txt")
+    _v6_txt = open(_v6_ui, encoding="utf-8").read() if os.path.isfile(_v6_ui) else ""
+    _v6_rep = json.load(open(os.path.join(APP, "docs", "screenshots", "v6_report.json"), encoding="utf-8")) if os.path.isfile(os.path.join(APP, "docs", "screenshots", "v6_report.json")) else {}
+    check("v6 UI 검증 출력: V6 UI CHECK: PASS · 체크 전원 PASS · 앱 콘솔 오류 0 · 스크린샷 8장 이상 · 모바일 390 above-the-fold", "V6 UI CHECK: PASS" in _v6_txt and bool(_v6_rep.get("checks")) and all(c.get("pass") for c in _v6_rep.get("checks", [])) and not _v6_rep.get("consoleErrors") and len(_v6_rep.get("screenshots", [])) >= 8 and "above the fold" in _v6_txt)
     ui_out = open(os.path.join(APP, "docs", "ui_check_output.txt"), encoding="utf-8").read()
     rep = json.load(open(os.path.join(APP, "docs", "screenshots", "report.json"), encoding="utf-8"))
     n_ui = len(rep["checks"])
@@ -1100,7 +1123,7 @@ def main():
     print(f"comparison: {json.dumps(dict(comp), ensure_ascii=False)} · evidence_class: {json.dumps(dict(ecls), ensure_ascii=False)}")
     print(f"fragment_kind(112): {json.dumps(dict(fk_all), ensure_ascii=False)} · MVP57: {json.dumps(dict(fk_mvp), ensure_ascii=False)}")
     print(f"anchors: 242 · relations {json.dumps(dict(rel), ensure_ascii=False)} · roles {json.dumps(dict(role), ensure_ascii=False)}")
-    print(f"app: static index.html {n_index} · sitemap {len(sm_locs)} · tests {test_n} · UI {n_ui}/{n_ui} · screenshots 19 · e2e={'PASS' if 'E2E WEEKLY: PASS' in e2e_txt else 'FAIL'}")
+    print(f"app: static index.html {n_index} · sitemap {len(sm_locs)} · tests {test_n} · UI {n_ui}/{n_ui} · screenshots 19 · v6 UI {len(_v6_rep.get('checks', []))} · e2e={'PASS' if 'E2E WEEKLY: PASS' in e2e_txt else 'FAIL'}")
     print(f"forbidden: plan {len(plan_forb)} · cases editorial {len(ed_forb)} · cases full {len(full_hits)}")
     if passed != total:
         print("RESULT: FAIL")
