@@ -1,0 +1,23 @@
+live: https://chokwangyeon.github.io/numtrail/ · 2027-01-01T00:20:52.113Z
+[PASS] 라이브 개별 페이지 17개(평수 7·품목 6·브랜드 4): HTTP 200 · 고유 title 17 · 고유 description 17 · og:image 절대주소(1200×630 PNG HTTP 200) · h1 1개 · noindex 0 · titles 17/17 · descs 17/17 
+[PASS] 라이브 sitemap.xml 119 URL · 모두 배포 주소 아래 · 개별 페이지 17개 포함 · 119 URL · p 7 · c 6 · b 4
+[PASS] 라이브 페이지 HTTP 200 · status=200
+[PASS] 라이브 첫 HTML: 차별화 문구(답장 직전 30초 · 거품 지수 영수증 · 정중한 네고 1줄 · AI 6곳 편차 X-ray) + v4 영수증·X-ray 유지
+[PASS] 라이브 첫 HTML: 데이터 옆 GenRank.com 질문 원문 전체 URL(3곳+) + 측정 주 2026-12-27 + 개별 페이지 17개 링크 · 질문 원문 3곳 · 링크 17/17
+[PASS] 라이브 메타: title 이 v5 차별화 문구 · og:image 절대주소 · 숫자꼬리 NumTrail — 인테리어 견적 답장 직전 30초: AI 6곳 편차 X-ray · 거품 지수 영수… · https://chokwangyeon.github.io/numtrail/og.png
+[PASS] 라이브 PC 1280×800 첫 화면(above the fold): 제목·입력·평당가·줄자·발견·행동 버튼 bottom ≤ 800 · title 150 · read 326 · ruler 465 · finding 548 · kakao 668 · save 668
+[PASS] 라이브 상태 배너: 빌드 시 GenRank.com API v2 확인 완료(HTTP 200 · SHA-256 4/4) · role=status · kind=live
+[PASS] 라이브 GenRank 원문 전체 URL 이 데이터 옆에: 영수증 푸터 · X-ray 머리 · 견적 줄자 구간 목록 아래 — 링크 글자 자체가 전체 URL · 측정 주 2026-12-27 · rcpt=https://www.genrank.com/ko-kr/q/home-remodeling-tr… · axr=https://www.genrank.com/ko-kr/q/home-remodeling-tr…
+[PASS] 라이브 데스크톱 여백 정리 유지: 네고 아래 X-ray(간격 10~20px) · 영수증↔X-ray 밑선 정렬 ≤1px · gap 14 · rcpt 1659 / axr 1659
+[PASS] 라이브 홈 개별 페이지 링크 블록: 평수 7 · 품목 6 · 브랜드 4 링크 · p 7 · c 6 · b 4 · sw 1280
+[PASS] 라이브 모바일 390×844 첫 화면(above the fold) · 가로 넘침 0 · title 130 · read 358 · ruler 599 · finding 659 · kakao 836 · save 836 · scrollW=390
+[PASS] 라이브 모바일 영수증: 푸터에 질문 원문 전체 URL + 측정일 2026-12-27 보임 · 390px 안
+[PASS] 라이브 모바일 X-ray: 머리에 질문 원문 전체 URL + 측정 주 2026-12-27 · 6모델 13막대 · 390px 넘침 0 · rows=6 segs=13 sw=390 over=0
+[PASS] 라이브 /p/24/ 평수 페이지: HTTP 200 · 1,200만~6,000만 · 4,800만 원 차이 · 질문 원문 URL · 넘침 0 · sw=390 cta=/numtrail/?pyeong=24&total=3600#quote-ruler
+[PASS] 라이브 /p/24/ CTA → /?pyeong=24&total=3600 딥링크: 24평·3,600만 원 · 거품 지수 100 · url=/numtrail/?pyeong=24&total=3600#quote-ruler pyeong=24 total=3600 index=100
+[PASS] 라이브 /c/interior/ 품목 페이지: HTTP 200 · 숫자 15개 · 질문 원문 URL
+
+live checks: 17/17 PASS
+console errors: 0
+bad responses: 0
+RESULT: PASS

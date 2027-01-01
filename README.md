@@ -71,6 +71,20 @@ NEXT_PUBLIC_SITE_URL=https://chokwangyeon.github.io NEXT_PUBLIC_BASE_PATH=/numtr
 - **검증 수치**: `npm test` **354/354**(13 files) · `npm run build` static **124/124** · `contract/verify_v2_7.py` **205/205 ALL PASS** · `scripts/v4_check.mjs` **34/34** · `scripts/v3_check.mjs` **29/29** · `scripts/v5_check.mjs` **21/21** · `npm run check:privacy` PASS · `check_public_repo.mjs` PASS
 - **정직하게 남는 한계**: 측정 주는 여전히 **2026-12-27 1개**(주간 자동 스케줄은 주석 상태 · 수동 `workflow_dispatch`), 공식 원자료 대조 **0/86**, 화면 숫자는 전부 GenRank.com 스냅샷 claim 필드에서만 계산합니다. 브라우저는 GenRank.com API 를 호출하지 않습니다(빌드 확인용 호출만).
 
+### v5 화면 — 실제 배포본 (https://chokwangyeon.github.io/numtrail/ · 2027-01-01 라이브 검증 **17/17 PASS** · `docs/live_verify_v5_output.txt`)
+
+- 배포: 커밋 `b65b343`(기능 `55b7783` + CI 검사 수정 `b65b343`) → GitHub Actions `deploy-pages` run `53061084686` success (2027-01-01 09:19 KST 반영) · HTTP 200 · 빌드 시 GenRank.com API v2 확인 완료(HTTP 200 · 응답 SHA-256 4/4 일치) · 콘솔 오류 0 · 4xx/5xx 0
+- 라이브 개별 페이지 17개 전부 HTTP 200 · 고유 title 17/17 · 고유 description 17/17 · og:image 절대주소(`https://chokwangyeon.github.io/numtrail/og/pyeong/24.png` 등 1200×630) · noindex 0 · `sitemap.xml` 119 URL
+- 라이브 첫 HTML: `GenRank.com 질문 원문:` 3곳 + 전체 URL, 측정 주 2026-12-27, 개별 페이지 17개 `<a href>` 링크. 라이브 데스크톱 밑선 정렬 유지(rcpt 1659 = axr 1659, gap 14px). 모바일 라이브 캡처는 로컬 정적 빌드 캡처와 바이트 단위로 같습니다(MD5 동일 — 같은 빌드 산출물이 배포됨)
+
+| 라이브 PC 1280×800 — 첫 화면 | 라이브 PC — GenRank 원문 URL·개별 페이지 링크 블록 | 라이브 PC — 네고 1줄 아래 X-ray |
+|---|---|---|
+| ![v5 live desktop fold](docs/screenshots/v5_live_desktop_fold_1280x800.png) | ![v5 live desktop nav](docs/screenshots/v5_live_desktop_nav_1280x800.png) | ![v5 live desktop xray](docs/screenshots/v5_live_desktop_xray_1280x800.png) |
+| **라이브 모바일 390×844 — 첫 화면** | **라이브 모바일 — 영수증(질문 원문 전체 URL)** | **라이브 모바일 — AI 6곳 X-ray** |
+| ![v5 live mobile fold](docs/screenshots/v5_live_mobile_fold_390x844.png) | ![v5 live mobile receipt](docs/screenshots/v5_live_mobile_receipt_390x844.png) | ![v5 live mobile xray](docs/screenshots/v5_live_mobile_xray_390x844.png) |
+| **라이브 모바일 — /p/24/ 평수 페이지** | **라이브 모바일 — /c/interior/ 품목 페이지** | **라이브 모바일 — 24평 CTA → 딥링크(3,600만 원·지수 100)** |
+| ![v5 live mobile pyeong24](docs/screenshots/v5_live_mobile_pyeong24_390x844.png) | ![v5 live mobile category](docs/screenshots/v5_live_mobile_category_interior_390x844.png) | ![v5 mobile deeplink](docs/screenshots/v5_mobile_deeplink_24pyeong_390x844.png) |
+
 ## v4 (2026-12-31 · 5차 재제출) — 「거품·호갱 지수」 영수증 · 「정중한 네고 1줄」 · 「AI 6곳 견적 편차 X-ray」 · 모바일 390px 마감
 
 4차 제출본 `ca2c38d` 의 2026-12-31 01:12 재심사 **52.8 / 80**(직전 49.2 → 52.8, ▲3.6 · 예선 통과·공개 · 심사위원 Liquid 65 · Gemini 60 · JEV 55 · Drex 50 · GPT-6 Luna 45 · Claude Haiku 5.5 42)의 남은 감점(디자인 모바일 완성도 0.8/5 · 독창성 「남에게 알리고 싶을 만큼 새롭다」 0/5)을 겨냥해, 12-31 01:20 확정한 독창성 3안(① AI별 견적 편차 X-ray ② 거품·호갱 지수 영수증 ③ 정중한 네고 1줄)을 **모두 실데이터로** 구현했습니다.
